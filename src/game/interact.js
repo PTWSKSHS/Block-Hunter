@@ -117,6 +117,7 @@ export class Interact {
     const it = g.inv.heldItem;
     if (it && (it.tool || it.weapon)) { if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！'); }
     g.stats && g.stats.blockBroken(def);
+    g.onBlockBroken && g.onBlockBroken(hit, def);
     if (def.special === 'puzzle') { g.onPuzzleOre && g.onPuzzleOre(hit); return; }
     if (!harvest) { if (def.minTier > 0) g.hud.toast(`需要更好的工具才能取得「${def.name}」`); return; }
     let drop = def.drop;

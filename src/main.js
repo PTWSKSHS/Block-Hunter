@@ -73,7 +73,8 @@ class Game {
       this.suppressPause = false;
     };
 
-    setupModules(this);
+    this.saveHandlers = []; this.loadHandlers = []; this.newGameHandlers = [];
+    await setupModules(this);
     this.applySettings();
     this.resize();
     document.getElementById('loading').classList.add('hide');
@@ -144,7 +145,7 @@ class Game {
     this.inv.add('torch', 8);
     this.begin();
     setTimeout(() => this.hud.toast('歡迎來到方塊世界！先去砍樹拿原木吧', 'good'), 1500);
-    if (this.onNewGame) this.onNewGame();
+    for (const h of this.newGameHandlers) h();
   }
 
   startFromSave(d) {
@@ -157,7 +158,7 @@ class Game {
     this.player.hp = p.hp ?? 20; this.player.food = p.food ?? 20;
     this.time = d.time ?? 0.02; this.day = d.day || 1;
     this.inv.fromJSON(d.inv);
-    if (this.onLoadSave) this.onLoadSave(d);
+    for (const h of this.loadHandlers) h(d);
     this.begin();
     this.hud.toast(`第 ${this.day} 天，冒險繼續！`, 'good');
   }
@@ -180,7 +181,7 @@ class Game {
       inv: this.inv.toJSON(),
       diffs: this.world.diffs,
     };
-    if (this.serializeExtra) this.serializeExtra(d);
+    for (const h of this.saveHandlers) h(d);
     return d;
   }
 

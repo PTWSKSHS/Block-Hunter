@@ -62,7 +62,7 @@ add(B.COAL_ORE, 'coal_ore', '煤礦石', { tex: 'coal_ore', hardness: 2.0, tool:
 add(B.IRON_ORE, 'iron_ore', '鐵礦石', { tex: 'iron_ore', hardness: 2.5, tool: 'pickaxe', minTier: 2 });
 add(B.GOLD_ORE, 'gold_ore', '金礦石', { tex: 'gold_ore', hardness: 2.8, tool: 'pickaxe', minTier: 3 });
 add(B.DIAMOND_ORE, 'diamond_ore', '鑽礦石', { tex: 'diamond_ore', hardness: 3.2, tool: 'pickaxe', minTier: 3, drop: 'diamond' });
-add(B.SNOW, 'snow', '雪地', { tex: { top: 'snow_top', side: 'snow_side', bottom: 'dirt' }, hardness: 0.6, tool: 'shovel', drop: 'dirt' });
+add(B.SNOW, 'snow', '雪地', { tex: { top: 'snow_top', side: 'snow_side', bottom: 'dirt' }, hardness: 0.6, tool: 'shovel', drop: 'snow_block' });
 add(B.ICE, 'ice', '冰塊', { tex: 'ice', opaque: false, hardness: 0.6, tool: 'pickaxe', drop: null });
 add(B.BASALT, 'basalt', '玄岩', { tex: 'basalt', hardness: 1.8, tool: 'pickaxe', minTier: 1 });
 add(B.LAVA, 'lava', '岩漿', { tex: 'lava', solid: false, opaque: false, liquid: true, hardness: -1, drop: null, light: 15 });
