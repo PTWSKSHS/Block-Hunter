@@ -1,0 +1,528 @@
+{
+ "subject": "english",
+ "questions": [
+  {
+   "id": "en-ty-6a-u1-001",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "\"What time is it?\" \"It's seven thirty.\" 現在是幾點？",
+   "options": [
+    "7:30",
+    "7:13",
+    "3:07",
+    "7:03"
+   ],
+   "answer": 0,
+   "explain": "seven = 7，thirty = 30，所以是 7:30。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-002",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "「我早上六點起床。」英文怎麼說？",
+   "options": [
+    "I get up at six in the morning.",
+    "I go to bed at six in the morning.",
+    "I get up at six at night.",
+    "I eat lunch at six."
+   ],
+   "answer": 0,
+   "explain": "get up = 起床，at six = 在六點，in the morning = 在早上。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-003",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "fill",
+   "question": "I ___ to school at 7:40.（我 7:40 去上學。）",
+   "answer": [
+    "go"
+   ],
+   "explain": "go to school = 去上學，主詞是 I，所以用 go。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-004",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "\"brush my teeth\" 是什麼意思？",
+   "options": [
+    "刷牙",
+    "洗臉",
+    "梳頭髮",
+    "吃早餐"
+   ],
+   "answer": 0,
+   "explain": "brush = 刷，teeth = 牙齒（tooth 的複數）。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-005",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "truefalse",
+   "question": "\"eat breakfast\" 的意思是「吃午餐」。",
+   "answer": false,
+   "explain": "breakfast 是早餐，lunch 才是午餐，dinner 是晚餐。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-006",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "match",
+   "question": "請把英文和中文配對。",
+   "pairs": [
+    [
+     "get up",
+     "起床"
+    ],
+    [
+     "go to bed",
+     "上床睡覺"
+    ],
+    [
+     "do my homework",
+     "寫功課"
+    ],
+    [
+     "take a shower",
+     "洗澡"
+    ]
+   ],
+   "explain": "這些都是一天作息的常用片語。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u1-007",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "order",
+   "question": "請把單字排成正確的問句：「你幾點上床睡覺？」",
+   "items": [
+    "What",
+    "time",
+    "do",
+    "you",
+    "go",
+    "to",
+    "bed?"
+   ],
+   "explain": "問「幾點」用 What time 開頭，後面接 do you + 動作。",
+   "difficulty": 3
+  },
+  {
+   "id": "en-ty-6a-u1-008",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "\"It's a quarter past eight.\" 是幾點？",
+   "options": [
+    "8:15",
+    "8:45",
+    "8:25",
+    "7:45"
+   ],
+   "answer": 0,
+   "explain": "a quarter = 四分之一小時 = 15 分鐘，past = 過了，所以是 8 點過 15 分。",
+   "difficulty": 3
+  },
+  {
+   "id": "en-ty-6a-u1-009",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "「現在是晚上九點。」英文怎麼說？",
+   "options": [
+    "It's nine p.m.",
+    "It's nine a.m.",
+    "It's nineteen.",
+    "It's nine o'clock in the morning."
+   ],
+   "answer": 0,
+   "explain": "p.m. 表示下午和晚上，a.m. 表示上午。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u1-010",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "fill",
+   "question": "數字 12 的英文是 ______。",
+   "answer": [
+    "twelve"
+   ],
+   "explain": "12 = twelve，11 = eleven，20 = twenty。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-011",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "\"When do you do your homework?\" 下列哪一個回答最適合？",
+   "options": [
+    "I do my homework after dinner.",
+    "I am eleven years old.",
+    "It's sunny today.",
+    "Yes, I do."
+   ],
+   "answer": 0,
+   "explain": "問「什麼時候」做功課，要回答時間，例如 after dinner（晚餐後）。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u1-012",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "truefalse",
+   "question": "\"noon\" 是「中午」的意思。",
+   "answer": true,
+   "explain": "noon = 中午 12 點，afternoon = 下午。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-013",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "\"half past ten\" 是幾點？",
+   "options": [
+    "10:30",
+    "10:15",
+    "9:30",
+    "10:50"
+   ],
+   "answer": 0,
+   "explain": "half = 一半 = 30 分鐘，past ten = 十點過了，所以是 10:30。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u1-014",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "choice",
+   "question": "下列哪一個是「早上」常做的事？",
+   "options": [
+    "eat breakfast",
+    "eat dinner",
+    "go to bed",
+    "watch the stars"
+   ],
+   "answer": 0,
+   "explain": "breakfast 是早餐，在早上吃；dinner、go to bed、watch the stars 都是晚上。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u1-015",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 1 時間與作息",
+   "type": "fill",
+   "question": "「星期日」的英文是 ______。",
+   "answer": [
+    "Sunday",
+    "sunday"
+   ],
+   "explain": "Sunday = 星期日，Monday = 星期一，Saturday = 星期六。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-001",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "\"Go straight.\" 是什麼意思？",
+   "options": [
+    "直走",
+    "左轉",
+    "右轉",
+    "停下來"
+   ],
+   "answer": 0,
+   "explain": "go = 走，straight = 直直地，所以是直走。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-002",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "\"Turn left.\" 是什麼意思？",
+   "options": [
+    "左轉",
+    "右轉",
+    "直走",
+    "回頭"
+   ],
+   "answer": 0,
+   "explain": "turn = 轉彎，left = 左邊。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-003",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "「右轉」的英文是？",
+   "options": [
+    "turn right",
+    "turn left",
+    "go straight",
+    "go back"
+   ],
+   "answer": 0,
+   "explain": "right = 右邊，left = 左邊。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-004",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "\"The bank is next to the post office.\" 銀行在哪裡？",
+   "options": [
+    "在郵局旁邊",
+    "在郵局對面",
+    "在郵局後面",
+    "在郵局裡面"
+   ],
+   "answer": 0,
+   "explain": "next to = 在……旁邊；post office = 郵局。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-005",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "truefalse",
+   "question": "\"across from\" 是「在……對面」的意思。",
+   "answer": true,
+   "explain": "across from = 在對面，例如 The park is across from the school.（公園在學校對面。）",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-006",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "match",
+   "question": "請把地點的英文和中文配對。",
+   "pairs": [
+    [
+     "library",
+     "圖書館"
+    ],
+    [
+     "hospital",
+     "醫院"
+    ],
+    [
+     "park",
+     "公園"
+    ],
+    [
+     "supermarket",
+     "超級市場"
+    ]
+   ],
+   "explain": "這些是問路時常見的地點單字。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u2-007",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "fill",
+   "question": "\"Where is the zoo?\" \"It's ______ the school and the park.\"（在學校和公園中間）",
+   "answer": [
+    "between"
+   ],
+   "explain": "between A and B = 在 A 和 B 中間。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u2-008",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "「請問，火車站在哪裡？」英文怎麼說？",
+   "options": [
+    "Excuse me, where is the train station?",
+    "Excuse me, what is the train station?",
+    "Excuse me, who is the train station?",
+    "Excuse me, how old is the train station?"
+   ],
+   "answer": 0,
+   "explain": "問地點用 where（哪裡），禮貌地開口用 Excuse me。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-009",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "order",
+   "question": "請把單字排成正確的句子：「在轉角右轉。」",
+   "items": [
+    "Turn",
+    "right",
+    "at",
+    "the",
+    "corner."
+   ],
+   "explain": "Turn right（右轉）+ at the corner（在轉角）。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u2-010",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "\"behind\" 是什麼意思？",
+   "options": [
+    "在……後面",
+    "在……前面",
+    "在……旁邊",
+    "在……上面"
+   ],
+   "answer": 0,
+   "explain": "behind = 在後面，in front of = 在前面。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-011",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "truefalse",
+   "question": "\"in front of\" 是「在……後面」的意思。",
+   "answer": false,
+   "explain": "in front of 是「在……前面」；「在……後面」是 behind。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-012",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "\"How can I get to the museum?\" 下列哪一個回答最適合？",
+   "options": [
+    "Go straight and turn left at the second corner.",
+    "I like the museum.",
+    "It's ten o'clock.",
+    "Yes, you can."
+   ],
+   "answer": 0,
+   "explain": "對方問「怎麼去博物館」，要回答路線。",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u2-013",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "fill",
+   "question": "「書店」的英文是 ______。（一個單字）",
+   "answer": [
+    "bookstore",
+    "book store",
+    "bookshop"
+   ],
+   "explain": "book（書）+ store（商店）= bookstore。",
+   "difficulty": 1
+  },
+  {
+   "id": "en-ty-6a-u2-014",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "\"It's on your right.\" 是什麼意思？",
+   "options": [
+    "它在你的右手邊",
+    "它在你的左手邊",
+    "你是對的",
+    "它在你的後面"
+   ],
+   "answer": 0,
+   "explain": "on your right = 在你的右手邊。（right 也有「正確」的意思，但這裡是方向。）",
+   "difficulty": 2
+  },
+  {
+   "id": "en-ty-6a-u2-015",
+   "subject": "english",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "Unit 2 問路與方向",
+   "type": "choice",
+   "question": "Tom 說：\"I'm sick.\" 他最應該去哪裡？",
+   "options": [
+    "hospital",
+    "library",
+    "bookstore",
+    "zoo"
+   ],
+   "answer": 0,
+   "explain": "sick = 生病，生病要去 hospital（醫院）。",
+   "difficulty": 1
+  }
+ ]
+}

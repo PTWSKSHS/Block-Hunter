@@ -1,0 +1,522 @@
+{
+ "subject": "science",
+ "questions": [
+  {
+   "id": "sc-ty-6a-u1-001",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "用金屬湯匙攪拌熱湯，過一會兒湯匙柄也變燙了。這主要是哪一種熱的傳播方式？",
+   "options": [
+    "傳導",
+    "對流",
+    "輻射",
+    "蒸發"
+   ],
+   "answer": 0,
+   "explain": "熱沿著固體（湯匙）從溫度高的地方傳到溫度低的地方，稱為傳導。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-002",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "燒開水時，下面的熱水往上升、上面的冷水往下降，這是哪一種熱的傳播方式？",
+   "options": [
+    "對流",
+    "傳導",
+    "輻射",
+    "凝結"
+   ],
+   "answer": 0,
+   "explain": "液體或氣體受熱後上升、冷的下降，循環流動來傳熱，稱為對流。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-003",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "站在太陽下會覺得溫暖，太陽的熱主要是用哪一種方式傳到我們身上？",
+   "options": [
+    "輻射",
+    "傳導",
+    "對流",
+    "反射"
+   ],
+   "answer": 0,
+   "explain": "太陽和地球之間大部分是真空，熱不需要透過物質就能直接傳過來，這是輻射。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-004",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "truefalse",
+   "question": "熱的傳導必須透過物體才能進行。",
+   "answer": true,
+   "explain": "傳導是熱在物體內部或互相接觸的物體之間傳遞，一定要有物體。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-005",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "truefalse",
+   "question": "輻射不需要透過空氣或水，也能把熱傳出去。",
+   "answer": true,
+   "explain": "輻射可以在真空中傳遞，太陽的熱就是這樣傳到地球的。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-006",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "下列哪一種材質最容易導熱？",
+   "options": [
+    "銅",
+    "木頭",
+    "塑膠",
+    "保麗龍"
+   ],
+   "answer": 0,
+   "explain": "金屬是熱的良導體，銅導熱特別快；木頭、塑膠、保麗龍都不容易導熱。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-007",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "炒菜鍋的把手常用木頭或塑膠製作，主要原因是什麼？",
+   "options": [
+    "木頭和塑膠不容易導熱，可以避免燙手",
+    "木頭和塑膠比較漂亮",
+    "木頭和塑膠比較重",
+    "木頭和塑膠可以讓菜更好吃"
+   ],
+   "answer": 0,
+   "explain": "木頭和塑膠是熱的不良導體，握把不容易變燙。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-008",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "冷氣機通常裝在房間比較高的地方，是利用什麼原理？",
+   "options": [
+    "冷空氣會往下降，形成對流",
+    "冷空氣會往上升",
+    "熱空氣會往下降",
+    "高的地方比較不吵"
+   ],
+   "answer": 0,
+   "explain": "冷空氣比較重會下降，熱空氣上升，空氣循環流動，整個房間就容易變涼。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u1-009",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "保溫瓶的內膽做成雙層，中間抽成真空，主要可以減少哪些熱的傳播？",
+   "options": [
+    "傳導和對流",
+    "只有輻射",
+    "只有傳導",
+    "只有對流"
+   ],
+   "answer": 0,
+   "explain": "真空中沒有物質，熱無法靠傳導和對流通過；內膽表面亮亮的則是用來減少輻射。",
+   "difficulty": 3
+  },
+  {
+   "id": "sc-ty-6a-u1-010",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "大部分物體受熱以後，體積通常會怎麼變化？",
+   "options": [
+    "變大（膨脹）",
+    "變小（收縮）",
+    "不會改變",
+    "一定會消失"
+   ],
+   "answer": 0,
+   "explain": "大部分物體受熱會膨脹、遇冷會收縮，稱為熱脹冷縮。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-011",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "truefalse",
+   "question": "夏天穿淺色衣服比較涼快，是因為淺色衣服比較容易吸收熱。",
+   "answer": false,
+   "explain": "淺色衣服會反射較多陽光，吸收的熱比較少，所以比較涼快；深色衣服比較容易吸熱。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u1-012",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "match",
+   "question": "請把熱的現象和它的例子配對。",
+   "pairs": [
+    [
+     "傳導",
+     "手握熱杯子覺得燙"
+    ],
+    [
+     "對流",
+     "暖氣讓整個房間變暖"
+    ],
+    [
+     "輻射",
+     "坐在營火旁覺得溫暖"
+    ],
+    [
+     "熱脹冷縮",
+     "鐵軌接縫要留一點空隙"
+    ]
+   ],
+   "explain": "接觸傳熱是傳導；空氣流動傳熱是對流；不用接觸就感到熱是輻射；鐵軌留縫是怕受熱膨脹。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u1-013",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "choice",
+   "question": "溫度計裡的液體受熱以後會往上升，這是因為什麼？",
+   "options": [
+    "液體受熱膨脹",
+    "液體受熱變輕飄起來",
+    "液體被空氣推上去",
+    "液體受熱收縮"
+   ],
+   "answer": 0,
+   "explain": "溫度計裡的液體受熱膨脹、體積變大，所以液柱上升。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-014",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "fill",
+   "question": "熱會從溫度較＿＿的地方，傳到溫度較低的地方。（填一個字）",
+   "answer": [
+    "高"
+   ],
+   "explain": "熱的傳播方向都是從溫度高的地方傳到溫度低的地方。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u1-015",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 熱的傳播",
+   "type": "order",
+   "question": "在金屬棒上每隔一段距離黏上蠟，再從一端加熱。蠟熔化的順序是？",
+   "items": [
+    "離火源最近的蠟",
+    "中間的蠟",
+    "離火源最遠的蠟"
+   ],
+   "explain": "熱在金屬棒中由靠近火源的一端慢慢傳導到另一端，所以蠟從近到遠依序熔化。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-001",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "由岩漿冷卻凝固形成的岩石，稱為什麼岩？",
+   "options": [
+    "火成岩",
+    "沉積岩",
+    "變質岩",
+    "化石岩"
+   ],
+   "answer": 0,
+   "explain": "岩漿冷卻凝固形成火成岩，例如玄武岩、花崗岩。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-002",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "由泥沙等沉積物層層堆積、經過擠壓形成，常常可以找到化石的岩石是？",
+   "options": [
+    "沉積岩",
+    "火成岩",
+    "變質岩",
+    "玄武岩"
+   ],
+   "answer": 0,
+   "explain": "沉積岩是沉積物一層一層堆積、壓密而成，生物遺骸容易被保存成化石。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-003",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "大理岩是石灰岩受到高溫、高壓作用改變而成的，它屬於哪一類岩石？",
+   "options": [
+    "變質岩",
+    "火成岩",
+    "沉積岩",
+    "礦物"
+   ],
+   "answer": 0,
+   "explain": "原本的岩石受到高溫高壓改變性質，形成變質岩。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-004",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "truefalse",
+   "question": "化石最常在沉積岩中被發現。",
+   "answer": true,
+   "explain": "生物遺骸被泥沙掩埋，隨著沉積物變成岩石而保存下來，所以多在沉積岩中。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-005",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "風、流水、溫度變化讓岩石慢慢碎裂成小顆粒，這個作用叫做什麼？",
+   "options": [
+    "風化",
+    "搬運",
+    "堆積",
+    "火山爆發"
+   ],
+   "answer": 0,
+   "explain": "岩石因為溫度變化、水、風、生物等原因慢慢碎裂，稱為風化。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-006",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "河流把泥沙從上游帶到下游，這個作用叫做什麼？",
+   "options": [
+    "搬運",
+    "風化",
+    "堆積",
+    "變質"
+   ],
+   "answer": 0,
+   "explain": "流水把泥沙、石塊帶到別的地方，稱為搬運作用。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-007",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "河流到了出海口附近流速變慢，泥沙堆積下來，常形成什麼地形？",
+   "options": [
+    "三角洲",
+    "V 形谷",
+    "峽谷",
+    "火山口"
+   ],
+   "answer": 0,
+   "explain": "流速變慢時，泥沙會堆積，在河口形成扇形或三角形的三角洲。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-008",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "河流上游坡度大、水流急，常把河谷侵蝕成什麼形狀？",
+   "options": [
+    "V 形谷",
+    "三角洲",
+    "沙洲",
+    "平原"
+   ],
+   "answer": 0,
+   "explain": "上游水流急，向下侵蝕力量強，河谷容易被切成像英文字母 V 的形狀。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-009",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "澎湖有名的「柱狀玄武岩」，屬於哪一類岩石？",
+   "options": [
+    "火成岩",
+    "沉積岩",
+    "變質岩",
+    "珊瑚礁"
+   ],
+   "answer": 0,
+   "explain": "玄武岩是岩漿冷卻形成的，屬於火成岩；冷卻收縮時裂成一根根柱子。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-010",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "truefalse",
+   "question": "礦物是組成岩石的基本成分。",
+   "answer": true,
+   "explain": "岩石是由一種或多種礦物組成的，例如花崗岩含有石英、長石、雲母。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-011",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "新北市野柳的「女王頭」，主要是受到什麼作用形成的？",
+   "options": [
+    "海水、風的侵蝕和風化",
+    "火山爆發",
+    "人工雕刻",
+    "地震把岩石擠出來"
+   ],
+   "answer": 0,
+   "explain": "女王頭的岩石軟硬不同，經過長時間海浪、風的侵蝕和風化，形成特別的形狀。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-012",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "match",
+   "question": "請把岩石和它的種類配對。",
+   "pairs": [
+    [
+     "玄武岩",
+     "火成岩"
+    ],
+    [
+     "砂岩",
+     "沉積岩"
+    ],
+    [
+     "大理岩",
+     "變質岩"
+    ]
+   ],
+   "explain": "玄武岩由岩漿冷卻形成；砂岩由沙粒堆積壓密形成；大理岩是石灰岩變質而成。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-013",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "choice",
+   "question": "如果用指甲可以在某種礦物上刮出痕跡，表示這種礦物的硬度如何？",
+   "options": [
+    "比指甲小",
+    "比指甲大",
+    "和鑽石一樣",
+    "沒有硬度"
+   ],
+   "answer": 0,
+   "explain": "較硬的物體可以刮傷較軟的物體。指甲能刮出痕跡，表示礦物比指甲軟。",
+   "difficulty": 2
+  },
+  {
+   "id": "sc-ty-6a-u2-014",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "fill",
+   "question": "岩石經過風化變成細小的顆粒，再混合生物腐爛分解的物質，慢慢形成＿＿。（填兩個字）",
+   "answer": [
+    "土壤"
+   ],
+   "explain": "土壤是岩石風化後的碎屑，加上動植物遺體分解的物質，經過很長的時間形成的。",
+   "difficulty": 1
+  },
+  {
+   "id": "sc-ty-6a-u2-015",
+   "subject": "science",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 岩石與地表",
+   "type": "order",
+   "question": "請把「沉積岩」形成的過程依照順序排列。",
+   "items": [
+    "岩石風化碎裂",
+    "流水搬運泥沙",
+    "泥沙堆積在低處",
+    "擠壓膠結變成岩石"
+   ],
+   "explain": "岩石先風化成碎屑，被流水搬運，在低處層層堆積，再經過長時間擠壓、膠結變成沉積岩。",
+   "difficulty": 2
+  }
+ ]
+}

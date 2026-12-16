@@ -3,6 +3,8 @@ import { InventoryUI, tickFurnaces } from '../ui/inventoryUI.js';
 import { loadRecipes } from './crafting.js';
 import { openPanel } from '../ui/panel.js';
 import { ITEMS } from './items.js';
+import { QuizEngine } from '../quiz/quizEngine.js';
+import { askQuestion, showWrongBook } from '../quiz/quizUI.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -10,6 +12,35 @@ export async function setupModules(game) {
   game.addUpdater = (fn) => updaters.push(fn);
 
   await loadRecipes();
+
+  // 題庫與答題
+  game.quiz = new QuizEngine();
+  await game.quiz.load();
+  game.openWrongBook = () => showWrongBook(game);
+  // 共用的出題函式：entry = 'ore' | 'chest' | 'ruin' | 'villager' | 'ult'
+  game.ask = async (entry, opts = {}) => {
+    const q = game.quiz.pick(opts);
+    if (!q) { game.hud.toast('目前沒有可以出的題目（請家長到管理介面勾選範圍）', 'warn'); return null; }
+    game.currentQuizEntry = entry;
+    game.input.mouseLeft = false; game.input.touch.attack = false;
+    return askQuestion(game, q, opts);
+  };
+  game.onPuzzleOre = async (hit) => {
+    const now = performance.now();
+    if (!game.quiz.canAsk(now)) {
+      const sec = Math.ceil(game.quiz.cooldownLeft(now) / 1000);
+      game.inv.add('coal', 1);
+      game.hud.toast(`謎題礦的能量還在恢復中（約 ${sec} 秒），只掉出了煤炭`);
+      return;
+    }
+    const r = await game.ask('ore', { title: '礦石謎題', reward: '智慧晶石' });
+    if (r && r.correct) {
+      game.inv.add('wisdom_gem', 1);
+      game.hud.pickup('wisdom_gem', 1);
+      const bonus = ['ice_crystal', 'fire_crystal', 'thunder_crystal'][Math.floor(Math.random() * 3)];
+      if (r.streak >= 3) { game.inv.add(bonus, 1); game.hud.toast(`連對獎勵：${ITEMS[bonus].name}×1`, 'good'); }
+    }
+  };
   game.invUI = new InventoryUI(game);
   game.openInventory = () => game.invUI.open('bag');
   game.addUpdater((dt) => tickFurnaces(game, dt));

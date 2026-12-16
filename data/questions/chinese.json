@@ -1,0 +1,531 @@
+{
+ "subject": "chinese",
+ "questions": [
+  {
+   "id": "zh-ty-6a-u1-001",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "「他做事總是＿＿＿＿，從不馬虎。」空格最適合填入哪個成語？",
+   "options": [
+    "一絲不苟",
+    "半途而廢",
+    "三心二意",
+    "虎頭蛇尾"
+   ],
+   "answer": 0,
+   "explain": "「一絲不苟」是連最小的地方都不馬虎，形容做事非常認真仔細。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-002",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "「畫蛇添足」的意思是什麼？",
+   "options": [
+    "做了多餘的事，反而弄巧成拙",
+    "畫畫的技巧非常高明",
+    "做事情非常有耐心",
+    "比喻事情進行得很順利"
+   ],
+   "answer": 0,
+   "explain": "故事裡的人先畫好蛇，又替蛇加上腳，結果輸了比賽。比喻做多餘的事反而壞事。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-003",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "「守株待兔」比喻什麼樣的人？",
+   "options": [
+    "不知變通、想不勞而獲的人",
+    "很有耐心等待機會的獵人",
+    "很愛護動物的人",
+    "做事很有計畫的人"
+   ],
+   "answer": 0,
+   "explain": "農夫看到兔子撞死在樹根上，就天天守在樹旁等兔子，田也荒廢了。比喻死守經驗、不知變通。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-004",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "truefalse",
+   "question": "「亡羊補牢」比喻犯錯之後趕快改正，還不算太晚。",
+   "answer": true,
+   "explain": "羊跑掉了才修補羊圈，雖然晚了一點，但可以避免再損失，所以是「及時改正還不算晚」。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-005",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "fill",
+   "question": "「一石二＿」：比喻做一件事，同時得到兩種好處。（填一個字）",
+   "answer": [
+    "鳥"
+   ],
+   "explain": "「一石二鳥」：丟一顆石頭打中兩隻鳥，比喻一舉兩得。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-006",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "下列哪一句成語使用正確？",
+   "options": [
+    "他考試考了滿分，真是名落孫山",
+    "弟弟做事有始有終，從不半途而廢",
+    "這間餐廳門可羅雀，客人多到要排隊",
+    "他對朋友口蜜腹劍，大家都很信任他"
+   ],
+   "answer": 1,
+   "explain": "「名落孫山」是沒考上；「門可羅雀」是冷清沒客人；「口蜜腹劍」是嘴甜心壞。只有第二句用法正確。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u1-007",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "「對牛彈琴」比喻什麼？",
+   "options": [
+    "對不懂的人講道理，白費力氣",
+    "音樂可以讓動物變得更健康",
+    "做事情非常專心",
+    "牛也很喜歡聽音樂"
+   ],
+   "answer": 0,
+   "explain": "對著牛彈琴，牛聽不懂。比喻對不懂道理的人講道理，或說話不看對象。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-008",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "match",
+   "question": "請把成語和它的意思配對。",
+   "pairs": [
+    [
+     "井底之蛙",
+     "見識淺薄"
+    ],
+    [
+     "杯弓蛇影",
+     "疑神疑鬼"
+    ],
+    [
+     "破釜沉舟",
+     "下定決心、不留退路"
+    ],
+    [
+     "不翼而飛",
+     "東西突然不見"
+    ]
+   ],
+   "explain": "井底的青蛙只看得到井口的天空；杯中的弓影被當成蛇；打破鍋子沉掉船表示決心；沒有翅膀卻飛走了表示東西不見。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u1-009",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "下列哪個成語可以形容「非常安靜」？",
+   "options": [
+    "鴉雀無聲",
+    "人聲鼎沸",
+    "震耳欲聾",
+    "熙來攘往"
+   ],
+   "answer": 0,
+   "explain": "「鴉雀無聲」是連烏鴉和麻雀的聲音都沒有，形容非常安靜。其他三個都形容熱鬧或吵。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-010",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "truefalse",
+   "question": "「門庭若市」是形容來拜訪的人很少。",
+   "answer": false,
+   "explain": "「門庭若市」是門口和庭院像市場一樣熱鬧，形容來的人很多。來的人很少要用「門可羅雀」。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-011",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "fill",
+   "question": "「鍥而不＿」：比喻做事有恆心，堅持到底。（填一個字）",
+   "answer": [
+    "捨"
+   ],
+   "explain": "「鍥而不捨」：雕刻時一直刻不停下來，比喻有恆心、不放棄。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-012",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "「胸有成竹」的意思是什麼？",
+   "options": [
+    "做事前已經有完整計畫，很有把握",
+    "胸口很痛，需要看醫生",
+    "很喜歡種竹子",
+    "做事情猶豫不決"
+   ],
+   "answer": 0,
+   "explain": "畫竹子之前，心中已經有竹子的樣子。比喻做事之前已經有完整的打算。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u1-013",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "order",
+   "question": "請把句子排成通順的順序。",
+   "items": [
+    "因為下大雨",
+    "所以",
+    "比賽",
+    "延期了"
+   ],
+   "explain": "「因為……所以……」表示原因和結果：因為下大雨，所以比賽延期了。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u1-014",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "哪一個成語是「事先做好準備」的意思？",
+   "options": [
+    "未雨綢繆",
+    "亡羊補牢",
+    "臨渴掘井",
+    "江郎才盡"
+   ],
+   "answer": 0,
+   "explain": "「未雨綢繆」是還沒下雨就先修好門窗，比喻事先做好準備。「臨渴掘井」是口渴了才挖井，剛好相反。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u1-015",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 成語運用",
+   "type": "choice",
+   "question": "下列哪一個成語和「數字」沒有關係？",
+   "options": [
+    "風平浪靜",
+    "一心一意",
+    "三心二意",
+    "七上八下"
+   ],
+   "answer": 0,
+   "explain": "「一心一意」「三心二意」「七上八下」都有數字；「風平浪靜」沒有數字。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-001",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「月亮像一艘小船。」這句話用了哪一種修辭？",
+   "options": [
+    "譬喻",
+    "擬人",
+    "誇飾",
+    "排比"
+   ],
+   "answer": 0,
+   "explain": "用「像」把月亮比成小船，是譬喻法（明喻）。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-002",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「花兒對著我微笑。」這句話用了哪一種修辭？",
+   "options": [
+    "擬人",
+    "譬喻",
+    "誇飾",
+    "設問"
+   ],
+   "answer": 0,
+   "explain": "花不會真的微笑，把花當成人來寫，是擬人法。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-003",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「他的哭聲大得連天都要塌下來了。」這句話用了哪一種修辭？",
+   "options": [
+    "誇飾",
+    "擬人",
+    "譬喻",
+    "排比"
+   ],
+   "answer": 0,
+   "explain": "哭聲不可能讓天塌下來，故意說得很誇張，是誇飾法。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-004",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「讀書可以增長知識，讀書可以開闊視野，讀書可以培養品格。」這段話主要用了哪一種修辭？",
+   "options": [
+    "排比",
+    "譬喻",
+    "誇飾",
+    "擬人"
+   ],
+   "answer": 0,
+   "explain": "用三個結構相同、語氣一致的句子連在一起，是排比法。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u2-005",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「難道你不知道上課不能遲到嗎？」這句話用了哪一種修辭？",
+   "options": [
+    "激問",
+    "提問",
+    "譬喻",
+    "擬人"
+   ],
+   "answer": 0,
+   "explain": "答案就在問題的反面（你應該知道），是設問法中的「激問」。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u2-006",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「什麼是快樂？快樂就是幫助別人。」這句話用了哪一種修辭？",
+   "options": [
+    "提問",
+    "激問",
+    "誇飾",
+    "排比"
+   ],
+   "answer": 0,
+   "explain": "自己提出問題、自己回答，是設問法中的「提問」。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u2-007",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "truefalse",
+   "question": "「時間像流水一樣，一去不回。」這句話用的是擬人法。",
+   "answer": false,
+   "explain": "用「像」把時間比成流水，是譬喻法，不是擬人法。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-008",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "truefalse",
+   "question": "「小草從土裡探出頭來。」這句話用的是擬人法。",
+   "answer": true,
+   "explain": "小草沒有頭，「探出頭來」是把小草當成人來寫，是擬人法。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-009",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「轟隆隆！雷聲響了起來。」用「轟隆隆」描寫聲音，是哪一種修辭？",
+   "options": [
+    "摹寫（聽覺）",
+    "誇飾",
+    "排比",
+    "設問"
+   ],
+   "answer": 0,
+   "explain": "把聽到的聲音具體寫出來，是摹寫法中的聽覺摹寫。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-010",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "match",
+   "question": "請把句子和它使用的修辭配對。",
+   "pairs": [
+    [
+     "她的眼睛像星星一樣亮",
+     "譬喻"
+    ],
+    [
+     "風在窗外唱歌",
+     "擬人"
+    ],
+    [
+     "我等了一萬年才等到你",
+     "誇飾"
+    ],
+    [
+     "誰不想要快樂呢？",
+     "激問"
+    ]
+   ],
+   "explain": "用「像」比喻是譬喻；風會唱歌是擬人；一萬年是故意誇大；「誰不想」答案是大家都想，是激問。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u2-011",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「白髮三千丈」用了哪一種修辭？",
+   "options": [
+    "誇飾",
+    "譬喻",
+    "擬人",
+    "排比"
+   ],
+   "answer": 0,
+   "explain": "頭髮不可能長到三千丈，故意誇大來表達很深的愁，是誇飾法。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-012",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "下列哪一句「沒有」使用譬喻？",
+   "options": [
+    "今天天氣很好，我們去公園玩",
+    "他的臉紅得像蘋果",
+    "弟弟是家裡的開心果",
+    "老師的話是一盞明燈"
+   ],
+   "answer": 0,
+   "explain": "「像蘋果」是明喻；「是開心果」「是一盞明燈」是隱喻。只有第一句沒有比喻。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u2-013",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "fill",
+   "question": "「我的心像小鹿亂撞。」句子中，被比喻的是「心」，用來比喻的是「＿＿」。（填兩個字）",
+   "answer": [
+    "小鹿",
+    "小鹿亂撞"
+   ],
+   "explain": "譬喻有「被比喻的事物（喻體）」和「用來比喻的事物（喻依）」。這裡用小鹿亂撞來比喻緊張的心。",
+   "difficulty": 2
+  },
+  {
+   "id": "zh-ty-6a-u2-014",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「酸酸甜甜的檸檬汁」是哪一種摹寫？",
+   "options": [
+    "味覺",
+    "視覺",
+    "聽覺",
+    "觸覺"
+   ],
+   "answer": 0,
+   "explain": "酸、甜是嘴巴嚐到的味道，屬於味覺摹寫。",
+   "difficulty": 1
+  },
+  {
+   "id": "zh-ty-6a-u2-015",
+   "subject": "chinese",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第2單元 修辭技巧",
+   "type": "choice",
+   "question": "「層層疊疊的山，彎彎曲曲的路。」這句話用了哪一種修辭？",
+   "options": [
+    "類疊",
+    "譬喻",
+    "激問",
+    "擬人"
+   ],
+   "answer": 0,
+   "explain": "「層層疊疊」「彎彎曲曲」重複使用相同的字，是類疊法（疊字）。",
+   "difficulty": 1
+  }
+ ]
+}

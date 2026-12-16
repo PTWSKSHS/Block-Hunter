@@ -1,0 +1,529 @@
+{
+ "subject": "social",
+ "questions": [
+  {
+   "id": "so-ty-6a-u1-001",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "農夫種稻米，屬於哪一級產業？",
+   "options": [
+    "第一級產業",
+    "第二級產業",
+    "第三級產業",
+    "不屬於產業"
+   ],
+   "answer": 0,
+   "explain": "直接向大自然取得資源的農、林、漁、牧業，屬於第一級產業。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-002",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "工廠把稻米加工做成米餅，屬於哪一級產業？",
+   "options": [
+    "第二級產業",
+    "第一級產業",
+    "第三級產業",
+    "不屬於產業"
+   ],
+   "answer": 0,
+   "explain": "把原料加工製造成產品的製造業，屬於第二級產業。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-003",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "商店販賣商品、銀行、觀光導覽，屬於哪一級產業？",
+   "options": [
+    "第三級產業",
+    "第一級產業",
+    "第二級產業",
+    "不屬於產業"
+   ],
+   "answer": 0,
+   "explain": "提供服務的行業，例如商業、金融、觀光、教育，屬於第三級產業（服務業）。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-004",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "truefalse",
+   "question": "理性消費是指購買之前，先想清楚是「需要」還是「想要」。",
+   "answer": true,
+   "explain": "理性消費要先分辨需要和想要、比較價格與品質，再決定要不要買。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-005",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "下列哪一項比較屬於「需要」，而不是「想要」？",
+   "options": [
+    "生病時買藥",
+    "買最新款的遊戲機",
+    "買第五雙球鞋",
+    "買限量版公仔"
+   ],
+   "answer": 0,
+   "explain": "「需要」是維持生活必要的東西，例如生病時的藥；其他三項是「想要」。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-006",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "把錢存進銀行，銀行另外付給存款人的錢稱為什麼？",
+   "options": [
+    "利息",
+    "稅金",
+    "薪水",
+    "罰款"
+   ],
+   "answer": 0,
+   "explain": "銀行使用存款人的錢，會依照存款金額和時間付給存款人利息。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-007",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "農產品上的「產銷履歷」標章，可以讓消費者知道什麼？",
+   "options": [
+    "農產品生產和運送的過程",
+    "農產品的售價一定最便宜",
+    "農產品是進口的",
+    "農產品可以放一年不壞"
+   ],
+   "answer": 0,
+   "explain": "產銷履歷記錄了農產品從生產、加工到運送的過程，讓消費者買得安心。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u1-008",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "truefalse",
+   "question": "使用信用卡買東西，就是不用付錢。",
+   "answer": false,
+   "explain": "信用卡是銀行先幫你付錢，之後還是要把錢還給銀行，沒有按時還還要付利息。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-009",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "當市場上某種商品的「供給」遠大於「需求」時，價格通常會怎麼變化？",
+   "options": [
+    "下降",
+    "上升",
+    "一定不變",
+    "變成免費"
+   ],
+   "answer": 0,
+   "explain": "東西太多、想買的人少，賣家通常會降價求售。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u1-010",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "記錄零用錢收入和支出的主要好處是什麼？",
+   "options": [
+    "了解錢花到哪裡，做好理財規劃",
+    "可以讓錢自己變多",
+    "可以不用存錢",
+    "可以多買零食"
+   ],
+   "answer": 0,
+   "explain": "記帳可以看清楚花費，減少浪費，也能規劃存錢的目標。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-011",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "match",
+   "question": "請把產業和例子配對。",
+   "pairs": [
+    [
+     "第一級產業",
+     "漁民出海捕魚"
+    ],
+    [
+     "第二級產業",
+     "工廠組裝汽車"
+    ],
+    [
+     "第三級產業",
+     "老師在學校教書"
+    ]
+   ],
+   "explain": "捕魚是向大自然取得資源；組裝汽車是加工製造；教書是提供服務。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u1-012",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "fill",
+   "question": "在臺灣，買到有問題的商品，可以撥打消費者服務專線＿＿＿＿。（填四個數字）",
+   "answer": [
+    "1950"
+   ],
+   "explain": "行政院消費者保護處的消費者服務專線是 1950，可以提出消費申訴。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u1-013",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "政府向人民收取、用來建設道路、學校等公共設施的錢，稱為什麼？",
+   "options": [
+    "稅",
+    "利息",
+    "薪水",
+    "紅包"
+   ],
+   "answer": 0,
+   "explain": "人民依法繳稅，政府用稅收來提供公共建設和服務。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-014",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "choice",
+   "question": "下列哪一種行為符合「綠色消費」？",
+   "options": [
+    "自備購物袋和環保餐具",
+    "每次都買一次性餐具",
+    "把還能用的東西丟掉",
+    "買很多過度包裝的禮盒"
+   ],
+   "answer": 0,
+   "explain": "綠色消費是選擇對環境影響小的消費方式，例如減少塑膠、重複使用。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u1-015",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第1單元 生產與消費",
+   "type": "order",
+   "question": "請把一顆蘋果從「生產」到「消費」的過程依照順序排列。",
+   "items": [
+    "果農種植、採收",
+    "運送到批發市場",
+    "水果店販賣",
+    "消費者購買"
+   ],
+   "explain": "商品經過生產、運送、販賣，最後才到消費者手中。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u2-001",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "瓦特改良了蒸汽機，帶動了哪一個重要的歷史變化？",
+   "options": [
+    "工業革命",
+    "文藝復興",
+    "大航海時代",
+    "農業革命"
+   ],
+   "answer": 0,
+   "explain": "改良的蒸汽機提供強大動力，工廠大量生產，帶動了工業革命。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u2-002",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "truefalse",
+   "question": "網路上看到的消息一定都是真的，可以直接轉傳給朋友。",
+   "answer": false,
+   "explain": "網路上有很多錯誤或假的訊息，轉傳前要先查證來源。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-003",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "保護個人資料，下列哪一種做法是正確的？",
+   "options": [
+    "不在網路上公開自己的住址和電話",
+    "把密碼告訴網友",
+    "在社群網站公布身分證字號",
+    "點開陌生人傳來的連結"
+   ],
+   "answer": 0,
+   "explain": "住址、電話、密碼、身分證字號都是重要的個人資料，不可以隨便公開。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-004",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "下列哪一項是「再生能源」？",
+   "options": [
+    "太陽能",
+    "煤",
+    "石油",
+    "天然氣"
+   ],
+   "answer": 0,
+   "explain": "太陽能、風力、水力可以不斷再生；煤、石油、天然氣用完就沒有了。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-005",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "下列哪一項是科技發展帶來的「負面影響」？",
+   "options": [
+    "廢棄的電子產品造成環境汙染",
+    "生病可以得到更好的治療",
+    "和遠方的家人視訊聊天",
+    "查資料變得更方便"
+   ],
+   "answer": 0,
+   "explain": "電子廢棄物含有有毒物質，如果沒有妥善回收會汙染環境。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-006",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "「智慧財產權」主要保護的是什麼？",
+   "options": [
+    "人們創作的作品和發明",
+    "人們的房子和土地",
+    "人們的存款",
+    "人們的身體健康"
+   ],
+   "answer": 0,
+   "explain": "智慧財產權保護著作、發明、商標等用頭腦創造出來的成果。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-007",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "truefalse",
+   "question": "下載盜版影片或音樂，是侵害智慧財產權的行為。",
+   "answer": true,
+   "explain": "未經作者同意下載、散布作品，侵害了作者的權利，也是違法的。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-008",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "如果在網路上被別人用言語欺負（網路霸凌），應該怎麼做？",
+   "options": [
+    "保留證據並告訴師長或家人",
+    "用更難聽的話罵回去",
+    "自己默默忍耐",
+    "把對方的個資公開"
+   ],
+   "answer": 0,
+   "explain": "保留截圖等證據，並告訴信任的大人，一起尋求協助。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-009",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "一般認為，第一個取得電話專利的發明家是誰？",
+   "options": [
+    "貝爾",
+    "愛迪生",
+    "瓦特",
+    "萊特兄弟"
+   ],
+   "answer": 0,
+   "explain": "貝爾在 1876 年取得電話的專利；愛迪生改良電燈；萊特兄弟發明飛機。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u2-010",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "造紙術、印刷術、指南針、火藥，合稱為中國古代的什麼？",
+   "options": [
+    "四大發明",
+    "四大名著",
+    "四書五經",
+    "四大節日"
+   ],
+   "answer": 0,
+   "explain": "這四項技術影響世界很深遠，被稱為中國古代四大發明。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-011",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "match",
+   "question": "請把發明和它帶來的改變配對。",
+   "pairs": [
+    [
+     "電燈",
+     "夜晚也能明亮地工作讀書"
+    ],
+    [
+     "電話",
+     "遠距離也能即時通話"
+    ],
+    [
+     "汽車",
+     "交通運輸更方便"
+    ],
+    [
+     "網際網路",
+     "快速取得和分享資訊"
+    ]
+   ],
+   "explain": "每一項發明都改變了人們的生活方式。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u2-012",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "fill",
+   "question": "廢電池要放進回收筒，因為電池含有＿＿＿，亂丟會汙染土壤和水。（填三個字）",
+   "answer": [
+    "重金屬"
+   ],
+   "explain": "電池中的汞、鎘、鉛等重金屬，會汙染環境、危害健康。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-013",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "臺灣第一個科學工業園區設在哪裡？",
+   "options": [
+    "新竹",
+    "臺南",
+    "臺中",
+    "高雄"
+   ],
+   "answer": 0,
+   "explain": "新竹科學園區在 1980 年成立，是臺灣第一個科學園區，聚集許多半導體公司。",
+   "difficulty": 2
+  },
+  {
+   "id": "so-ty-6a-u2-014",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "choice",
+   "question": "使用 3C 產品時，下列哪一個是好習慣？",
+   "options": [
+    "使用 30 分鐘就休息 10 分鐘",
+    "躺著在黑暗中玩手機",
+    "眼睛離螢幕越近越好",
+    "每天睡前玩到很晚"
+   ],
+   "answer": 0,
+   "explain": "用眼 30 分鐘休息 10 分鐘，可以讓眼睛放鬆，保護視力。",
+   "difficulty": 1
+  },
+  {
+   "id": "so-ty-6a-u2-015",
+   "subject": "social",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第4單元 科技與生活",
+   "type": "order",
+   "question": "請把交通工具依照「出現的先後」排列。",
+   "items": [
+    "馬車",
+    "蒸汽火車",
+    "汽車",
+    "飛機"
+   ],
+   "explain": "馬車很早就有；蒸汽火車出現在 1800 年代初期；汽車在 1880 年代發明；萊特兄弟在 1903 年試飛飛機成功。",
+   "difficulty": 2
+  }
+ ]
+}

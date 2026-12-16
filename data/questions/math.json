@@ -1,0 +1,509 @@
+{
+ "subject": "math",
+ "questions": [
+  {
+   "id": "ma-ty-6a-u1-001",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "3/4 ÷ 1/2 = ？",
+   "options": [
+    "1又1/2",
+    "3/8",
+    "2/3",
+    "1又1/4"
+   ],
+   "answer": 0,
+   "explain": "除以一個分數等於乘以它的倒數：3/4 × 2/1 = 6/4 = 1又1/2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-002",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "2 ÷ 1/3 = ？",
+   "options": [
+    "6",
+    "2/3",
+    "1又1/2",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "2 ÷ 1/3 = 2 × 3 = 6。也可以想成：2 裡面有幾個 1/3？有 6 個。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-003",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "5/6 ÷ 5 = ？",
+   "options": [
+    "1/6",
+    "25/6",
+    "1/5",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "5/6 ÷ 5 = 5/6 × 1/5 = 5/30 = 1/6。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-004",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "4/5 ÷ 2/5 = ？",
+   "options": [
+    "2",
+    "8/25",
+    "1/2",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "分母相同時，直接用分子相除：4 ÷ 2 = 2。也可以算 4/5 × 5/2 = 20/10 = 2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-005",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "1又1/2 ÷ 3/4 = ？",
+   "options": [
+    "2",
+    "1又1/8",
+    "1/2",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "先化成假分數：3/2 ÷ 3/4 = 3/2 × 4/3 = 12/6 = 2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u1-006",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "truefalse",
+   "question": "一個數除以比 1 小的數（0 除外），商會比原來的數大。",
+   "answer": true,
+   "explain": "例如 6 ÷ 1/2 = 12，比 6 大。因為除以小於 1 的數，等於乘以大於 1 的倒數。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u1-007",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "fill",
+   "question": "7/8 ÷ 7/8 = ？（填數字）",
+   "answer": [
+    "1"
+   ],
+   "explain": "任何數（0 除外）除以自己都等於 1。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-008",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "一條緞帶長 3/4 公尺，每 1/8 公尺剪成一段，可以剪成幾段？",
+   "options": [
+    "6 段",
+    "3 段",
+    "4 段",
+    "8 段"
+   ],
+   "answer": 0,
+   "explain": "3/4 ÷ 1/8 = 3/4 × 8 = 6，所以可以剪成 6 段。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u1-009",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "2/3 ÷ 4 = ？",
+   "options": [
+    "1/6",
+    "8/3",
+    "2/12",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "2/3 ÷ 4 = 2/3 × 1/4 = 2/12 = 1/6。注意要約分成最簡分數。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-010",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "一瓶果汁有 2又1/4 公升，平分給 3 個人，每人可以分到幾公升？",
+   "options": [
+    "3/4 公升",
+    "6又3/4 公升",
+    "1/3 公升",
+    "2/3 公升"
+   ],
+   "answer": 0,
+   "explain": "2又1/4 = 9/4，9/4 ÷ 3 = 9/4 × 1/3 = 9/12 = 3/4 公升。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u1-011",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "3/5 ÷ 3/10 = ？",
+   "options": [
+    "2",
+    "9/50",
+    "1/2",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "3/5 × 10/3 = 30/15 = 2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u1-012",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "order",
+   "question": "請把下面的算式，依照「答案由小到大」排列。",
+   "items": [
+    "1/2 ÷ 2",
+    "1/2 ÷ 1",
+    "1/2 ÷ 1/2",
+    "1/2 ÷ 1/4"
+   ],
+   "explain": "答案分別是：1/2 ÷ 2 = 1/4、1/2 ÷ 1 = 1/2、1/2 ÷ 1/2 = 1、1/2 ÷ 1/4 = 2。除數越小，商越大。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-ty-6a-u1-013",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "truefalse",
+   "question": "1/3 ÷ 1/6 = 1/2",
+   "answer": false,
+   "explain": "1/3 ÷ 1/6 = 1/3 × 6 = 2，不是 1/2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u1-014",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "□ ÷ 2/3 = 9，□ 是多少？",
+   "options": [
+    "6",
+    "13又1/2",
+    "27",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "被除數 = 商 × 除數，所以 □ = 9 × 2/3 = 6。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-ty-6a-u1-015",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第3單元 分數的除法",
+   "type": "choice",
+   "question": "5 ÷ 5/7 = ？",
+   "options": [
+    "7",
+    "25/7",
+    "5/7",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "5 ÷ 5/7 = 5 × 7/5 = 7。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-001",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "6：8 的比值是多少？",
+   "options": [
+    "3/4",
+    "4/3",
+    "6/8",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "比值 = 前項 ÷ 後項 = 6 ÷ 8 = 6/8 = 3/4（要化成最簡分數）。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-002",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "下列哪一個比和 2：3 相等？",
+   "options": [
+    "4：6",
+    "3：2",
+    "2：5",
+    "6：4"
+   ],
+   "answer": 0,
+   "explain": "2：3 的前項和後項同時乘以 2，得到 4：6，比值都是 2/3。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-003",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "把 12：18 化成最簡單的整數比。",
+   "options": [
+    "2：3",
+    "3：2",
+    "6：9",
+    "4：6"
+   ],
+   "answer": 0,
+   "explain": "12 和 18 的最大公因數是 6，同時除以 6 得到 2：3。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-004",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "把 0.5：2 化成最簡單的整數比。",
+   "options": [
+    "1：4",
+    "5：2",
+    "1：2",
+    "4：1"
+   ],
+   "answer": 0,
+   "explain": "先同時乘以 2 得到 1：4。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u2-005",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "truefalse",
+   "question": "比的前項和後項同時乘以相同的數（0 除外），比值不變。",
+   "answer": true,
+   "explain": "這是比的基本性質，例如 1：2 = 2：4 = 3：6，比值都是 1/2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-006",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "fill",
+   "question": "3：5 = 9：□，□ 是多少？（填數字）",
+   "answer": [
+    "15"
+   ],
+   "explain": "前項 3 乘以 3 變成 9，後項 5 也要乘以 3，所以是 15。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-007",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "班上男生 12 人、女生 15 人，男生人數和女生人數的最簡整數比是多少？",
+   "options": [
+    "4：5",
+    "5：4",
+    "12：27",
+    "4：9"
+   ],
+   "answer": 0,
+   "explain": "12：15，同時除以 3 得到 4：5。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-008",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "把 1/2：1/3 化成最簡單的整數比。",
+   "options": [
+    "3：2",
+    "2：3",
+    "1：6",
+    "6：1"
+   ],
+   "answer": 0,
+   "explain": "同時乘以分母的公倍數 6：1/2 × 6 = 3，1/3 × 6 = 2，所以是 3：2。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-ty-6a-u2-009",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "一張地圖的比例尺是 1：1000，圖上 3 公分代表實際距離多少公尺？",
+   "options": [
+    "30 公尺",
+    "3 公尺",
+    "300 公尺",
+    "3000 公尺"
+   ],
+   "answer": 0,
+   "explain": "實際距離 = 3 × 1000 = 3000 公分 = 30 公尺。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-ty-6a-u2-010",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "做檸檬水時，糖和水的比是 1：4。如果用了 8 杯水，要放幾杯糖？",
+   "options": [
+    "2 杯",
+    "4 杯",
+    "32 杯",
+    "1 杯"
+   ],
+   "answer": 0,
+   "explain": "水從 4 變成 8 是乘以 2，糖也要乘以 2：1 × 2 = 2 杯。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u2-011",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "truefalse",
+   "question": "比值是 1 的比，前項和後項一定相等。",
+   "answer": true,
+   "explain": "比值 = 前項 ÷ 後項 = 1，表示前項和後項一樣大。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-012",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "4：10 的比值是多少？",
+   "options": [
+    "2/5",
+    "5/2",
+    "4",
+    "1/4"
+   ],
+   "answer": 0,
+   "explain": "4 ÷ 10 = 4/10 = 2/5。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-ty-6a-u2-013",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "甲：乙 = 2：3，如果甲是 10，乙是多少？",
+   "options": [
+    "15",
+    "12",
+    "6",
+    "20"
+   ],
+   "answer": 0,
+   "explain": "2 變成 10 是乘以 5，所以乙 = 3 × 5 = 15。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-ty-6a-u2-014",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "choice",
+   "question": "把 30 顆糖果依照 2：3 分給哥哥和弟弟，弟弟可以分到幾顆？",
+   "options": [
+    "18 顆",
+    "12 顆",
+    "15 顆",
+    "20 顆"
+   ],
+   "answer": 0,
+   "explain": "總共 2 + 3 = 5 份，每份 30 ÷ 5 = 6 顆，弟弟 3 份 = 18 顆。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-ty-6a-u2-015",
+   "subject": "math",
+   "version": "通用",
+   "volume": "6上",
+   "unit": "第6單元 比與比值",
+   "type": "fill",
+   "question": "把 1.2：0.8 化成最簡單的整數比。（例如 3：2）",
+   "answer": [
+    "3:2",
+    "3：2"
+   ],
+   "explain": "同時乘以 10 得到 12：8，再同時除以 4 得到 3：2。",
+   "difficulty": 3
+  }
+ ]
+}
