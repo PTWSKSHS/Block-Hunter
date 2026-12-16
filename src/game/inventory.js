@@ -26,6 +26,7 @@ export class Inventory {
   // 放入物品，回傳放不下的數量
   add(id, count = 1) {
     if (!ITEMS[id]) { console.warn('未知物品', id); return count; }
+    if (this.onAdd) this.onAdd(id);
     const max = this.maxStack(id);
     // 先疊到現有同物品（快捷欄優先）
     for (let i = 0; i < this.slots.length && count > 0; i++) {

@@ -189,8 +189,9 @@ export class QuizEngine {
     }
     if (entry !== 'ult') this.lastAsk = performance.now();
     saveRecord(rec);
-    if (this.onRecord) this.onRecord(q, correct, entry);
-    return { streak: rec.streak[q.subject], removed: w && !rec.wrong[q.id] };
+    const removed = !!(w && correct && !rec.wrong[q.id]);
+    if (this.onRecord) this.onRecord(q, correct, entry, { removed });
+    return { streak: rec.streak[q.subject], removed };
   }
 
   wrongList() {

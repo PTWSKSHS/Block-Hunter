@@ -152,6 +152,7 @@ export class Interact {
     if (it.block === B.TORCH && !g.world.isSolid(x, y - 1, z)) { g.hud.toast('火把要放在方塊上面'); return; }
     if (g.world.setBlock(x, y, z, it.block)) {
       g.inv.consumeHeld(1);
+      g.stats && g.stats.placed();
       g.hud.swing();
       g.audio && g.audio.place();
     }

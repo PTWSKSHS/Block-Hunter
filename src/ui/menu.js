@@ -157,7 +157,6 @@ export function showHelp(game) {
       <tr><td>背包／合成</td><td>E</td><td>背包鍵</td></tr>
       <tr><td>吃東西</td><td>T（手上拿食物按右鍵也可以）</td><td>吃東西鍵</td></tr>
       <tr><td>快捷欄</td><td>1～9、滑鼠滾輪</td><td>點選下方快捷欄</td></tr>
-      <tr><td>地圖</td><td>M</td><td>選單 → 地圖</td></tr>
       <tr><td>暫停</td><td>Esc</td><td>選單鍵</td></tr>
     </table>
     <h3>小提示</h3>

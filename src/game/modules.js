@@ -10,6 +10,7 @@ import { MobManager } from './mobs.js';
 import { MossBeast, Carcass, findNest } from './mossbeast.js';
 import { Combat } from './combat.js';
 import { openForge } from '../ui/forgeUI.js';
+import { Stats, openDex } from './stats.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -17,11 +18,23 @@ export async function setupModules(game) {
   game.addUpdater = (fn) => updaters.push(fn);
 
   await loadRecipes();
+  game.stats = new Stats(game);
+  game.openDex = () => openDex(game);
+  game.inv.onAdd = (id) => game.stats.gotItem(id);
+  game.saveHandlers.push((d) => { d.stats = game.stats.d; });
+  game.loadHandlers.push((d) => game.stats.load(d.stats));
+  game.newGameHandlers.push(() => game.stats.reset());
+  let lastDay = 0;
+  game.addUpdater(() => { if (game.day !== lastDay) { lastDay = game.day; game.stats.day(game.day); } });
 
   // 題庫與答題
   game.quiz = new QuizEngine();
   await game.quiz.load();
   game.openWrongBook = () => showWrongBook(game);
+  game.quiz.onRecord = (q, correct, entry, info) => {
+    game.stats.quiz(q, correct, entry, info);
+    if (info.removed) game.stats.unlock('review');
+  };
   // 共用的出題函式：entry = 'ore' | 'chest' | 'ruin' | 'villager' | 'ult'
   game.ask = async (entry, opts = {}) => {
     const q = game.quiz.pick(opts);

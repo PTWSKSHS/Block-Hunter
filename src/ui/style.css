@@ -170,3 +170,13 @@ input[type=checkbox] { width: 22px; height: 22px; }
   .quiz .opt { font-size: 17px; min-height: 52px; }
   .title-big { font-size: 40px; }
 }
+
+/* 觸控模式：避免擋到按鈕 */
+body.touch #hand { display: none; }
+body.touch #ultWrap { top: 64px; right: 14px; bottom: auto; width: 170px; }
+body.touch #bars { bottom: 66px; }
+body.touch #info { font-size: 12px; }
+@media (max-height: 560px) {
+  body.touch .tbtns { bottom: 70px; gap: 8px; }
+  body.touch #heldName { bottom: 92px; }
+}

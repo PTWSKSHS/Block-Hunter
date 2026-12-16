@@ -1,0 +1,126 @@
+// 冒險紀錄：圖鑑（魔物、物品）、成就
+import { openPanel, esc } from '../ui/panel.js';
+import { iconURL } from '../ui/icons.js';
+import { ITEMS } from './items.js';
+import { SUBJECTS, SUBJECT_NAMES } from '../quiz/quizEngine.js';
+
+export const ACHIEVEMENTS = [
+  { id: 'first_log', name: '第一塊木頭', desc: '挖到第一個原木' },
+  { id: 'wood_pick', name: '動手做工具', desc: '做出木鎬' },
+  { id: 'stone_pick', name: '石器時代', desc: '做出石鎬' },
+  { id: 'iron_pick', name: '鐵匠學徒', desc: '做出鐵鎬' },
+  { id: 'diamond', name: '鑽石獵人', desc: '挖到鑽礦石' },
+  { id: 'puzzle', name: '謎題解答者', desc: '答對謎題礦的題目' },
+  { id: 'builder', name: '小小建築師', desc: '放置 100 個方塊' },
+  { id: 'day3', name: '生存高手', desc: '撐到第 3 天' },
+  { id: 'first_kill', name: '初次狩獵', desc: '打倒一隻小型魔物' },
+  { id: 'boss', name: '巨獸獵人', desc: '第一次打倒大型魔物' },
+  { id: 'parts', name: '部位破壞大師', desc: '一場戰鬥中破壞苔岩巨獸的背岩和前爪' },
+  { id: 'combo3', name: '大絕連擊', desc: '大絕招連續答對 3 次' },
+  { id: 'forge', name: '獵人的裝備', desc: '在鍛造台打造一件裝備' },
+  { id: 'review', name: '錯題剋星', desc: '把一題錯題從錯題本移除' },
+  { id: 'math10', name: '數學連對 10 題', desc: '數學連續答對 10 題' },
+  { id: 'chinese10', name: '國語連對 10 題', desc: '國語連續答對 10 題' },
+  { id: 'science10', name: '自然連對 10 題', desc: '自然連續答對 10 題' },
+  { id: 'social10', name: '社會連對 10 題', desc: '社會連續答對 10 題' },
+  { id: 'english10', name: '英語連對 10 題', desc: '英語連續答對 10 題' },
+];
+
+const MONSTER_INFO = {
+  fluffbun: '頭上長著小角的兔子，很膽小，白天在草原上跳來跳去。',
+  mudblob: '晚上才會出現的泥巴團，會一跳一跳地撞過來。',
+  shadebat: '住在黑暗的地方，眼睛發紅，會繞著你飛。',
+  mossbeast: '背上長滿青苔的岩石巨獸。眼睛變紅時要小心：會衝撞、拍地震波、丟落石！破壞背岩和前爪可以拿到稀有素材。',
+};
+
+export class Stats {
+  constructor(game) {
+    this.game = game;
+    this.reset();
+  }
+  reset() {
+    this.d = { ach: {}, seen: {}, kills: {}, items: {}, placed: 0, broken: 0, fightParts: {} };
+  }
+  load(d) { this.reset(); if (d) Object.assign(this.d, d); }
+
+  unlock(id) {
+    if (this.d.ach[id]) return;
+    const a = ACHIEVEMENTS.find((x) => x.id === id);
+    if (!a) return;
+    this.d.ach[id] = Date.now();
+    this.game.hud.toast(`🏆 成就達成：${a.name}`, 'big');
+    this.game.audio.correct();
+  }
+
+  blockBroken(def) {
+    this.d.broken++;
+    if (def.key === 'log') this.unlock('first_log');
+    if (def.key === 'diamond_ore') this.unlock('diamond');
+  }
+  placed() { if (++this.d.placed >= 100) this.unlock('builder'); }
+  crafted(id) {
+    this.gotItem(id);
+    if (id === 'wood_pickaxe') this.unlock('wood_pick');
+    if (id === 'stone_pickaxe') this.unlock('stone_pick');
+    if (id === 'iron_pickaxe') this.unlock('iron_pick');
+    const it = ITEMS[id];
+    if (it && (it.type === 'armor' || id === 'moss_sword')) this.unlock('forge');
+  }
+  gotItem(id) { this.d.items[id] = 1; }
+  seen(key) { this.d.seen[key] = (this.d.seen[key] || 0) + 1; }
+  killed(mob) {
+    this.d.kills[mob.key] = (this.d.kills[mob.key] || 0) + 1;
+    if (!mob.isBoss) this.unlock('first_kill');
+  }
+  partBroken(key, part) {
+    (this.d.fightParts[key] ||= {})[part] = 1;
+    const f = this.d.fightParts[key];
+    if (f.backRock && f.claws) this.unlock('parts');
+  }
+  bossDefeated(key) { this.d.kills[key] = (this.d.kills[key] || 0) + 1; this.d.fightParts[key] = {}; this.unlock('boss'); }
+  ultCast(combo) { if (combo >= 3) this.unlock('combo3'); }
+  quiz(q, correct, entry, info) {
+    if (correct && entry === 'ore') this.unlock('puzzle');
+    const st = this.game.quiz.record.streak[q.subject] || 0;
+    if (st >= 10) this.unlock(q.subject + '10');
+  }
+  day(n) { if (n >= 3) this.unlock('day3'); }
+}
+
+export function openDex(game) {
+  let tab = 'monster';
+  const p = openPanel(`<h2>📖 冒險圖鑑</h2><div class="tabs" id="dxTabs"></div><div id="dxBody" style="max-width:720px;min-width:min(620px,85vw)"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn green" id="dxClose">關閉</button></div>`);
+  const S = game.stats.d;
+  const render = () => {
+    const tabs = { monster: '魔物', item: '物品', study: '學習成績', ach: '成就' };
+    p.querySelector('#dxTabs').innerHTML = Object.entries(tabs).map(([k, v]) => `<button class="btn small ${tab === k ? 'on' : 'gray'}" data-t="${k}">${v}</button>`).join('');
+    p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
+    const body = p.querySelector('#dxBody');
+    if (tab === 'monster') {
+      const defs = game.monsterDefs;
+      const all = [...Object.entries(defs.small), ...Object.entries(defs.large)];
+      body.innerHTML = all.map(([k, d]) => {
+        const seen = S.seen[k] || S.kills[k];
+        return `<div class="book-item"><b style="font-size:19px">${seen ? esc(d.name) : '？？？'}</b> <span class="muted">${defs.large[k] ? '大型魔物' : '小型魔物'}．打倒 ${S.kills[k] || 0} 次</span>
+          <div class="e">${seen ? esc(MONSTER_INFO[k] || '') : '還沒有遇到過。'}</div></div>`;
+      }).join('');
+    } else if (tab === 'item') {
+      const ids = Object.keys(ITEMS);
+      const got = ids.filter((id) => S.items[id]).length;
+      body.innerHTML = `<p>已蒐集 ${got} / ${ids.length} 種物品</p><div class="recipe-list" style="max-width:none">${ids.map((id) => S.items[id]
+        ? `<div class="slot" title="${esc(ITEMS[id].name)}"><img src="${iconURL(id)}"></div>`
+        : '<div class="slot" style="opacity:.3;display:flex;align-items:center;justify-content:center">？</div>').join('')}</div><div class="tip" id="dxTip">把滑鼠移到圖示上可以看名稱。</div>`;
+    } else if (tab === 'study') {
+      const st = game.quiz.stats();
+      const rec = game.quiz.record;
+      body.innerHTML = `<table style="width:100%;font-size:18px;border-spacing:0 8px"><tr><th align="left">科目</th><th>答題數</th><th>答對率</th><th>最高連對</th></tr>
+        ${SUBJECTS.map((s) => { const x = st[s]; const pc = x.n ? Math.round(x.c / x.n * 100) : 0; return `<tr><td><span class="subject-tag s-${s}">${SUBJECT_NAMES[s]}</span></td><td align="center">${x.n}</td><td align="center">${x.n ? pc + '%' : '—'}</td><td align="center">${(rec.best || {})[s] || 0}</td></tr>`; }).join('')}</table>
+        <p>錯題本裡還有 <b>${Object.keys(rec.wrong).length}</b> 題等你複習。</p>`;
+    } else {
+      body.innerHTML = ACHIEVEMENTS.map((a) => `<div class="book-item" style="opacity:${S.ach[a.id] ? 1 : 0.5}">${S.ach[a.id] ? '🏆' : '🔒'} <b>${esc(a.name)}</b><div class="e">${esc(a.desc)}</div></div>`).join('');
+    }
+  };
+  render();
+  p.querySelector('#dxClose').onclick = () => p.close();
+}

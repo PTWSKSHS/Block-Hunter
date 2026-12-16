@@ -93,6 +93,7 @@ class Game {
     this.audio.volume = s.volume;
     this.touch.size = s.touchSize; this.touch.opacity = s.touchOpacity; this.touch.applyStyle();
     this.touch.show(s.showTouch && this.running);
+    document.body.classList.toggle('touch', !!s.showTouch);
     if (this.world) this.world.setViewDist(s.viewDist);
     if (this.player) this.player.autoJump = s.autoJump;
     this.resize();
