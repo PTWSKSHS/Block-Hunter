@@ -1,10 +1,15 @@
 // 把各功能模組接到 Game 上（背包、合成、熔煉、睡覺、死亡……）
 import { InventoryUI, tickFurnaces } from '../ui/inventoryUI.js';
 import { loadRecipes } from './crafting.js';
+import * as THREE from 'three';
 import { openPanel } from '../ui/panel.js';
 import { ITEMS } from './items.js';
 import { QuizEngine } from '../quiz/quizEngine.js';
 import { askQuestion, showWrongBook } from '../quiz/quizUI.js';
+import { MobManager } from './mobs.js';
+import { MossBeast, Carcass, findNest } from './mossbeast.js';
+import { Combat } from './combat.js';
+import { openForge } from '../ui/forgeUI.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -68,6 +73,80 @@ export async function setupModules(game) {
   game.saveHandlers.push((d) => { d.furnaces = game.furnaces; d.chests = game.chests; d.bedSpawn = game.bedSpawn || null; });
   game.loadHandlers.push((d) => { game.furnaces = d.furnaces || {}; game.chests = d.chests || {}; game.bedSpawn = d.bedSpawn || null; });
 
+  // ---------- 魔物與戰鬥 ----------
+  const monsters = await (await fetch('data/monsters.json')).json();
+  game.monsterDefs = monsters;
+  game.bossState = { mossbeast: { defeatedDay: null } };
+  game.carcasses = [];
+  game.onWorldCreated = () => {
+    if (game.mobs) game.mobs.clear();
+    game.mobs = new MobManager(game, monsters);
+    game.combat = new Combat(game);
+    game.nest = findNest(game.world.gen, game.seed);
+    game.boss = null;
+    game.bossHinted = false;
+  };
+  game.addUpdater((dt, st) => {
+    if (!game.mobs) return;
+    game.mobs.update(dt);
+    game.combat.update(dt, st);
+    updateBoss(game, monsters, dt);
+    for (const c of game.carcasses) c.update(dt);
+    game.carcasses = game.carcasses.filter((c) => c.left > 0);
+    // 苔岩套裝回血
+    if (game.armorSet === 'moss') {
+      game.mossRegen = (game.mossRegen || 0) + dt;
+      if (game.mossRegen > 5) { game.mossRegen = 0; if (game.player.hp > 0) game.player.hp = Math.min(game.player.maxHp, game.player.hp + 1); }
+    }
+  });
+  game.tryUseEntity = () => {
+    const cam = game.camera;
+    const dir = new THREE.Vector3(); cam.getWorldDirection(dir);
+    for (const c of game.carcasses) {
+      if (c.hitTest(cam.position, dir, 4.5) !== null) { c.carve(); return true; }
+    }
+    return false;
+  };
+  game.onBossDefeated = (boss) => {
+    game.bossState[boss.key].defeatedDay = game.day;
+    game.carcasses.push(new Carcass(game, boss.def, boss.pos.clone()));
+    game.hud.toast(`打倒了${boss.name}！靠近發光的素材堆按「使用」來剝取素材`, 'big');
+    game.stats && game.stats.bossDefeated && game.stats.bossDefeated(boss.key);
+    game.boss = null;
+    game.autoSave();
+  };
+  // 指南針：提示巢穴方向
+  game.extraInfo = () => {
+    if (!game.nest || !game.player) return '';
+    const st = game.bossState.mossbeast;
+    if (st.defeatedDay !== null && game.day - st.defeatedDay < 2) return '';
+    const dx = game.nest.x - game.player.pos.x, dz = game.nest.z - game.player.pos.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 25) return '\n🧭 苔岩巨獸就在附近！';
+    // 以玩家面向為準：前方、右前方……
+    const y = game.player.yaw;
+    const fw = dx * -Math.sin(y) + dz * -Math.cos(y), rt = dx * Math.cos(y) + dz * -Math.sin(y);
+    const a = (Math.atan2(rt, fw) + Math.PI * 2) % (Math.PI * 2);
+    const dirs = ['前方', '右前方', '右方', '右後方', '後方', '左後方', '左方', '左前方'];
+    return `\n🧭 苔岩巨獸巢穴：${dirs[Math.round(a / (Math.PI / 4)) % 8]} ${Math.round(d)} 格`;
+  };
+  game.onUseSpecial = (special) => { if (special === 'forge') openForge(game); };
+  game.updateArmor = () => {
+    const a = game.inv.armor;
+    let sum = 0; const sets = [];
+    for (const k of ['head', 'body', 'feet']) { const s = a[k]; if (s && ITEMS[s.id]) { sum += ITEMS[s.id].armor || 0; sets.push(ITEMS[s.id].set); } }
+    game.armorSet = sets.length === 3 && sets.every((x) => x === sets[0]) ? sets[0] : null;
+    if (game.armorSet === 'iron') sum += 0.05;
+    game.player.armorReduce = Math.min(0.7, sum);
+  };
+  game.saveHandlers.push((d) => { d.bossState = game.bossState; d.ult = game.combat ? game.combat.ult : 0; });
+  game.loadHandlers.push((d) => {
+    game.bossState = d.bossState || { mossbeast: { defeatedDay: null } };
+    if (game.combat) game.combat.ult = d.ult || 0;
+    game.updateArmor();
+  });
+  game.newGameHandlers.push(() => { game.bossState = { mossbeast: { defeatedDay: null } }; game.furnaces = {}; game.chests = {}; game.bedSpawn = null; });
+
   game.showDeath = () => {
     game.audio.hurt();
     const p = openPanel(`<div class="menu-col" style="text-align:center"><h2 style="font-size:34px">你倒下了！</h2>
@@ -75,6 +154,41 @@ export async function setupModules(game) {
       <button class="btn green" id="dRes">重新出發</button></div>`, { closable: false });
     p.querySelector('#dRes').onclick = () => { p.close(); game.respawn(); game.input.requestLock(); };
   };
+}
+
+function updateBoss(game, monsters, dt) {
+  const p = game.player.pos, nest = game.nest;
+  if (!nest) return;
+  const d = Math.hypot(p.x - nest.x, p.z - nest.z);
+  const st = game.bossState.mossbeast;
+  const ready = st.defeatedDay === null || game.day - st.defeatedDay >= 2;
+  if (!game.boss && ready && d < 70 && game.world.isReady(nest.x, nest.z)) {
+    const y = game.world.surfaceY(Math.floor(nest.x), Math.floor(nest.z));
+    if (y > 0) {
+      game.boss = game.mobs.add(new MossBeast(game, monsters.large.mossbeast, nest));
+      game.boss.pos.set(nest.x, y, nest.z);
+      game.stats && game.stats.seen && game.stats.seen('mossbeast');
+    }
+  }
+  if (game.boss && (!game.boss.alive || d > 110)) {
+    if (game.boss.alive) game.boss.remove();
+    game.boss = null;
+  }
+  if (game.boss && !game.bossHinted && game.boss.pos.distanceTo(p) < 45) {
+    game.bossHinted = true;
+    game.hud.toast('地面在震動……附近有大型魔物「苔岩巨獸」！', 'warn');
+  }
+  // 魔物血條
+  const bar = document.getElementById('bossBar');
+  if (bar) {
+    const b = game.boss;
+    const show = b && b.alive && b.pos.distanceTo(p) < 40 && b.state !== 'idle';
+    bar.style.display = show ? 'block' : 'none';
+    if (show) {
+      bar.querySelector('.name').textContent = `${b.name}${b.enraged ? '（憤怒）' : ''}${b.state === 'sleep' ? '（睡覺中）' : ''}`;
+      bar.querySelector('i').style.width = (b.hp / b.maxHp * 100) + '%';
+    }
+  }
 }
 
 function useBed(game, pos) {

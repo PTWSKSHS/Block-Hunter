@@ -1,51 +1,546 @@
 {
-  "_說明": "合成配方。shaped：pattern 每一列一個字串，空白代表空格；key 對應物品 id。shapeless：ingredients 不限位置。smelting：熔煉爐配方。forge：鍛造台配方（魔物素材）。",
-  "shaped": [
-    { "pattern": ["L"], "key": { "L": "log" }, "result": { "id": "planks", "count": 4 } },
-    { "pattern": ["P", "P"], "key": { "P": "planks" }, "result": { "id": "stick", "count": 4 } },
-    { "pattern": ["PP", "PP"], "key": { "P": "planks" }, "result": { "id": "table", "count": 1 } },
-    { "pattern": ["C", "S"], "key": { "C": "coal", "S": "stick" }, "result": { "id": "torch", "count": 4 } },
-    { "pattern": ["SS", "SS"], "key": { "S": "sand" }, "result": { "id": "glass", "count": 2 } },
-    { "pattern": ["SS", "SS"], "key": { "S": "snow_block" }, "result": { "id": "ice", "count": 1 } },
-
-    { "pattern": ["PPP", " S ", " S "], "key": { "P": "planks", "S": "stick" }, "result": { "id": "wood_pickaxe", "count": 1 } },
-    { "pattern": ["CCC", " S ", " S "], "key": { "C": "cobble", "S": "stick" }, "result": { "id": "stone_pickaxe", "count": 1 } },
-    { "pattern": ["III", " S ", " S "], "key": { "I": "iron_ingot", "S": "stick" }, "result": { "id": "iron_pickaxe", "count": 1 } },
-    { "pattern": ["GGG", " S ", " S "], "key": { "G": "gold_ingot", "S": "stick" }, "result": { "id": "gold_pickaxe", "count": 1 } },
-    { "pattern": ["DDD", " S ", " S "], "key": { "D": "diamond", "S": "stick" }, "result": { "id": "diamond_pickaxe", "count": 1 } },
-
-    { "pattern": ["PP", "PS", " S"], "key": { "P": "planks", "S": "stick" }, "result": { "id": "wood_axe", "count": 1 } },
-    { "pattern": ["CC", "CS", " S"], "key": { "C": "cobble", "S": "stick" }, "result": { "id": "stone_axe", "count": 1 } },
-    { "pattern": ["II", "IS", " S"], "key": { "I": "iron_ingot", "S": "stick" }, "result": { "id": "iron_axe", "count": 1 } },
-    { "pattern": ["GG", "GS", " S"], "key": { "G": "gold_ingot", "S": "stick" }, "result": { "id": "gold_axe", "count": 1 } },
-    { "pattern": ["DD", "DS", " S"], "key": { "D": "diamond", "S": "stick" }, "result": { "id": "diamond_axe", "count": 1 } },
-
-    { "pattern": ["P", "S", "S"], "key": { "P": "planks", "S": "stick" }, "result": { "id": "wood_shovel", "count": 1 } },
-    { "pattern": ["C", "S", "S"], "key": { "C": "cobble", "S": "stick" }, "result": { "id": "stone_shovel", "count": 1 } },
-    { "pattern": ["I", "S", "S"], "key": { "I": "iron_ingot", "S": "stick" }, "result": { "id": "iron_shovel", "count": 1 } },
-    { "pattern": ["G", "S", "S"], "key": { "G": "gold_ingot", "S": "stick" }, "result": { "id": "gold_shovel", "count": 1 } },
-    { "pattern": ["D", "S", "S"], "key": { "D": "diamond", "S": "stick" }, "result": { "id": "diamond_shovel", "count": 1 } },
-
-    { "pattern": ["P", "P", "S"], "key": { "P": "planks", "S": "stick" }, "result": { "id": "wood_sword", "count": 1 } },
-    { "pattern": ["C", "C", "S"], "key": { "C": "cobble", "S": "stick" }, "result": { "id": "stone_sword", "count": 1 } },
-    { "pattern": ["I", "I", "S"], "key": { "I": "iron_ingot", "S": "stick" }, "result": { "id": "iron_sword", "count": 1 } },
-
-    { "pattern": ["CCC", "C C", "CCC"], "key": { "C": "cobble" }, "result": { "id": "furnace", "count": 1 } },
-    { "pattern": ["PPP", "P P", "PPP"], "key": { "P": "planks" }, "result": { "id": "chest", "count": 1 } },
-    { "pattern": ["WWW", "PPP"], "key": { "W": "leaves", "P": "planks" }, "result": { "id": "bed", "count": 1 } },
-    { "pattern": ["III", "CCC", "CCC"], "key": { "I": "iron_ingot", "C": "cobble" }, "result": { "id": "forge", "count": 1 } },
-    { "pattern": ["CC", "CC"], "key": { "C": "cobble" }, "result": { "id": "brick", "count": 4 } }
-  ],
-  "shapeless": [
-    { "ingredients": ["cobble", "leaves"], "result": { "id": "mossy", "count": 1 } },
-    { "ingredients": ["apple", "apple", "apple"], "result": { "id": "bread", "count": 1 } }
-  ],
-  "smelting": [
-    { "input": "iron_ore", "output": "iron_ingot" },
-    { "input": "gold_ore", "output": "gold_ingot" },
-    { "input": "raw_meat", "output": "cooked_meat" },
-    { "input": "sand", "output": "glass" },
-    { "input": "cobble", "output": "stone" },
-    { "input": "log", "output": "coal" }
-  ]
+ "_說明": "合成配方。shaped：pattern 每一列一個字串，空白代表空格；key 對應物品 id。shapeless：ingredients 不限位置。smelting：熔煉爐配方。forge：鍛造台配方（魔物素材）。",
+ "shaped": [
+  {
+   "pattern": [
+    "L"
+   ],
+   "key": {
+    "L": "log"
+   },
+   "result": {
+    "id": "planks",
+    "count": 4
+   }
+  },
+  {
+   "pattern": [
+    "P",
+    "P"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "result": {
+    "id": "stick",
+    "count": 4
+   }
+  },
+  {
+   "pattern": [
+    "PP",
+    "PP"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "result": {
+    "id": "table",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "S"
+   ],
+   "key": {
+    "C": "coal",
+    "S": "stick"
+   },
+   "result": {
+    "id": "torch",
+    "count": 4
+   }
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "sand"
+   },
+   "result": {
+    "id": "glass",
+    "count": 2
+   }
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "snow_block"
+   },
+   "result": {
+    "id": "ice",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "PPP",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_pickaxe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "CCC",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "C": "cobble",
+    "S": "stick"
+   },
+   "result": {
+    "id": "stone_pickaxe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "III",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_pickaxe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "GGG",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "G": "gold_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "gold_pickaxe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "DDD",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "D": "diamond",
+    "S": "stick"
+   },
+   "result": {
+    "id": "diamond_pickaxe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "PP",
+    "PS",
+    " S"
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_axe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "CC",
+    "CS",
+    " S"
+   ],
+   "key": {
+    "C": "cobble",
+    "S": "stick"
+   },
+   "result": {
+    "id": "stone_axe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "II",
+    "IS",
+    " S"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_axe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "GG",
+    "GS",
+    " S"
+   ],
+   "key": {
+    "G": "gold_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "gold_axe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "DD",
+    "DS",
+    " S"
+   ],
+   "key": {
+    "D": "diamond",
+    "S": "stick"
+   },
+   "result": {
+    "id": "diamond_axe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "P",
+    "S",
+    "S"
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_shovel",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "S",
+    "S"
+   ],
+   "key": {
+    "C": "cobble",
+    "S": "stick"
+   },
+   "result": {
+    "id": "stone_shovel",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "I",
+    "S",
+    "S"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_shovel",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "G",
+    "S",
+    "S"
+   ],
+   "key": {
+    "G": "gold_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "gold_shovel",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "D",
+    "S",
+    "S"
+   ],
+   "key": {
+    "D": "diamond",
+    "S": "stick"
+   },
+   "result": {
+    "id": "diamond_shovel",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "P",
+    "P",
+    "S"
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_sword",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "C",
+    "S"
+   ],
+   "key": {
+    "C": "cobble",
+    "S": "stick"
+   },
+   "result": {
+    "id": "stone_sword",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "I",
+    "I",
+    "S"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_sword",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "CCC",
+    "C C",
+    "CCC"
+   ],
+   "key": {
+    "C": "cobble"
+   },
+   "result": {
+    "id": "furnace",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "result": {
+    "id": "chest",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "WWW",
+    "PPP"
+   ],
+   "key": {
+    "W": "leaves",
+    "P": "planks"
+   },
+   "result": {
+    "id": "bed",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "III",
+    "CCC",
+    "CCC"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "C": "cobble"
+   },
+   "result": {
+    "id": "forge",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "CC",
+    "CC"
+   ],
+   "key": {
+    "C": "cobble"
+   },
+   "result": {
+    "id": "brick",
+    "count": 4
+   }
+  }
+ ],
+ "shapeless": [
+  {
+   "ingredients": [
+    "cobble",
+    "leaves"
+   ],
+   "result": {
+    "id": "mossy",
+    "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "apple",
+    "apple",
+    "apple"
+   ],
+   "result": {
+    "id": "bread",
+    "count": 1
+   }
+  }
+ ],
+ "smelting": [
+  {
+   "input": "iron_ore",
+   "output": "iron_ingot"
+  },
+  {
+   "input": "gold_ore",
+   "output": "gold_ingot"
+  },
+  {
+   "input": "raw_meat",
+   "output": "cooked_meat"
+  },
+  {
+   "input": "sand",
+   "output": "glass"
+  },
+  {
+   "input": "cobble",
+   "output": "stone"
+  },
+  {
+   "input": "log",
+   "output": "coal"
+  }
+ ],
+ "forge": [
+  {
+   "result": {
+    "id": "iron_helmet",
+    "count": 1
+   },
+   "needs": {
+    "iron_ingot": 5
+   }
+  },
+  {
+   "result": {
+    "id": "iron_chest",
+    "count": 1
+   },
+   "needs": {
+    "iron_ingot": 8
+   }
+  },
+  {
+   "result": {
+    "id": "iron_boots",
+    "count": 1
+   },
+   "needs": {
+    "iron_ingot": 4
+   }
+  },
+  {
+   "result": {
+    "id": "moss_helmet",
+    "count": 1
+   },
+   "needs": {
+    "moss_shell": 3,
+    "moss_ball": 1
+   }
+  },
+  {
+   "result": {
+    "id": "moss_chest",
+    "count": 1
+   },
+   "needs": {
+    "moss_shell": 5,
+    "beast_bone": 2
+   }
+  },
+  {
+   "result": {
+    "id": "moss_boots",
+    "count": 1
+   },
+   "needs": {
+    "moss_shell": 2,
+    "beast_bone": 1
+   }
+  },
+  {
+   "result": {
+    "id": "moss_sword",
+    "count": 1
+   },
+   "needs": {
+    "beast_claw": 1,
+    "moss_core": 1,
+    "iron_ingot": 2
+   }
+  }
+ ],
+ "_套裝效果": {
+  "iron": "全套：防禦再提升 5%",
+  "moss": "全套：每 5 秒回復 1 點生命，而且不怕衝撞擊退"
+ }
 }

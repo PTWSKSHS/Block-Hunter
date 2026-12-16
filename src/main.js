@@ -300,6 +300,7 @@ class Game {
       const bx = Math.floor(p.pos.x), by = Math.floor(p.pos.y), bz = Math.floor(p.pos.z);
       this.hud.setInfo(`FPS ${this.fps.toFixed(0)}  座標 ${bx}, ${by}, ${bz}\n${BIOME_NAMES[this.world.gen.biomeAt(bx, bz)]}  第 ${this.day} 天 ${this.clockText()}  chunk ${this.world.loadedCount()}`);
     } else this.hud.setInfo(`第 ${this.day} 天 ${this.clockText()}`);
+    if (this.extraInfo) this.hud.info.textContent += this.extraInfo();
 
     this.renderer.render(this.scene, this.camera);
   }

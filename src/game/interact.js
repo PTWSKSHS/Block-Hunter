@@ -131,6 +131,7 @@ export class Interact {
 
   use(hit) {
     const g = this.game;
+    if (g.tryUseEntity && g.tryUseEntity()) return;
     // 先處理家具
     if (hit) {
       const def = BLOCKS[hit.id];
@@ -146,7 +147,7 @@ export class Interact {
     if (cur < 0 || (cur !== B.AIR && !BLOCKS[cur].liquid)) return;
     const bdef = BLOCKS[it.block];
     if (bdef.solid && g.player.overlapsBlock(x, y, z)) return;
-    if (g.combat && bdef.solid && g.combat.blockOverlapsMob(x, y, z)) return;
+    if (g.mobs && bdef.solid && g.mobs.blockOverlapsMob(x, y, z)) return;
     // 火把要放在實心方塊上
     if (it.block === B.TORCH && !g.world.isSolid(x, y - 1, z)) { g.hud.toast('火把要放在方塊上面'); return; }
     if (g.world.setBlock(x, y, z, it.block)) {

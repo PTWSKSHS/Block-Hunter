@@ -7,6 +7,7 @@ export async function loadRecipes() {
   RECIPES.shaped = j.shaped || [];
   RECIPES.shapeless = j.shapeless || [];
   RECIPES.smelting = j.smelting || [];
+  RECIPES.forge = j.forge || [];
   for (const r of RECIPES.shaped) {
     r.w = Math.max(...r.pattern.map((row) => row.length));
     r.h = r.pattern.length;

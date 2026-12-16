@@ -15,6 +15,7 @@ export class HUD {
         <div class="bar sta"><span class="lbl">⚡</span><div class="fill" id="staFill"></div></div>
       </div>
       <div id="ultWrap" style="display:none"><div class="ult-lbl">大絕量表</div><div id="ultBar"><div id="ultFill"></div></div><div id="combo"></div></div>
+      <div id="bossBar"><div class="name"></div><div class="hpb"><i></i></div></div>
       <div id="hotbar"></div>
       <div id="heldName"></div>
       <div id="hand"><img id="handImg" alt=""></div>
