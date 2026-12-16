@@ -46,6 +46,7 @@ export function showPause(game) {
       <button class="btn gray" id="pLoad">讀取存檔</button>
       <button class="btn gray" id="pBook">錯題本</button>
       <button class="btn gray" id="pDex">冒險圖鑑</button>
+      <button class="btn gray" id="pExport">匯出學習紀錄（給家長）</button>
       <button class="btn gray" id="pSettings">設定</button>
       <button class="btn gray" id="pHelp">操作說明</button>
       <button class="btn red" id="pTitle">回到標題畫面</button>
@@ -56,6 +57,14 @@ export function showPause(game) {
   p.querySelector('#pBook').onclick = () => game.openWrongBook && game.openWrongBook();
   p.querySelector('#pDex').onclick = () => game.openDex && game.openDex();
   p.querySelector('#pSettings').onclick = () => showSettings(game);
+  p.querySelector('#pExport').onclick = () => {
+    const data = { type: 'bh-record', exportedAt: new Date().toISOString(), record: game.quiz.record };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    const d = new Date();
+    a.download = `方塊獵人學習紀錄_${d.getFullYear()}${d.getMonth() + 1}${d.getDate()}.json`;
+    a.click();
+  };
   p.querySelector('#pHelp').onclick = () => showHelp(game);
   p.querySelector('#pTitle').onclick = async () => {
     if (await confirmBox('回到標題畫面前會先自動存檔，確定嗎？')) { game.autoSave(); location.reload(); }
