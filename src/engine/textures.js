@@ -1,0 +1,213 @@
+// 程式繪製像素貼圖（16×16），組成圖集
+import * as THREE from 'three';
+import { TILE_NAMES, ATLAS_COLS } from './blocks.js';
+import { mulberry32 } from './noise.js';
+
+const S = 16;
+
+function hex(c) { return [(c >> 16) & 255, (c >> 8) & 255, c & 255]; }
+function clamp(v) { return v < 0 ? 0 : v > 255 ? 255 : v | 0; }
+
+class Tile {
+  constructor(seed) { this.px = new Uint8ClampedArray(S * S * 4); this.r = mulberry32(seed); }
+  set(x, y, c, a = 255) {
+    if (x < 0 || y < 0 || x >= S || y >= S) return;
+    const i = (y * S + x) * 4;
+    this.px[i] = c[0]; this.px[i + 1] = c[1]; this.px[i + 2] = c[2]; this.px[i + 3] = a;
+  }
+  // 底色加雜訊
+  noise(base, amt = 18) {
+    const b = hex(base);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const d = (this.r() - 0.5) * 2 * amt;
+      this.set(x, y, [clamp(b[0] + d), clamp(b[1] + d), clamp(b[2] + d)]);
+    }
+    return this;
+  }
+  // 隨機斑點
+  specks(color, count, size = 1) {
+    const c = hex(color);
+    for (let i = 0; i < count; i++) {
+      const x = Math.floor(this.r() * S), y = Math.floor(this.r() * S);
+      for (let dy = 0; dy < size; dy++) for (let dx = 0; dx < size; dx++) {
+        const v = (this.r() - 0.5) * 20;
+        this.set(x + dx, y + dy, [clamp(c[0] + v), clamp(c[1] + v), clamp(c[2] + v)]);
+      }
+    }
+    return this;
+  }
+  // 礦石：在底圖上畫幾團礦點
+  ore(color, color2) {
+    const c = hex(color), c2 = hex(color2 || color);
+    for (let i = 0; i < 5; i++) {
+      const cx = 2 + Math.floor(this.r() * 12), cy = 2 + Math.floor(this.r() * 12);
+      const pts = [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 0], [0, -1]];
+      for (const [dx, dy] of pts) if (this.r() < 0.75) this.set(cx + dx, cy + dy, (dx + dy) % 2 ? c2 : c);
+    }
+    return this;
+  }
+  rect(x0, y0, x1, y1, color, amt = 0) {
+    const c = hex(color);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const v = (this.r() - 0.5) * 2 * amt;
+      this.set(x, y, [clamp(c[0] + v), clamp(c[1] + v), clamp(c[2] + v)]);
+    }
+    return this;
+  }
+  clear() { this.px.fill(0); return this; }
+}
+
+const painters = {
+  grass_top: (t) => t.noise(0x5da83a, 22).specks(0x4a8f2c, 30).specks(0x74c24e, 16),
+  grass_side: (t) => {
+    t.noise(0x8a5a35, 16).specks(0x6e4526, 20).specks(0x9c6c44, 10);
+    for (let x = 0; x < S; x++) {
+      const d = 3 + Math.floor(t.r() * 3);
+      for (let y = 0; y < d; y++) t.set(x, y, hex(y === d - 1 ? 0x4a8f2c : 0x5da83a));
+    }
+  },
+  dirt: (t) => t.noise(0x8a5a35, 16).specks(0x6e4526, 24).specks(0x9c6c44, 12),
+  stone: (t) => t.noise(0x8a8a8a, 14).specks(0x777777, 30, 2).specks(0x9a9a9a, 12),
+  sand: (t) => t.noise(0xdccf8e, 12).specks(0xc9bb78, 20),
+  water: (t) => t.noise(0x2f6fd6, 10).specks(0x4a86e4, 20, 2),
+  log_side: (t) => {
+    t.noise(0x6b4a2a, 10);
+    for (let x = 0; x < S; x += 3) for (let y = 0; y < S; y++) if (t.r() < 0.7) t.set(x, y, hex(0x553a20));
+  },
+  log_top: (t) => {
+    t.noise(0xb08850, 8);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const d = Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5));
+      if (d > 6.5) t.set(x, y, hex(0x6b4a2a));
+      else if (Math.floor(d) % 3 === 0) t.set(x, y, hex(0x977345));
+    }
+  },
+  leaves: (t) => {
+    t.noise(0x3f8a2e, 26);
+    for (let i = 0; i < 40; i++) { const x = Math.floor(t.r() * S), y = Math.floor(t.r() * S); t.px[(y * S + x) * 4 + 3] = 0; }
+  },
+  pine_leaves: (t) => {
+    t.noise(0x2f5e3a, 20).specks(0xe8f2f4, 10);
+    for (let i = 0; i < 36; i++) { const x = Math.floor(t.r() * S), y = Math.floor(t.r() * S); t.px[(y * S + x) * 4 + 3] = 0; }
+  },
+  planks: (t) => {
+    t.noise(0xb58a52, 10);
+    for (let y = 0; y < S; y += 4) for (let x = 0; x < S; x++) t.set(x, y, hex(0x8c6534));
+    for (let y = 0; y < S; y += 4) { const x = (y * 5 + 3) % S; for (let k = 1; k < 4; k++) t.set(x, y + k, hex(0x8c6534)); }
+  },
+  coal_ore: (t) => { painters.stone(t); t.ore(0x222222, 0x3a3a3a); },
+  iron_ore: (t) => { painters.stone(t); t.ore(0xd8a888, 0xbf8a68); },
+  gold_ore: (t) => { painters.stone(t); t.ore(0xf2d23c, 0xffe878); },
+  diamond_ore: (t) => { painters.stone(t); t.ore(0x5ee8e0, 0xa8fff8); },
+  snow_top: (t) => t.noise(0xf4f8fb, 6).specks(0xdde8f0, 14),
+  snow_side: (t) => {
+    t.noise(0x8a5a35, 16).specks(0x6e4526, 20);
+    for (let x = 0; x < S; x++) { const d = 3 + Math.floor(t.r() * 3); for (let y = 0; y < d; y++) t.set(x, y, hex(0xf0f6fa)); }
+  },
+  snow_block: (t) => t.noise(0xf0f6fa, 6).specks(0xdde8f0, 18),
+  ice: (t) => {
+    t.noise(0x9ccaf2, 8);
+    for (let i = 0; i < 4; i++) { let x = Math.floor(t.r() * S), y = Math.floor(t.r() * S); for (let k = 0; k < 6; k++) { t.set(x, y, hex(0xd8ecff)); x++; y += t.r() < 0.5 ? 1 : 0; } }
+    for (let i = 3; i < t.px.length; i += 4) t.px[i] = 210;
+  },
+  basalt: (t) => t.noise(0x3a3538, 12).specks(0x2a2628, 26, 2).specks(0x4a4448, 10),
+  ash: (t) => t.noise(0x5a5050, 14).specks(0x6a5f5c, 20).specks(0x7a3a20, 6),
+  lava: (t) => t.noise(0xe2561a, 20).specks(0xffa428, 26, 2).specks(0xffd84a, 10),
+  bedrock: (t) => t.noise(0x404040, 30).specks(0x1e1e1e, 40, 2),
+  cobble: (t) => {
+    t.noise(0x7d7d7d, 10);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if ((x + (y >> 2) * 3) % 5 === 0 || y % 4 === 0) t.set(x, y, hex(0x5a5a5a));
+  },
+  glass: (t) => {
+    t.clear();
+    for (let i = 0; i < S; i++) { t.set(i, 0, hex(0xdff4ff)); t.set(i, 15, hex(0xdff4ff)); t.set(0, i, hex(0xdff4ff)); t.set(15, i, hex(0xdff4ff)); }
+    t.set(4, 3, hex(0xffffff)); t.set(5, 4, hex(0xffffff)); t.set(3, 4, hex(0xffffff));
+  },
+  torch: (t) => {
+    t.clear();
+    t.rect(7, 6, 8, 15, 0x7a5228, 6);
+    t.rect(7, 4, 8, 6, 0xffd040, 10);
+    t.set(7, 4, hex(0xfff6b0)); t.set(8, 5, hex(0xff8a20));
+  },
+  table_top: (t) => { painters.planks(t); t.rect(1, 1, 14, 14, 0xa47a44, 6); for (let i = 1; i < 15; i++) { t.set(i, 7, hex(0x6b4a2a)); t.set(7, i, hex(0x6b4a2a)); } },
+  table_side: (t) => { painters.planks(t); t.rect(3, 5, 6, 12, 0x6b4a2a, 4); t.rect(9, 5, 12, 8, 0x9a9a9a, 6); },
+  puzzle_ore: (t) => {
+    painters.stone(t);
+    // 發光的問號符號
+    const q = ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'];
+    q.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') { t.set(x + 5, y + 4, hex(0xb46cff)); t.set(x + 6, y + 4, hex(0xe2b8ff)); } }));
+  },
+  icecrystal_ore: (t) => { painters.stone(t); t.ore(0x8ee6ff, 0xe0faff); },
+  firecrystal_ore: (t) => { painters.basalt(t); t.ore(0xff5a2a, 0xffb040); },
+  thunder_ore: (t) => { painters.stone(t); t.ore(0xffe82a, 0x7ac8ff); },
+  furnace_side: (t) => { painters.cobble(t); },
+  furnace_front: (t) => { painters.cobble(t); t.rect(4, 8, 11, 13, 0x1e1e1e); t.rect(5, 11, 10, 13, 0xff8a20, 30); },
+  chest_side: (t) => { t.noise(0xa0703a, 8); t.rect(0, 0, 15, 0, 0x5a3a1a); t.rect(0, 15, 15, 15, 0x5a3a1a); t.rect(0, 5, 15, 5, 0x5a3a1a); t.rect(7, 4, 8, 7, 0xd8d8d8); },
+  chest_top: (t) => { t.noise(0xa0703a, 8); t.rect(1, 1, 14, 14, 0xb07e44, 6); },
+  bed_top: (t) => { t.noise(0xd84848, 8); t.rect(0, 0, 15, 4, 0xf4f4f4, 4); },
+  bed_side: (t) => { t.noise(0xd84848, 8); t.rect(0, 8, 15, 15, 0xb58a52, 6); },
+  forge_top: (t) => { t.noise(0x4a4a50, 8); t.rect(2, 2, 13, 13, 0x2a2a30, 4); t.rect(4, 5, 11, 10, 0x8a8a94, 10); },
+  forge_side: (t) => { painters.cobble(t); t.rect(3, 3, 12, 6, 0x2a2a30); t.rect(5, 4, 10, 5, 0xff6a20, 20); },
+  brick: (t) => {
+    t.noise(0xa84a3a, 10);
+    for (let y = 0; y < S; y += 4) for (let x = 0; x < S; x++) t.set(x, y, hex(0xc8c0b0));
+    for (let y = 0; y < S; y++) { const off = (y >> 2) % 2 ? 4 : 0; t.set((off) % S, y, hex(0xc8c0b0)); t.set((off + 8) % S, y, hex(0xc8c0b0)); }
+  },
+  mossy: (t) => { painters.cobble(t); t.specks(0x4a8a3a, 30, 2); },
+  gravel: (t) => t.noise(0x8a8280, 20).specks(0x6a6260, 30, 2).specks(0xa8a0a0, 14),
+  clay: (t) => t.noise(0x9aa4b4, 8),
+  ruin_stone: (t) => { t.noise(0x6e7a6a, 10); for (let i = 0; i < S; i++) { t.set(i, 0, hex(0x4a544a)); t.set(0, i, hex(0x4a544a)); } t.specks(0x5a8a4a, 10); },
+  ruin_glyph: (t) => {
+    painters.ruin_stone(t);
+    const g = ['#####', '#...#', '#.#.#', '#...#', '#####'];
+    g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') t.set(x + 5, y + 5, hex(0x6af0d0)); }));
+  },
+};
+for (let i = 0; i < 10; i++) {
+  painters['crack' + i] = (t) => {
+    t.clear();
+    const r = mulberry32(999);
+    const n = (i + 1) * 9;
+    for (let k = 0; k < n; k++) {
+      const x = Math.floor(r() * S), y = Math.floor(r() * S);
+      t.set(x, y, [20, 20, 20], 200);
+      if (k % 2) t.set(x + 1, y, [40, 40, 40], 180);
+    }
+  };
+}
+
+let atlasCanvas = null;
+export function buildAtlasCanvas() {
+  if (atlasCanvas) return atlasCanvas;
+  const c = document.createElement('canvas');
+  c.width = c.height = S * ATLAS_COLS;
+  const ctx = c.getContext('2d');
+  TILE_NAMES.forEach((name, i) => {
+    const t = new Tile(1000 + i * 77);
+    const p = painters[name];
+    if (p) p(t); else t.noise(0xff00ff, 0);
+    const img = new ImageData(t.px, S, S);
+    ctx.putImageData(img, (i % ATLAS_COLS) * S, Math.floor(i / ATLAS_COLS) * S);
+  });
+  atlasCanvas = c;
+  return c;
+}
+
+export function buildAtlasTexture() {
+  const tex = new THREE.CanvasTexture(buildAtlasCanvas());
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  return tex;
+}
+
+// 取得單一圖塊的 dataURL（給介面圖示用）
+const tileURLCache = {};
+export function tileDataURL(tile) {
+  if (tileURLCache[tile]) return tileURLCache[tile];
+  const atlas = buildAtlasCanvas();
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  c.getContext('2d').drawImage(atlas, (tile % ATLAS_COLS) * S, Math.floor(tile / ATLAS_COLS) * S, S, S, 0, 0, S, S);
+  return (tileURLCache[tile] = c.toDataURL());
+}

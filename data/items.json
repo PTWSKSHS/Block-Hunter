@@ -1,0 +1,41 @@
+{
+  "_說明": "非方塊物品定義。方塊物品由 src/engine/blocks.js 自動產生。icon.shape 為程式繪製的圖示形狀。",
+  "items": [
+    { "id": "stick", "name": "木棍", "type": "material", "icon": { "shape": "stick", "color": "#8a5a2b" } },
+    { "id": "coal", "name": "煤炭", "type": "material", "fuel": 8, "icon": { "shape": "lump", "color": "#2b2b2b" } },
+    { "id": "iron_ingot", "name": "鐵錠", "type": "material", "icon": { "shape": "ingot", "color": "#d8d8e0" } },
+    { "id": "gold_ingot", "name": "金錠", "type": "material", "icon": { "shape": "ingot", "color": "#f2cf3c" } },
+    { "id": "diamond", "name": "鑽石", "type": "material", "icon": { "shape": "gem", "color": "#5ee8e0" } },
+    { "id": "ice_crystal", "name": "冰晶", "type": "material", "icon": { "shape": "crystal", "color": "#8ee6ff" } },
+    { "id": "fire_crystal", "name": "火晶", "type": "material", "icon": { "shape": "crystal", "color": "#ff6a2a" } },
+    { "id": "thunder_crystal", "name": "雷晶", "type": "material", "icon": { "shape": "crystal", "color": "#ffe82a" } },
+    { "id": "wisdom_gem", "name": "智慧晶石", "type": "material", "icon": { "shape": "gem", "color": "#c07cff" } },
+    { "id": "apple", "name": "蘋果", "type": "food", "food": 4, "icon": { "shape": "apple", "color": "#e03a3a" } },
+    { "id": "raw_meat", "name": "生肉", "type": "food", "food": 2, "icon": { "shape": "meat", "color": "#e87a7a" } },
+    { "id": "cooked_meat", "name": "熟肉", "type": "food", "food": 7, "icon": { "shape": "meat", "color": "#a0582a" } },
+    { "id": "bread", "name": "麵包", "type": "food", "food": 5, "icon": { "shape": "bread", "color": "#d8a050" } },
+    { "id": "gold_coin", "name": "金幣", "type": "material", "icon": { "shape": "coin", "color": "#f6d040" } },
+
+    { "id": "wood_pickaxe", "name": "木鎬", "type": "tool", "tool": { "kind": "pickaxe", "tier": 1, "speed": 2, "damage": 2 }, "durability": 60, "icon": { "shape": "pickaxe", "color": "#b58a52" } },
+    { "id": "stone_pickaxe", "name": "石鎬", "type": "tool", "tool": { "kind": "pickaxe", "tier": 2, "speed": 4, "damage": 3 }, "durability": 130, "icon": { "shape": "pickaxe", "color": "#8a8a8a" } },
+    { "id": "iron_pickaxe", "name": "鐵鎬", "type": "tool", "tool": { "kind": "pickaxe", "tier": 3, "speed": 6, "damage": 4 }, "durability": 250, "icon": { "shape": "pickaxe", "color": "#e0e0e8" } },
+    { "id": "gold_pickaxe", "name": "金鎬", "type": "tool", "tool": { "kind": "pickaxe", "tier": 4, "speed": 9, "damage": 4 }, "durability": 200, "icon": { "shape": "pickaxe", "color": "#f2cf3c" } },
+    { "id": "diamond_pickaxe", "name": "鑽鎬", "type": "tool", "tool": { "kind": "pickaxe", "tier": 5, "speed": 10, "damage": 5 }, "durability": 1500, "icon": { "shape": "pickaxe", "color": "#5ee8e0" } },
+
+    { "id": "wood_axe", "name": "木斧", "type": "tool", "tool": { "kind": "axe", "tier": 1, "speed": 2, "damage": 3 }, "durability": 60, "icon": { "shape": "axe", "color": "#b58a52" } },
+    { "id": "stone_axe", "name": "石斧", "type": "tool", "tool": { "kind": "axe", "tier": 2, "speed": 4, "damage": 4 }, "durability": 130, "icon": { "shape": "axe", "color": "#8a8a8a" } },
+    { "id": "iron_axe", "name": "鐵斧", "type": "tool", "tool": { "kind": "axe", "tier": 3, "speed": 6, "damage": 5 }, "durability": 250, "icon": { "shape": "axe", "color": "#e0e0e8" } },
+    { "id": "gold_axe", "name": "金斧", "type": "tool", "tool": { "kind": "axe", "tier": 4, "speed": 9, "damage": 5 }, "durability": 200, "icon": { "shape": "axe", "color": "#f2cf3c" } },
+    { "id": "diamond_axe", "name": "鑽斧", "type": "tool", "tool": { "kind": "axe", "tier": 5, "speed": 10, "damage": 6 }, "durability": 1500, "icon": { "shape": "axe", "color": "#5ee8e0" } },
+
+    { "id": "wood_shovel", "name": "木鏟", "type": "tool", "tool": { "kind": "shovel", "tier": 1, "speed": 2, "damage": 1 }, "durability": 60, "icon": { "shape": "shovel", "color": "#b58a52" } },
+    { "id": "stone_shovel", "name": "石鏟", "type": "tool", "tool": { "kind": "shovel", "tier": 2, "speed": 4, "damage": 2 }, "durability": 130, "icon": { "shape": "shovel", "color": "#8a8a8a" } },
+    { "id": "iron_shovel", "name": "鐵鏟", "type": "tool", "tool": { "kind": "shovel", "tier": 3, "speed": 6, "damage": 3 }, "durability": 250, "icon": { "shape": "shovel", "color": "#e0e0e8" } },
+    { "id": "gold_shovel", "name": "金鏟", "type": "tool", "tool": { "kind": "shovel", "tier": 4, "speed": 9, "damage": 3 }, "durability": 200, "icon": { "shape": "shovel", "color": "#f2cf3c" } },
+    { "id": "diamond_shovel", "name": "鑽鏟", "type": "tool", "tool": { "kind": "shovel", "tier": 5, "speed": 10, "damage": 4 }, "durability": 1500, "icon": { "shape": "shovel", "color": "#5ee8e0" } },
+
+    { "id": "wood_sword", "name": "木製單手劍", "type": "weapon", "weapon": { "kind": "sword", "damage": 4, "speed": 0.4 }, "durability": 80, "icon": { "shape": "sword", "color": "#b58a52" } },
+    { "id": "stone_sword", "name": "石製單手劍", "type": "weapon", "weapon": { "kind": "sword", "damage": 5, "speed": 0.4 }, "durability": 160, "icon": { "shape": "sword", "color": "#8a8a8a" } },
+    { "id": "iron_sword", "name": "鐵製單手劍", "type": "weapon", "weapon": { "kind": "sword", "damage": 7, "speed": 0.4 }, "durability": 300, "icon": { "shape": "sword", "color": "#e0e0e8" } }
+  ]
+}

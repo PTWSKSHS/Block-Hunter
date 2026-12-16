@@ -1,0 +1,98 @@
+// 物品圖示：程式繪製像素圖（16×16），快取為 dataURL
+import { BLOCKS } from '../engine/blocks.js';
+import { buildAtlasCanvas } from '../engine/textures.js';
+import { ATLAS_COLS } from '../engine/blocks.js';
+import { ITEMS } from '../game/items.js';
+
+const cache = {};
+
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, ((n >> 16) & 255) * f) | 0, g = Math.min(255, ((n >> 8) & 255) * f) | 0, b = Math.min(255, (n & 255) * f) | 0;
+  return `rgb(${r},${g},${b})`;
+}
+
+// 以字元圖畫像素：. 透明、a 主色、b 暗色、c 亮色、h 木柄、d 深色
+const SHAPES = {
+  stick: ['..............h.', '.............h..', '............h...', '...........h....', '..........h.....', '.........h......', '........h.......', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............'],
+  lump: ['', '', '', '.....aab........', '....aaaabb......', '...aacaaabb.....', '...acaaaaab.....', '...aaaaaabb.....', '....aaaabb......', '.....abbb.......'],
+  ingot: ['', '', '', '', '', '....cccccc......', '...caaaaaab.....', '..caaaaaaaab....', '..aaaaaaaaab....', '..bbbbbbbbbb....'],
+  gem: ['', '', '', '......cc........', '.....caaa.......', '....caaaab......', '...caaaaabb.....', '....aaaabb......', '.....aabb.......', '......ab........'],
+  crystal: ['', '', '.......c........', '......cab.......', '......cab.......', '.....ccabb..c...', '.....caabb.cab..', '..c..caabb.cab..', '.cab.caabb.cab..', '.cab.caabb.cab..', '..bbbbbbbbbbb...'],
+  apple: ['', '.......d........', '.......d.c......', '....aaadaaa.....', '...acaaaaaab....', '...caaaaaaab....', '...aaaaaaaab....', '...aaaaaaabb....', '....aaaaabb.....', '.....abbbb......'],
+  meat: ['', '', '', '.....aaaa.......', '....acaaaab.....', '...acaaaaaab....', '...aaaaaaaab.cc.', '....aaaaaabbcc..', '.....abbbbb.....'],
+  bread: ['', '', '', '', '....cccccc......', '...caaaaaaab....', '..caaaaaaaaab...', '..abbbbbbbbbb...'],
+  coin: ['', '', '.....cccc.......', '....caaaab......', '...caabbaab.....', '...cabaabab.....', '...cabaabab.....', '...caabbaab.....', '....aaaabb......', '.....bbbb.......'],
+  pickaxe: ['...ccaaaaab.....', '..ca......ab....', '.c.....h...ab...', '.......h....b...', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............', '.h..............'],
+  axe: ['......caa.......', '.....caaab......', '.....caaah......', '......abh.......', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............'],
+  shovel: ['..........cab...', '.........caab...', '.........aab....', '........hbb.....', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............'],
+  sword: ['............ca..', '...........cab..', '..........cab...', '.........cab....', '........cab.....', '.......cab......', '..d..cab........', '...dcab.........', '....dd..........', '...h.dd.........', '..h.............', '.h..............'],
+  hammer: ['......caaab.....', '......caaab.....', '......caaab.....', '.......bhb......', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............'],
+  bow: ['.......hhh......', '.....hh...c.....', '....h......c....', '...h........c...', '..h.........c...', '..h.........c...', '...h........c...', '....h......c....', '.....hh...c.....', '.......hhh......'],
+  torch: ['', '.......c........', '......cac.......', '......aaa.......', '.......h........', '.......h........', '.......h........', '.......h........', '.......h........', '.......h........'],
+  scale: ['', '', '....cccc........', '...caaaab.......', '..caaaaaab......', '..aacaaaab......', '..aaaaaaab......', '...aaaaab.......', '....abbb........'],
+  horn: ['', '..........c.....', '.........ca.....', '........cab.....', '.......cab......', '......caab......', '.....caab.......', '....caab........', '...aaab.........', '...bbb..........'],
+  helmet: ['', '', '....cccccc......', '...caaaaaab.....', '..caaaaaaaab....', '..aab....aab....', '..aab....aab....', '..bb......bb....'],
+  chest_armor: ['', '..ca......ab....', '..caaaaaaaab....', '...caaaaaab.....', '...aaaaaaab.....', '...aaaaaaab.....', '...aaaaaaab.....', '....bbbbbb......'],
+  boots: ['', '', '', '...cab..cab.....', '...aab..aab.....', '...aab..aab.....', '..aaab.aaab.....', '..bbbb.bbbb.....'],
+};
+
+function drawShape(ctx, shape, color) {
+  const rows = SHAPES[shape];
+  if (!rows) { ctx.fillStyle = color; ctx.fillRect(4, 4, 8, 8); return; }
+  const off = Math.floor((16 - rows.length) / 2);
+  const pal = { a: color, b: shade(color, 0.65), c: shade(color, 1.35), h: '#7a5228', d: '#4a4a4a' };
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      const ch = row[x];
+      if (ch === '.' || !pal[ch]) continue;
+      ctx.fillStyle = pal[ch];
+      ctx.fillRect(x, y + (shape === 'stick' || shape === 'sword' || shape.endsWith('axe') || shape === 'shovel' || shape === 'hammer' || shape === 'pickaxe' ? 2 : off), 1, 1);
+    }
+  });
+}
+
+// 方塊圖示：畫成小小的立體方塊
+function drawBlock(ctx, blockId) {
+  const b = BLOCKS[blockId];
+  const atlas = buildAtlasCanvas();
+  const tileXY = (t) => [(t % ATLAS_COLS) * 16, Math.floor(t / ATLAS_COLS) * 16];
+  const c = ctx.canvas;
+  c.width = c.height = 48;
+  ctx.imageSmoothingEnabled = false;
+  // 上面
+  ctx.save();
+  ctx.setTransform(1.5, 0.75, -1.5, 0.75, 24, 2);
+  ctx.drawImage(atlas, ...tileXY(b.tex.top), 16, 16, 0, 0, 16, 16);
+  ctx.restore();
+  // 左面
+  ctx.save();
+  ctx.setTransform(1.5, 0.75, 0, 1.5, 0, 14);
+  ctx.drawImage(atlas, ...tileXY(b.tex.side), 16, 16, 0, 0, 16, 16);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(0, 0, 16, 16);
+  ctx.restore();
+  // 右面
+  ctx.save();
+  ctx.setTransform(1.5, -0.75, 0, 1.5, 24, 26);
+  ctx.drawImage(atlas, ...tileXY(b.tex.front), 16, 16, 0, 0, 16, 16);
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, 16, 16);
+  ctx.restore();
+}
+
+export function iconURL(itemId) {
+  if (cache[itemId]) return cache[itemId];
+  const it = ITEMS[itemId];
+  const c = document.createElement('canvas');
+  c.width = c.height = 16;
+  const ctx = c.getContext('2d');
+  if (!it) { ctx.fillStyle = '#f0f'; ctx.fillRect(0, 0, 16, 16); }
+  else if (it.icon && it.icon.block !== undefined) {
+    const b = BLOCKS[it.icon.block];
+    if (b.alpha || b.shape !== 'cube') {
+      // 透明方塊直接用平面貼圖
+      const atlas = buildAtlasCanvas();
+      ctx.drawImage(atlas, (b.tex.side % ATLAS_COLS) * 16, Math.floor(b.tex.side / ATLAS_COLS) * 16, 16, 16, 0, 0, 16, 16);
+    } else drawBlock(ctx, it.icon.block);
+  } else if (it.icon) drawShape(ctx, it.icon.shape, it.icon.color || '#ccc');
+  return (cache[itemId] = c.toDataURL());
+}

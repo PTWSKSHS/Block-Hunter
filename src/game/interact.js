@@ -1,0 +1,157 @@
+// 挖掘與放置：射線選取、挖掘進度（裂痕貼圖）、放置方塊、使用家具
+import * as THREE from 'three';
+import { BLOCKS, B, TILE, ATLAS_COLS } from '../engine/blocks.js';
+import { ITEMS } from './items.js';
+
+const REACH = 5;
+
+export class Interact {
+  constructor(game) {
+    this.game = game;
+    this.target = null;
+    this.progress = 0;
+    this.breakKey = null;
+    this.swing = 0;
+    this.placeCooldown = 0;
+
+    const scene = game.scene;
+    // 選取框
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.004, 1.004, 1.004));
+    this.outline = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55 }));
+    this.outline.visible = false;
+    scene.add(this.outline);
+    // 裂痕
+    this.crackGeo = new THREE.BoxGeometry(1.006, 1.006, 1.006);
+    this.crackUV0 = this.crackGeo.attributes.uv.array.slice();
+    this.crack = new THREE.Mesh(this.crackGeo, new THREE.MeshBasicMaterial({
+      map: game.world.uniforms.map.value, transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+    }));
+    this.crack.visible = false;
+    this.crackStage = -1;
+    scene.add(this.crack);
+  }
+
+  setCrackStage(stage) {
+    if (stage === this.crackStage) return;
+    this.crackStage = stage;
+    const tile = TILE['crack' + stage];
+    const col = tile % ATLAS_COLS, row = Math.floor(tile / ATLAS_COLS);
+    const u0 = col / ATLAS_COLS, v0 = 1 - (row + 1) / ATLAS_COLS, s = 1 / ATLAS_COLS;
+    const uv = this.crackGeo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) {
+      uv.array[i * 2] = u0 + this.crackUV0[i * 2] * s;
+      uv.array[i * 2 + 1] = v0 + this.crackUV0[i * 2 + 1] * s;
+    }
+    uv.needsUpdate = true;
+  }
+
+  // 計算挖掘時間（秒）與是否能取得掉落物
+  breakInfo(id) {
+    const def = BLOCKS[id];
+    const it = this.game.inv.heldItem;
+    const tool = it && it.tool;
+    if (def.hardness < 0) return { time: Infinity, harvest: false };
+    const right = tool && def.tool && tool.kind === def.tool;
+    const harvest = def.minTier === 0 || (right && tool.tier >= def.minTier);
+    let time = def.hardness * 1.5 / (right ? tool.speed : 1);
+    if (!harvest) time *= 3.3;
+    return { time: Math.max(0.05, time), harvest };
+  }
+
+  update(dt, st) {
+    const g = this.game;
+    const cam = g.camera;
+    const dir = new THREE.Vector3();
+    cam.getWorldDirection(dir);
+    const hit = g.world.raycast(cam.position, dir, REACH);
+    this.target = hit;
+    if (this.swing > 0) this.swing -= dt;
+    if (this.placeCooldown > 0) this.placeCooldown -= dt;
+
+    if (hit) {
+      this.outline.visible = true;
+      this.outline.position.set(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5);
+    } else this.outline.visible = false;
+
+    // 攻擊優先打魔物
+    if (st.attack && g.combat && g.combat.tryAttack(cam.position, dir, hit ? hit.dist : REACH)) {
+      this.resetBreak();
+    } else if (st.attack && hit) {
+      const k = hit.x + ',' + hit.y + ',' + hit.z;
+      if (k !== this.breakKey) { this.breakKey = k; this.progress = 0; }
+      const info = this.breakInfo(hit.id);
+      if (info.time === Infinity) {
+        if (!this.warned) { g.hud.toast('這個方塊太堅硬了，挖不動！'); this.warned = true; }
+      } else {
+        this.progress += dt / info.time;
+        if (this.swing <= 0) { this.swing = 0.25; g.hud.swing(); g.audio && g.audio.dig(BLOCKS[hit.id]); }
+        if (this.progress >= 1) this.breakBlock(hit, info.harvest);
+      }
+      const stage = Math.min(9, Math.floor(this.progress * 10));
+      this.crack.visible = info.time !== Infinity;
+      this.crack.position.set(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5);
+      this.setCrackStage(stage);
+    } else {
+      this.resetBreak();
+    }
+    if (!st.attack) this.warned = false;
+
+    const wantUse = st.pressed.has('place') || st.pressed.has('tap') || st.pressed.has('use');
+    if (wantUse && this.placeCooldown <= 0) { this.use(hit); this.placeCooldown = 0.15; }
+  }
+
+  resetBreak() {
+    this.progress = 0; this.breakKey = null;
+    this.crack.visible = false;
+  }
+
+  breakBlock(hit, harvest) {
+    const g = this.game;
+    const def = BLOCKS[hit.id];
+    g.world.setBlock(hit.x, hit.y, hit.z, B.AIR);
+    this.resetBreak();
+    g.audio && g.audio.breakBlock(def);
+    g.particles && g.particles.burst(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5, def);
+    // 用工具挖掘會消耗耐久度
+    const it = g.inv.heldItem;
+    if (it && (it.tool || it.weapon)) { if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！'); }
+    g.stats && g.stats.blockBroken(def);
+    if (def.special === 'puzzle') { g.onPuzzleOre && g.onPuzzleOre(hit); return; }
+    if (!harvest) { if (def.minTier > 0) g.hud.toast(`需要更好的工具才能取得「${def.name}」`); return; }
+    let drop = def.drop;
+    if (drop === 'apple_or_none') drop = Math.random() < 0.08 ? 'apple' : null;
+    if (drop) {
+      const left = g.inv.add(drop, def.dropCount);
+      if (left < def.dropCount) g.hud.pickup(drop, def.dropCount - left);
+      if (left > 0) g.hud.toast('背包滿了！');
+    }
+  }
+
+  use(hit) {
+    const g = this.game;
+    // 先處理家具
+    if (hit) {
+      const def = BLOCKS[hit.id];
+      if (def.special && def.special !== 'puzzle') { g.onUseBlock && g.onUseBlock(def.special, hit); return; }
+    }
+    const s = g.inv.held;
+    const it = s && ITEMS[s.id];
+    if (!it) return;
+    if (it.type === 'food') { g.eat && g.eat(); return; }
+    if (it.type !== 'block' || !hit) return;
+    const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz;
+    const cur = g.world.getBlock(x, y, z);
+    if (cur < 0 || (cur !== B.AIR && !BLOCKS[cur].liquid)) return;
+    const bdef = BLOCKS[it.block];
+    if (bdef.solid && g.player.overlapsBlock(x, y, z)) return;
+    if (g.combat && bdef.solid && g.combat.blockOverlapsMob(x, y, z)) return;
+    // 火把要放在實心方塊上
+    if (it.block === B.TORCH && !g.world.isSolid(x, y - 1, z)) { g.hud.toast('火把要放在方塊上面'); return; }
+    if (g.world.setBlock(x, y, z, it.block)) {
+      g.inv.consumeHeld(1);
+      g.hud.swing();
+      g.audio && g.audio.place();
+    }
+  }
+}

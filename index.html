@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1b2a3a">
+  <title>方塊獵人：小六學習冒險</title>
+  <link rel="stylesheet" href="src/ui/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud"></div>
+  <div id="ui"></div>
+  <div id="loading">
+    <div class="load-box">
+      <h1>方塊獵人</h1>
+      <p class="sub">小六學習冒險</p>
+      <p id="loadMsg">載入中……</p>
+    </div>
+  </div>
+  <noscript>這個遊戲需要開啟 JavaScript 才能遊玩。</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

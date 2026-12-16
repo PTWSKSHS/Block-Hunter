@@ -1,0 +1,222 @@
+// 玩家：第一人稱移動、碰撞、跳躍、游泳、衝刺、翻滾、體力
+import * as THREE from 'three';
+import { B, BLOCKS } from '../engine/blocks.js';
+
+const HALF_W = 0.3, HEIGHT = 1.8, EYE = 1.62;
+const GRAVITY = 28, JUMP_V = 8.7;
+
+export class Player {
+  constructor(world) {
+    this.world = world;
+    this.pos = new THREE.Vector3(0.5, 40, 0.5);
+    this.vel = new THREE.Vector3();
+    this.yaw = 0; this.pitch = 0;
+    this.onGround = false;
+    this.inWater = false; this.inLava = false; this.headInWater = false;
+    this.maxHp = 20; this.hp = 20;
+    this.maxStamina = 100; this.stamina = 100; this.staminaWait = 0;
+    this.maxFood = 20; this.food = 20; this.foodTimer = 0;
+    this.rollTime = 0; this.rollDir = new THREE.Vector3();
+    this.invuln = 0;
+    this.fallStart = null;
+    this.sprinting = false;
+    this.autoJump = false;
+    this.flying = false;
+    this.walkPhase = 0;
+    this.onDamage = null;
+    this.onDeath = null;
+  }
+
+  get eye() { return new THREE.Vector3(this.pos.x, this.pos.y + EYE, this.pos.z); }
+
+  lookDir(out = new THREE.Vector3()) {
+    const cp = Math.cos(this.pitch);
+    return out.set(-Math.sin(this.yaw) * cp, Math.sin(this.pitch), -Math.cos(this.yaw) * cp);
+  }
+
+  collides(px, py, pz) {
+    const w = this.world;
+    const x0 = Math.floor(px - HALF_W), x1 = Math.floor(px + HALF_W - 1e-6);
+    const y0 = Math.floor(py), y1 = Math.floor(py + HEIGHT - 1e-6);
+    const z0 = Math.floor(pz - HALF_W), z1 = Math.floor(pz + HALF_W - 1e-6);
+    for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
+      if (w.isSolid(x, y, z)) {
+        const id = w.getBlock(x, y, z);
+        // 床（半格）
+        if (id >= 0 && BLOCKS[id].shape === 'slab' && py >= y + 0.5 - 1e-6) continue;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // 某個方塊格是否與玩家重疊（放置方塊時檢查）
+  overlapsBlock(bx, by, bz) {
+    return bx + 1 > this.pos.x - HALF_W && bx < this.pos.x + HALF_W &&
+      by + 1 > this.pos.y && by < this.pos.y + HEIGHT &&
+      bz + 1 > this.pos.z - HALF_W && bz < this.pos.z + HALF_W;
+  }
+
+  moveAxis(axis, d) {
+    if (d === 0) return false;
+    const steps = Math.ceil(Math.abs(d) / 0.3);
+    const sd = d / steps;
+    for (let i = 0; i < steps; i++) {
+      const np = this.pos.clone();
+      np.setComponent(axis, np.getComponent(axis) + sd);
+      if (this.collides(np.x, np.y, np.z)) {
+        // 貼齊方塊邊緣
+        if (axis === 1) {
+          if (sd < 0) this.pos.y = Math.floor(this.pos.y + sd) + 1;
+          else this.pos.y = Math.ceil(this.pos.y + HEIGHT + sd) - 1 - HEIGHT - 1e-4;
+        } else {
+          const p = this.pos.getComponent(axis);
+          const edge = sd > 0 ? Math.floor(p + HALF_W + sd) - HALF_W - 1e-4 : Math.floor(p - HALF_W + sd) + 1 + HALF_W + 1e-4;
+          if (!this.collides(...(axis === 0 ? [edge, this.pos.y, this.pos.z] : [this.pos.x, this.pos.y, edge]))) this.pos.setComponent(axis, edge);
+        }
+        return true;
+      }
+      this.pos.copy(np);
+    }
+    return false;
+  }
+
+  blockAtBody(dy) {
+    const id = this.world.getBlock(Math.floor(this.pos.x), Math.floor(this.pos.y + dy), Math.floor(this.pos.z));
+    return id;
+  }
+
+  damage(amount, source) {
+    if (this.invuln > 0 || this.hp <= 0) return false;
+    if (this.rollTime > 0) return false; // 翻滾無敵
+    if (this.armorReduce) amount *= (1 - this.armorReduce);
+    this.hp = Math.max(0, this.hp - amount);
+    this.invuln = 0.5;
+    if (this.onDamage) this.onDamage(amount, source);
+    if (this.hp <= 0 && this.onDeath) this.onDeath(source);
+    return true;
+  }
+
+  // input: { mx, mz, jump, sprint, roll }
+  update(dt, input) {
+    if (this.invuln > 0) this.invuln -= dt;
+    const w = this.world;
+    // 還沒載入的區域先不要動
+    if (!w.isReady(this.pos.x, this.pos.z)) return;
+
+    const feet = this.blockAtBody(0.1), body = this.blockAtBody(0.9), head = this.blockAtBody(EYE);
+    this.inWater = feet === B.WATER || body === B.WATER;
+    this.inLava = feet === B.LAVA || body === B.LAVA;
+    this.headInWater = head === B.WATER;
+
+    // 移動方向（相機座標）
+    let mx = input.mx, mz = input.mz;
+    const len = Math.hypot(mx, mz);
+    if (len > 1) { mx /= len; mz /= len; }
+    const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
+    const wx = mx * cos - mz * sin;    // mz 為前進量
+    const wz = -mx * sin - mz * cos;
+
+    // 體力
+    const wantSprint = input.sprint && len > 0.1 && this.stamina > 1 && this.food > 3;
+    this.sprinting = wantSprint;
+    if (wantSprint) { this.stamina -= 14 * dt; this.staminaWait = 0.8; }
+
+    // 翻滾
+    if (input.roll && this.rollTime <= 0 && this.stamina >= 25 && this.onGround) {
+      this.stamina -= 25; this.staminaWait = 0.8;
+      this.rollTime = 0.35;
+      if (len > 0.1) this.rollDir.set(wx, 0, wz).normalize();
+      else this.rollDir.set(-sin, 0, -cos).multiplyScalar(-1); // 原地翻滾 = 後退
+      if (this.onRoll) this.onRoll();
+    }
+    if (this.staminaWait > 0) this.staminaWait -= dt;
+    else this.stamina = Math.min(this.maxStamina, this.stamina + 22 * dt);
+    this.stamina = Math.max(0, this.stamina);
+
+    let speed = this.sprinting ? 6.4 : 4.3;
+    if (this.inWater || this.inLava) speed *= 0.55;
+    let tx = wx * speed, tz = wz * speed;
+    if (this.rollTime > 0) {
+      this.rollTime -= dt;
+      tx = this.rollDir.x * 10; tz = this.rollDir.z * 10;
+    }
+    // 加速度（地面靈敏、空中較慢）
+    const acc = this.onGround || this.rollTime > 0 ? 18 : 6;
+    const k = Math.min(1, acc * dt);
+    this.vel.x += (tx - this.vel.x) * k;
+    this.vel.z += (tz - this.vel.z) * k;
+
+    if (this.flying) {
+      this.vel.y = (input.jump ? 8 : 0) - (input.descend ? 8 : 0);
+    } else if (this.inWater || this.inLava) {
+      this.vel.y -= GRAVITY * 0.25 * dt;
+      if (input.jump) this.vel.y = Math.min(this.vel.y + 30 * dt, 3.5);
+      this.vel.y = Math.max(this.vel.y, -3);
+      this.fallStart = null;
+    } else {
+      this.vel.y -= GRAVITY * dt;
+      if (this.vel.y < -40) this.vel.y = -40;
+      if (input.jump && this.onGround) { this.vel.y = JUMP_V; this.onGround = false; }
+    }
+
+    // 自動跳躍（平板）
+    if (this.autoJump && this.onGround && len > 0.3) {
+      const ax = this.pos.x + wx * 0.55, az = this.pos.z + wz * 0.55;
+      if (this.collides(ax, this.pos.y + 0.05, az) && !this.collides(ax, this.pos.y + 1.05, az) && !this.collides(this.pos.x, this.pos.y + 1.05, this.pos.z)) {
+        this.vel.y = JUMP_V;
+      }
+    }
+
+    const wasOnGround = this.onGround;
+    const vy = this.vel.y * dt;
+    const hitY = this.moveAxis(1, vy);
+    if (hitY) {
+      if (vy < 0) this.onGround = true;
+      this.vel.y = 0;
+    } else {
+      this.onGround = false;
+    }
+    if (this.moveAxis(0, this.vel.x * dt)) this.vel.x = 0;
+    if (this.moveAxis(2, this.vel.z * dt)) this.vel.z = 0;
+
+    // 摔落傷害
+    if (!this.onGround && !this.inWater && !this.flying) {
+      if (this.fallStart === null || this.pos.y > this.fallStart) this.fallStart = this.pos.y;
+    }
+    if (this.onGround && !wasOnGround && this.fallStart !== null) {
+      const h = this.fallStart - this.pos.y;
+      if (h > 4) this.damage(Math.floor(h - 3), 'fall');
+      this.fallStart = null;
+    }
+    if (this.onGround || this.inWater) this.fallStart = null;
+
+    // 岩漿灼傷
+    if (this.inLava) this.damage(3, 'lava');
+
+    // 掉出世界
+    if (this.pos.y < -10) { this.damage(100, 'void'); }
+
+    // 飽食度：慢慢下降；飽食度高時回血
+    this.foodTimer += dt * (this.sprinting ? 2.5 : 1);
+    if (this.foodTimer > 40) { this.foodTimer = 0; this.food = Math.max(0, this.food - 1); }
+    this.regenTimer = (this.regenTimer || 0) + dt;
+    if (this.regenTimer > 4) {
+      this.regenTimer = 0;
+      if (this.food >= 14 && this.hp < this.maxHp && this.hp > 0) this.hp = Math.min(this.maxHp, this.hp + 1);
+      if (this.food <= 0) this.damage(1, 'hunger');
+    }
+
+    if (this.onGround && Math.hypot(this.vel.x, this.vel.z) > 0.5) this.walkPhase += dt * Math.hypot(this.vel.x, this.vel.z) * 1.6;
+  }
+
+  applyToCamera(camera, shake = 0) {
+    const bob = this.onGround ? Math.sin(this.walkPhase * 2) * 0.04 : 0;
+    camera.position.set(this.pos.x, this.pos.y + EYE + bob - (this.rollTime > 0 ? 0.6 : 0), this.pos.z);
+    if (shake > 0) {
+      camera.position.x += (Math.random() - 0.5) * shake;
+      camera.position.y += (Math.random() - 0.5) * shake;
+    }
+    camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+  }
+}
