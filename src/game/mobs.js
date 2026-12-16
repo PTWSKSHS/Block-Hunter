@@ -155,6 +155,7 @@ export class SmallMob extends Mob {
     this.wanderT = 0;
     this.attackCd = 0;
     this.fleeT = 0;
+    this.restT = 0;
     this.build();
   }
 
@@ -184,7 +185,7 @@ export class SmallMob extends Mob {
   }
 
   onHurt() {
-    this.fleeT = this.def.hostile ? 0 : 4;
+    this.fleeT = this.def.hostile ? 0 : 2.5;
     const p = this.game.player.pos;
     _v.set(this.pos.x - p.x, 0, this.pos.z - p.z).normalize();
     this.knockback(_v, 6);
@@ -233,10 +234,13 @@ export class SmallMob extends Mob {
     } else if (this.fleeT > 0) {
       this.fleeT -= dt;
       this.yaw = Math.atan2(-dx, -dz);
-      wx = Math.sin(this.yaw) * sp * 1.4; wz = Math.cos(this.yaw) * sp * 1.4;
+      const fm = this.def.hostile ? 1.4 : 1.0;
+      wx = Math.sin(this.yaw) * sp * fm; wz = Math.cos(this.yaw) * sp * fm;
+      if (this.fleeT <= 0 && !this.def.hostile) this.restT = 3;
       if (this.onGround && this.blocked) this.vel.y = 6;
     } else {
-      if (!this.def.hostile && dist < 4) this.fleeT = 2;
+      if (this.restT > 0) this.restT -= dt;
+      else if (!this.def.hostile && dist < 2.5) this.fleeT = 1.2;
       if ((this.wanderT -= dt) <= 0) { this.wanderT = 2 + Math.random() * 4; this.walking = Math.random() < 0.6; this.yaw = Math.random() * Math.PI * 2; }
       if (this.walking) { wx = Math.sin(this.yaw) * sp * 0.4; wz = Math.cos(this.yaw) * sp * 0.4; }
     }

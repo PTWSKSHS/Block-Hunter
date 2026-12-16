@@ -70,6 +70,12 @@ export class TouchControls {
         } else if (this.lookId === null) {
           this.lookId = t.identifier;
           this.lookLast = { x: t.clientX, y: t.clientY, t: performance.now(), sx: t.clientX, sy: t.clientY };
+          // 長按不動 0.35 秒 = 挖掘／攻擊（按住期間可以小幅拖曳瞄準）
+          clearTimeout(this.pressTimer);
+          this.pressTimer = setTimeout(() => {
+            const L = this.lookLast;
+            if (L && Math.hypot(L.x - L.sx, L.y - L.sy) < 14) inp.touch.press = true;
+          }, 350);
         }
       }
     }, { passive: false });
@@ -95,7 +101,8 @@ export class TouchControls {
         } else if (t.identifier === this.lookId) {
           // 輕點畫面 = 放置／使用（短時間、幾乎沒移動）
           const L = this.lookLast;
-          if (L && performance.now() - L.t < 220 && Math.hypot(t.clientX - L.sx, t.clientY - L.sy) < 10) inp.pressed.add('tap');
+          if (L && !inp.touch.press && performance.now() - L.t < 250 && Math.hypot(t.clientX - L.sx, t.clientY - L.sy) < 12) inp.pressed.add('tap');
+          clearTimeout(this.pressTimer); inp.touch.press = false;
           this.lookId = null; this.lookLast = null;
         }
       }

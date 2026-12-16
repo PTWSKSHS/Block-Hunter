@@ -70,7 +70,7 @@ export class Input {
       jump: this.enabled && (k.has('Space') || this.touch.jump),
       descend: this.enabled && k.has('KeyC'),
       sprint: this.enabled && (this.sprintLatch || k.has('KeyR') || this.touch.sprint),
-      attack: this.enabled && (this.mouseLeft || this.touch.attack),
+      attack: this.enabled && (this.mouseLeft || this.touch.attack || this.touch.press),
       lookDX: this.lookDX, lookDY: this.lookDY,
       pressed: this.pressed, wheel: this.wheel,
     };

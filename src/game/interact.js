@@ -98,7 +98,7 @@ export class Interact {
     if (!st.attack) this.warned = false;
 
     const wantUse = st.pressed.has('place') || st.pressed.has('tap') || st.pressed.has('use');
-    if (wantUse && this.placeCooldown <= 0) { this.use(hit); this.placeCooldown = 0.15; }
+    if (wantUse && this.placeCooldown <= 0) { this.use(hit, st.pressed.has('tap')); this.placeCooldown = 0.15; }
   }
 
   resetBreak() {
@@ -129,7 +129,8 @@ export class Interact {
     }
   }
 
-  use(hit) {
+  // fromTap：觸控輕點畫面，只放方塊／開家具，不會吃東西
+  use(hit, fromTap = false) {
     const g = this.game;
     if (g.tryUseEntity && g.tryUseEntity()) return;
     // 先處理家具
@@ -140,7 +141,7 @@ export class Interact {
     const s = g.inv.held;
     const it = s && ITEMS[s.id];
     if (!it) return;
-    if (it.type === 'food') { g.eat && g.eat(); return; }
+    if (it.type === 'food') { if (!fromTap) g.eat && g.eat(); return; }
     if (it.type !== 'block' || !hit) return;
     const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz;
     const cur = g.world.getBlock(x, y, z);
