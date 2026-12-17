@@ -180,3 +180,18 @@ body.touch #info { font-size: 12px; }
   body.touch .tbtns { bottom: 70px; gap: 8px; }
   body.touch #heldName { bottom: 92px; }
 }
+
+/* 戰鬥特效：全螢幕閃光與大絕招名稱 */
+#fxFlash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 5; }
+#fxFlash.on { animation: fxflash 300ms ease-out forwards; }
+@keyframes fxflash { 0% { opacity: 1; } 100% { opacity: 0; } }
+#ultBanner { position: fixed; left: 50%; top: 30%; transform: translate(-50%, -50%); pointer-events: none; z-index: 6;
+  font-size: clamp(40px, 9vw, 96px); font-weight: 900; letter-spacing: .2em; color: #fff; opacity: 0;
+  -webkit-text-stroke: 3px var(--c, #ff7ae6); text-shadow: 0 0 18px var(--c, #ff7ae6), 0 0 40px var(--c, #ff7ae6), 4px 4px 0 #0008; }
+#ultBanner.on { animation: ultban 1.3s ease-out forwards; }
+@keyframes ultban {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2) skewX(-12deg); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1) skewX(-12deg); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1.05) skewX(-12deg); }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1.1) skewX(-12deg); letter-spacing: .5em; }
+}

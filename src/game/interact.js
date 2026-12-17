@@ -82,6 +82,9 @@ export class Interact {
     // 攻擊優先打魔物
     if (st.attack && g.combat && g.combat.tryAttack(cam.position, dir, hit ? hit.dist : REACH)) {
       this.resetBreak();
+    } else if (st.attack && !hit && g.combat) {
+      g.combat.swingAir();
+      this.resetBreak();
     } else if (st.attack && hit) {
       const k = hit.x + ',' + hit.y + ',' + hit.z;
       if (k !== this.breakKey) { this.breakKey = k; this.progress = 0; }

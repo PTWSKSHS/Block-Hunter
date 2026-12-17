@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { World } from './engine/world.js';
 import { Particles } from './engine/particles.js';
+import { Effects } from './engine/effects.js';
 import { BIOME_NAMES } from './engine/worldgen.js';
 import { SEA_LEVEL, B } from './engine/blocks.js';
 import { Player } from './game/player.js';
@@ -121,6 +122,7 @@ class Game {
     this.player.onRoll = () => this.audio.roll();
     this.interact = new Interact(this);
     this.particles = new Particles(this.scene, this.world.uniforms.map.value);
+    if (!this.effects) this.effects = new Effects(this);
     this.sky = new Sky(this.scene, this.camera);
     if (this.onWorldCreated) this.onWorldCreated();
   }
@@ -295,6 +297,7 @@ class Game {
     this.shake = Math.max(0, this.shake - dt * 0.8);
     p.applyToCamera(this.camera, this.shake);
     this.particles.update(dt);
+    this.effects && this.effects.update(dt);
     this.hud.update(dt);
 
     if (this.settings.showInfo) {

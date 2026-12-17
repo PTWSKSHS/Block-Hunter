@@ -53,6 +53,7 @@ export class Audio {
   correct() { [523, 659, 784, 1047].forEach((f, i) => this.tone({ freq: f, type: 'triangle', dur: 0.15, vol: 0.2, delay: i * 0.08 })); }
   wrong() { this.tone({ freq: 220, type: 'square', dur: 0.25, vol: 0.15 }); this.tone({ freq: 165, type: 'square', dur: 0.35, vol: 0.15, delay: 0.2 }); }
   click() { this.tone({ freq: 1200, type: 'square', dur: 0.03, vol: 0.08 }); }
+  swing() { this.noise({ dur: 0.12, vol: 0.12, freq: 1800, q: 0.7 }); }
   roll() { this.noise({ dur: 0.2, vol: 0.15, freq: 300, q: 0.5 }); }
   ult() { [262, 330, 392, 523, 659].forEach((f, i) => this.tone({ freq: f, type: 'sawtooth', dur: 0.2, vol: 0.12, delay: i * 0.05 })); }
   roar() { this.tone({ freq: 120, type: 'sawtooth', dur: 0.8, vol: 0.25, slide: -60 }); this.noise({ dur: 0.8, vol: 0.2, freq: 200, q: 0.5 }); }

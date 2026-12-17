@@ -41,10 +41,24 @@ export class Combat {
     const pt = origin.clone().addScaledVector(dir, hit.dist);
     hit.mob.damage(dmg, hit.part, g);
     this.feedback(pt, dmg, cls, hit.mob.isBoss);
+    if (g.effects) {
+      g.effects.slash(w.kind);
+      g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : 0xffffff, hit.mob.isBoss || !!cls);
+    }
     this.addUlt(dmg * (hit.mob.isBoss ? 1.3 : 0.8));
     if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
     g.hud.swing();
     return true;
+  }
+
+  // 沒打到東西時揮空：一樣有刀光
+  swingAir() {
+    if (this.cd > 0) return;
+    const w = this.weaponInfo();
+    this.cd = w.speed;
+    this.game.hud.swing();
+    this.game.audio.swing && this.game.audio.swing();
+    this.game.effects && this.game.effects.slash(w.kind);
   }
 
   feedback(pt, dmg, cls, big) {
@@ -113,33 +127,52 @@ export class Combat {
     }
   }
 
-  // 施放大絕招：對前方／周圍的魔物造成大量傷害
+  // 施放大絕招：依武器播放不同特效，傷害在特效「打到」的瞬間結算
   unleash(kind, dmg, name, mult) {
-    const g = this.game, p = g.player.pos;
-    g.hud.toast(`${name}！${mult > 1 ? `連擊加成 ×${mult.toFixed(1)}` : ''}`, 'big');
-    g.audio.ult(); g.audio.bigHit();
-    g.shake = 0.4; g.hitStop = 0.15;
+    const g = this.game, p = g.player.pos.clone();
+    if (mult > 1) g.hud.toast(`連擊加成 ×${mult.toFixed(1)}`, 'big');
+    g.audio.ult();
+    g.shake = 0.3; g.hitStop = 0.1;
     const dir = g.player.lookDir(new THREE.Vector3());
-    // 特效：旋風（周圍一圈碎片）
-    for (let i = 0; i < 24; i++) {
-      const a = i / 24 * Math.PI * 2;
-      g.particles.colorBurst(p.x + Math.cos(a) * 3, p.y + 1, p.z + Math.sin(a) * 3, kind === 'hammer' ? 0xffb040 : kind === 'bow' ? 0x80d0ff : 0xff5ce1, 3, 4, 0.8);
-    }
-    let hitAny = false;
-    for (const m of g.mobs.list) {
-      if (!m.alive) continue;
-      const d = m.pos.distanceTo(p);
-      const toMob = new THREE.Vector3().subVectors(m.pos, p).setY(0).normalize();
-      const inFront = toMob.dot(new THREE.Vector3(dir.x, 0, dir.z).normalize()) > 0.3;
-      const range = kind === 'bow' ? 20 : 7;
-      if (d < range + m.radius && (kind !== 'bow' || inFront)) {
-        const pt = m.pos.clone(); pt.y += m.height * 0.6;
-        m.damage(dmg, 'body', g);
-        this.damageNumber(pt, dmg, 'crit');
-        hitAny = true;
+    const flat = new THREE.Vector3(dir.x, 0, dir.z).normalize();
+    const fx = g.effects;
+    const color = kind === 'hammer' ? 0xffb347 : kind === 'bow' ? 0x80d0ff : 0xff5ce1;
+    const deal = (center, range, frontOnly) => {
+      let hitAny = false;
+      for (const m of g.mobs.list) {
+        if (!m.alive) continue;
+        const d = m.pos.distanceTo(center);
+        const toMob = new THREE.Vector3().subVectors(m.pos, g.player.pos).setY(0).normalize();
+        if (d < range + m.radius && (!frontOnly || toMob.dot(flat) > 0.3)) {
+          const pt = m.pos.clone(); pt.y += m.height * 0.6;
+          m.damage(dmg, 'body', g);
+          this.damageNumber(pt, dmg, 'crit');
+          fx && fx.hitSpark(pt, color, true);
+          hitAny = true;
+        }
       }
+      g.audio.bigHit();
+      if (!hitAny) g.hud.toast('可惜，附近沒有魔物……下次靠近一點再放！');
+    };
+    if (!fx) { deal(p, kind === 'bow' ? 20 : 7, kind === 'bow'); }
+    else if (kind === 'hammer') {
+      fx.groundSlam(p, () => deal(g.player.pos.clone(), 7.5, false));
+    } else if (kind === 'bow') {
+      // 箭雨落在前方：有魔物就瞄準最近的魔物
+      let center = p.clone().addScaledVector(flat, 9);
+      let best = 21;
+      for (const m of g.mobs.list) {
+        if (!m.alive) continue;
+        const d = m.pos.distanceTo(p);
+        const toMob = new THREE.Vector3().subVectors(m.pos, p).setY(0).normalize();
+        if (d < best && toMob.dot(flat) > 0.3) { best = d; center = m.pos.clone(); }
+      }
+      fx.arrowRain(center, 5, color, () => deal(center, 6, false));
+    } else {
+      fx.whirlwind(p, color);
+      g.audio.bigHit();
+      fx.after(0.35, () => deal(g.player.pos.clone(), 7, false));
     }
-    if (!hitAny) g.hud.toast('可惜，附近沒有魔物……下次靠近一點再放！');
     g.stats && g.stats.ultCast && g.stats.ultCast(this.combo);
   }
 }
