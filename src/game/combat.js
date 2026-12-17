@@ -4,7 +4,7 @@ import { ITEMS } from './items.js';
 
 const REACH = 3.6;
 const COMBO_MULT = [1.0, 1.5, 2.0];
-const ULT_NAMES = { sword: '旋風斬', hammer: '震地衝擊', bow: '流星箭雨', none: '旋風斬' };
+const ULT_NAMES = { sword: '旋風迴斬', hammer: '震地衝擊', bow: '流星箭雨', none: '旋風迴斬' };
 
 export class Combat {
   constructor(game) {
@@ -110,7 +110,7 @@ export class Combat {
     const g = this.game;
     this.casting = true;
     const w = this.weaponInfo();
-    const name = ULT_NAMES[w.kind] || '旋風斬';
+    const name = ULT_NAMES[w.kind] || '旋風迴斬';
     const nextMult = COMBO_MULT[Math.min(this.combo + 1, 3) - 1];
     const r = await g.ask('ult', { title: `大絕招：${name}`, reward: `${name}（傷害 ×${nextMult.toFixed(1)}）` });
     this.casting = false;

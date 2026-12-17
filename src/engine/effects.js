@@ -176,10 +176,10 @@ export class Effects {
   }
 
   // ---------- 大絕招 ----------
-  // 旋風斬：身邊三層旋轉刀光＋向外擴散的斬擊環
+  // 旋風迴斬：身邊三層旋轉刀光＋向外擴散的斬擊環
   whirlwind(p, color = 0xff5ce1) {
     const g = this.game;
-    this.showBanner('旋風斬', '#ff7ae6');
+    this.showBanner('旋風迴斬', '#ff7ae6');
     this.screenFlash('rgba(255,92,225,.55)', 400);
     for (let layer = 0; layer < 3; layer++) {
       const m = this.arcMesh(1.6 + layer * 0.5, 2.3 + layer * 0.5, layer === 1 ? 0xffffff : color);
