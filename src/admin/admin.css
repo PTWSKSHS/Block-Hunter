@@ -1,5 +1,6 @@
 /* 管理介面：可以捲動、可以選字 */
-body.admin { overflow: auto; height: auto; min-height: 100%; background: #1e222b; touch-action: auto; user-select: text; -webkit-user-select: text; }
+html.admin { overflow: auto; height: auto; overscroll-behavior: auto; }
+body.admin { overflow: visible; height: auto; min-height: 100%; overscroll-behavior: auto; background: #1e222b; touch-action: auto; user-select: text; -webkit-user-select: text; }
 body.admin header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #2b2f3a; border-bottom: 3px solid #6c7488; position: sticky; top: 0; z-index: 2; }
 body.admin header h1 { font-size: 22px; margin: 0; }
 body.admin main { max-width: 980px; margin: 0 auto; padding: 16px; }
