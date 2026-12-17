@@ -5,3 +5,6 @@ materials/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Python 快取
+__pycache__/

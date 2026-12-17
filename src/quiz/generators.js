@@ -89,8 +89,125 @@ export const GENERATORS = {
   },
 };
 
+
+// 顯示數字：去掉浮點誤差與多餘的 0
+function num(x) { return String(parseFloat(x.toFixed(4))); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+// ---------- 翰林 6上 第5～8單元 ----------
+Object.assign(GENERATORS, {
+  // 兩量關係：求比較量、求基準量、打折求原價
+  baseCompare() {
+    const kind = rint(0, 2);
+    if (kind === 0) {
+      const base = rint(4, 30) * 10, rate = pick([0.6, 0.75, 0.8, 1.2, 1.25, 1.5]);
+      const ans = base * rate;
+      return {
+        type: 'choice', difficulty: 2,
+        question: `一條繩子長 ${base} 公分，另一條是它的 ${rate} 倍。另一條長多少公分？`,
+        options: buildOptions(`${num(ans)} 公分`, [`${num(base / rate)} 公分`, `${num(base + rate)} 公分`, `${num(ans + 10)} 公分`], (k) => `${num(ans + k * 5)} 公分`),
+        answer: 0,
+        explain: `已知基準量求比較量，用乘法：${base} × ${rate} = ${num(ans)}（公分）。`,
+      };
+    }
+    if (kind === 1) {
+      const base = rint(3, 40) * 20, rate = pick([0.4, 0.6, 0.8, 1.25, 1.5, 2.5]);
+      const cmp = base * rate;
+      return {
+        type: 'choice', difficulty: 2,
+        question: `妹妹存了 ${num(cmp)} 元，是姐姐存款的 ${rate} 倍。姐姐存了多少元？`,
+        options: buildOptions(`${base} 元`, [`${num(cmp * rate)} 元`, `${num(cmp - rate)} 元`, `${base + 20} 元`], (k) => `${base + k * 10} 元`),
+        answer: 0,
+        explain: `姐姐的存款是基準量：（　）× ${rate} = ${num(cmp)}，所以姐姐 = ${num(cmp)} ÷ ${rate} = ${base}（元）。`,
+      };
+    }
+    const orig = rint(4, 40) * 50, off = pick([6, 7, 75, 8, 85, 9]);
+    const r = off >= 10 ? off / 100 : off / 10;
+    const zh = { 6: '六', 7: '七', 75: '七五', 8: '八', 85: '八五', 9: '九' }[off];
+    const sale = orig * r;
+    return {
+      type: 'choice', difficulty: 3,
+      question: `一件外套打${zh}折後賣 ${num(sale)} 元，原價是多少元？`,
+      options: buildOptions(`${orig} 元`, [`${num(sale * r)} 元`, `${num(sale + sale * (1 - r))} 元`, `${orig + 50} 元`], (k) => `${orig + k * 100} 元`),
+      answer: 0,
+      explain: `打${zh}折是原價的 ${r} 倍：原價 × ${r} = ${num(sale)}，原價 = ${num(sale)} ÷ ${r} = ${orig}（元）。`,
+    };
+  },
+
+  // 圓周長、扇形周長（圓周率 3.14）
+  circleGen() {
+    const r = rint(2, 15);
+    if (Math.random() < 0.4) {
+      const useD = Math.random() < 0.5;
+      const c = 2 * r * 3.14;
+      return {
+        type: 'choice', difficulty: 2,
+        question: `${useD ? `直徑 ${2 * r}` : `半徑 ${r}`} 公分的圓，圓周長大約是多少公分？（圓周率用 3.14）`,
+        options: buildOptions(`${num(c)} 公分`, [`${num(r * 3.14)} 公分`, `${num(c * 2)} 公分`, `${num(r * r * 3.14)} 公分`], (k) => `${num(c + k)} 公分`),
+        answer: 0,
+        explain: `圓周長 = 直徑 × 3.14 = ${2 * r} × 3.14 = ${num(c)}（公分）。${useD ? '' : '半徑要先乘 2 變成直徑。'}`,
+      };
+    }
+    const ang = pick([30, 45, 60, 90, 120, 180, 270]);
+    const arc = 2 * r * 3.14 * ang / 360;
+    const per = arc + 2 * r;
+    return {
+      type: 'choice', difficulty: 3,
+      question: `半徑 ${r} 公分、圓心角 ${ang} 度的扇形，周長大約是多少公分？（圓周率用 3.14）`,
+      options: buildOptions(`${num(per)} 公分`, [`${num(arc)} 公分`, `${num(arc + r)} 公分`, `${num(2 * r * 3.14 + 2 * r)} 公分`], (k) => `${num(per + k)} 公分`),
+      answer: 0,
+      explain: `弧長 = ${r} × 2 × 3.14 × ${ang}/360 = ${num(arc)}，扇形周長還要加兩條半徑：${num(arc)} + ${r} + ${r} = ${num(per)}（公分）。`,
+    };
+  },
+
+  // 比例尺換算
+  scaleGen() {
+    const scale = pick([500, 1000, 2000, 5000, 10000, 20000, 50000]);
+    const cm = rint(2, 12);
+    const realCm = cm * scale;
+    const toM = realCm / 100;
+    if (Math.random() < 0.5) {
+      return {
+        type: 'choice', difficulty: 2,
+        question: `在比例尺 1：${scale} 的地圖上量到 ${cm} 公分，實際距離是多少公尺？`,
+        options: buildOptions(`${num(toM)} 公尺`, [`${num(toM * 10)} 公尺`, `${num(toM / 10)} 公尺`, `${num(realCm)} 公尺`], (k) => `${num(toM + k * 5)} 公尺`),
+        answer: 0,
+        explain: `實際距離 = ${cm} × ${scale} = ${realCm}（公分）。1 公尺 = 100 公分，${realCm} ÷ 100 = ${num(toM)}（公尺）。`,
+      };
+    }
+    return {
+      type: 'choice', difficulty: 3,
+      question: `實際距離 ${num(toM)} 公尺，畫在比例尺 1：${scale} 的地圖上是多少公分？`,
+      options: buildOptions(`${cm} 公分`, [`${cm * 10} 公分`, `${num(cm / 10)} 公分`, `${cm * 100} 公分`], (k) => `${cm + k} 公分`),
+      answer: 0,
+      explain: `${num(toM)} 公尺 = ${realCm} 公分。地圖上長度 = ${realCm} ÷ ${scale} = ${cm}（公分）。`,
+    };
+  },
+
+  // 間隔問題（種樹）
+  intervalGen() {
+    const gap = pick([2, 4, 5, 6, 8, 10]), cnt = rint(5, 20), len = gap * cnt;
+    const kind = rint(0, 3);
+    const names = ['兩端都種', '兩端都不種', '只有一端種', '圍成一圈的花圃'];
+    const ans = [cnt + 1, cnt - 1, cnt, cnt][kind];
+    const q = kind === 3
+      ? `周長 ${len} 公尺的圓形花圃邊，每隔 ${gap} 公尺放一盆花，共要放幾盆？`
+      : `長 ${len} 公尺的直線步道，一側每隔 ${gap} 公尺種一棵樹，${names[kind]}，共要種幾棵？`;
+    const unit = kind === 3 ? '盆' : '棵';
+    return {
+      type: 'choice', difficulty: 2,
+      question: q,
+      options: buildOptions(`${ans} ${unit}`, [`${cnt + 1} ${unit}`, `${cnt - 1} ${unit}`, `${cnt} ${unit}`, `${cnt + 2} ${unit}`], (k) => `${ans + k} ${unit}`),
+      answer: 0,
+      explain: `${len} ÷ ${gap} = ${cnt} 個間隔。${['兩端都種，比間隔多 1', '兩端都不種，比間隔少 1', '只種一端，和間隔數一樣', '圍成一圈頭尾相接，和間隔數一樣'][kind]}：${ans} ${unit}。`,
+    };
+  },
+});
+
 // 每個單元可用的產生器
 export const UNIT_GENERATORS = {
-  'math|通用|6上|第3單元 分數的除法': ['fractionDivide', 'fractionWord'],
-  'math|通用|6上|第6單元 比與比值': ['ratioSimplify', 'ratioShare'],
+  'math|翰林|6上|第5單元 兩量關係': ['baseCompare'],
+  'math|翰林|6上|第6單元 圓周長與扇形周長': ['circleGen'],
+  'math|翰林|6上|第7單元 放大、縮小與比例尺': ['scaleGen'],
+  'math|翰林|6上|第8單元 怎樣解題': ['intervalGen'],
 };

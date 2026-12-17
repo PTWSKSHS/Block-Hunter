@@ -2,508 +2,1177 @@
  "subject": "math",
  "questions": [
   {
-   "id": "ma-ty-6a-u1-001",
+   "id": "ma-hl-6a-u5-001",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第3單元 分數的除法",
+   "unit": "第5單元 兩量關係",
    "type": "choice",
-   "question": "3/4 ÷ 1/2 = ？",
+   "question": "「小安的身高是爸爸身高的 0.8 倍。」這句話的基準量是什麼？",
    "options": [
-    "1又1/2",
-    "3/8",
-    "2/3",
-    "1又1/4"
+    "爸爸的身高",
+    "小安的身高",
+    "0.8",
+    "兩人身高的和"
    ],
    "answer": 0,
-   "explain": "除以一個分數等於乘以它的倒數：3/4 × 2/1 = 6/4 = 1又1/2。",
+   "explain": "「A 是 B 的幾倍」，B 是拿來比較的標準，叫做基準量。這裡拿爸爸的身高當標準，所以基準量是爸爸的身高。",
    "difficulty": 1
   },
   {
-   "id": "ma-ty-6a-u1-002",
+   "id": "ma-hl-6a-u5-002",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第3單元 分數的除法",
+   "unit": "第5單元 兩量關係",
    "type": "choice",
-   "question": "2 ÷ 1/3 = ？",
+   "question": "「今天的參觀人數是昨天的 120%。」這句話的基準量是什麼？",
    "options": [
-    "6",
-    "2/3",
-    "1又1/2",
-    "5"
+    "昨天的參觀人數",
+    "今天的參觀人數",
+    "120%",
+    "兩天的總人數"
    ],
    "answer": 0,
-   "explain": "2 ÷ 1/3 = 2 × 3 = 6。也可以想成：2 裡面有幾個 1/3？有 6 個。",
+   "explain": "「今天是昨天的 120%」是拿昨天當標準來比，所以基準量是昨天的參觀人數，今天的人數是比較量。",
    "difficulty": 1
   },
   {
-   "id": "ma-ty-6a-u1-003",
+   "id": "ma-hl-6a-u5-003",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "5/6 ÷ 5 = ？",
-   "options": [
-    "1/6",
-    "25/6",
-    "1/5",
-    "6"
-   ],
-   "answer": 0,
-   "explain": "5/6 ÷ 5 = 5/6 × 1/5 = 5/30 = 1/6。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u1-004",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "4/5 ÷ 2/5 = ？",
-   "options": [
-    "2",
-    "8/25",
-    "1/2",
-    "4"
-   ],
-   "answer": 0,
-   "explain": "分母相同時，直接用分子相除：4 ÷ 2 = 2。也可以算 4/5 × 5/2 = 20/10 = 2。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u1-005",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "1又1/2 ÷ 3/4 = ？",
-   "options": [
-    "2",
-    "1又1/8",
-    "1/2",
-    "3"
-   ],
-   "answer": 0,
-   "explain": "先化成假分數：3/2 ÷ 3/4 = 3/2 × 4/3 = 12/6 = 2。",
-   "difficulty": 2
-  },
-  {
-   "id": "ma-ty-6a-u1-006",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
+   "unit": "第5單元 兩量關係",
    "type": "truefalse",
-   "question": "一個數除以比 1 小的數（0 除外），商會比原來的數大。",
+   "question": "「打九折」表示售價是原價的 0.9 倍。",
    "answer": true,
-   "explain": "例如 6 ÷ 1/2 = 12，比 6 大。因為除以小於 1 的數，等於乘以大於 1 的倒數。",
-   "difficulty": 2
-  },
-  {
-   "id": "ma-ty-6a-u1-007",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "fill",
-   "question": "7/8 ÷ 7/8 = ？（填數字）",
-   "answer": [
-    "1"
-   ],
-   "explain": "任何數（0 除外）除以自己都等於 1。",
+   "explain": "打九折就是原價的 90%，90% = 0.9，所以售價是原價的 0.9 倍。",
    "difficulty": 1
   },
   {
-   "id": "ma-ty-6a-u1-008",
+   "id": "ma-hl-6a-u5-004",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "一條緞帶長 3/4 公尺，每 1/8 公尺剪成一段，可以剪成幾段？",
-   "options": [
-    "6 段",
-    "3 段",
-    "4 段",
-    "8 段"
-   ],
-   "answer": 0,
-   "explain": "3/4 ÷ 1/8 = 3/4 × 8 = 6，所以可以剪成 6 段。",
-   "difficulty": 2
-  },
-  {
-   "id": "ma-ty-6a-u1-009",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "2/3 ÷ 4 = ？",
-   "options": [
-    "1/6",
-    "8/3",
-    "2/12",
-    "6"
-   ],
-   "answer": 0,
-   "explain": "2/3 ÷ 4 = 2/3 × 1/4 = 2/12 = 1/6。注意要約分成最簡分數。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u1-010",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "一瓶果汁有 2又1/4 公升，平分給 3 個人，每人可以分到幾公升？",
-   "options": [
-    "3/4 公升",
-    "6又3/4 公升",
-    "1/3 公升",
-    "2/3 公升"
-   ],
-   "answer": 0,
-   "explain": "2又1/4 = 9/4，9/4 ÷ 3 = 9/4 × 1/3 = 9/12 = 3/4 公升。",
-   "difficulty": 2
-  },
-  {
-   "id": "ma-ty-6a-u1-011",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "3/5 ÷ 3/10 = ？",
-   "options": [
-    "2",
-    "9/50",
-    "1/2",
-    "5"
-   ],
-   "answer": 0,
-   "explain": "3/5 × 10/3 = 30/15 = 2。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u1-012",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "order",
-   "question": "請把下面的算式，依照「答案由小到大」排列。",
-   "items": [
-    "1/2 ÷ 2",
-    "1/2 ÷ 1",
-    "1/2 ÷ 1/2",
-    "1/2 ÷ 1/4"
-   ],
-   "explain": "答案分別是：1/2 ÷ 2 = 1/4、1/2 ÷ 1 = 1/2、1/2 ÷ 1/2 = 1、1/2 ÷ 1/4 = 2。除數越小，商越大。",
-   "difficulty": 3
-  },
-  {
-   "id": "ma-ty-6a-u1-013",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
+   "unit": "第5單元 兩量關係",
    "type": "truefalse",
-   "question": "1/3 ÷ 1/6 = 1/2",
+   "question": "「加收一成服務費」表示總共要付原價的 0.1 倍。",
    "answer": false,
-   "explain": "1/3 ÷ 1/6 = 1/3 × 6 = 2，不是 1/2。",
+   "explain": "一成是 10%，加收一成要付「原價 + 原價的 10%」，也就是原價的 1 + 0.1 = 1.1 倍，不是 0.1 倍。",
    "difficulty": 2
   },
   {
-   "id": "ma-ty-6a-u1-014",
+   "id": "ma-hl-6a-u5-005",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "□ ÷ 2/3 = 9，□ 是多少？",
-   "options": [
-    "6",
-    "13又1/2",
-    "27",
-    "3"
-   ],
-   "answer": 0,
-   "explain": "被除數 = 商 × 除數，所以 □ = 9 × 2/3 = 6。",
-   "difficulty": 3
-  },
-  {
-   "id": "ma-ty-6a-u1-015",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第3單元 分數的除法",
-   "type": "choice",
-   "question": "5 ÷ 5/7 = ？",
-   "options": [
-    "7",
-    "25/7",
-    "5/7",
-    "1"
-   ],
-   "answer": 0,
-   "explain": "5 ÷ 5/7 = 5 × 7/5 = 7。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-001",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "6：8 的比值是多少？",
-   "options": [
-    "3/4",
-    "4/3",
-    "6/8",
-    "2"
-   ],
-   "answer": 0,
-   "explain": "比值 = 前項 ÷ 後項 = 6 ÷ 8 = 6/8 = 3/4（要化成最簡分數）。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-002",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "下列哪一個比和 2：3 相等？",
-   "options": [
-    "4：6",
-    "3：2",
-    "2：5",
-    "6：4"
-   ],
-   "answer": 0,
-   "explain": "2：3 的前項和後項同時乘以 2，得到 4：6，比值都是 2/3。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-003",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "把 12：18 化成最簡單的整數比。",
-   "options": [
-    "2：3",
-    "3：2",
-    "6：9",
-    "4：6"
-   ],
-   "answer": 0,
-   "explain": "12 和 18 的最大公因數是 6，同時除以 6 得到 2：3。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-004",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "把 0.5：2 化成最簡單的整數比。",
-   "options": [
-    "1：4",
-    "5：2",
-    "1：2",
-    "4：1"
-   ],
-   "answer": 0,
-   "explain": "先同時乘以 2 得到 1：4。",
-   "difficulty": 2
-  },
-  {
-   "id": "ma-ty-6a-u2-005",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "truefalse",
-   "question": "比的前項和後項同時乘以相同的數（0 除外），比值不變。",
-   "answer": true,
-   "explain": "這是比的基本性質，例如 1：2 = 2：4 = 3：6，比值都是 1/2。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-006",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
+   "unit": "第5單元 兩量關係",
    "type": "fill",
-   "question": "3：5 = 9：□，□ 是多少？（填數字）",
+   "question": "紅緞帶長 12 公尺，藍緞帶長 8 公尺。藍緞帶長是紅緞帶長的幾倍？（用最簡分數表示）",
    "answer": [
-    "15"
+    "2/3"
    ],
-   "explain": "前項 3 乘以 3 變成 9，後項 5 也要乘以 3，所以是 15。",
+   "explain": "藍緞帶是比較量，紅緞帶是基準量：8 ÷ 12 = 8/12 = 2/3（倍）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u5-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "一本故事書原價 250 元，打八折後賣多少元？",
+   "options": [
+    "200 元",
+    "50 元",
+    "230 元",
+    "170 元"
+   ],
+   "answer": 0,
+   "explain": "打八折是原價的 0.8 倍：250 × 0.8 = 200（元）。",
    "difficulty": 1
   },
   {
-   "id": "ma-ty-6a-u2-007",
+   "id": "ma-hl-6a-u5-007",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第6單元 比與比值",
+   "unit": "第5單元 兩量關係",
    "type": "choice",
-   "question": "班上男生 12 人、女生 15 人，男生人數和女生人數的最簡整數比是多少？",
+   "question": "一杯果汁原價 60 元，漲價 15% 後是多少元？",
    "options": [
-    "4：5",
-    "5：4",
-    "12：27",
-    "4：9"
+    "69 元",
+    "75 元",
+    "9 元",
+    "51 元"
    ],
    "answer": 0,
-   "explain": "12：15，同時除以 3 得到 4：5。",
-   "difficulty": 1
+   "explain": "漲價 15% 後是原價的 1 + 0.15 = 1.15 倍：60 × 1.15 = 69（元）。",
+   "difficulty": 2
   },
   {
-   "id": "ma-ty-6a-u2-008",
+   "id": "ma-hl-6a-u5-008",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第6單元 比與比值",
+   "unit": "第5單元 兩量關係",
    "type": "choice",
-   "question": "把 1/2：1/3 化成最簡單的整數比。",
+   "question": "小華存了 480 元，是弟弟存款的 1.6 倍。弟弟存了多少元？",
    "options": [
-    "3：2",
-    "2：3",
-    "1：6",
-    "6：1"
+    "300 元",
+    "768 元",
+    "320 元",
+    "288 元"
    ],
    "answer": 0,
-   "explain": "同時乘以分母的公倍數 6：1/2 × 6 = 3，1/3 × 6 = 2，所以是 3：2。",
+   "explain": "弟弟的存款是基準量：（　）× 1.6 = 480，所以弟弟 = 480 ÷ 1.6 = 300（元）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u5-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "哥哥和弟弟共有 84 張卡片，哥哥的張數是弟弟的 1.8 倍。弟弟有幾張？",
+   "options": [
+    "30 張",
+    "54 張",
+    "46.7 張",
+    "42 張"
+   ],
+   "answer": 0,
+   "explain": "把弟弟當成 1 倍，兩人合起來是 1 + 1.8 = 2.8 倍：84 ÷ 2.8 = 30（張）。",
    "difficulty": 3
   },
   {
-   "id": "ma-ty-6a-u2-009",
+   "id": "ma-hl-6a-u5-010",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第6單元 比與比值",
+   "unit": "第5單元 兩量關係",
    "type": "choice",
-   "question": "一張地圖的比例尺是 1：1000，圖上 3 公分代表實際距離多少公尺？",
+   "question": "一雙球鞋打七五折後賣 1200 元，原價是多少元？",
    "options": [
-    "30 公尺",
-    "3 公尺",
+    "1600 元",
+    "900 元",
+    "1500 元",
+    "2000 元"
+   ],
+   "answer": 0,
+   "explain": "七五折是原價的 0.75 倍：原價 × 0.75 = 1200，原價 = 1200 ÷ 0.75 = 1600（元）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u5-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "一個書包打六折出售，比原價便宜了 360 元。書包原價是多少元？",
+   "options": [
+    "900 元",
+    "600 元",
+    "216 元",
+    "540 元"
+   ],
+   "answer": 0,
+   "explain": "打六折表示便宜了原價的 1 − 0.6 = 0.4 倍：原價 × 0.4 = 360，原價 = 360 ÷ 0.4 = 900（元）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u5-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "match",
+   "question": "請把「要求的量」和正確的算法配對。",
+   "pairs": [
+    [
+     "求比較量",
+     "基準量 × 倍數"
+    ],
+    [
+     "求基準量",
+     "比較量 ÷ 倍數"
+    ],
+    [
+     "求倍數",
+     "比較量 ÷ 基準量"
+    ]
+   ],
+   "explain": "比較量 = 基準量 × 倍數，所以反過來，基準量 = 比較量 ÷ 倍數，倍數 = 比較量 ÷ 基準量。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u5-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "全班有 35 人，男生人數是全班的 3/5。男生有幾人？",
+   "options": [
+    "21 人",
+    "14 人",
+    "7 人",
+    "25 人"
+   ],
+   "answer": 0,
+   "explain": "全班是基準量：35 × 3/5 = 21（人）。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u5-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "甲數的 1.25 倍等於乙數，乙數是 50。甲數是多少？",
+   "options": [
+    "40",
+    "62.5",
+    "48.75",
+    "45"
+   ],
+   "answer": 0,
+   "explain": "甲數是基準量：甲 × 1.25 = 50，甲 = 50 ÷ 1.25 = 40。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u5-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "下列哪一句話的基準量是「原價」？",
+   "options": [
+    "特價品的售價是原價的八折",
+    "原價是售價的 1.25 倍",
+    "售價比原價便宜 100 元以上的商品很多",
+    "原價和售價相差很多"
+   ],
+   "answer": 0,
+   "explain": "「售價是原價的八折」是拿原價當標準來比，原價是基準量。第二句是拿售價當標準。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u5-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "一盒水果原價 450 元，因為颱風漲了兩成。現在一盒多少元？",
+   "options": [
+    "540 元",
+    "90 元",
+    "470 元",
+    "360 元"
+   ],
+   "answer": 0,
+   "explain": "兩成是 20%，漲價後是原價的 1 + 0.2 = 1.2 倍：450 × 1.2 = 540（元）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u5-017",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "fill",
+   "question": "0.35 倍用百分率表示是多少？（例：40%）",
+   "answer": [
+    "35%",
+    "35％"
+   ],
+   "explain": "0.35 = 35/100 = 35%。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u5-018",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第5單元 兩量關係",
+   "type": "choice",
+   "question": "營隊有 200 人報名，出席人數是報名人數的 95%。出席了幾人？",
+   "options": [
+    "190 人",
+    "195 人",
+    "10 人",
+    "180 人"
+   ],
+   "answer": 0,
+   "explain": "報名人數是基準量：200 × 0.95 = 190（人）。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "fill",
+   "question": "計算時，圓周率通常取到小數第二位，大約是多少？",
+   "answer": [
+    "3.14"
+   ],
+   "explain": "圓周率是圓周長 ÷ 直徑，大約是 3.14159……，通常取 3.14 來計算。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "直徑 10 公分的圓，圓周長大約是多少公分？",
+   "options": [
+    "31.4 公分",
+    "62.8 公分",
+    "15.7 公分",
+    "314 公分"
+   ],
+   "answer": 0,
+   "explain": "圓周長 = 直徑 × 圓周率 = 10 × 3.14 = 31.4（公分）。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-003",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "半徑 6 公分的圓，圓周長大約是多少公分？",
+   "options": [
+    "37.68 公分",
+    "18.84 公分",
+    "113.04 公分",
+    "75.36 公分"
+   ],
+   "answer": 0,
+   "explain": "圓周長 = 半徑 × 2 × 圓周率 = 6 × 2 × 3.14 = 37.68（公分）。記得半徑要先乘 2 變成直徑。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u6-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "一個圓的圓周長是 62.8 公分，它的直徑大約是多少公分？",
+   "options": [
+    "20 公分",
+    "10 公分",
+    "31.4 公分",
+    "40 公分"
+   ],
+   "answer": 0,
+   "explain": "直徑 = 圓周長 ÷ 圓周率 = 62.8 ÷ 3.14 = 20（公分）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u6-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "truefalse",
+   "question": "不管圓有多大，圓周長 ÷ 直徑 的值都差不多一樣。",
+   "answer": true,
+   "explain": "圓周長 ÷ 直徑 的值就是圓周率，大約 3.14，和圓的大小無關。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "圓心角 90 度的扇形，弧長是整個圓周長的幾分之幾？",
+   "options": [
+    "1/4",
+    "1/2",
+    "1/3",
+    "1/90"
+   ],
+   "answer": 0,
+   "explain": "一整圈是 360 度：90/360 = 1/4。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "半徑 5 公分的半圓形，周長大約是多少公分？",
+   "options": [
+    "25.7 公分",
+    "15.7 公分",
+    "31.4 公分",
+    "20.7 公分"
+   ],
+   "answer": 0,
+   "explain": "半圓的周長 = 弧長 + 直徑。弧長 = 10 × 3.14 ÷ 2 = 15.7，再加上直徑 10：15.7 + 10 = 25.7（公分）。只算 15.7 就忘了直徑那條邊。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u6-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "半徑 8 公分的四分之一圓（圓心角 90 度），周長大約是多少公分？",
+   "options": [
+    "28.56 公分",
+    "12.56 公分",
+    "20.56 公分",
+    "50.24 公分"
+   ],
+   "answer": 0,
+   "explain": "弧長 = 8 × 2 × 3.14 × 1/4 = 12.56，扇形周長還要加兩條半徑：12.56 + 8 + 8 = 28.56（公分）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u6-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "半徑 9 公分、圓心角 60 度的扇形，周長大約是多少公分？",
+   "options": [
+    "27.42 公分",
+    "9.42 公分",
+    "18.42 公分",
+    "56.52 公分"
+   ],
+   "answer": 0,
+   "explain": "60 度是一圈的 60/360 = 1/6。弧長 = 9 × 2 × 3.14 × 1/6 = 9.42，周長 = 9.42 + 9 + 9 = 27.42（公分）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u6-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "truefalse",
+   "question": "扇形的周長就是它的弧長。",
+   "answer": false,
+   "explain": "扇形的周長要把「弧長」加上「兩條半徑」，只有弧長是不夠的。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "腳踏車輪胎的直徑是 60 公分，輪胎轉一圈，腳踏車大約前進多少公分？",
+   "options": [
+    "188.4 公分",
+    "94.2 公分",
+    "376.8 公分",
+    "60 公分"
+   ],
+   "answer": 0,
+   "explain": "輪胎轉一圈前進的距離就是輪胎的圓周長：60 × 3.14 = 188.4（公分）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u6-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "同一個直徑 60 公分的輪胎轉 10 圈，大約前進多少公尺？",
+   "options": [
+    "18.84 公尺",
+    "188.4 公尺",
+    "1.884 公尺",
+    "6 公尺"
+   ],
+   "answer": 0,
+   "explain": "一圈 188.4 公分，10 圈是 1884 公分。1 公尺 = 100 公分，1884 ÷ 100 = 18.84（公尺）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u6-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "直徑 4 公尺的圓形花圃，要沿著外圍圍一圈籬笆，每公尺 50 元，大約要花多少元？",
+   "options": [
+    "628 元",
+    "200 元",
+    "1256 元",
+    "314 元"
+   ],
+   "answer": 0,
+   "explain": "籬笆長 = 圓周長 = 4 × 3.14 = 12.56（公尺），12.56 × 50 = 628（元）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u6-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "match",
+   "question": "請把扇形的圓心角和「占整個圓的幾分之幾」配對。",
+   "pairs": [
+    [
+     "180 度",
+     "1/2"
+    ],
+    [
+     "120 度",
+     "1/3"
+    ],
+    [
+     "90 度",
+     "1/4"
+    ],
+    [
+     "45 度",
+     "1/8"
+    ]
+   ],
+   "explain": "一整圈是 360 度，圓心角 ÷ 360 就是占整個圓的幾分之幾，例如 120/360 = 1/3。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u6-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "在同一個圓裡，扇形的圓心角越大，弧長會怎麼樣？",
+   "options": [
+    "越長",
+    "越短",
+    "不會改變",
+    "不一定"
+   ],
+   "answer": 0,
+   "explain": "同一個圓的圓周長固定，圓心角越大，占整圈的比例越大，弧長就越長。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u6-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "一個圓心角 90 度的扇形，弧長是 9.42 公分。這個扇形的半徑大約是多少公分？",
+   "options": [
+    "6 公分",
+    "3 公分",
+    "12 公分",
+    "9 公分"
+   ],
+   "answer": 0,
+   "explain": "弧長是圓周長的 1/4，所以圓周長 = 9.42 × 4 = 37.68。直徑 = 37.68 ÷ 3.14 = 12，半徑 = 12 ÷ 2 = 6（公分）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u6-017",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第6單元 圓周長與扇形周長",
+   "type": "choice",
+   "question": "操場跑道的兩端是半圓形（直徑都是 40 公尺），中間是兩條各 100 公尺的直線跑道。跑一圈大約多少公尺？",
+   "options": [
+    "325.6 公尺",
+    "225.6 公尺",
+    "262.8 公尺",
+    "451.2 公尺"
+   ],
+   "answer": 0,
+   "explain": "兩個半圓合起來是一個直徑 40 公尺的圓：40 × 3.14 = 125.6。再加兩條直線：125.6 + 100 + 100 = 325.6（公尺）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u7-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "比例尺 1：1000 的地圖上，1 公分代表實際多長？",
+   "options": [
+    "10 公尺",
+    "1 公尺",
+    "100 公尺",
+    "1 公里"
+   ],
+   "answer": 0,
+   "explain": "1：1000 表示地圖上 1 公分代表實際 1000 公分。1000 公分 = 10 公尺。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u7-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "在比例尺 1：5000 的地圖上，兩地相距 6 公分，實際相距多少公尺？",
+   "options": [
     "300 公尺",
-    "3000 公尺"
+    "30 公尺",
+    "3000 公尺",
+    "30000 公尺"
    ],
    "answer": 0,
-   "explain": "實際距離 = 3 × 1000 = 3000 公分 = 30 公尺。",
-   "difficulty": 3
-  },
-  {
-   "id": "ma-ty-6a-u2-010",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "做檸檬水時，糖和水的比是 1：4。如果用了 8 杯水，要放幾杯糖？",
-   "options": [
-    "2 杯",
-    "4 杯",
-    "32 杯",
-    "1 杯"
-   ],
-   "answer": 0,
-   "explain": "水從 4 變成 8 是乘以 2，糖也要乘以 2：1 × 2 = 2 杯。",
+   "explain": "實際距離 = 6 × 5000 = 30000（公分）。30000 公分 = 300 公尺。",
    "difficulty": 2
   },
   {
-   "id": "ma-ty-6a-u2-011",
+   "id": "ma-hl-6a-u7-003",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第6單元 比與比值",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "實際距離 2 公里的道路，畫在比例尺 1：50000 的地圖上，長多少公分？",
+   "options": [
+    "4 公分",
+    "40 公分",
+    "0.4 公分",
+    "25 公分"
+   ],
+   "answer": 0,
+   "explain": "2 公里 = 200000 公分。地圖上長度 = 200000 ÷ 50000 = 4（公分）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u7-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "地圖上 5 公分代表實際 1 公里，這張地圖的比例尺是多少？",
+   "options": [
+    "1：20000",
+    "1：5000",
+    "1：200000",
+    "5：1000"
+   ],
+   "answer": 0,
+   "explain": "1 公里 = 100000 公分。5：100000 = 1：20000（兩邊都除以 5）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u7-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
    "type": "truefalse",
-   "question": "比值是 1 的比，前項和後項一定相等。",
-   "answer": true,
-   "explain": "比值 = 前項 ÷ 後項 = 1，表示前項和後項一樣大。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-012",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "4：10 的比值是多少？",
-   "options": [
-    "2/5",
-    "5/2",
-    "4",
-    "1/4"
-   ],
-   "answer": 0,
-   "explain": "4 ÷ 10 = 4/10 = 2/5。",
-   "difficulty": 1
-  },
-  {
-   "id": "ma-ty-6a-u2-013",
-   "subject": "math",
-   "version": "通用",
-   "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "choice",
-   "question": "甲：乙 = 2：3，如果甲是 10，乙是多少？",
-   "options": [
-    "15",
-    "12",
-    "6",
-    "20"
-   ],
-   "answer": 0,
-   "explain": "2 變成 10 是乘以 5，所以乙 = 3 × 5 = 15。",
+   "question": "把一個三角形畫成 2 倍放大圖，每個對應角的角度也會變成 2 倍。",
+   "answer": false,
+   "explain": "放大圖和縮小圖的「對應邊」會依倍數變長或變短，但「對應角」的角度都不變，形狀才會一樣。",
    "difficulty": 2
   },
   {
-   "id": "ma-ty-6a-u2-014",
+   "id": "ma-hl-6a-u7-006",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第6單元 比與比值",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "truefalse",
+   "question": "3 倍放大圖的每一條對應邊，都是原圖的 3 倍長。",
+   "answer": true,
+   "explain": "放大圖的對應邊長都依相同的倍數放大，3 倍放大圖的每條邊都是原來的 3 倍。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u7-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
    "type": "choice",
-   "question": "把 30 顆糖果依照 2：3 分給哥哥和弟弟，弟弟可以分到幾顆？",
+   "question": "長 6 公分、寬 4 公分的長方形，畫成 1/2 倍縮小圖，長和寬各是多少？",
    "options": [
-    "18 顆",
-    "12 顆",
-    "15 顆",
-    "20 顆"
+    "長 3 公分、寬 2 公分",
+    "長 12 公分、寬 8 公分",
+    "長 6 公分、寬 2 公分",
+    "長 5 公分、寬 3 公分"
    ],
    "answer": 0,
-   "explain": "總共 2 + 3 = 5 份，每份 30 ÷ 5 = 6 顆，弟弟 3 份 = 18 顆。",
+   "explain": "1/2 倍縮小圖的每條邊都是原來的 1/2：6 × 1/2 = 3，4 × 1/2 = 2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u7-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "一個周長 20 公分的圖形，畫成 3 倍放大圖後，周長是多少公分？",
+   "options": [
+    "60 公分",
+    "20 公分",
+    "23 公分",
+    "180 公分"
+   ],
+   "answer": 0,
+   "explain": "每條邊都變成 3 倍，所以周長也變成 3 倍：20 × 3 = 60（公分）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u7-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "fill",
+   "question": "比例尺 1：200 用比值表示是多少？（用分數表示）",
+   "answer": [
+    "1/200"
+   ],
+   "explain": "比 1：200 的比值是 1 ÷ 200 = 1/200。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u7-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "同一條路，畫在比例尺 1：1000 和比例尺 1：5000 的兩張地圖上，哪一張地圖上的路比較長？",
+   "options": [
+    "1：1000 的地圖",
+    "1：5000 的地圖",
+    "一樣長",
+    "無法比較"
+   ],
+   "answer": 0,
+   "explain": "1：1000 的地圖上 1 公分只代表 10 公尺，1：5000 的 1 公分代表 50 公尺。同樣的實際長度，在 1：1000 的地圖上要畫得比較長。",
    "difficulty": 3
   },
   {
-   "id": "ma-ty-6a-u2-015",
+   "id": "ma-hl-6a-u7-011",
    "subject": "math",
-   "version": "通用",
+   "version": "翰林",
    "volume": "6上",
-   "unit": "第6單元 比與比值",
-   "type": "fill",
-   "question": "把 1.2：0.8 化成最簡單的整數比。（例如 3：2）",
-   "answer": [
-    "3:2",
-    "3：2"
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "邊長 5 公分的正方形畫成邊長 15 公分的正方形，是原圖的幾倍放大圖？",
+   "options": [
+    "3 倍",
+    "10 倍",
+    "15 倍",
+    "1/3 倍"
    ],
-   "explain": "同時乘以 10 得到 12：8，再同時除以 4 得到 3：2。",
+   "answer": 0,
+   "explain": "15 ÷ 5 = 3，所以是 3 倍放大圖。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u7-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "原圖的邊長是 10 公分，縮小圖上對應的邊長是 4 公分。縮小圖是原圖的幾倍縮小圖？",
+   "options": [
+    "2/5 倍",
+    "5/2 倍",
+    "6 倍",
+    "1/4 倍"
+   ],
+   "answer": 0,
+   "explain": "縮小圖 ÷ 原圖 = 4 ÷ 10 = 4/10 = 2/5，所以是 2/5 倍縮小圖。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u7-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "一張地圖上畫著「0───1 公里」的線段比例尺，這段線長 2 公分。這張地圖的比例尺是多少？",
+   "options": [
+    "1：50000",
+    "1：2000",
+    "1：500",
+    "2：1000"
+   ],
+   "answer": 0,
+   "explain": "2 公分代表 1 公里 = 100000 公分，2：100000 = 1：50000。",
    "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u7-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "truefalse",
+   "question": "比例尺 1：100 表示地圖上 1 公分代表實際 1 公尺。",
+   "answer": true,
+   "explain": "1：100 表示 1 公分代表 100 公分，100 公分 = 1 公尺。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u7-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "match",
+   "question": "請把比例尺和「地圖上 1 公分代表實際多長」配對。",
+   "pairs": [
+    [
+     "1：100",
+     "1 公尺"
+    ],
+    [
+     "1：1000",
+     "10 公尺"
+    ],
+    [
+     "1：100000",
+     "1 公里"
+    ],
+    [
+     "1：50",
+     "50 公分"
+    ]
+   ],
+   "explain": "先把比例尺後面的數字當成公分，再換單位：100 公分 = 1 公尺，1000 公分 = 10 公尺，100000 公分 = 1 公里。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u7-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第7單元 放大、縮小與比例尺",
+   "type": "choice",
+   "question": "在比例尺 1：20000 的地圖上量到 3.5 公分，實際距離是多少公尺？",
+   "options": [
+    "700 公尺",
+    "70 公尺",
+    "7000 公尺",
+    "5714 公尺"
+   ],
+   "answer": 0,
+   "explain": "3.5 × 20000 = 70000（公分），70000 公分 = 700 公尺。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "一條長 100 公尺的直線步道，一側每隔 10 公尺種一棵樹，兩端都要種，共要種幾棵？",
+   "options": [
+    "11 棵",
+    "10 棵",
+    "9 棵",
+    "12 棵"
+   ],
+   "answer": 0,
+   "explain": "100 ÷ 10 = 10 個間隔。兩端都種時，樹的數量比間隔多 1：10 + 1 = 11（棵）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "同一條 100 公尺的步道，每隔 10 公尺種一棵樹，兩端都不種，共要種幾棵？",
+   "options": [
+    "9 棵",
+    "10 棵",
+    "11 棵",
+    "8 棵"
+   ],
+   "answer": 0,
+   "explain": "有 10 個間隔，兩端都不種時，樹比間隔少 1：10 − 1 = 9（棵）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-003",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "同一條 100 公尺的步道，每隔 10 公尺種一棵樹，只有一端種，共要種幾棵？",
+   "options": [
+    "10 棵",
+    "11 棵",
+    "9 棵",
+    "20 棵"
+   ],
+   "answer": 0,
+   "explain": "有 10 個間隔，只種一端時，樹的數量和間隔數一樣：10 棵。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "周長 60 公尺的圓形池塘邊，每隔 6 公尺放一盞燈，共要放幾盞？",
+   "options": [
+    "10 盞",
+    "11 盞",
+    "9 盞",
+    "6 盞"
+   ],
+   "answer": 0,
+   "explain": "圍成一圈時，頭尾會接在一起，燈的數量和間隔數一樣：60 ÷ 6 = 10（盞）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "把一根木頭鋸成 5 段，每鋸一次要 3 分鐘，總共要幾分鐘？",
+   "options": [
+    "12 分鐘",
+    "15 分鐘",
+    "18 分鐘",
+    "8 分鐘"
+   ],
+   "answer": 0,
+   "explain": "鋸成 5 段只要鋸 5 − 1 = 4 次：4 × 3 = 12（分鐘）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "從 1 樓走到 5 樓，每走一層樓要 15 秒，總共要幾秒？",
+   "options": [
+    "60 秒",
+    "75 秒",
+    "45 秒",
+    "90 秒"
+   ],
+   "answer": 0,
+   "explain": "1 樓到 5 樓只要爬 5 − 1 = 4 層：4 × 15 = 60（秒）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "小美有 3 件上衣、4 條褲子，上衣和褲子各選一件來搭配，共有幾種穿法？",
+   "options": [
+    "12 種",
+    "7 種",
+    "4 種",
+    "3 種"
+   ],
+   "answer": 0,
+   "explain": "每一件上衣都可以搭 4 條褲子：3 × 4 = 12（種）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "午餐店有 3 種飯、5 種麵，只能從中選 1 樣，共有幾種選法？",
+   "options": [
+    "8 種",
+    "15 種",
+    "5 種",
+    "2 種"
+   ],
+   "answer": 0,
+   "explain": "只選 1 樣，飯或麵選一種就好，用加法：3 + 5 = 8（種）。和「各選一種」要用乘法不一樣。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "兩個數的和是 50，差是 10。比較大的數是多少？",
+   "options": [
+    "30",
+    "20",
+    "25",
+    "40"
+   ],
+   "answer": 0,
+   "explain": "把小的數補成和大的數一樣：50 + 10 = 60，60 ÷ 2 = 30 就是大的數。小的數是 30 − 10 = 20。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "甲有 40 張貼紙，乙有 26 張。甲要給乙幾張，兩人才會一樣多？",
+   "options": [
+    "7 張",
+    "14 張",
+    "33 張",
+    "13 張"
+   ],
+   "answer": 0,
+   "explain": "兩人相差 40 − 26 = 14 張，甲把差的一半給乙：14 ÷ 2 = 7（張）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u8-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "用火柴棒排出一排相連的正方形（像「□□□」），排 10 個正方形要幾根火柴棒？",
+   "options": [
+    "31 根",
+    "40 根",
+    "30 根",
+    "41 根"
+   ],
+   "answer": 0,
+   "explain": "第 1 個正方形要 4 根，之後每多 1 個只要多 3 根：1 + 3 × 10 = 31（根）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "電影院每排有 5 個座位，從第 1 排開始依序編號 1、2、3……。23 號座位在第幾排？",
+   "options": [
+    "第 5 排",
+    "第 4 排",
+    "第 3 排",
+    "第 6 排"
+   ],
+   "answer": 0,
+   "explain": "23 ÷ 5 = 4…3，前 4 排坐滿 20 個，23 號是第 5 排的第 3 個。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "今天是星期三，100 天後是星期幾？",
+   "options": [
+    "星期五",
+    "星期四",
+    "星期三",
+    "星期六"
+   ],
+   "answer": 0,
+   "explain": "一星期 7 天：100 ÷ 7 = 14…2。過了 14 個整星期還是星期三，再往後 2 天是星期五。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "fill",
+   "question": "數列 2、5、8、11、……，第 10 個數是多少？",
+   "answer": [
+    "29"
+   ],
+   "explain": "每次加 3。第 10 個數 = 2 + 3 × (10 − 1) = 29。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "choice",
+   "question": "媽媽今年 38 歲，兒子 10 歲。幾年後媽媽的年齡是兒子的 3 倍？",
+   "options": [
+    "4 年後",
+    "2 年後",
+    "6 年後",
+    "8 年後"
+   ],
+   "answer": 0,
+   "explain": "兩人永遠相差 38 − 10 = 28 歲。媽媽是兒子的 3 倍時，相差的 28 歲剛好是兒子的 2 倍，兒子是 14 歲，也就是 14 − 10 = 4 年後。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u8-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第8單元 怎樣解題",
+   "type": "order",
+   "question": "解應用題時，請把步驟排成正確的順序。",
+   "items": [
+    "讀懂題目，找出已知和要求的",
+    "想一想要用什麼方法",
+    "列式計算",
+    "檢查答案合不合理"
+   ],
+   "explain": "先讀懂題目，再決定方法、列式計算，最後檢查答案是否合理。",
+   "difficulty": 2
   }
  ]
 }
