@@ -1,5 +1,6 @@
 // 家長管理介面：PIN、題目範圍、出題設定、GitHub 發布、學習報告
 import { loadAllQuestions, loadQuizSettings, unitKey, SUBJECTS, SUBJECT_NAMES, DEFAULT_SETTINGS, answerText } from '../quiz/quizEngine.js';
+import { cloud, initCloud, signIn, signOut, listChildren, downloadRecord, ensureLoaded } from '../net/cloud.js';
 
 const PIN_KEY = 'bh_admin_pin';
 const TOKEN_KEY = 'bh_gh_token';
@@ -12,6 +13,8 @@ let questions = [];
 let settings = null;
 let selected = new Set();   // 勾選的單元 key
 let importedRecord = null;
+let importedLabel = '';   // 目前看的是誰的紀錄（匯入檔或雲端）
+initCloud();
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -241,8 +244,9 @@ function renderReport(body) {
   const rec = getRecord();
   const byId = {}; questions.forEach((q) => { byId[q.id] = q; });
   let html = `<div class="card"><h2>學習報告</h2>
-    <p>${importedRecord ? '正在看「匯入的紀錄檔」。' : '正在看「這台裝置」上的答題紀錄。'}如果孩子用別的裝置玩，請在孩子的遊戲裡按「選單 → 匯出學習紀錄」，再到這裡匯入。</p>
-    <div class="row"><button class="btn small" id="imp">匯入學習紀錄檔</button>${importedRecord ? '<button class="btn small gray" id="useLocal">改看這台裝置的紀錄</button>' : ''}</div></div>`;
+    <p>${importedRecord ? `正在看「${esc(importedLabel || '匯入的紀錄檔')}」。` : '正在看「這台裝置」上的答題紀錄。'}</p>
+    <div class="row"><button class="btn small" id="imp">匯入學習紀錄檔</button>${importedRecord ? '<button class="btn small gray" id="useLocal">改看這台裝置的紀錄</button>' : ''}</div></div>
+    <div class="card" id="cloudBox"><h2>☁ 雲端學習報告</h2><p class="muted">載入中……</p></div>`;
   if (!rec || !rec.history || !rec.history.length) {
     body.innerHTML = html + '<div class="card"><p>還沒有答題紀錄。</p></div>';
     bindReport(body);
@@ -280,14 +284,55 @@ function renderReport(body) {
   bindReport(body);
 }
 
+// 雲端：家長用 Google 登入，看把自己設為家長的孩子的紀錄
+async function renderCloudBox(body) {
+  const box = body.querySelector('#cloudBox');
+  if (!box) return;
+  const head = '<h2>☁ 雲端學習報告</h2>';
+  const howto = '<p class="muted">第一次使用：在孩子的遊戲裡按「選單 → 帳號與家長」，用孩子的帳號登入（Google 帳號或帳號密碼都可以），再把你的 Gmail 加進「家長帳號」。之後你在這裡登入，就能隨時看到孩子最新的學習報告，不用再匯出檔案。</p>';
+  if (!cloud.user) {
+    box.innerHTML = `${head}${howto}<button class="btn small green" id="cIn">用 Google 帳號登入</button>`;
+    box.querySelector('#cIn').onclick = async () => {
+      try { await signIn(); } catch (e) { alert('登入失敗：' + (e.message || '請檢查網路')); }
+      if (!cloud.user) return renderCloudBox(body);
+      renderCloudBox(body);
+    };
+    return;
+  }
+  box.innerHTML = `${head}<p>已登入：<b>${esc(cloud.user.email)}</b> <button class="btn small gray" id="cOut">登出</button></p><p class="muted">正在找孩子的帳號……</p>`;
+  box.querySelector('#cOut').onclick = async () => { await signOut(); renderCloudBox(body); };
+  let kids = [];
+  try { kids = await listChildren(); } catch (e) {
+    console.warn(e);
+    box.querySelector('.muted').textContent = '讀取失敗，請檢查網路後重新整理。';
+    return;
+  }
+  const list = kids.length
+    ? kids.map((k) => `<button class="btn small" data-kid="${esc(k.uid)}" data-name="${esc(k.playerName || k.googleName || k.email)}">看 ${esc(k.playerName || k.googleName || k.email)} 的報告</button>`).join('')
+    : `<p>還沒有孩子把你（${esc(cloud.user.email)}）設為家長。</p>${howto}`;
+  box.innerHTML = `${head}<p>已登入：<b>${esc(cloud.user.email)}</b> <button class="btn small gray" id="cOut">登出</button></p><div class="row">${list}</div>`;
+  box.querySelector('#cOut').onclick = async () => { await signOut(); renderCloudBox(body); };
+  box.querySelectorAll('[data-kid]').forEach((b) => b.onclick = async () => {
+    b.disabled = true; b.textContent = '讀取中……';
+    try {
+      const rec = await downloadRecord(b.dataset.kid);
+      if (!rec) { alert('這個帳號還沒有上傳答題紀錄。'); b.disabled = false; b.textContent = `看 ${b.dataset.name} 的報告`; return; }
+      importedRecord = rec; importedLabel = `${b.dataset.name} 的雲端紀錄`;
+      renderReport(body);
+    } catch (e) { alert('讀取失敗：' + (e.message || '')); b.disabled = false; }
+  });
+}
+
 function bindReport(body) {
+  if (cloud.ready && !cloud.user) renderCloudBox(body);
+  else ensureLoaded().catch(() => {}).finally(() => renderCloudBox(body));
   body.querySelector('#imp').onclick = () => {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = () => {
       const f = inp.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        try { const d = JSON.parse(r.result); importedRecord = d.record || d; if (!importedRecord.history) throw new Error(); renderReport(body); }
+        try { const d = JSON.parse(r.result); importedRecord = d.record || d; importedLabel = '匯入的紀錄檔'; if (!importedRecord.history) throw new Error(); renderReport(body); }
         catch (e) { alert('這不是正確的學習紀錄檔。'); importedRecord = null; }
       };
       r.readAsText(f);

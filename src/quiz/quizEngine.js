@@ -53,10 +53,14 @@ export function loadRecord() {
   } catch (e) { /* 忽略 */ }
   return { history: [], wrong: {}, answered: 0, streak: {}, best: {} };
 }
-export function saveRecord(r) {
+// 雲端同步用：答題紀錄存檔後通知
+export const recordHooks = { saved: null };
+export function saveRecord(r, { silent = false } = {}) {
   try {
     if (r.history.length > 3000) r.history = r.history.slice(-3000);
+    if (!silent) r.updatedAt = Date.now();
     localStorage.setItem(RECORD_KEY, JSON.stringify(r));
+    if (!silent && recordHooks.saved) recordHooks.saved(r);
   } catch (e) { console.warn('答題紀錄儲存失敗', e); }
 }
 

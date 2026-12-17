@@ -11,6 +11,7 @@ import { MossBeast, Carcass, findNest } from './mossbeast.js';
 import { Combat } from './combat.js';
 import { openForge } from '../ui/forgeUI.js';
 import { Stats, openDex } from './stats.js';
+import { setupDeathBag } from './deathbag.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -160,12 +161,18 @@ export async function setupModules(game) {
   });
   game.newGameHandlers.push(() => { game.bossState = { mossbeast: { defeatedDay: null } }; game.furnaces = {}; game.chests = {}; game.bedSpawn = null; });
 
+  setupDeathBag(game);
   game.showDeath = () => {
     game.audio.hurt();
+    const msg = game.dropOnDeath();
     const p = openPanel(`<div class="menu-col" style="text-align:center"><h2 style="font-size:34px">你倒下了！</h2>
-      <p style="font-size:18px">別擔心，背包裡的東西都還在。<br>${game.bedSpawn ? '會在你的床邊醒來。' : '會回到出生地重新出發。'}</p>
+      <p style="font-size:18px">${msg}<br>${game.bedSpawn ? '會在你的床邊醒來。' : '會回到出生地重新出發。'}</p>
       <button class="btn green" id="dRes">重新出發</button></div>`, { closable: false });
-    p.querySelector('#dRes').onclick = () => { p.close(); game.respawn(); game.input.requestLock(); };
+    p.querySelector('#dRes').onclick = () => {
+      p.close(); game.respawn(); game.input.requestLock();
+      const hint = game.deathBagHint();
+      if (hint) setTimeout(() => game.hud.toast(`遺落包${hint}，跟著光柱走！`, 'good'), 800);
+    };
   };
 }
 

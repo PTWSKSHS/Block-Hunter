@@ -16,6 +16,8 @@ import { TouchControls } from './ui/touch.js';
 import { HUD } from './ui/hud.js';
 import { setPanelListener, panelOpen, closeTop } from './ui/panel.js';
 import { showTitle, showPause } from './ui/menu.js';
+import { initCloud } from './net/cloud.js';
+import { setupSync } from './net/sync.js';
 import { Sky } from './engine/sky.js';
 import { setupModules } from './game/modules.js';
 
@@ -76,6 +78,9 @@ class Game {
 
     this.saveHandlers = []; this.loadHandlers = []; this.newGameHandlers = [];
     await setupModules(this);
+    // 雲端帳號：曾經登入過就在背景恢復；存檔寫入時自動上傳
+    setupSync(this);
+    initCloud();
     this.applySettings();
     this.resize();
     document.getElementById('loading').classList.add('hide');
@@ -139,7 +144,8 @@ class Game {
     return { x: 8.5, y: 50, z: 8.5 };
   }
 
-  startNew(seed) {
+  startNew(seed, options = {}) {
+    this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...options };
     this.createWorld(seed, {});
     this.spawn = this.findSpawn();
     this.player.pos.set(this.spawn.x, this.spawn.y + 0.5, this.spawn.z);
@@ -147,12 +153,13 @@ class Game {
     this.inv.add('bread', 3);
     this.inv.add('torch', 8);
     this.begin();
-    setTimeout(() => this.hud.toast('歡迎來到方塊世界！先去砍樹拿原木吧', 'good'), 1500);
+    setTimeout(() => this.hud.toast(`歡迎來到方塊世界，${this.options.name}！先去砍樹拿原木吧`, 'good'), 1500);
     for (const h of this.newGameHandlers) h();
   }
 
   startFromSave(d) {
     if (!d) return this.startNew(Math.floor(Math.random() * 999999));
+    this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...(d.options || {}) };
     this.createWorld(d.seed, d.diffs || {});
     const p = d.player || {};
     this.spawn = d.spawn || this.findSpawn();
@@ -163,7 +170,7 @@ class Game {
     this.inv.fromJSON(d.inv);
     for (const h of this.loadHandlers) h(d);
     this.begin();
-    this.hud.toast(`第 ${this.day} 天，冒險繼續！`, 'good');
+    this.hud.toast(`${this.options.name}，第 ${this.day} 天，冒險繼續！`, 'good');
   }
 
   begin() {
@@ -179,7 +186,7 @@ class Game {
   serialize() {
     const p = this.player;
     const d = {
-      version: 1, seed: this.seed, time: this.time, day: this.day, spawn: this.spawn,
+      version: 1, seed: this.seed, time: this.time, day: this.day, spawn: this.spawn, options: this.options,
       player: { pos: [p.pos.x, p.pos.y, p.pos.z], yaw: p.yaw, pitch: p.pitch, hp: p.hp, food: p.food },
       inv: this.inv.toJSON(),
       diffs: this.world.diffs,

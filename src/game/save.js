@@ -2,6 +2,10 @@
 const PREFIX = 'bh_save_';
 export const SLOTS = ['auto', '1', '2', '3'];
 
+// 雲端同步用的通知：寫入／刪除本機存檔後呼叫
+const hooks = { write: null, del: null };
+export function setSaveHooks(h) { Object.assign(hooks, h); }
+
 export function readSave(slot) {
   try {
     const s = localStorage.getItem(PREFIX + slot);
@@ -16,6 +20,7 @@ export function writeSave(slot, data) {
   try {
     data.savedAt = Date.now();
     localStorage.setItem(PREFIX + slot, JSON.stringify(data));
+    if (hooks.write) hooks.write(slot, data);
     return true;
   } catch (e) {
     console.warn('寫入存檔失敗（可能空間不足）', e);
@@ -23,8 +28,14 @@ export function writeSave(slot, data) {
   }
 }
 
-export function deleteSave(slot) {
+// 同步時直接寫入（不觸發上傳、不改存檔時間）
+export function putLocalSave(slot, data) {
+  try { localStorage.setItem(PREFIX + slot, JSON.stringify(data)); return true; } catch (e) { console.warn('寫入存檔失敗', e); return false; }
+}
+
+export function deleteSave(slot, { local = false } = {}) {
   try { localStorage.removeItem(PREFIX + slot); } catch (e) { /* 忽略 */ }
+  if (!local && hooks.del) hooks.del(slot);
 }
 
 export function saveSummary(slot) {
@@ -36,6 +47,7 @@ export function saveSummary(slot) {
     when: `${date.getMonth() + 1}/${date.getDate()} ${pad(date.getHours())}:${pad(date.getMinutes())}`,
     day: d.day || 1,
     seed: d.seed,
+    name: (d.options && d.options.name) || '',
   };
 }
 

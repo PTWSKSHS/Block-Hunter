@@ -5,8 +5,8 @@ rules_version = '2';
 //
 // 規則重點：
 //   - 只有用 Google 登入的帳號可以存取。
-//   - users/{uid} 底下是每個人自己的資料（角色、存檔、答題紀錄），只有本人能寫。
-//   - 孩子可以把家長的帳號加進 guardians 名單；名單上的家長可以「讀」孩子的資料（看學習報告），不能改。
+//   - users/{uid} 底下是每個人自己的資料（個人資料、存檔、答題紀錄），只有本人能寫。
+//   - 孩子在遊戲裡把家長的 Gmail 加進 guardianEmails；名單上的家長可以「讀」孩子的資料（看學習報告），不能改。
 //   - rooms/{roomId} 是家庭連線用的房間（交換連線資訊），登入的人都能建立與加入，房主可以刪除。
 
 service cloud.firestore {
@@ -16,21 +16,30 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function myEmail() {
+      return request.auth.token.email is string ? request.auth.token.email.lower() : '';
+    }
+
     function isOwner(uid) {
       return signedIn() && request.auth.uid == uid;
     }
 
+    // 從孩子的個人資料判斷：登入的人是不是他的家長
     function isGuardian(uid) {
       return signedIn()
+        && request.auth.token.email_verified == true
         && exists(/databases/$(database)/documents/users/$(uid))
-        && request.auth.uid in get(/databases/$(database)/documents/users/$(uid)).data.get('guardians', []);
+        && myEmail() in get(/databases/$(database)/documents/users/$(uid)).data.get('guardianEmails', []);
     }
 
     match /users/{uid} {
-      allow read: if isOwner(uid) || isGuardian(uid);
+      allow get: if isOwner(uid) || isGuardian(uid);
+      // 家長查詢「哪些孩子把我設為家長」
+      allow list: if signedIn() && request.auth.token.email_verified == true
+        && myEmail() in resource.data.guardianEmails;
       allow create, update: if isOwner(uid)
-        && request.resource.data.get('guardians', []) is list
-        && request.resource.data.get('guardians', []).size() <= 4;
+        && request.resource.data.guardianEmails is list
+        && request.resource.data.guardianEmails.size() <= 4;
       allow delete: if isOwner(uid);
 
       // 存檔、答題紀錄等子資料
