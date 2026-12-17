@@ -50,6 +50,7 @@ export function confirmBox(msg, okText = '確定', cancelText = '取消') {
     const p = openPanel(`<p style="font-size:19px;max-width:420px">${esc(msg)}</p>
       <div class="row" style="justify-content:flex-end"><button class="btn gray" data-r="0">${cancelText}</button><button class="btn" data-r="1">${okText}</button></div>`,
     { onClose: () => resolve(false) });
-    p.querySelectorAll('button').forEach((b) => b.onclick = () => { const r = b.dataset.r === '1'; p.close(); resolve(r); });
+    // 先回傳結果再關閉（關閉時的 onClose 會回傳 false，順序錯了「確定」會失效）
+    p.querySelectorAll('button').forEach((b) => b.onclick = () => { resolve(b.dataset.r === '1'); p.close(); });
   });
 }
