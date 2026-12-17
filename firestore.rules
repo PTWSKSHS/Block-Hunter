@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// 方塊獵人 Firestore 安全規則（Firebase 專案 blockhunter-c4465）
+// 貼到 Firebase 主控台 → Firestore Database → 規則 → 發布。
+//
+// 規則重點：
+//   - 只有用 Google 登入的帳號可以存取。
+//   - users/{uid} 底下是每個人自己的資料（角色、存檔、答題紀錄），只有本人能寫。
+//   - 孩子可以把家長的帳號加進 guardians 名單；名單上的家長可以「讀」孩子的資料（看學習報告），不能改。
+//   - rooms/{roomId} 是家庭連線用的房間（交換連線資訊），登入的人都能建立與加入，房主可以刪除。
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isGuardian(uid) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(uid))
+        && request.auth.uid in get(/databases/$(database)/documents/users/$(uid)).data.get('guardians', []);
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isGuardian(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.get('guardians', []) is list
+        && request.resource.data.get('guardians', []).size() <= 4;
+      allow delete: if isOwner(uid);
+
+      // 存檔、答題紀錄等子資料
+      match /{document=**} {
+        allow read: if isOwner(uid) || isGuardian(uid);
+        allow write: if isOwner(uid);
+      }
+    }
+
+    match /rooms/{roomId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.host == request.auth.uid;
+      allow update: if signedIn();
+      allow delete: if signedIn() && resource.data.host == request.auth.uid;
+
+      match /{document=**} {
+        allow read, write: if signedIn();
+      }
+    }
+  }
+}
