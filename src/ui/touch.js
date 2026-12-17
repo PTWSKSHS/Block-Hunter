@@ -74,7 +74,7 @@ export class TouchControls {
           clearTimeout(this.pressTimer);
           this.pressTimer = setTimeout(() => {
             const L = this.lookLast;
-            if (L && Math.hypot(L.x - L.sx, L.y - L.sy) < 14) inp.touch.press = true;
+            if (L && Math.hypot(L.x - L.sx, L.y - L.sy) < 14) { inp.touch.press = true; inp.touch.aim = { x: L.x, y: L.y }; }
           }, 350);
         }
       }
@@ -83,7 +83,11 @@ export class TouchControls {
       e.preventDefault();
       for (const t of e.changedTouches) {
         if (t.identifier === this.joyId) this.updateJoy(t);
-        else if (t.identifier === this.lookId && this.lookLast) {
+        else if (t.identifier === this.lookId && this.lookLast && inp.touch.press) {
+          // 長按中：手指指到哪就挖到哪
+          inp.touch.aim = { x: t.clientX, y: t.clientY };
+          this.lookLast.x = t.clientX; this.lookLast.y = t.clientY;
+        } else if (t.identifier === this.lookId && this.lookLast) {
           const dx = t.clientX - this.lookLast.x, dy = t.clientY - this.lookLast.y;
           inp.lookDX += dx * 0.006 * inp.sensitivity;
           inp.lookDY += dy * 0.006 * inp.sensitivity;
@@ -101,7 +105,7 @@ export class TouchControls {
         } else if (t.identifier === this.lookId) {
           // 輕點畫面 = 放置／使用（短時間、幾乎沒移動）
           const L = this.lookLast;
-          if (L && !inp.touch.press && performance.now() - L.t < 250 && Math.hypot(t.clientX - L.sx, t.clientY - L.sy) < 12) inp.pressed.add('tap');
+          if (L && !inp.touch.press && performance.now() - L.t < 250 && Math.hypot(t.clientX - L.sx, t.clientY - L.sy) < 12) { inp.tapAim = { x: t.clientX, y: t.clientY }; inp.pressed.add('tap'); }
           clearTimeout(this.pressTimer); inp.touch.press = false;
           this.lookId = null; this.lookLast = null;
         }

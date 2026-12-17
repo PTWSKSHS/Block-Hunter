@@ -73,6 +73,8 @@ export class Input {
       attack: this.enabled && (this.mouseLeft || this.touch.attack || this.touch.press),
       lookDX: this.lookDX, lookDY: this.lookDY,
       pressed: this.pressed, wheel: this.wheel,
+      // 觸控時以手指位置瞄準（長按挖掘、輕點放置）；沒有就用準心
+      aim: this.touch.press ? this.touch.aim : (this.pressed.has('tap') ? this.tapAim : null),
     };
     this.lookDX = 0; this.lookDY = 0; this.wheel = 0;
     return s;

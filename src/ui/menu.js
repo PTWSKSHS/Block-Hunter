@@ -150,8 +150,8 @@ export function showHelp(game) {
       <tr><td>衝刺</td><td>連按兩下 W 或按住 R</td><td>搖桿推到最外圈</td></tr>
       <tr><td>視角</td><td>滑鼠</td><td>右半邊螢幕拖曳</td></tr>
       <tr><td>跳躍／游泳</td><td>空白鍵</td><td>跳躍鍵</td></tr>
-      <tr><td>挖掘／攻擊</td><td>按住左鍵</td><td>按住攻擊鍵或長按畫面</td></tr>
-      <tr><td>放置／使用</td><td>右鍵（或 F）</td><td>放置鍵或輕點畫面</td></tr>
+      <tr><td>挖掘／攻擊</td><td>按住左鍵</td><td>長按要挖的方塊，或按住攻擊鍵</td></tr>
+      <tr><td>放置／使用</td><td>右鍵（或 F）</td><td>輕點要放的位置，或按放置鍵</td></tr>
       <tr><td>閃避翻滾</td><td>Shift</td><td>翻滾鍵</td></tr>
       <tr><td>大絕招</td><td>Q</td><td>大絕鍵</td></tr>
       <tr><td>背包／合成</td><td>E</td><td>背包鍵</td></tr>

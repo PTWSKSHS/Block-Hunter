@@ -63,7 +63,12 @@ export class Interact {
     const g = this.game;
     const cam = g.camera;
     const dir = new THREE.Vector3();
-    cam.getWorldDirection(dir);
+    if (st.aim) {
+      // 從手指位置往畫面裡射出
+      const r = g.renderer.domElement.getBoundingClientRect();
+      dir.set(((st.aim.x - r.left) / r.width) * 2 - 1, -((st.aim.y - r.top) / r.height) * 2 + 1, 0.5)
+        .unproject(cam).sub(cam.position).normalize();
+    } else cam.getWorldDirection(dir);
     const hit = g.world.raycast(cam.position, dir, REACH);
     this.target = hit;
     if (this.swing > 0) this.swing -= dt;
