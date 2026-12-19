@@ -1,5 +1,31 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（A14 生物外型圓潤化、群毆個性與恐龍／企鵝擴充）
+
+### 完成項目
+- **資料檢查程式更新**（`tools/check_data.py`）：
+  - 支援 `temper: "pack"`（群毆個性，要求 `damage > 0`）、`parts` 上限放寬至 32，並檢查 `shape`（`box` / `sphere` / `cylinder` / `cone`）、`top`（0～1）與 `rot`（3 維角度陣列）格式。
+- **生物預覽頁更新**（`tools/creature-preview.html`）：
+  - 與 `src/game/creatures.js` 同步支援 `sphere`、`cylinder`（含 `top` 縮徑）、`cone`、`rot` 旋轉與 `holder` 子部位結構，並新增「群毆」標籤樣式。
+- **生物模型全面圓潤化與新增 24 種原創生物**（`tools/build_creatures.py`、`data/creatures.json`）：
+  - 重新設計全部 8 種既有體型範本（改採球體、漸細圓柱、圓錐與旋轉角度混搭），大幅改善原本四四方方的外觀。
+  - 新增第 9 種體型 `dino`（雙足恐龍／迷你哥吉拉型態，含背鰭、粗壯長尾與利爪）。
+  - 將 20 種群居生物（草蜜蜂、荊棘犬、草原羊、風尾牙、金角獸、冰牙豬、霜冠龍、凍角羊、火星犬、炎冠龍、炭角羊、燼毛牙、鐵齒鼠、石皮豬、電羽鴉、幽影牙及 4 種迅猛龍）設為 `temper: "pack"`（群毆，`group: [2, 4]`）。
+  - 新增 **12 種恐龍與企鵝**（草原`葉棘龍`、`草角龍`、`苔迅龍`；雪原`冰羽企`、`冰棘龍`、`霜迅龍`；熔岩`熔背龍`、`炎迅龍`、`燼角龍`；洞窟`晶背龍`、`影迅龍`、`礦甲龍`）與 **12 種參考動物外觀改編的原創奇幻異獸**（草原`棘紋獸`、`風尾牙`、`金角獸`；雪原`霜紋獸`、`冰斑靈`、`霜冠鵬`；熔岩`焰紋獸`、`燼毛牙`、`熔岩獸`；洞窟`晶背獸`、`幽影牙`、`暗晶獸`），合計 **124 種**（四區各 31 種）。
+  - 新增 2 種恐龍素材（`恐龍牙`、`龍背甲`）與對應鍛造配方／雜貨攤收購價（合計 75 項 `newItems`）。
+
+### 測試結果
+- `python -I tools/build_creatures.py`：成功產生 124 種生物、75 項 `newItems`、30 道料理。
+- `python -I tools/check_data.py`：全部通過（`ALL DATA CHECKS PASSED`，`creatures=124`、`tempers={'flee': 36, 'retaliate': 35, 'pack': 20, 'hostile': 33}`）。
+- `http://localhost:8000/tools/smoke-test.html` 與 `creature-preview.html`：本次受限於本機 Chrome 未開啟遠端除錯（找不到 `DevToolsActivePort`），自動化瀏覽器無法連線執行，**暫未推送 `git push`**，待家長於瀏覽器跑完 `smoke-test.html` 確認通過後再推送。
+
+### 需 Claude Code 配合的事
+1. **怪物偶爾會施放技能**：家長希望怪物也會技能、偶爾會使用（例如衝刺、跳撲、吐息、咆哮震退等）。目前 `src/game/creatures.js` 與規格八尚未有小型生物技能欄位與施放邏輯，需請 Claude Code 新增技能機制與規格八定義。
+2. **中型與大型生物／哥吉拉恐龍巨獸**：目前規格八與 `check_data.py` 限制 `data/creatures.json` 僅能製作 `size: "small"`（0.3～2 格），大型魔物僅有草原「苔岩巨獸」。家長希望遊戲中能遇到中型與大型怪物（特別是哥吉拉／恐龍型態的巨獸），請 Claude Code 評估開放 `size: "medium" | "large"` 或加速製作雪原／熔岩／洞窟的大型魔物。
+3. **（前次續待辦）新增植物種類**（`src/engine/blocks.js`、`textures.js`、`worldgen.js`）與**武器造型區分**（`src/ui/icons.js` 與 3D 手持造型）。
+
+---
+
 ## 2026-12-19（生物模型第一階段精細化＋待轉告 Claude Code 需求）
 
 ### 完成項目

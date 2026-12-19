@@ -208,10 +208,11 @@ def check_creatures(base_items, base_monsters):
         assert it.get('desc'), f'{iid} 缺少 desc'
 
     known_items = base_items | set(new_item_map.keys())
-    valid_tempers = {'hostile', 'retaliate', 'flee'}
+    valid_tempers = {'hostile', 'retaliate', 'flee', 'pack'}
     valid_biomes = {'grass', 'snow', 'lava', 'cave'}
     valid_times = {'day', 'night', 'dark', 'any'}
     valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
+    valid_shapes_3d = {'box', 'sphere', 'cylinder', 'cone'}
 
     c_ids = set()
     c_names = set()
@@ -236,6 +237,8 @@ def check_creatures(base_items, base_monsters):
         assert 0 <= dmg <= 5, f'{cid} damage 超出 0~5'
         if temper == 'flee':
             assert dmg == 0, f'{cid} flee 生物 damage 須為 0'
+        elif temper == 'pack':
+            assert dmg > 0, f'{cid} pack 生物 damage 須大於 0'
         assert 1.5 <= c.get('speed', 0) <= 5, f'{cid} speed 超出 1.5~5'
 
         atk = c.get('attack', {})
@@ -258,11 +261,18 @@ def check_creatures(base_items, base_monsters):
         assert len(grp) == 2 and 1 <= grp[0] <= grp[1] <= 4, f'{cid} group 不合法'
 
         parts = c.get('model', {}).get('parts', [])
-        assert 1 <= len(parts) <= 24, f'{cid} parts 數量須在 1~24 內'
+        assert 1 <= len(parts) <= 32, f'{cid} parts 數量須在 1~32 內'
         part_ids = {p['id'] for p in parts}
         for p in parts:
             assert re.match(r'^#[0-9a-fA-F]{6}$', p.get('color', '')), f'{cid}.{p["id"]} color 格式錯誤'
             assert p.get('anim', 'none') in valid_anims, f'{cid}.{p["id"]} anim 不合法'
+            shape = p.get('shape', 'box')
+            assert shape in valid_shapes_3d, f'{cid}.{p["id"]} shape 不合法：{shape}'
+            if 'top' in p:
+                assert isinstance(p['top'], (int, float)) and 0 <= p['top'] <= 1, f'{cid}.{p["id"]} top 須在 0~1'
+            if 'rot' in p:
+                rot = p['rot']
+                assert isinstance(rot, list) and len(rot) == 3 and all(isinstance(v, (int, float)) for v in rot), f'{cid}.{p["id"]} rot 格式錯誤'
             par = p.get('parent')
             assert par is None or par in part_ids, f'{cid}.{p["id"]} parent={par} 不存在'
 

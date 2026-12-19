@@ -53,6 +53,7 @@
     .tag.hostile { background: #5c2529; color: #ff9a9a; }
     .tag.retaliate { background: #5a461e; color: #ffd478; }
     .tag.flee { background: #1e4b3c; color: #7ef0bf; }
+    .tag.pack { background: #4f2a5c; color: #e4a6ff; }
     #canvasBox {
       width: 100%;
       height: 380px;
@@ -110,7 +111,20 @@
     import * as THREE from '../vendor/three.module.js';
 
     const BIOME_ZH = { grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟' };
-    const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑' };
+    const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑', pack: '群毆' };
+    const DEG = Math.PI / 180;
+    const GEO = {};
+    function unitGeo(p) {
+      const shape = p.shape || 'box';
+      const top = shape === 'cylinder' && typeof p.top === 'number' ? Math.max(0, Math.min(1, p.top)) : 1;
+      const k = shape + top;
+      if (GEO[k]) return GEO[k];
+      if (shape === 'sphere') GEO[k] = new THREE.SphereGeometry(0.5, 14, 10);
+      else if (shape === 'cylinder') GEO[k] = new THREE.CylinderGeometry(0.5 * top, 0.5, 1, 14);
+      else if (shape === 'cone') GEO[k] = new THREE.ConeGeometry(0.5, 1, 14);
+      else GEO[k] = new THREE.BoxGeometry(1, 1, 1);
+      return GEO[k];
+    }
 
     const box = document.getElementById('canvasBox');
     const scene = new THREE.Scene();
@@ -176,29 +190,44 @@
     function buildCreature(c) {
       while (root.children.length) root.remove(root.children[0]);
       animParts = [];
-      const partMap = {};
+      const nodes = {};
+      const byId = Object.fromEntries(c.model.parts.map((p) => [p.id, p]));
 
-      for (const p of c.model.parts) {
-        const geo = new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]);
+      const make = (p) => {
+        if (nodes[p.id]) return nodes[p.id];
+        const [w, h, d] = p.size;
+        const [px, py, pz] = p.pos;
         const mat = new THREE.MeshLambertMaterial({
           color: p.color,
           emissive: p.glow ? new THREE.Color(p.color) : new THREE.Color(0x000000),
           emissiveIntensity: p.glow ? 0.65 : 0,
         });
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(p.pos[0], p.pos[1], p.pos[2]);
-        partMap[p.id] = { mesh, def: p, basePos: mesh.position.clone() };
-      }
+        const mesh = new THREE.Mesh(unitGeo(p), mat);
+        mesh.scale.set(w, h, d);
+        const pivot = new THREE.Group();
+        let off = [0, 0, 0];
+        const anim = p.anim || 'none';
+        if (anim === 'legSwing') off = [0, -h / 2, 0];
+        else if (anim === 'wingFlap') off = [Math.sign(px || 1) * w / 2, 0, 0];
+        else if (anim === 'tailWag') off = [0, 0, pz < 0 ? -d / 2 : d / 2];
+        pivot.position.set(px - off[0], py - off[1], pz - off[2]);
 
-      for (const p of c.model.parts) {
-        const entry = partMap[p.id];
-        if (p.parent && partMap[p.parent]) {
-          partMap[p.parent].mesh.add(entry.mesh);
-        } else {
-          root.add(entry.mesh);
+        const holder = new THREE.Group();
+        holder.position.set(off[0], off[1], off[2]);
+        if (Array.isArray(p.rot)) {
+          holder.rotation.set(p.rot[0] * DEG, (p.rot[1] || 0) * DEG, (p.rot[2] || 0) * DEG);
         }
-        if (p.anim && p.anim !== 'none') animParts.push(entry);
-      }
+        holder.add(mesh);
+        pivot.add(holder);
+
+        const parent = p.parent && byId[p.parent] ? make(byId[p.parent]).holder : root;
+        parent.add(pivot);
+
+        nodes[p.id] = { mesh: pivot, holder, def: p, basePos: pivot.position.clone() };
+        if (anim !== 'none') animParts.push(nodes[p.id]);
+        return nodes[p.id];
+      };
+      for (const p of c.model.parts) make(p);
 
       const dropsText = c.drops.map((d) => `${itemNameMap[d.id] || d.id} ×${d.min}～${d.max}（${Math.round(d.chance * 100)}%）`).join('、');
       document.getElementById('info').innerHTML = `
