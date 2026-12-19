@@ -127,6 +127,7 @@
 | **A6 音效模組**（第二批） | 依 3.4 規格四寫 `src/audio/sfx.js`，重做現有 16 種音效、加 12 種新音效；做試聽頁 `tools/sfx-test.html` | 試聽頁 28 種都能播、各種材質聽得出差別、主控台沒有錯誤 |
 | **A7 自動檢查工具**（第二批） | 依 3.4 規格五做 `tools/smoke-test.html`：一鍵自動跑遊戲的主要流程並列出通過／失敗 | 在 http://localhost:8000/tools/smoke-test.html 按一下就跑完、結果用中文表格顯示、不會動到孩子的存檔 |
 | **A8 劇情與對話文字（M7）**（第二批） | 依 3.4 規格六寫 `data/story/prologue.json`（序章）與 `data/story/chapter1.json`（第一章），含村民對話、主線任務、支線委託；寫 `tools/check_data.py` 檢查格式 | 檢查程式通過；序章主線 3～4 個任務、第一章主線 4～5 個、支線委託每章至少 4 個 |
+| **A10 原創生物與衍生素材**（第三批） | 依 3.4 規格八寫 `data/creatures.json`：新的小型生物（兇猛、被打會反擊、被打會逃跑三種個性）、方塊模型、掉落素材、素材的合成／鍛造／熔煉配方與雜貨攤收購價 | `check_data.py` 通過；至少 12 種生物、四個區域都有、三種個性都有；每種新素材至少有一個用途 |
 | **A9 料理食譜資料（M9）**（第二批） | 依 3.4 規格七寫 `data/cooking.json`：料理與新食材 | 至少 24 道料理、檢查程式通過、營養小知識都查證過 |
 
 **Antigravity 可以修改的檔案（只有這些）：**
@@ -138,6 +139,8 @@
 - `docs/antigravity-log.md`（自己的工作紀錄）
 - `data/story/**`（第二批起，劇情與對話資料）
 - `data/cooking.json`（第二批起，料理資料）
+- `data/creatures.json`（第三批起，生物資料）
+- `tools/creature-preview.html`（第三批起，生物模型預覽頁，屬於 tools/**）
 
 ### 3.3 Claude Code 負責
 
@@ -148,10 +151,72 @@
 | C3 M6 成長系統 | ✅ 已完成第一版（2026-12-19） |
 | C4 M7 之後的里程碑 | 劇情、夥伴騎乘、料理村莊、其他三個區域與大型魔物 |
 | C5 修 bug、文件 | README、規劃書、CLAUDE.md、本文件 |
+| C7 接入生物 | 讀 `data/creatures.json` 產生生物：依模型資料組出方塊模型、依個性做行為（兇猛主動攻擊／被打反擊／被打逃跑）、依區域與時間出現；把 `newItems`、`recipes`、`shop` 合併進遊戲（`data/items.json`、`data/recipes.json`、`data/shop.json` 仍由 Claude Code 維護），圖鑑也會顯示 |
 | C6 接入第二批成果 | 遊戲改用 `src/audio/sfx.js` 的音效；依 `data/story/*.json` 做對話系統、任務日誌、村民（M7）；依 `data/cooking.json` 做料理系統與料理圖鑑（M9），並把 `requests`／`newIngredients` 列的新物品加進 `data/items.json` |
 | ✅ 自動測試介面 | 網址加 `?test` 進入測試模式（不存檔、不連雲端），提供 `window.__test`（規格五），2026-12-19 完成 |
 
 **Claude Code 可以修改的檔案：** 除了 3.2 列給 Antigravity 的檔案以外的**全部檔案**（`src/` 其他部分、`data/` 的非題庫檔、`index.html`、`admin.html`、`firestore.rules`、`README.md`、`CLAUDE.md`、`docs/規劃書.md`、本文件、`.claude/` 等）。Claude Code **不改** `tools/**`、`data/questions/**`、`src/quiz/generators.js`、`src/audio/**`、`docs/antigravity-log.md`。
+
+#### 規格八：原創生物（`data/creatures.json`，A10）
+
+```json
+{
+  "creatures": [
+    {
+      "id": "thornboar", "name": "刺背豬", "size": "small",
+      "temper": "hostile",
+      "hp": 14, "damage": 2, "speed": 3.0,
+      "attack": { "range": 1.6, "cooldown": 1.4, "windup": 0.4 },
+      "aggroRange": 10, "calmAfter": 8, "fleeSpeedMul": 1.5,
+      "biomes": ["grass"], "time": "any", "spawnWeight": 4, "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.45, "height": 0.9,
+        "parts": [
+          { "id": "body", "size": [0.6, 0.5, 0.9], "pos": [0, 0.45, 0], "color": "#7a5a3a" },
+          { "id": "head", "size": [0.45, 0.4, 0.4], "pos": [0, 0.55, 0.55], "color": "#6a4a2a", "anim": "headLook" },
+          { "id": "legFL", "size": [0.15, 0.3, 0.15], "pos": [-0.2, 0.15, 0.3], "color": "#4a3a2a", "anim": "legSwing", "phase": 0 },
+          { "id": "eyeL", "size": [0.07, 0.07, 0.02], "pos": [-0.1, 0.6, 0.76], "color": "#ffdd33", "glow": true, "parent": null }
+        ]
+      },
+      "drops": [ { "id": "raw_meat", "min": 1, "max": 2, "chance": 1 }, { "id": "boar_spine", "min": 1, "max": 1, "chance": 0.5 } ],
+      "desc": "圖鑑說明（40 字內）：長相、習性、要小心什麼"
+    }
+  ],
+  "newItems": [
+    { "id": "boar_spine", "name": "刺背針", "type": "material", "rarity": 2, "desc": "一句話：是什麼、可以做什麼", "icon": { "shape": "horn", "color": "#c8b080" }, "edible": false }
+  ],
+  "recipes": {
+    "shaped": [], "shapeless": [], "smelting": [], "forge": []
+  },
+  "shop": { "sell": { "boar_spine": 4 } }
+}
+```
+
+**個性 `temper`（三選一，一定要有）：**
+
+| 值 | 中文 | 行為（由 Claude Code 實作） | 會用到的欄位 |
+|---|---|---|---|
+| `hostile` | 兇猛 | 看到玩家（`aggroRange` 格內）就主動追上來攻擊 | `attack`、`aggroRange` |
+| `retaliate` | 被打反擊 | 平常悠閒走動；被打之後追著玩家反擊，`calmAfter` 秒沒再被打就冷靜下來 | `attack`、`calmAfter` |
+| `flee` | 被打逃跑 | 平常悠閒走動；被打之後用 `fleeSpeedMul` 倍速逃開 | `fleeSpeedMul`（`damage` 填 0） |
+
+**欄位說明：**
+- `id`：英文小寫加底線，不能和 `data/monsters.json`、`data/items.json` 已有的重複。`name`：小型生物一律**三個字**（例如現有的絨角兔、泥團怪、暗影蝠）。
+- `size`：這批都是 `small`（大型魔物由 Claude Code 另外做）。
+- 數值範圍（玩家生命 20）：`hp` 4～40、`damage` 0～5、`speed` 1.5～5、`attack.range` 1～3、`attack.cooldown` 0.8～3、`attack.windup`（出手前的預兆時間，讓孩子來得及閃）0.3～1。兇猛的不要太強：草原的 `damage` 最多 2，其他區域最多 4。
+- `biomes`：`grass` 草原平野、`snow` 雪原冰峰、`lava` 熔岩荒地、`cave` 地底洞窟（可以多選）。`time`：`day`、`night`、`dark`（夜晚或地底）、`any`。`spawnWeight` 1～10（越大越常見）。`group`：一次出現幾隻 [最少, 最多]，最多 4。
+- `flying`：會飛的生物設 true（會在離地 2～4 格的高度飛）。
+- **模型 `model`**：用方塊組合。單位是「格」（1 = 一個方塊大小）；`pos` 是方塊中心，相對於生物腳底中心；**臉朝 +z**（往前）。`parts` 最多 24 個；整隻大小在 0.3～2 格之間。`color` 用 `#rrggbb`；`glow: true` 會發光（眼睛、晶體）。`parent` 可以填另一個 part 的 id，表示跟著它動（`pos` 改成相對於 parent 中心）。
+- `anim` 只能用：`none`、`legSwing` 走路擺腿（`phase` 填 0 或 0.5，讓左右腳交錯）、`wingFlap` 拍翅膀、`bob` 上下彈跳、`tailWag` 搖尾巴、`headLook` 轉頭。
+- `drops`：`id` 可以是現有物品或 `newItems` 裡的新素材；`chance` 0～1。每種生物至少一種掉落。
+- `newItems`：新素材名稱一律**三個字**（和現有的兔絨毛、黏液球、蝠翼膜一致）。`type`：`material` 素材或 `food` 食物（食物要加 `"food": 1～8`）。`rarity` 1～4（1 普通、4 稀有）。`icon.shape` 只能用現有的：`lump`、`ingot`、`gem`、`crystal`、`apple`、`meat`、`bread`、`coin`、`scale`、`horn`、`stick`、`charm`；需要新形狀寫在紀錄裡請 Claude Code 加。也可以當料理食材（在 `data/cooking.json` 的料理裡使用，id 用這裡的新素材）。
+- **素材衍生的製造（`recipes`）**：格式和 `data/recipes.json` 完全一樣（先讀它的 `_說明` 和現有例子），四種：`shaped` 工作台有形狀、`shapeless` 不限位置、`smelting` 熔煉爐、`forge` 鍛造台（魔物素材做裝備、護符）。成品可以是現有物品，也可以是 `newItems` 裡的新東西（例如新的護符、箭、食物）；新裝備的數值（`weapon`、`armor`、`weight`）參考 `data/items.json` 的同級物品，不能比鑽石裝備強。
+- **販售（`shop.sell`）**：新素材在雜貨攤的收購價（金幣），依稀有度：rarity 1 約 1～2、2 約 3～6、3 約 8～15、4 約 20～40。要比用它做出來的成品便宜，避免「買材料做東西再賣」賺錢。
+- **每種新素材至少要有一個用途**（配方、料理或收購價），說明（`desc`）裡寫清楚用途。
+- 原創規則：外型和名字都要自己設計，不能參考或改名自其他遊戲的生物。適合小六，可愛或帥氣，不血腥、不恐怖。
+- `tools/check_data.py` 要加檢查：格式、id 不重複、數值範圍、名稱字數、parts 數量、drops 和 recipes 用到的 id 都存在、每個新素材有用途、收購價範圍。
+- 另做 `tools/creature-preview.html`：用 Three.js（`vendor/three.module.js`）把每隻生物的模型畫出來、可以轉動、播放 anim，方便檢查外型（只讀 `data/creatures.json`，不改遊戲程式）。
 
 ### 3.5 共用資料夾的工作方式（2026-12-19 起，雙方都要遵守）
 
@@ -416,5 +481,43 @@ A9 料理 data/cooking.json：依規格七，至少 24 道料理，名稱一律�
 
 【回報方式】
 只用繁體中文白話回報家長，不貼程式碼：完成了什麼、檢查結果、需要家長決定的事、請轉告 Claude Code 的事。網址只寫 http://localhost:8000 開頭的。
+```
+
+## 6. 第三批工作的提示詞（A10 原創生物，整段複製貼上）
+
+```text
+你好，接下來是「方塊獵人」第三批工作：設計原創生物。照 HANDOFF_ANTIGRAVITY.md 第 3.5 節的方式工作（資料夾 E:\Block-Hunter、網址 http://localhost:8000）。
+
+【開工前】
+1. 執行 git pull --rebase --autostash origin main，看 git log --oneline -10。
+2. 讀 HANDOFF_ANTIGRAVITY.md 的 3.2（這次你多了 data/creatures.json）、3.4 規格八（生物格式，寫死不可改）、3.5（git 規則）。也讀 data/monsters.json（現有生物）、data/items.json（現有物品）、data/recipes.json（配方格式）、data/shop.json（收購價）、docs/規劃書.md 的 5.2.1～5.2.2（各區域魔物構想）與 6.1（物品說明）。這些檔案你只能讀。
+
+【工作內容：A10】
+1. 在 data/creatures.json 設計至少 12 種原創小型生物：
+   - 四個區域（草原 grass、雪原 snow、熔岩 lava、地底洞窟 cave）每個至少 3 種。
+   - 三種個性都要有，而且每個區域最好三種都有：兇猛 hostile（看到就主動攻擊）、被打反擊 retaliate（平常溫和，被打才追著反擊）、被打逃跑 flee（被打就逃）。
+   - 每隻都要有方塊模型（parts，最多 24 塊，臉朝 +z）、動畫、掉落素材、40 字內的圖鑑說明。名字三個字。
+2. 設計這些生物掉落的新素材（newItems，名字三個字），以及素材衍生的東西：
+   - 合成、熔煉、鍛造配方（recipes，格式和 data/recipes.json 一樣），成品可以是現有物品或新東西（新護符、新食物、新裝備……），數值不能比鑽石裝備強。
+   - 雜貨攤收購價（shop.sell），依稀有度定價，素材要比成品便宜。
+   - 可以吃的素材也能拿來當料理食材：可以同時在 data/cooking.json 加幾道用新素材做的料理。
+   - 每種新素材至少一個用途。
+3. 在 tools/check_data.py 加上規格八的檢查。
+4. 做 tools/creature-preview.html：把每隻生物的模型畫出來、可以旋轉、播放動畫，讓家長也能先看外型。
+
+【完成後】
+1. python -I tools/check_data.py 通過。
+2. 開 http://localhost:8000/tools/creature-preview.html 逐隻檢查外型和動畫；開 http://localhost:8000/tools/smoke-test.html 跑一次，全部通過。
+3. 依 3.5 的 git 規則提交推送（git add <自己的檔案>、git commit -m "繁體中文說明" -- <同樣那些檔案>、git pull --rebase --autostash origin main、git push origin main；禁止 git add -A、git add .、git commit -a、git stash、git reset --hard、git clean、git checkout -- .、強制推送）。
+4. 寫進 docs/antigravity-log.md：每種生物的名字、區域、個性、掉落，新素材與用途，需要 Claude Code 做的事。
+
+【規則提醒】
+- 你只能改：tools/**、data/questions/**、src/quiz/generators.js、src/audio/**、data/story/**、data/cooking.json、data/creatures.json、docs/antigravity-log.md。data/monsters.json、data/items.json、data/recipes.json、data/shop.json 和遊戲程式都是 Claude Code 的，只能讀。
+- 生物的行為、出現在世界裡、素材加進遊戲，由 Claude Code 依你的資料去做（C7）。你不用改遊戲程式。
+- 外型和名字要原創，不可參考或改名自其他遊戲的生物；適合小六，不血腥、不恐怖。
+- 家長交代的事不屬於你的分工，就直接說「這是 Claude Code 負責的」。
+
+【回報方式】
+繁體中文白話，不貼程式碼：做了哪些生物（名字、區域、個性）、新素材和能做什麼、檢查結果、預覽頁網址 http://localhost:8000/tools/creature-preview.html、請轉告 Claude Code 的事。
 ```
 
