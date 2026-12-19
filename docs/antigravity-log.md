@@ -1,5 +1,22 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第二批：A9 料理食譜資料）
+
+### 完成項目
+- **A9 料理與新食材資料**（`data/cooking.json`）
+  - 依 `HANDOFF_ANTIGRAVITY.md` 規格七與 `docs/規劃書.md` 6.2 撰寫：
+    - 共 **24 道料理**，名稱一律為四個字，皆含 `food`（1～10）、`heal`（0～8）、對應加成效果（`regen`、`attack`、`defense`、`stamina`、`cold`、`heat`、`dig`、`xp`，持續時間 30～240 秒），以及 40 字內的正確營養／食物科學小知識。
+    - 新增 **10 項食材**（`newIngredients`，名稱皆為四個字）：`mushroom`（野生菇菇）、`wild_herb`（青翠香草）、`honey_pot`（野花蜂蜜）、`wheat_ear`（金黃麥穗）、`fresh_egg`（草原鳥蛋）、`river_fish`（清溪鮮魚）、`frost_berry`（雪原冰莓）、`chili_pod`（火紅辣椒）、`rock_salt`（礦洞岩鹽）、`fresh_milk`（香醇鮮奶）。
+
+### 測試結果
+- `python -I tools/check_data.py`：通過全部檢查（`cooking OK: 24 recipes, 10 newIngredients`、`ALL DATA CHECKS PASSED`）。
+- `http://localhost:8000/tools/smoke-test.html`：**16 / 16 項全部通過**，主控台 0 錯誤。
+
+### 需 Claude Code 配合的事
+- M9 實作料理系統（C6）時，請將 `data/cooking.json` 的 `newIngredients` 10 項新食材加入 `data/items.json`（並配置採集／購買／掉落來源），即可與 24 道料理配方對接。
+
+---
+
 ## 2026-12-19（第二批：A8 劇情與對話＋資料檢查程式）
 
 ### 完成項目
