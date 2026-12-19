@@ -225,6 +225,191 @@ def build_model(archetype, c1, c2, c3, eye='#ffe066', glow_body=False):
     }
 
 
+def build_medium_model(archetype, c1, c2, c3, eye='#ffe066', glow_body=False):
+    """中型魔物精緻模型（22～34 個部位：胸腹肩、大腿小腿爪、多節尾、翼骨＋翼膜）"""
+    if archetype in ('bird', 'moth'):  # 中型飛龍／巨蜂／巨蛾（26 部位：含翼骨＋雙片翼膜＋3節尾）
+        return {
+            'radius': 0.78, 'height': 1.85,
+            'parts': [
+                part('body', [0.72, 0.62, 1.1], [0, 0.92, 0], c1, shape='box', anim='bob'),
+                part('chest', [0.64, 0.48, 0.56], [0, -0.08, 0.3], c3, shape='sphere', parent='body'),
+                part('shL', [0.34, 0.32, 0.36], [-0.42, 0.16, 0.28], c2, shape='sphere', parent='body'),
+                part('shR', [0.34, 0.32, 0.36], [0.42, 0.16, 0.28], c2, shape='sphere', parent='body'),
+                part('spine1', [0.12, 0.22, 0.14], [0, 0.42, 0.1], c2, shape='cone', rot=[-20, 0, 0], glow=glow_body, parent='body'),
+                part('spine2', [0.1, 0.2, 0.12], [0, 0.4, -0.22], c2, shape='cone', rot=[-25, 0, 0], glow=glow_body, parent='body'),
+                part('neck', [0.32, 0.42, 0.32], [0, 0.36, 0.56], c1, shape='cylinder', top=0.8, rot=[32, 0, 0], parent='body'),
+                part('head', [0.46, 0.38, 0.54], [0, 0.58, 0.84], c1, shape='box', parent='body'),
+                part('jaw', [0.34, 0.14, 0.42], [0, -0.16, 0.14], c3, shape='box', rot=[8, 0, 0], parent='head'),
+                part('brow', [0.5, 0.1, 0.16], [0, 0.16, 0.2], c2, shape='box', parent='head'),
+                part('hornL', [0.1, 0.34, 0.1], [-0.16, 0.28, -0.06], c2, shape='cone', rot=[-32, 0, 15], glow=glow_body, parent='head'),
+                part('hornR', [0.1, 0.34, 0.1], [0.16, 0.28, -0.06], c2, shape='cone', rot=[-32, 0, -15], glow=glow_body, parent='head'),
+                part('beak', [0.22, 0.16, 0.34], [0, -0.02, 0.36], c3, shape='cone', rot=[90, 0, 0], parent='head'),
+                part('eyeL', [0.09, 0.09, 0.05], [-0.18, 0.06, 0.24], eye, shape='sphere', glow=True, parent='head'),
+                part('eyeR', [0.09, 0.09, 0.05], [0.18, 0.06, 0.24], eye, shape='sphere', glow=True, parent='head'),
+                # 翅膀：骨架＋雙片寬薄翼膜
+                part('wBoneL', [0.9, 0.1, 0.12], [-0.68, 0.18, 0.18], c3, shape='box', anim='wingFlap', parent='body'),
+                part('wMem1L', [0.52, 0.04, 0.62], [-0.26, -0.02, -0.32], c2, shape='box', glow=glow_body, parent='wBoneL'),
+                part('wMem2L', [0.56, 0.04, 0.48], [-0.66, -0.02, -0.24], c2, shape='box', glow=glow_body, parent='wBoneL'),
+                part('wBoneR', [0.9, 0.1, 0.12], [0.68, 0.18, 0.18], c3, shape='box', anim='wingFlap', parent='body'),
+                part('wMem1R', [0.52, 0.04, 0.62], [0.26, -0.02, -0.32], c2, shape='box', glow=glow_body, parent='wBoneR'),
+                part('wMem2R', [0.56, 0.04, 0.48], [0.66, -0.02, -0.24], c2, shape='box', glow=glow_body, parent='wBoneR'),
+                # 3 節漸細尾巴
+                part('tail1', [0.3, 0.26, 0.42], [0, 0.06, -0.72], c1, shape='cylinder', top=0.75, rot=[82, 0, 0], parent='body'),
+                part('tail2', [0.2, 0.2, 0.4], [0, -0.36, 0], c2, shape='cylinder', top=0.65, parent='tail1'),
+                part('tail3', [0.14, 0.34, 0.14], [0, -0.34, 0], c3, shape='cone', rot=[180, 0, 0], glow=glow_body, parent='tail2'),
+                part('legL', [0.2, 0.56, 0.2], [-0.22, 0.28, 0.0], c3, shape='cylinder', top=0.7, anim='legSwing', phase=0),
+                part('legR', [0.2, 0.56, 0.2], [0.22, 0.28, 0.0], c3, shape='cylinder', top=0.7, anim='legSwing', phase=0.5),
+            ],
+        }
+    if archetype in ('quadruped', 'lizard'):  # 中型走獸／大蜥蜴（28 部位：胸腹肩、頭顎角牙、四腿＋爪、3節尾）
+        return {
+            'radius': 0.82, 'height': 1.75,
+            'parts': [
+                part('body', [0.88, 0.72, 1.48], [0, 0.86, 0], c1, shape='box'),
+                part('chest', [0.84, 0.64, 0.6], [0, 0.9, 0.48], c2, shape='sphere'),
+                part('belly', [0.68, 0.24, 1.05], [0, 0.52, 0.04], c3, shape='box'),
+                part('shL', [0.38, 0.4, 0.44], [-0.46, 1.0, 0.42], c2, shape='sphere'),
+                part('shR', [0.38, 0.4, 0.44], [0.46, 1.0, 0.42], c2, shape='sphere'),
+                part('sp1', [0.16, 0.32, 0.18], [0, 1.32, 0.3], c2, shape='cone', rot=[-18, 0, 0], glow=glow_body),
+                part('sp2', [0.14, 0.28, 0.16], [0, 1.3, -0.08], c2, shape='cone', rot=[-22, 0, 0], glow=glow_body),
+                part('sp3', [0.12, 0.24, 0.14], [0, 1.26, -0.44], c3, shape='cone', rot=[-26, 0, 0], glow=glow_body),
+                part('neck', [0.5, 0.46, 0.46], [0, 1.08, 0.72], c2, shape='cylinder', top=0.85, rot=[25, 0, 0]),
+                part('head', [0.64, 0.56, 0.66], [0, 1.26, 1.04], c1, shape='box', anim='headLook'),
+                part('snout', [0.38, 0.26, 0.36], [0, -0.06, 0.4], c3, shape='box', parent='head'),
+                part('jaw', [0.34, 0.14, 0.34], [0, -0.22, 0.34], c2, shape='box', rot=[8, 0, 0], parent='head'),
+                part('brow', [0.68, 0.12, 0.22], [0, 0.22, 0.26], c2, shape='box', parent='head'),
+                part('hornL', [0.14, 0.4, 0.14], [-0.24, 0.38, -0.04], c2, shape='cone', rot=[-22, 0, 20], glow=glow_body, parent='head'),
+                part('hornR', [0.14, 0.4, 0.14], [0.24, 0.38, -0.04], c2, shape='cone', rot=[-22, 0, -20], glow=glow_body, parent='head'),
+                part('tuskL', [0.08, 0.2, 0.08], [-0.14, -0.14, 0.52], '#f2e8cf', shape='cone', rot=[-20, 0, 0], parent='head'),
+                part('tuskR', [0.08, 0.2, 0.08], [0.14, -0.14, 0.52], '#f2e8cf', shape='cone', rot=[-20, 0, 0], parent='head'),
+                part('eyeL', [0.1, 0.1, 0.06], [-0.24, 0.08, 0.32], eye, shape='sphere', glow=True, parent='head'),
+                part('eyeR', [0.1, 0.1, 0.06], [0.24, 0.08, 0.32], eye, shape='sphere', glow=True, parent='head'),
+                part('tail1', [0.26, 0.26, 0.5], [0, 0.96, -0.88], c2, shape='cylinder', top=0.72, rot=[78, 0, 0], anim='tailWag'),
+                part('tail2', [0.18, 0.4, 0.18], [0, 0.38, 0], c3, shape='cone', glow=glow_body, parent='tail1'),
+                part('legFL', [0.24, 0.56, 0.24], [-0.3, 0.28, 0.48], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0),
+                part('clawFL', [0.26, 0.12, 0.3], [0, -0.24, 0.06], c2, shape='box', parent='legFL'),
+                part('legFR', [0.24, 0.56, 0.24], [0.3, 0.28, 0.48], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0.5),
+                part('clawFR', [0.26, 0.12, 0.3], [0, -0.24, 0.06], c2, shape='box', parent='legFR'),
+                part('legBL', [0.24, 0.56, 0.24], [-0.3, 0.28, -0.48], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0.5),
+                part('legBR', [0.24, 0.56, 0.24], [0.3, 0.28, -0.48], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0),
+            ],
+        }
+    if archetype == 'crab':  # 中型巨蟹／鐮蟲（24 部位）
+        return {
+            'radius': 0.88, 'height': 1.38,
+            'parts': [
+                part('shell', [1.34, 0.62, 1.18], [0, 0.62, 0], c1, shape='box', anim='bob'),
+                part('dome', [0.96, 0.32, 0.86], [0, 0.38, -0.04], c2, shape='sphere', glow=glow_body, parent='shell'),
+                part('rim', [1.44, 0.16, 1.28], [0, -0.1, 0], c3, shape='box', parent='shell'),
+                part('spL', [0.16, 0.36, 0.16], [-0.45, 0.42, -0.2], c2, shape='cone', rot=[0, 0, 22], parent='shell'),
+                part('spR', [0.16, 0.36, 0.16], [0.45, 0.42, -0.2], c2, shape='cone', rot=[0, 0, -22], parent='shell'),
+                part('stL', [0.09, 0.22, 0.09], [-0.28, 0.3, 0.46], c3, shape='cylinder', rot=[15, 0, -10], parent='shell'),
+                part('stR', [0.09, 0.22, 0.09], [0.28, 0.3, 0.46], c3, shape='cylinder', rot=[15, 0, 10], parent='shell'),
+                part('eyeL', [0.14, 0.14, 0.14], [-0.3, 0.44, 0.5], eye, shape='sphere', glow=True, parent='shell'),
+                part('eyeR', [0.14, 0.14, 0.14], [0.3, 0.44, 0.5], eye, shape='sphere', glow=True, parent='shell'),
+                part('armL', [0.22, 0.22, 0.44], [-0.72, -0.02, 0.36], c3, shape='box', rot=[0, 22, 0], parent='shell'),
+                part('clawL', [0.42, 0.34, 0.48], [-0.84, 0.04, 0.66], c2, shape='sphere', parent='shell'),
+                part('pinL1', [0.14, 0.32, 0.14], [-0.74, 0.08, 0.92], c3, shape='cone', rot=[85, 15, 0], parent='shell'),
+                part('pinL2', [0.12, 0.26, 0.12], [-0.94, 0.04, 0.88], c3, shape='cone', rot=[85, 25, 0], parent='shell'),
+                part('armR', [0.22, 0.22, 0.44], [0.72, -0.02, 0.36], c3, shape='box', rot=[0, -22, 0], parent='shell'),
+                part('clawR', [0.42, 0.34, 0.48], [0.84, 0.04, 0.66], c2, shape='sphere', parent='shell'),
+                part('pinR1', [0.14, 0.32, 0.14], [0.74, 0.08, 0.92], c3, shape='cone', rot=[85, -15, 0], parent='shell'),
+                part('pinR2', [0.12, 0.26, 0.12], [0.94, 0.04, 0.88], c3, shape='cone', rot=[85, -25, 0], parent='shell'),
+                part('legL1', [0.18, 0.42, 0.18], [-0.66, 0.21, 0.24], c3, shape='box', anim='legSwing', phase=0),
+                part('legL2', [0.18, 0.42, 0.18], [-0.66, 0.21, -0.24], c3, shape='box', anim='legSwing', phase=0.5),
+                part('legR1', [0.18, 0.42, 0.18], [0.66, 0.21, 0.24], c3, shape='box', anim='legSwing', phase=0.5),
+                part('legR2', [0.18, 0.42, 0.18], [0.66, 0.21, -0.24], c3, shape='box', anim='legSwing', phase=0),
+            ],
+        }
+    if archetype == 'golem':  # 中型石兵／木兵／重裝獸（24 部位）
+        return {
+            'radius': 0.8, 'height': 2.2,
+            'parts': [
+                part('torso', [1.04, 0.96, 0.72], [0, 1.24, 0], c1, shape='box'),
+                part('chest', [0.88, 0.5, 0.44], [0, 1.38, 0.24], c2, shape='sphere'),
+                part('core', [0.36, 0.36, 0.2], [0, 1.34, 0.42], c2, shape='sphere', glow=True),
+                part('waist', [0.74, 0.3, 0.56], [0, 0.72, 0], c3, shape='box'),
+                part('shL', [0.46, 0.42, 0.46], [-0.72, 1.54, 0], c2, shape='sphere'),
+                part('shR', [0.46, 0.42, 0.46], [0.72, 1.54, 0], c2, shape='sphere'),
+                part('head', [0.72, 0.64, 0.68], [0, 2.02, 0.04], c1, shape='box', anim='headLook'),
+                part('brow', [0.78, 0.14, 0.22], [0, 0.2, 0.3], c3, shape='box', parent='head'),
+                part('hornL', [0.18, 0.38, 0.18], [-0.26, 0.4, 0], c2, shape='cone', rot=[0, 0, 20], glow=glow_body, parent='head'),
+                part('hornR', [0.18, 0.38, 0.18], [0.26, 0.4, 0], c2, shape='cone', rot=[0, 0, -20], glow=glow_body, parent='head'),
+                part('eyeL', [0.14, 0.12, 0.06], [-0.18, 0.06, 0.34], eye, shape='sphere', glow=True, parent='head'),
+                part('eyeR', [0.14, 0.12, 0.06], [0.18, 0.06, 0.34], eye, shape='sphere', glow=True, parent='head'),
+                part('armL', [0.3, 0.74, 0.3], [-0.74, 1.08, 0.08], c3, shape='box', anim='legSwing', phase=0.5),
+                part('fistL', [0.38, 0.34, 0.38], [0, -0.4, 0.04], c2, shape='sphere', parent='armL'),
+                part('clawL1', [0.1, 0.22, 0.1], [-0.1, -0.22, 0.12], c3, shape='cone', rot=[180, 0, 0], parent='fistL'),
+                part('clawL2', [0.1, 0.22, 0.1], [0.1, -0.22, 0.12], c3, shape='cone', rot=[180, 0, 0], parent='fistL'),
+                part('armR', [0.3, 0.74, 0.3], [0.74, 1.08, 0.08], c3, shape='box', anim='legSwing', phase=0),
+                part('fistR', [0.38, 0.34, 0.38], [0, -0.4, 0.04], c2, shape='sphere', parent='armR'),
+                part('clawR1', [0.1, 0.22, 0.1], [-0.1, -0.22, 0.12], c3, shape='cone', rot=[180, 0, 0], parent='fistR'),
+                part('clawR2', [0.1, 0.22, 0.1], [0.1, -0.22, 0.12], c3, shape='cone', rot=[180, 0, 0], parent='fistR'),
+                part('legL', [0.34, 0.66, 0.34], [-0.3, 0.33, 0], c3, shape='cylinder', top=0.82, anim='legSwing', phase=0),
+                part('footL', [0.38, 0.16, 0.44], [0, -0.28, 0.06], c2, shape='box', parent='legL'),
+                part('legR', [0.34, 0.66, 0.34], [0.3, 0.33, 0], c3, shape='cylinder', top=0.82, anim='legSwing', phase=0.5),
+                part('footR', [0.38, 0.16, 0.44], [0, -0.28, 0.06], c2, shape='box', parent='legR'),
+            ],
+        }
+    if archetype == 'slime':  # 中型巨史萊姆（20 部位）
+        return {
+            'radius': 0.8, 'height': 1.65,
+            'parts': [
+                part('body', [1.14, 0.92, 1.14], [0, 0.54, 0], c1, shape='box', anim='bob'),
+                part('base', [1.26, 0.24, 1.26], [0, -0.34, 0], c3, shape='box', parent='body'),
+                part('core', [0.54, 0.48, 0.54], [0, -0.04, 0], c2, shape='sphere', glow=True, parent='body'),
+                part('cap', [1.4, 0.36, 1.4], [0, 0.5, 0], c2, shape='box', glow=glow_body, parent='body'),
+                part('sp1', [0.22, 0.36, 0.22], [-0.36, 0.3, 0.3], c3, shape='cone', parent='cap'),
+                part('sp2', [0.22, 0.36, 0.22], [0.36, 0.3, -0.26], c3, shape='cone', parent='cap'),
+                part('sp3', [0.18, 0.3, 0.18], [-0.3, 0.28, -0.32], c3, shape='cone', parent='cap'),
+                part('sp4', [0.18, 0.3, 0.18], [0.3, 0.28, 0.32], c3, shape='cone', parent='cap'),
+                part('cr1', [0.22, 0.14, 0.22], [0, 0.26, 0], eye, shape='sphere', glow=True, parent='cap'),
+                part('cr2', [0.16, 0.12, 0.16], [0.24, 0.2, 0.1], eye, shape='sphere', glow=True, parent='cap'),
+                part('cheekL', [0.16, 0.1, 0.08], [-0.36, -0.08, 0.56], c2, shape='sphere', parent='body'),
+                part('cheekR', [0.16, 0.1, 0.08], [0.36, -0.08, 0.56], c2, shape='sphere', parent='body'),
+                part('eyeL', [0.18, 0.2, 0.08], [-0.24, 0.1, 0.56], eye, shape='sphere', glow=True, parent='body'),
+                part('eyeR', [0.18, 0.2, 0.08], [0.24, 0.1, 0.56], eye, shape='sphere', glow=True, parent='body'),
+                part('pupL', [0.08, 0.1, 0.05], [-0.24, 0.08, 0.61], '#1a1a1a', shape='sphere', parent='body'),
+                part('pupR', [0.08, 0.1, 0.05], [0.24, 0.08, 0.61], '#1a1a1a', shape='sphere', parent='body'),
+                part('podL', [0.22, 0.22, 0.28], [-0.56, -0.36, 0.22], c3, shape='sphere', parent='body'),
+                part('podR', [0.22, 0.22, 0.28], [0.56, -0.36, 0.22], c3, shape='sphere', parent='body'),
+                part('podBL', [0.22, 0.22, 0.28], [-0.56, -0.36, -0.22], c3, shape='sphere', parent='body'),
+                part('podBR', [0.22, 0.22, 0.28], [0.56, -0.36, -0.22], c3, shape='sphere', parent='body'),
+            ],
+        }
+    # dino：中型暴龍／迅猛龍（25 部位）
+    return {
+        'radius': 0.86, 'height': 2.55,
+        'parts': [
+            part('body', [1.02, 1.24, 1.12], [0, 1.26, -0.04], c1, shape='box', rot=[20, 0, 0]),
+            part('belly', [0.74, 0.92, 0.48], [0, 1.2, 0.34], c3, shape='box', rot=[20, 0, 0]),
+            part('fin1', [0.2, 0.46, 0.26], [0, 1.9, -0.24], c2, shape='cone', rot=[-35, 0, 0], glow=glow_body),
+            part('fin2', [0.18, 0.4, 0.24], [0, 1.56, -0.46], c2, shape='cone', rot=[-45, 0, 0], glow=glow_body),
+            part('fin3', [0.16, 0.32, 0.2], [0, 1.2, -0.6], c2, shape='cone', rot=[-55, 0, 0], glow=glow_body),
+            part('tail1', [0.44, 0.44, 0.96], [0, 0.74, -0.92], c1, shape='cylinder', top=0.65, rot=[-75, 0, 0], anim='tailWag'),
+            part('tail2', [0.3, 0.3, 0.6], [0, -0.56, 0], c2, shape='cylinder', top=0.5, parent='tail1'),
+            part('tailTip', [0.22, 0.5, 0.22], [0, -0.52, 0], c3, shape='cone', rot=[180, 0, 0], glow=glow_body, parent='tail2'),
+            part('neck', [0.56, 0.52, 0.52], [0, 1.86, 0.32], c1, shape='box', rot=[16, 0, 0]),
+            part('head', [0.68, 0.56, 0.78], [0, 2.26, 0.64], c1, shape='box', anim='headLook'),
+            part('snout', [0.46, 0.32, 0.5], [0, -0.04, 0.48], c1, shape='box', parent='head'),
+            part('jaw', [0.42, 0.16, 0.46], [0, -0.22, 0.44], c3, shape='box', rot=[10, 0, 0], parent='head'),
+            part('brow', [0.72, 0.12, 0.26], [0, 0.24, 0.24], c2, shape='box', parent='head'),
+            part('hornL', [0.14, 0.34, 0.14], [-0.22, 0.32, -0.08], c2, shape='cone', rot=[-25, 0, 15], parent='head'),
+            part('hornR', [0.14, 0.34, 0.14], [0.22, 0.32, -0.08], c2, shape='cone', rot=[-25, 0, -15], parent='head'),
+            part('tuskL', [0.08, 0.18, 0.08], [-0.14, -0.14, 0.66], '#f2e8cf', shape='cone', rot=[-15, 0, 0], parent='head'),
+            part('tuskR', [0.08, 0.18, 0.08], [0.14, -0.14, 0.66], '#f2e8cf', shape='cone', rot=[-15, 0, 0], parent='head'),
+            part('eyeL', [0.12, 0.12, 0.08], [-0.26, 0.1, 0.3], eye, shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.12, 0.12, 0.08], [0.26, 0.1, 0.3], eye, shape='sphere', glow=True, parent='head'),
+            part('armL', [0.2, 0.38, 0.2], [-0.5, 1.48, 0.44], c3, shape='box', rot=[40, 0, 12]),
+            part('armR', [0.2, 0.38, 0.2], [0.5, 1.48, 0.44], c3, shape='box', rot=[40, 0, -12]),
+            part('legL', [0.36, 0.76, 0.36], [-0.38, 0.38, 0.04], c1, shape='cylinder', top=0.72, anim='legSwing', phase=0),
+            part('footL', [0.4, 0.16, 0.5], [0, -0.32, 0.1], c3, shape='box', parent='legL'),
+            part('legR', [0.36, 0.76, 0.36], [0.38, 0.38, 0.04], c1, shape='cylinder', top=0.72, anim='legSwing', phase=0.5),
+            part('footR', [0.4, 0.16, 0.5], [0, -0.32, 0.1], c3, shape='box', parent='legR'),
+        ],
+    }
+
+
 # 新增 80 種原創小型生物（每區各 20 種，參考魔物獵人與艾爾登法環生態類型）
 # 格式：(id, name, biome, temper, hp, dmg, speed, time, flying, arch, colors(c1,c2,c3,eye,glow), drop_id, desc)
 EXTRA_SPECS = [
@@ -604,18 +789,12 @@ def main():
             'desc': desc,
         })
 
-    # 加入 8 種中型魔物（模型等比放大 1.9 倍，整隻落在 1.5～4 格之間）
+    # 加入 32 種中型魔物（專屬 20～34 個部位精緻模型，整隻落在 1.5～4 格之間）
     for (cid, cname, biome, temper, hp, dmg, spd, tm, fly, arch, cols, drop_id, desc) in MEDIUM_SPECS:
         assert cid not in existing_ids, f'重複中型生物 {cid}'
         existing_ids.add(cid)
         c1, c2, c3, eye, glow_b = cols
-        m = build_model(arch, c1, c2, c3, eye, glow_b)
-        sc = 1.9
-        m['radius'] = round(m['radius'] * sc, 2)
-        m['height'] = round(m['height'] * sc, 2)
-        for p in m['parts']:
-            p['size'] = [round(v * sc, 2) for v in p['size']]
-            p['pos'] = [round(v * sc, 2) for v in p['pos']]
+        m = build_medium_model(arch, c1, c2, c3, eye, glow_b)
         extra_drop = {'grass': 'raw_meat', 'snow': 'ice_crystal', 'lava': 'fire_crystal', 'cave': 'iron_ore'}[biome]
         base_creatures.append({
             'id': cid,

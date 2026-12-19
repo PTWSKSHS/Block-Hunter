@@ -287,8 +287,9 @@ def check_creatures(base_items, base_monsters):
         assert c.get('time') in valid_times, f'{cid} time 不合法'
 
         parts = c.get('model', {}).get('parts', [])
+        min_parts = 20 if is_med else 1
         max_parts = 48 if is_med else 32
-        assert 1 <= len(parts) <= max_parts, f'{cid} parts 數量須在 1~{max_parts} 內'
+        assert min_parts <= len(parts) <= max_parts, f'{cid} parts({len(parts)}) 數量須在 {min_parts}~{max_parts} 內'
         part_ids = {p['id'] for p in parts}
         for p in parts:
             assert re.match(r'^#[0-9a-fA-F]{6}$', p.get('color', '')), f'{cid}.{p["id"]} color 格式錯誤'
@@ -384,7 +385,7 @@ def check_bosses(known_items, known_monsters):
         assert b.get('element') in valid_elements, f'{bid} element 錯誤'
 
         parts = b.get('model', {}).get('parts', [])
-        assert 1 <= len(parts) <= 80, f'{bid} parts 須在 1~80 內'
+        assert 40 <= len(parts) <= 80, f'{bid} parts({len(parts)}) 須在 40~80 內'
         part_ids = {p['id'] for p in parts}
         assert any(pid.startswith('eye') for pid in part_ids), f'{bid} 須至少一個 eye 開頭的眼睛部位'
         brk = b.get('breakable', {})
