@@ -1,5 +1,21 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第二批：A7 自動檢查工具）
+
+### 完成項目
+- **A7 自動檢查工具**（`tools/smoke-test.html`）
+  - 依 `HANDOFF_ANTIGRAVITY.md` 規格五實作，僅透過 `/index.html?test` 的 `window.__test` 進行檢查，不碰觸孩子存檔或內部物件。
+  - 自動測試項目共 16 項：遊戲載入、開始新冒險、出題並答對、出題並答錯、9 個介面開啟關閉（`bag`、`char`、`skill`、`camp`、`shop`、`forge`、`dex`、`pause`、`settings`）、存讀檔來回、遊戲主控台錯誤檢查、管理介面 `/admin.html` 載入錯誤檢查。
+  - 結果以中文表格顯示（含最上方總結），並同步寫入 `window.smokeResult`。
+
+### 測試結果
+- 開啟 `http://localhost:8000/tools/smoke-test.html` 實測：**16 / 16 項全部通過**，遊戲與管理介面主控台皆 0 錯誤。
+
+### 需 Claude Code 配合的事
+- 無。
+
+---
+
 ## 2026-12-19（第一次交付：A1、A2、A3、A4）
 
 ### 完成項目
