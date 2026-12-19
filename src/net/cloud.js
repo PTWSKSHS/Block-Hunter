@@ -4,6 +4,8 @@
 import { firebaseConfig, FIREBASE_SDK_VERSION } from './firebaseConfig.js';
 
 const CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+// 線上世界用的即時資料庫（新加坡）
+export const DB_URL = 'https://blockhunter-c4465-default-rtdb.asia-southeast1.firebasedatabase.app';
 const HINT_KEY = 'bh_cloud_hint';      // 曾經登入過：下次開啟自動恢復登入狀態
 const PART_SIZE = 700000;              // 每份資料最多 70 萬字（Firestore 單筆上限約 1MB）
 
@@ -11,8 +13,12 @@ let fb = null;
 let loading = null;
 const listeners = new Set();
 
+let requireAllow = true;   // 遊戲：只有允許名單上的帳號能登入；家長管理介面關掉這個檢查
+export function setRequireAllow(v) { requireAllow = !!v; }
+
 export const cloud = {
   user: null,       // { uid, name, email, photo }
+  blocked: '',      // 剛剛被擋下的帳號名稱（不在允許名單上）
   ready: false,     // 已確認登入狀態
   error: '',
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -32,10 +38,22 @@ async function load() {
       const app = appM.initializeApp(firebaseConfig);
       const auth = A.getAuth(app);
       const db = F.getFirestore(app);
-      fb = { app, auth, db, A, F };
+      fb = { app, auth, db, A, F, appM };
       await new Promise((resolve) => {
         let first = true;
-        A.onAuthStateChanged(auth, (u) => {
+        A.onAuthStateChanged(auth, async (u) => {
+          // 帳號由家長管理：不在允許名單上就登出
+          if (u && requireAllow) {
+            let ok = false;
+            try { ok = (await F.getDoc(F.doc(db, `allow/${u.uid}`))).exists(); } catch (e) { ok = false; }
+            if (!ok) {
+              const who = toUser(u);
+              cloud.blocked = who.account || who.name || who.email || '這個帳號';
+              await A.signOut(auth);
+              return;
+            }
+          }
+          if (u) cloud.blocked = '';
           cloud.user = u ? toUser(u) : null;
           cloud.ready = true;
           try { if (u) localStorage.setItem(HINT_KEY, '1'); else if (!first) localStorage.removeItem(HINT_KEY); } catch (e) { /* 忽略 */ }
@@ -88,21 +106,85 @@ const PW_ERRORS = {
   'auth/too-many-requests': '試太多次了，請等一下再試',
   'auth/network-request-failed': '連不上網路',
   'auth/operation-not-allowed': '帳號密碼登入還沒開放',
+  'app/not-allowed': '這個帳號不在家長的名單上，請家長在管理介面建立帳號',
+  'auth/requires-recent-login': '請重新登入後再試',
 };
 export const authErrorText = (e) => PW_ERRORS[e && e.code] || (e && e.message) || '發生錯誤';
 
 // 帳號密碼：註冊與登入
-export async function signUpPassword(name, password) {
-  const { auth, A } = await load();
-  const cred = await A.createUserWithEmailAndPassword(auth, accountEmail(name), password);
-  await A.updateProfile(cred.user, { displayName: name.trim() });
-  cloud.user = toUser(cred.user); emit();
-  return cloud.user;
-}
 export async function signInPassword(name, password) {
   const { auth, A } = await load();
+  cloud.blocked = '';
   await A.signInWithEmailAndPassword(auth, accountEmail(name), password);
+  // 等允許名單檢查跑完
+  for (let i = 0; i < 40 && !cloud.user && !cloud.blocked; i++) await new Promise((r) => setTimeout(r, 100));
+  if (cloud.blocked) { const e = new Error('blocked'); e.code = 'app/not-allowed'; throw e; }
   return cloud.user;
+}
+
+// ---------- 家長管理帳號（只有管理者能用；安全規則會再檢查一次） ----------
+// 用另一個暫時的 Firebase 連線建立或驗證帳號，才不會把家長自己登出
+async function withTempAuth(fn) {
+  const { appM, A } = await load();
+  const app2 = appM.initializeApp(firebaseConfig, 'tmp' + Date.now());
+  const auth2 = A.getAuth(app2);
+  try { return await fn(auth2, A); }
+  finally { try { await A.signOut(auth2); } catch (e) { /* 忽略 */ } try { await appM.deleteApp(app2); } catch (e) { /* 忽略 */ } }
+}
+export async function isAdmin() {
+  const { db, F } = need();
+  try { await F.getDocs(F.query(F.collection(db, 'allow'), F.limit(1))); return true; } catch (e) { return false; }
+}
+export async function listAccounts() {
+  const { db, F } = need();
+  const snap = await F.getDocs(F.collection(db, 'allow'));
+  const out = [];
+  snap.forEach((d) => out.push({ uid: d.id, ...d.data() }));
+  return out.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+}
+// 允許名單同時寫在 Firestore（存檔、紀錄用）和即時資料庫（線上世界用）
+async function rtdbAllow(uid, name) {
+  const D = await import(`${CDN}/firebase-database.js`);
+  const r = D.ref(D.getDatabase(fb.app, DB_URL), `allow/${uid}`);
+  if (name === null) await D.remove(r); else await D.set(r, { n: name || '', t: Date.now() });
+}
+async function putAllow(uid, data) {
+  const { db, F } = need();
+  await F.setDoc(F.doc(db, `allow/${uid}`), { ...data, createdAt: Date.now() }, { merge: true });
+  await rtdbAllow(uid, data.name);
+}
+// 建立帳號密碼帳號（已經存在就用密碼驗證），加入允許名單
+export async function createAccount(name, password) {
+  name = name.trim();
+  const uid = await withTempAuth(async (auth2, A) => {
+    let cred;
+    try {
+      cred = await A.createUserWithEmailAndPassword(auth2, accountEmail(name), password);
+      await A.updateProfile(cred.user, { displayName: name });
+    } catch (e) {
+      if (e.code !== 'auth/email-already-in-use') throw e;
+      cred = await A.signInWithEmailAndPassword(auth2, accountEmail(name), password);
+    }
+    return cred.user.uid;
+  });
+  await putAllow(uid, { name, account: name, type: 'password' });
+  return uid;
+}
+export async function changeAccountPassword(name, oldPw, newPw) {
+  await withTempAuth(async (auth2, A) => {
+    const cred = await A.signInWithEmailAndPassword(auth2, accountEmail(name), oldPw);
+    await A.updatePassword(cred.user, newPw);
+  });
+}
+export async function removeAccount(uid) {
+  const { db, F } = need();
+  await F.deleteDoc(F.doc(db, `allow/${uid}`));
+  await rtdbAllow(uid, null);
+}
+// 家長自己的 Google 帳號也加進名單（家長也能進遊戲、上線）
+export async function allowSelf() {
+  await putAllow(cloud.user.uid, { name: cloud.user.name || '家長', email: cloud.user.email, type: 'google' });
+  return cloud.user.uid;
 }
 
 export async function signIn() {

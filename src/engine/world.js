@@ -178,7 +178,7 @@ export class World {
     return id < 0 ? true : SOLID[id] === 1;
   }
 
-  setBlock(x, y, z, id) {
+  setBlock(x, y, z, id, remote = false) {
     if (y < 0 || y >= CHUNK_H) return false;
     const cx = Math.floor(x / CHUNK_W), cz = Math.floor(z / CHUNK_W);
     const k = ckey(cx, cz);
@@ -191,6 +191,7 @@ export class World {
     c.data[i] = id;
     (this.diffs[k] || (this.diffs[k] = {}))[i] = id;
     this.worker.postMessage({ type: 'set', x, y, z, id });
+    if (!remote && this.onLocalSet) this.onLocalSet(k, i, id);   // 線上世界：把自己的改動送出去
     // 重新產生網格：本身優先，再看鄰居
     this.remesh(c);
     const lightChange = LIGHT[old] || LIGHT[id];
@@ -205,6 +206,16 @@ export class World {
       }
     }
     return true;
+  }
+
+  // 線上世界：別人改的方塊。chunk 已載入就照常更新網格，沒載入就只記下差異
+  applyRemote(x, y, z, id) {
+    if (this.setBlock(x, y, z, id, true)) return;
+    if (y < 0 || y >= CHUNK_H) return;
+    const cx = Math.floor(x / CHUNK_W), cz = Math.floor(z / CHUNK_W);
+    const i = (y * CHUNK_W + (z - cz * CHUNK_W)) * CHUNK_W + (x - cx * CHUNK_W);
+    (this.diffs[ckey(cx, cz)] || (this.diffs[ckey(cx, cz)] = {}))[i] = id;
+    this.worker.postMessage({ type: 'set', x, y, z, id });
   }
 
   remesh(c) {

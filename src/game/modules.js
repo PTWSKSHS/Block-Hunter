@@ -15,6 +15,7 @@ import { setupDeathBag } from './deathbag.js';
 import { setupShop } from './shop.js';
 import { setupGrowth } from '../ui/growthUI.js';
 import { setupBgm } from './bgm.js';
+import { setupOnline } from '../net/online.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -174,6 +175,7 @@ export async function setupModules(game) {
   await setupShop(game);
   setupGrowth(game);
   setupBgm(game);
+  if (!game.testMode) setupOnline(game);
   game.showDeath = () => {
     game.audio.hurt();
     const msg = game.dropOnDeath();
@@ -225,6 +227,7 @@ function updateBoss(game, monsters, dt) {
 
 function useBed(game, pos) {
   game.bedSpawn = { x: pos.x + 0.5, y: pos.y + 1, z: pos.z + 0.5, key: `${pos.x},${pos.y},${pos.z}` };
+  if (game.online) { game.hud.toast('已經把這張床設為重生點（線上世界大家共用時間，不能睡覺跳過夜晚）', 'good'); return; }
   if (!game.isNight()) { game.hud.toast('已經把這張床設為重生點（晚上才能睡覺）', 'good'); return; }
   if (game.mobs && game.mobs.hostileNear(game.player.pos, 10)) { game.hud.toast('附近有魔物，現在不能睡覺！', 'warn'); return; }
   const p = openPanel(`<div style="text-align:center;font-size:26px;padding:30px">💤 呼……呼……</div>`, { closable: false });

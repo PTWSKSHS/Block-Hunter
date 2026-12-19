@@ -7,7 +7,7 @@ import { B } from '../engine/blocks.js';
 import { RECIPES } from '../game/crafting.js';
 import { Growth } from '../game/growth.js';
 import { STATS, TREES, NODES, CHARMS, CHARM_SLOTS, ENH_MAX, enhanceCost, xpNeed } from '../game/growthData.js';
-import { rarityOf } from '../game/shop.js';
+import { rarityOf, findNearBlock } from '../game/shop.js';
 
 const BIOME_NAME = ['草原', '雪原', '熔岩', '洞窟'];
 
@@ -83,7 +83,9 @@ function placeStarterCamp(game) {
   const gr = game.growth;
   if (gr.d.campInit || !game.world || !game.spawn || !game.shopPos || game.dead) return;
   const sx = Math.floor(game.spawn.x), sz = Math.floor(game.spawn.z);
-  if (!game.world.isReady(sx, sz) || !game.world.isReady(sx - 4, sz - 4)) return;
+  if (!game.world.isReady(sx - 6, sz - 6) || !game.world.isReady(sx + 6, sz + 6)) return;
+  const had = findNearBlock(game.world, sx, sz, B.CAMP);
+  if (had) { registerCamp(game, had); gr.d.campInit = true; return; }
   for (const [dx, dz] of [[-3, 0], [0, -3], [-3, 3], [3, -3], [2, 2], [-2, -2]]) {
     const x = sx + dx, z = sz + dz;
     const y = game.world.surfaceY(x, z);
@@ -138,6 +140,7 @@ function openCamp(game, pos) {
     };
     const sl = body.querySelector('#cpSleep');
     if (sl) sl.onclick = () => {
+      if (game.online) { game.hud.toast('線上世界大家共用同一個時間，不能睡覺跳過夜晚喔！', 'warn'); return; }
       if (game.mobs && game.mobs.hostileNear(game.player.pos, 10)) { game.hud.toast('附近有魔物，現在不能睡覺！', 'warn'); return; }
       p.close();
       game.time = 0; game.day++;

@@ -147,8 +147,9 @@ class Game {
   }
 
   startNew(seed, options = {}) {
-    this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...options };
-    this.createWorld(seed, {});
+    const { diffs: startDiffs, ...opts } = options;
+    this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...opts };
+    this.createWorld(seed, startDiffs || {});
     this.spawn = this.findSpawn();
     this.player.pos.set(this.spawn.x, this.spawn.y + 0.5, this.spawn.z);
     this.needSurfaceFix = true;
@@ -199,7 +200,9 @@ class Game {
 
   autoSave() {
     if (!this.running || this.dead || this.testMode) return;
-    writeSave('auto', this.serialize());
+    const d = this.serialize();
+    if (this.online) d.diffs = {};   // 線上世界的方塊存在雲端，個人存檔只存角色
+    writeSave(this.saveSlot || 'auto', d);
   }
 
   onDeath() {
@@ -280,7 +283,7 @@ class Game {
       this.interact.update(dt, st);
       if (this.updateModules) this.updateModules(dt, st);
 
-      this.time += dt / DAY_LENGTH;
+      if (!this.online) this.time += dt / DAY_LENGTH;   // 線上世界的時間由伺服器時鐘決定
       if (this.time >= 1) { this.time -= 1; this.day++; this.hud.toast(`第 ${this.day} 天的早晨`, 'good'); }
 
       this.autoSaveTimer += dt;

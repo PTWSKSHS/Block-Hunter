@@ -1,0 +1,43 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      ".read": false,
+      ".write": false
+    },
+    "allow": {
+      ".read": "auth != null && auth.token.email_verified == true && root.child('admins').child(auth.token.email.replace('.', ',')).exists()",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.token.email_verified == true && root.child('admins').child(auth.token.email.replace('.', ',')).exists()"
+      }
+    },
+    "online": {
+      ".read": "auth != null && root.child('allow').child(auth.uid).exists()",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid && root.child('allow').child(auth.uid).exists()",
+        ".validate": "!newData.exists() || (newData.hasChildren(['x', 'y', 'z', 'n']) && newData.child('n').isString() && newData.child('n').val().length <= 20)"
+      }
+    },
+    "world": {
+      "d": {
+        ".read": "auth != null && root.child('allow').child(auth.uid).exists()",
+        "$ck": {
+          "$b": {
+            ".write": "auth != null && root.child('allow').child(auth.uid).exists()",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 256"
+          }
+        }
+      }
+    },
+    "chat": {
+      ".read": "auth != null && root.child('allow').child(auth.uid).exists()",
+      ".indexOn": ["t"],
+      "$id": {
+        ".write": "auth != null && root.child('allow').child(auth.uid).exists() && !data.exists()",
+        ".validate": "newData.child('u').val() == auth.uid && newData.child('m').isString() && newData.child('m').val().length <= 40"
+      }
+    }
+  }
+}

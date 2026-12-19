@@ -4,10 +4,12 @@ rules_version = '2';
 // 貼到 Firebase 主控台 → Firestore Database → 規則 → 發布。
 //
 // 規則重點：
-//   - 只有用 Google 登入的帳號可以存取。
+//   - 登入（Google 或家長建立的帳號密碼）而且在允許名單上的帳號才能存取。
 //   - users/{uid} 底下是每個人自己的資料（個人資料、存檔、答題紀錄），只有本人能寫。
 //   - 孩子在遊戲裡把家長的 Gmail 加進 guardianEmails；名單上的家長可以「讀」孩子的資料（看學習報告），不能改。
-//   - rooms/{roomId} 是家庭連線用的房間（交換連線資訊），登入的人都能建立與加入，房主可以刪除。
+//   - 帳號由家長管理：只有 allow/{uid}（允許名單）上的帳號能讀寫自己的資料。
+//   - 管理者（家長）記在 admins/{電子郵件}，只能在 Firebase 主控台新增，程式碼裡不寫任何人的信箱。
+//     管理者可以管理允許名單、查看所有帳號的學習報告。
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -24,6 +26,23 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    // 管理者：admins 集合裡有自己信箱的文件（只能從主控台建立）
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && myEmail() != ''
+        && exists(/databases/$(database)/documents/admins/$(myEmail()));
+    }
+
+    // 在允許名單上
+    function allowed() {
+      return signedIn() && exists(/databases/$(database)/documents/allow/$(request.auth.uid));
+    }
+
+    function me(uid) {
+      return isOwner(uid) && allowed();
+    }
+
     // 從孩子的個人資料判斷：登入的人是不是他的家長
     function isGuardian(uid) {
       return signedIn()
@@ -33,31 +52,31 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow get: if isOwner(uid) || isGuardian(uid);
-      // 家長查詢「哪些孩子把我設為家長」
-      allow list: if signedIn() && request.auth.token.email_verified == true
-        && myEmail() in resource.data.guardianEmails;
-      allow create, update: if isOwner(uid)
+      allow get: if me(uid) || isGuardian(uid) || isAdmin();
+      // 家長查詢「哪些孩子把我設為家長」；管理者可以列出全部
+      allow list: if isAdmin() || (signedIn() && request.auth.token.email_verified == true
+        && myEmail() in resource.data.guardianEmails);
+      allow create, update: if me(uid)
         && request.resource.data.guardianEmails is list
         && request.resource.data.guardianEmails.size() <= 4;
-      allow delete: if isOwner(uid);
+      allow delete: if me(uid);
 
       // 存檔、答題紀錄等子資料
       match /{document=**} {
-        allow read: if isOwner(uid) || isGuardian(uid);
-        allow write: if isOwner(uid);
+        allow read: if me(uid) || isGuardian(uid) || isAdmin();
+        allow write: if me(uid);
       }
     }
 
-    match /rooms/{roomId} {
-      allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.host == request.auth.uid;
-      allow update: if signedIn();
-      allow delete: if signedIn() && resource.data.host == request.auth.uid;
+    // 允許名單：本人可以查自己在不在名單上；只有管理者能新增、移除
+    match /allow/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list, write: if isAdmin();
+    }
 
-      match /{document=**} {
-        allow read, write: if signedIn();
-      }
+    // 管理者名單：程式不能讀寫（只在主控台維護）
+    match /admins/{email} {
+      allow read, write: if false;
     }
   }
 }

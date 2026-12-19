@@ -1,7 +1,7 @@
 // 標題畫面、暫停選單、設定、存檔欄位
 import { openPanel, confirmBox, closeAll } from './panel.js';
 import { SLOTS, saveSummary, readSave, writeSave, deleteSave, exportSave, importSaveFile } from '../game/save.js';
-import { cloud, signIn, signOut, getProfile, setGuardians, ensureLoaded, signUpPassword, signInPassword, authErrorText } from '../net/cloud.js';
+import { cloud, signIn, signOut, getProfile, setGuardians, ensureLoaded, signInPassword, authErrorText } from '../net/cloud.js';
 import { syncAll, syncState, flushAuto } from '../net/sync.js';
 
 const SLOT_NAMES = { auto: '自動存檔', 1: '存檔欄 1', 2: '存檔欄 2', 3: '存檔欄 3' };
@@ -20,55 +20,36 @@ export const CRYSTAL_ORDERS = {
 const BAD_WORDS = ['幹', '屎', '白痴', '白癡', '智障', '靠北', '王八', '去死', 'fuck', 'shit'];
 
 async function doSignIn(game) {
-  try { await signIn(); }
+  try {
+    await signIn();
+    for (let i = 0; i < 40 && !cloud.user && !cloud.blocked; i++) await new Promise((r) => setTimeout(r, 100));
+    if (cloud.blocked) await confirmBox(`「${cloud.blocked}」不在家長的名單上，不能登入。請家長到「家長管理 → 帳號管理」把你加進來。`, '好', '關閉');
+  }
   catch (e) {
     console.warn('登入失敗', e);
     await confirmBox(`登入失敗：${e.code === 'auth/unauthorized-domain' ? '這個網址還沒有被允許登入' : (e.message || cloud.error || '請檢查網路')}`, '好', '關閉');
   }
 }
 
-// 帳號密碼登入／註冊（不用 Gmail）；成功時回傳 true
+// 帳號密碼登入（帳號由家長在管理介面建立）；成功時回傳 true
 function showPasswordLogin() {
   return new Promise((resolve) => {
-    let mode = 'login';
-    const p = openPanel(`<h2 id="pwTitle">用帳號密碼登入</h2>
-      <div class="row" style="margin-bottom:8px"><button class="btn small" id="pwTabIn">登入</button><button class="btn small gray" id="pwTabUp">註冊新帳號</button></div>
-      <label class="set">帳號名稱（2～16 個字，中文英文數字都可以）<input id="pwName" maxlength="16" autocomplete="username" style="width:200px;font-size:18px"></label>
-      <label class="set">密碼（至少 6 個字）<input id="pwPass" type="password" autocomplete="current-password" style="width:200px;font-size:18px"></label>
-      <label class="set" id="pwAgainRow" style="display:none">再輸入一次密碼<input id="pwAgain" type="password" autocomplete="new-password" style="width:200px;font-size:18px"></label>
-      <p class="muted" id="pwNote">還沒有帳號？按「註冊新帳號」。</p>
+    const p = openPanel(`<h2>用帳號密碼登入</h2>
+      <label class="set">帳號名稱<input id="pwName" maxlength="16" autocomplete="username" style="width:200px;font-size:18px"></label>
+      <label class="set">密碼<input id="pwPass" type="password" autocomplete="current-password" style="width:200px;font-size:18px"></label>
+      <p class="muted">帳號和密碼由家長在「家長管理 → 帳號管理」建立。還沒有帳號，請找爸爸媽媽。</p>
       <p id="pwErr" style="color:#ff8a80;min-height:1.2em"></p>
       <div class="row" style="justify-content:flex-end"><button class="btn gray" id="pwCancel">取消</button><button class="btn green" id="pwGo">登入</button></div>`, { onClose: () => resolve(!!cloud.user) });
     const $ = (id) => p.querySelector(id);
-    const setMode = (m) => {
-      mode = m;
-      $('#pwTitle').textContent = m === 'login' ? '用帳號密碼登入' : '註冊新帳號';
-      $('#pwGo').textContent = m === 'login' ? '登入' : '註冊並登入';
-      $('#pwAgainRow').style.display = m === 'login' ? 'none' : '';
-      $('#pwTabIn').className = `btn small${m === 'login' ? '' : ' gray'}`;
-      $('#pwTabUp').className = `btn small${m === 'login' ? ' gray' : ''}`;
-      $('#pwNote').textContent = m === 'login' ? '還沒有帳號？按「註冊新帳號」。'
-        : '請把帳號和密碼寫下來交給爸媽保管。這種帳號沒有信箱，忘記密碼時無法自己重設，要請家長到 Firebase 主控台幫忙。';
-      $('#pwErr').textContent = '';
-    };
-    $('#pwTabIn').onclick = () => setMode('login');
-    $('#pwTabUp').onclick = () => setMode('signup');
     $('#pwCancel').onclick = () => p.close();
+    $('#pwPass').onkeydown = (e) => { if (e.key === 'Enter') $('#pwGo').click(); };
     $('#pwGo').onclick = async () => {
       const name = $('#pwName').value.trim(), pw = $('#pwPass').value;
       const err = (t) => { $('#pwErr').textContent = t; };
-      if (name.length < 2) return err('帳號名稱至少要 2 個字');
-      if (/[\s@]/.test(name)) return err('帳號名稱不能有空白或 @');
-      if (pw.length < 6) return err('密碼至少要 6 個字');
-      if (mode === 'signup') {
-        if (pw !== $('#pwAgain').value) return err('兩次輸入的密碼不一樣');
-        if (BAD_WORDS.some((w) => name.toLowerCase().includes(w))) return err('這個名稱不太適合，換一個吧');
-      }
+      if (!name || !pw) return err('請輸入帳號和密碼');
       $('#pwGo').disabled = true; err('連線中……');
-      try {
-        if (mode === 'signup') await signUpPassword(name, pw); else await signInPassword(name, pw);
-        p.close();
-      } catch (e) { console.warn(e); err(authErrorText(e)); $('#pwGo').disabled = false; }
+      try { await signInPassword(name, pw); p.close(); }
+      catch (e) { console.warn(e); err(authErrorText(e)); $('#pwGo').disabled = false; }
     };
   });
 }
@@ -79,6 +60,29 @@ async function syncAfterLogin(game) {
   if (r && r.aborted) await signOut();
   if (r && !r.aborted && (r.down || r.up) && game.hud) game.hud.toast(`雲端同步完成（上傳 ${r.up}、下載 ${r.down}）`, 'good');
   return r;
+}
+
+// 進入線上世界：登入而且在家長名單上的人，都在同一個世界裡
+async function goOnline(game, titlePanel, btn) {
+  btn.disabled = true; btn.textContent = '連線中……';
+  const r = await game.checkOnline();
+  if (!r.ok) {
+    btn.disabled = false; btn.textContent = '🌐 進入線上世界';
+    const why = { login: '要先登入才能進入線上世界。', allow: '這個帳號不在家長的名單上，請家長到「家長管理 → 帳號管理」加入。', net: '連不上線上世界，請檢查網路後再試一次。' }[r.reason];
+    await confirmBox(why || '暫時不能進入線上世界。', '好', '關閉');
+    return;
+  }
+  const ok = await confirmBox('線上世界裡大家一起玩：\n・你的等級、背包、技能會帶進去（和自己的冒險分開存）\n・大家看得到彼此，挖掉或放上的方塊每個人都會看到\n・按「訊息」鍵（電腦按 Y 或 Enter）可以送快捷訊息\n・大家共用同一個時間，不能睡覺跳過夜晚', '進入');
+  if (!ok) { btn.disabled = false; btn.textContent = '🌐 進入線上世界'; return; }
+  try {
+    titlePanel.close();
+    await game.enterOnline();
+    game.input.requestLock();
+  } catch (e) {
+    console.warn('進入線上世界失敗', e);
+    await confirmBox('進入線上世界失敗：' + (e.message || '請檢查網路'), '好', '關閉');
+    location.reload();
+  }
 }
 
 export function showTitle(game) {
@@ -108,7 +112,10 @@ export function showTitle(game) {
       el.innerHTML = '<div class="muted">🧪 自動測試模式：不存檔、不連雲端</div>';
     } else if (cloud.user) {
       el.innerHTML = `<div>☁ 已登入：<b>${esc(cloud.user.name || cloud.user.account || cloud.user.email)}</b></div><div class="muted">${esc(syncState.status || '')}</div>
+        ${game.enterOnline ? '<button class="btn green" id="aOnline">🌐 進入線上世界</button>' : ''}
         <button class="btn small gray" id="aOut">登出</button>`;
+      const ob = el.querySelector('#aOnline');
+      if (ob) ob.onclick = () => goOnline(game, p, ob);
       el.querySelector('#aOut').onclick = async () => {
         if (await confirmBox('登出後，這台裝置上的存檔還會保留，但不會再同步到雲端。確定要登出嗎？', '登出')) { await signOut(); renderAcct(); }
       };

@@ -1,6 +1,6 @@
 // 家長管理介面：PIN、題目範圍、出題設定、GitHub 發布、學習報告
 import { loadAllQuestions, loadQuizSettings, unitKey, SUBJECTS, SUBJECT_NAMES, DEFAULT_SETTINGS, answerText } from '../quiz/quizEngine.js';
-import { cloud, initCloud, signIn, signOut, listChildren, downloadRecord, ensureLoaded } from '../net/cloud.js';
+import { cloud, initCloud, signIn, signOut, listChildren, downloadRecord, ensureLoaded, setRequireAllow, isAdmin, listAccounts, createAccount, changeAccountPassword, removeAccount, allowSelf, authErrorText } from '../net/cloud.js';
 
 const PIN_KEY = 'bh_admin_pin';
 const TOKEN_KEY = 'bh_gh_token';
@@ -16,6 +16,7 @@ let selected = new Set();   // 勾選的單元 key
 let importedRecord = null;
 let publishedSnap = '';   // 上次發布（或讀進來）的設定，用來判斷有沒有改過
 let importedLabel = '';   // 目前看的是誰的紀錄（匯入檔或雲端）
+setRequireAllow(false);   // 家長管理介面不檢查允許名單（家長要先登入才能管理名單）
 initCloud();
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -70,13 +71,13 @@ async function start() {
 }
 
 function render(tab) {
-  const tabs = { range: '題目範圍', quiz: '出題設定', report: '學習報告', bank: '題庫總覽', publish: '進階（備案）' };
+  const tabs = { range: '題目範圍', quiz: '出題設定', report: '學習報告', accounts: '帳號管理', bank: '題庫總覽', publish: '進階（備案）' };
   const withBar = tab === 'range' || tab === 'quiz';
   app.innerHTML = `<div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button class="btn small ${k === tab ? 'on' : 'gray'}" data-tab="${k}">${v}</button>`).join('')}</div><div id="tabBody"></div>
     ${withBar ? '<div class="save-bar"><span id="saveState"></span><button class="btn green" id="saveBtn">儲存並發布</button></div>' : ''}`;
   app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => render(b.dataset.tab));
   const body = app.querySelector('#tabBody');
-  ({ range: renderRange, quiz: renderQuiz, publish: renderPublish, report: renderReport, bank: renderBank })[tab](body);
+  ({ range: renderRange, quiz: renderQuiz, publish: renderPublish, report: renderReport, accounts: renderAccounts, bank: renderBank })[tab](body);
   if (withBar) {
     app.querySelector('#saveBtn').onclick = () => saveAndPublish();
     // 勾選、拉桿一改就更新「還沒發布」提示
@@ -373,7 +374,9 @@ async function renderCloudBox(body) {
   box.innerHTML = `${head}<p>已登入：<b>${esc(cloud.user.email)}</b> <button class="btn small gray" id="cOut">登出</button></p><p class="muted">正在找孩子的帳號……</p>`;
   box.querySelector('#cOut').onclick = async () => { await signOut(); renderCloudBox(body); };
   let kids = [];
-  try { kids = await listChildren(); } catch (e) {
+  try {
+    kids = (await isAdmin()) ? (await listAccounts()).filter((a) => a.uid !== cloud.user.uid).map((a) => ({ uid: a.uid, playerName: a.name })) : await listChildren();
+  } catch (e) {
     console.warn(e);
     box.querySelector('.muted').textContent = '讀取失敗，請檢查網路後重新整理。';
     return;
@@ -425,3 +428,74 @@ function renderBank(body) {
 }
 
 showPin();
+
+// ---------- 帳號管理：只有名單上的帳號能登入遊戲、進線上世界 ----------
+const NAME_OK = (n) => n.length >= 2 && n.length <= 16 && !/[\s@]/.test(n);
+async function renderAccounts(body) {
+  const head = `<div class="card"><h2>👪 帳號管理</h2>
+    <p>遊戲的帳號由你建立。<b>不在名單上的帳號不能登入遊戲，也進不了線上世界</b>；孩子不能自己註冊。</p>`;
+  body.innerHTML = `${head}<p class="muted">讀取中……</p></div>`;
+  try { await ensureLoaded(); } catch (e) { /* 下面處理 */ }
+  if (!cloud.user) {
+    body.innerHTML = `${head}<p>請先用<b>你的 Google 帳號</b>登入（只有設定為管理者的 Google 帳號才能管理名單）。</p>
+      <button class="btn green" id="aIn">用 Google 帳號登入</button><p id="aErr" class="msg-warn" style="display:none"></p></div>`;
+    body.querySelector('#aIn').onclick = async () => {
+      try { await signIn(); } catch (e) { const x = body.querySelector('#aErr'); x.style.display = ''; x.textContent = '登入失敗：' + (e.message || '請檢查網路'); return; }
+      renderAccounts(body);
+    };
+    return;
+  }
+  const me = `<p>已登入：<b>${esc(cloud.user.email || cloud.user.name)}</b> <button class="btn small gray" id="aOut">登出</button></p>`;
+  if (!(await isAdmin())) {
+    body.innerHTML = `${head}${me}<p class="msg-warn">這個帳號不是管理者，不能管理名單。請換成家長的 Google 帳號。</p></div>`;
+    body.querySelector('#aOut').onclick = async () => { await signOut(); renderAccounts(body); };
+    return;
+  }
+  let list = [];
+  try {
+    list = await listAccounts();
+    // 家長自己第一次進來：自動加進名單，家長也能玩、能上線
+    if (!list.some((a) => a.uid === cloud.user.uid)) { await allowSelf(); list = await listAccounts(); }
+  } catch (e) {
+    body.innerHTML = `${head}${me}<p class="msg-warn">讀取名單失敗：${esc(e.message || '')}</p></div>`;
+    return;
+  }
+  const row = (a) => `<tr><td>${esc(a.name || '')}${a.uid === cloud.user.uid ? '（你）' : ''}</td>
+    <td>${a.type === 'google' ? 'Google 帳號' : '帳號密碼'}</td>
+    <td>${a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-TW') : ''}</td>
+    <td>${a.type === 'password' ? `<button class="btn small gray" data-pw="${esc(a.uid)}" data-name="${esc(a.account || a.name)}">改密碼</button>` : ''}
+      ${a.uid === cloud.user.uid ? '' : `<button class="btn small red" data-del="${esc(a.uid)}" data-name="${esc(a.name || '')}">停用</button>`}</td></tr>`;
+  body.innerHTML = `${head}${me}
+    <table class="rep"><tr><th>名稱</th><th>種類</th><th>加入日期</th><th>操作</th></tr>${list.map(row).join('')}</table></div>
+    <div class="card"><h2>➕ 新增帳號</h2>
+      <p class="muted">帳號名稱 2～16 個字（中文英文數字都可以，不能有空白或 @），密碼至少 6 個字。建好後把帳號密碼告訴孩子，在遊戲首頁按「用帳號密碼登入」。</p>
+      <div class="row"><label>帳號名稱 <input id="nName" maxlength="16" autocomplete="off"></label>
+      <label>密碼 <input id="nPw" type="text" autocomplete="off"></label>
+      <button class="btn green" id="nGo">建立並加入名單</button></div>
+      <p id="nMsg"></p>
+      <p class="muted">停用的帳號可以用同樣的帳號名稱和原本的密碼再「建立」一次，就會重新加入名單（存檔還在）。</p></div>`;
+  body.querySelector('#aOut').onclick = async () => { await signOut(); renderAccounts(body); };
+  const msg = (t, ok) => { const m = body.querySelector('#nMsg'); m.textContent = t; m.className = ok ? 'msg-ok' : 'msg-warn'; };
+  body.querySelector('#nGo').onclick = async (ev) => {
+    const name = body.querySelector('#nName').value.trim(), pw = body.querySelector('#nPw').value;
+    if (!NAME_OK(name)) return msg('帳號名稱要 2～16 個字，不能有空白或 @');
+    if (pw.length < 6) return msg('密碼至少要 6 個字');
+    ev.target.disabled = true; msg('建立中……', true);
+    try { await createAccount(name, pw); renderAccounts(body); }
+    catch (e) {
+      ev.target.disabled = false;
+      msg(e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' ? '這個帳號名稱已經存在，但密碼不對（要恢復停用的帳號，請輸入原本的密碼）' : authErrorText(e));
+    }
+  };
+  body.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
+    if (!confirm(`停用「${b.dataset.name}」？停用後這個帳號不能登入遊戲（存檔會保留）。`)) return;
+    try { await removeAccount(b.dataset.del); renderAccounts(body); } catch (e) { alert('停用失敗：' + (e.message || '')); }
+  });
+  body.querySelectorAll('[data-pw]').forEach((b) => b.onclick = async () => {
+    const oldPw = prompt(`「${b.dataset.name}」目前的密碼：`); if (!oldPw) return;
+    const newPw = prompt('新密碼（至少 6 個字）：'); if (!newPw) return;
+    if (newPw.length < 6) return alert('密碼至少要 6 個字');
+    try { await changeAccountPassword(b.dataset.name, oldPw, newPw); alert('密碼已更改。'); }
+    catch (e) { alert('更改失敗：' + (e.code === 'auth/invalid-credential' ? '目前的密碼不對' : authErrorText(e))); }
+  });
+}

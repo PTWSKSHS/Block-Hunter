@@ -14,6 +14,7 @@ export const syncState = { busy: false, last: 0, status: '' };
 let game = null;
 let lastAutoUp = 0;
 let pendingAuto = null;
+let pendingSlot = 'auto';   // 自動存檔或線上角色存檔（都節流上傳）
 let lastRecUp = 0;
 let recTimer = null;
 
@@ -141,7 +142,7 @@ async function pushSlot(slot, data) {
 }
 
 export function flushAuto() {
-  if (pendingAuto) { const d = pendingAuto; pendingAuto = null; lastAutoUp = Date.now(); pushSlot('auto', d); }
+  if (pendingAuto) { const d = pendingAuto; pendingAuto = null; lastAutoUp = Date.now(); pushSlot(pendingSlot, d); }
   flushRecord();
 }
 
@@ -158,8 +159,9 @@ export function setupSync(g) {
     write(slot, data) {
       if (!cloud.user) return;
       if (getLS(OWNER_KEY) && getLS(OWNER_KEY) !== cloud.user.uid) return;
-      if (slot !== 'auto') { pushSlot(slot, data); return; }
-      pendingAuto = data;
+      if (slot !== 'auto' && slot !== 'online') { pushSlot(slot, data); return; }
+      if (pendingAuto && pendingSlot !== slot) flushAuto();
+      pendingAuto = data; pendingSlot = slot;
       if (Date.now() - lastAutoUp > AUTO_GAP) flushAuto();
     },
     del(slot) {

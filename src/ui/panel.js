@@ -47,7 +47,7 @@ export function esc(s) {
 
 export function confirmBox(msg, okText = '確定', cancelText = '取消') {
   return new Promise((resolve) => {
-    const p = openPanel(`<p style="font-size:19px;max-width:420px">${esc(msg)}</p>
+    const p = openPanel(`<p style="font-size:19px;max-width:420px;white-space:pre-line">${esc(msg)}</p>
       <div class="row" style="justify-content:flex-end"><button class="btn gray" data-r="0">${cancelText}</button><button class="btn" data-r="1">${okText}</button></div>`,
     { onClose: () => resolve(false) });
     // 先回傳結果再關閉（關閉時的 onClose 會回傳 false，順序錯了「確定」會失效）

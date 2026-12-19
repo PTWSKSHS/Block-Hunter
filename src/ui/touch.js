@@ -21,6 +21,7 @@ export class TouchControls {
         <button data-act="bag" class="tb tb-s">背包</button>
         <button data-act="eat" class="tb tb-s">吃東西</button>
         <button data-act="escape" class="tb tb-s">選單</button>
+        <button data-act="chat" class="tb tb-s tb-chat">訊息</button>
       </div>`;
     root.appendChild(this.el);
     this.joy = this.el.querySelector('#joy');

@@ -58,6 +58,15 @@ function itemDesc(id) {
   return '';
 }
 
+// 出生地附近已經有某種方塊（線上世界別人放過）就直接沿用，不重複擺
+export function findNearBlock(world, sx, sz, id, r = 6) {
+  for (let dx = -r; dx <= r; dx++) for (let dz = -r; dz <= r; dz++) {
+    const x = sx + dx, z = sz + dz, s = world.surfaceY(x, z);
+    for (let y = s - 3; y <= s + 2; y++) if (world.getBlock(x, y, z) === id) return { x, y, z };
+  }
+  return null;
+}
+
 export async function setupShop(game) {
   try { SHOP = await (await fetch('data/shop.json')).json(); } catch (e) { console.warn('讀不到商店價格表', e); }
   game.shopData = SHOP;
@@ -66,7 +75,9 @@ export async function setupShop(game) {
   game.addUpdater(() => {
     if (game.shopPos || !game.world || !game.spawn || game.dead) return;
     const sx = Math.floor(game.spawn.x), sz = Math.floor(game.spawn.z);
-    if (!game.world.isReady(sx, sz) || !game.world.isReady(sx + 4, sz + 4)) return;
+    if (!game.world.isReady(sx - 6, sz - 6) || !game.world.isReady(sx + 6, sz + 6)) return;
+    const had = findNearBlock(game.world, sx, sz, B.SHOP);
+    if (had) { game.shopPos = had; return; }
     for (const [dx, dz] of [[3, 0], [0, 3], [-3, 0], [0, -3], [3, 3], [-3, -3]]) {
       const x = sx + dx, z = sz + dz;
       const y = game.world.surfaceY(x, z);
