@@ -90,6 +90,7 @@
     <div class="layout">
       <div class="panel">
         <strong>生物清單（共 <span id="count">0</span> 種）</strong>
+        <div class="controls" id="filters" style="margin-top:8px;"></div>
         <div class="list" id="list" style="margin-top:10px;"></div>
       </div>
 
@@ -219,24 +220,46 @@
       for (const it of cRes.newItems) itemNameMap[it.id] = it.name;
 
       const listEl = document.getElementById('list');
+      const filtersEl = document.getElementById('filters');
       document.getElementById('count').textContent = cRes.creatures.length;
 
-      cRes.creatures.forEach((c, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
-        btn.innerHTML = `
-          <span>${c.name} <small style="color:#9fb0c7;">(${c.biomes.map((b) => BIOME_ZH[b]).join('/')})</small></span>
-          <span class="tag ${c.temper}">${TEMPER_ZH[c.temper]}</span>
-        `;
-        btn.addEventListener('click', () => {
-          for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
-          btn.classList.add('active');
-          buildCreature(c);
+      let activeBiome = 'all';
+      function renderList() {
+        listEl.innerHTML = '';
+        const shown = activeBiome === 'all'
+          ? cRes.creatures
+          : cRes.creatures.filter((c) => c.biomes.includes(activeBiome));
+        shown.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
+          btn.innerHTML = `
+            <span>${c.name} <small style="color:#9fb0c7;">(${c.biomes.map((b) => BIOME_ZH[b]).join('/')})</small></span>
+            <span class="tag ${c.temper}">${TEMPER_ZH[c.temper]}</span>
+          `;
+          btn.addEventListener('click', () => {
+            for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
+            btn.classList.add('active');
+            buildCreature(c);
+          });
+          listEl.appendChild(btn);
         });
-        listEl.appendChild(btn);
-      });
+        if (shown.length) buildCreature(shown[0]);
+      }
 
-      if (cRes.creatures.length) buildCreature(cRes.creatures[0]);
+      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟']]) {
+        const fb = document.createElement('button');
+        fb.className = 'ctrl-btn' + (key === 'all' ? ' on' : '');
+        fb.textContent = label;
+        fb.addEventListener('click', () => {
+          activeBiome = key;
+          for (const b of filtersEl.querySelectorAll('button')) b.classList.remove('on');
+          fb.classList.add('on');
+          renderList();
+        });
+        filtersEl.appendChild(fb);
+      }
+
+      renderList();
     }
 
     let t0 = performance.now();

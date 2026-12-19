@@ -1,0 +1,533 @@
+# 產生 100 種原創小型生物（保留既有 20 種，每區各再新增 20 種）與衍生素材／裝備／配方／料理
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def part(pid, size, pos, color, anim='none', phase=None, glow=False, parent=None):
+    d = {'id': pid, 'size': size, 'pos': pos, 'color': color}
+    if anim != 'none':
+        d['anim'] = anim
+    if phase is not None:
+        d['phase'] = phase
+    if glow:
+        d['glow'] = True
+    if parent is not None:
+        d['parent'] = parent
+    return d
+
+
+def build_model(archetype, c1, c2, c3, eye='#ffe066', glow_body=False):
+    """依 8 種原創方塊體型產生 3D 模型（臉朝 +z，parts <= 24）"""
+    if archetype == 'quadruped':  # 四足走獸（犬/狼/鹿/豬）
+        return {
+            'radius': 0.44, 'height': 0.95,
+            'parts': [
+                part('body', [0.5, 0.44, 0.84], [0, 0.46, 0], c1),
+                part('ridge', [0.16, 0.16, 0.52], [0, 0.72, -0.02], c2, glow=glow_body),
+                part('tail', [0.14, 0.14, 0.34], [0, 0.54, -0.52], c2, anim='tailWag'),
+                part('head', [0.4, 0.36, 0.38], [0, 0.62, 0.5], c1, anim='headLook'),
+                part('earL', [0.1, 0.2, 0.08], [-0.14, 0.22, -0.04], c2, parent='head'),
+                part('earR', [0.1, 0.2, 0.08], [0.14, 0.22, -0.04], c2, parent='head'),
+                part('eyeL', [0.06, 0.06, 0.02], [-0.11, 0.05, 0.19], eye, glow=True, parent='head'),
+                part('eyeR', [0.06, 0.06, 0.02], [0.11, 0.05, 0.19], eye, glow=True, parent='head'),
+                part('legFL', [0.13, 0.3, 0.13], [-0.16, 0.15, 0.26], c3, anim='legSwing', phase=0),
+                part('legFR', [0.13, 0.3, 0.13], [0.16, 0.15, 0.26], c3, anim='legSwing', phase=0.5),
+                part('legBL', [0.13, 0.3, 0.13], [-0.16, 0.15, -0.26], c3, anim='legSwing', phase=0.5),
+                part('legBR', [0.13, 0.3, 0.13], [0.16, 0.15, -0.26], c3, anim='legSwing', phase=0),
+            ],
+        }
+    if archetype == 'bird':  # 雙足飛鳥／鳥龍
+        return {
+            'radius': 0.4, 'height': 0.9,
+            'parts': [
+                part('body', [0.36, 0.32, 0.6], [0, 0.48, 0], c1, anim='bob'),
+                part('head', [0.26, 0.26, 0.28], [0, 0.14, 0.36], c1, parent='body'),
+                part('crest', [0.08, 0.18, 0.2], [0, 0.18, -0.02], c2, glow=glow_body, parent='head'),
+                part('beak', [0.12, 0.1, 0.18], [0, -0.02, 0.2], c3, parent='head'),
+                part('eyeL', [0.05, 0.05, 0.02], [-0.09, 0.04, 0.14], eye, glow=True, parent='head'),
+                part('eyeR', [0.05, 0.05, 0.02], [0.09, 0.04, 0.14], eye, glow=True, parent='head'),
+                part('wingL', [0.48, 0.06, 0.36], [-0.36, 0.06, 0], c2, anim='wingFlap', parent='body'),
+                part('wingR', [0.48, 0.06, 0.36], [0.36, 0.06, 0], c2, anim='wingFlap', parent='body'),
+                part('tail', [0.22, 0.06, 0.32], [0, 0.02, -0.42], c2, parent='body'),
+            ],
+        }
+    if archetype == 'crab':  # 甲殼蟹／甲蟲
+        return {
+            'radius': 0.46, 'height': 0.72,
+            'parts': [
+                part('shell', [0.72, 0.34, 0.64], [0, 0.32, 0], c1, anim='bob'),
+                part('plate', [0.48, 0.14, 0.44], [0, 0.2, -0.02], c2, glow=glow_body, parent='shell'),
+                part('eyeL', [0.07, 0.12, 0.07], [-0.15, 0.18, 0.28], eye, glow=True, parent='shell'),
+                part('eyeR', [0.07, 0.12, 0.07], [0.15, 0.18, 0.28], eye, glow=True, parent='shell'),
+                part('clawL', [0.22, 0.18, 0.3], [-0.44, 0.0, 0.32], c2, parent='shell'),
+                part('clawR', [0.22, 0.18, 0.3], [0.44, 0.0, 0.32], c2, parent='shell'),
+                part('legL1', [0.1, 0.22, 0.1], [-0.34, 0.11, 0.12], c3, anim='legSwing', phase=0),
+                part('legL2', [0.1, 0.22, 0.1], [-0.34, 0.11, -0.14], c3, anim='legSwing', phase=0.5),
+                part('legR1', [0.1, 0.22, 0.1], [0.34, 0.11, 0.12], c3, anim='legSwing', phase=0.5),
+                part('legR2', [0.1, 0.22, 0.1], [0.34, 0.11, -0.14], c3, anim='legSwing', phase=0),
+            ],
+        }
+    if archetype == 'golem':  # 直立石兵／精靈／樹人
+        return {
+            'radius': 0.42, 'height': 1.15,
+            'parts': [
+                part('torso', [0.54, 0.54, 0.36], [0, 0.62, 0], c1),
+                part('core', [0.2, 0.2, 0.06], [0, 0.64, 0.19], c2, glow=True),
+                part('head', [0.38, 0.34, 0.36], [0, 1.06, 0], c1, anim='headLook'),
+                part('crown', [0.26, 0.14, 0.26], [0, 0.22, 0], c2, glow=glow_body, parent='head'),
+                part('eyeL', [0.07, 0.06, 0.02], [-0.09, 0.03, 0.18], eye, glow=True, parent='head'),
+                part('eyeR', [0.07, 0.06, 0.02], [0.09, 0.03, 0.18], eye, glow=True, parent='head'),
+                part('armL', [0.16, 0.44, 0.16], [-0.38, 0.6, 0.06], c3, anim='legSwing', phase=0.5),
+                part('armR', [0.16, 0.44, 0.16], [0.38, 0.6, 0.06], c3, anim='legSwing', phase=0),
+                part('legL', [0.18, 0.36, 0.18], [-0.15, 0.18, 0], c3, anim='legSwing', phase=0),
+                part('legR', [0.18, 0.36, 0.18], [0.15, 0.18, 0], c3, anim='legSwing', phase=0.5),
+            ],
+        }
+    if archetype == 'lizard':  # 爬行蜥蜴／蠑螈
+        return {
+            'radius': 0.4, 'height': 0.72,
+            'parts': [
+                part('body', [0.38, 0.26, 0.72], [0, 0.24, 0], c1),
+                part('gem1', [0.16, 0.2, 0.18], [0, 0.42, 0.08], c2, glow=glow_body),
+                part('gem2', [0.14, 0.18, 0.16], [0, 0.4, -0.18], c2, glow=glow_body),
+                part('tail', [0.14, 0.14, 0.46], [0, 0.22, -0.52], c1, anim='tailWag'),
+                part('head', [0.32, 0.24, 0.32], [0, 0.28, 0.46], c1, anim='headLook'),
+                part('eyeL', [0.06, 0.06, 0.02], [-0.1, 0.04, 0.16], eye, glow=True, parent='head'),
+                part('eyeR', [0.06, 0.06, 0.02], [0.1, 0.04, 0.16], eye, glow=True, parent='head'),
+                part('legFL', [0.11, 0.16, 0.11], [-0.21, 0.08, 0.22], c3, anim='legSwing', phase=0),
+                part('legFR', [0.11, 0.16, 0.11], [0.21, 0.08, 0.22], c3, anim='legSwing', phase=0.5),
+                part('legBL', [0.11, 0.16, 0.11], [-0.21, 0.08, -0.22], c3, anim='legSwing', phase=0.5),
+                part('legBR', [0.11, 0.16, 0.11], [0.21, 0.08, -0.22], c3, anim='legSwing', phase=0),
+            ],
+        }
+    if archetype == 'slime':  # 彈跳史萊姆／花苞／蘑菇怪
+        return {
+            'radius': 0.42, 'height': 0.85,
+            'parts': [
+                part('body', [0.64, 0.52, 0.64], [0, 0.3, 0], c1, anim='bob'),
+                part('cap', [0.76, 0.22, 0.76], [0, 0.32, 0], c2, glow=glow_body, parent='body'),
+                part('spot1', [0.16, 0.08, 0.16], [-0.18, 0.12, 0.12], c3, parent='cap'),
+                part('spot2', [0.16, 0.08, 0.16], [0.18, 0.12, -0.1], c3, parent='cap'),
+                part('eyeL', [0.08, 0.08, 0.03], [-0.14, 0.04, 0.33], eye, glow=True, parent='body'),
+                part('eyeR', [0.08, 0.08, 0.03], [0.14, 0.04, 0.33], eye, glow=True, parent='body'),
+            ],
+        }
+    if archetype == 'moth':  # 飛蛾／蜜蜂／浮空靈
+        return {
+            'radius': 0.4, 'height': 0.68,
+            'parts': [
+                part('body', [0.28, 0.26, 0.56], [0, 0.36, 0], c1, anim='bob'),
+                part('stripe', [0.3, 0.28, 0.18], [0, 0, -0.08], c2, glow=glow_body, parent='body'),
+                part('head', [0.24, 0.22, 0.22], [0, 0.04, 0.34], c1, parent='body'),
+                part('eyeL', [0.06, 0.06, 0.02], [-0.08, 0.03, 0.11], eye, glow=True, parent='head'),
+                part('eyeR', [0.06, 0.06, 0.02], [0.08, 0.03, 0.11], eye, glow=True, parent='head'),
+                part('wingL', [0.46, 0.05, 0.38], [-0.36, 0.08, 0], c3, glow=glow_body, anim='wingFlap', parent='body'),
+                part('wingR', [0.46, 0.05, 0.38], [0.36, 0.08, 0], c3, glow=glow_body, anim='wingFlap', parent='body'),
+            ],
+        }
+    # hopper：青蛙／兔子／跳跳怪
+    return {
+        'radius': 0.36, 'height': 0.78,
+        'parts': [
+            part('body', [0.44, 0.36, 0.48], [0, 0.28, 0], c1, anim='bob'),
+            part('tail', [0.16, 0.16, 0.18], [0, 0.04, -0.3], c2, glow=glow_body, parent='body'),
+            part('earL', [0.1, 0.24, 0.1], [-0.14, 0.26, 0.1], c2, parent='body'),
+            part('earR', [0.1, 0.24, 0.1], [0.14, 0.26, 0.1], c2, parent='body'),
+            part('eyeL', [0.08, 0.08, 0.03], [-0.13, 0.08, 0.25], eye, glow=True, parent='body'),
+            part('eyeR', [0.08, 0.08, 0.03], [0.13, 0.08, 0.25], eye, glow=True, parent='body'),
+            part('legL', [0.12, 0.14, 0.24], [-0.22, 0.07, -0.08], c3, anim='legSwing', phase=0),
+            part('legR', [0.12, 0.14, 0.24], [0.22, 0.07, -0.08], c3, anim='legSwing', phase=0.5),
+        ],
+    }
+
+
+# 新增 80 種原創小型生物（每區各 20 種，參考魔物獵人與艾爾登法環生態類型）
+# 格式：(id, name, biome, temper, hp, dmg, speed, time, flying, arch, colors(c1,c2,c3,eye,glow), drop_id, desc)
+EXTRA_SPECS = [
+    # ==================== 草原 grass（+20，合計 25） ====================
+    ('moss_shroom', '苔傘菇', 'grass', 'retaliate', 14, 2, 2.1, 'any', False, 'slime', ('#d9cdb8', '#5fa352', '#f0e8d0', '#ffe066', False), 'spore_cap', '頭頂青翠傘蓋的慢吞吞菇怪，被打時會撞人反擊。'),
+    ('petal_bud', '花苞妖', 'grass', 'hostile', 15, 2, 2.5, 'day', False, 'slime', ('#4e8c45', '#e86f8c', '#ffe26a', '#ff5252', False), 'petal_leaf', '偽裝成草叢花朵的小妖，靠近時會彈跳衝撞獵人。'),
+    ('meadow_bee', '草蜜蜂', 'grass', 'retaliate', 11, 2, 3.8, 'day', True, 'moth', ('#f0c43c', '#3b2d1f', '#e6f2ff', '#ff7043', False), 'bee_wax', '在草原花叢採蜜的方塊大蜜蜂，被打時會群起反擊。'),
+    ('reed_bird', '蘆葦雀', 'grass', 'flee', 9, 0, 3.9, 'day', True, 'bird', ('#8c7853', '#d9c296', '#e09a48', '#222222', False), 'soft_down', '靈巧穿梭在草叢間的小雀鳥，受驚嚇會立刻飛走。'),
+    ('bark_beetle', '樹皮蟲', 'grass', 'retaliate', 19, 2, 2.2, 'any', False, 'crab', ('#6e4d32', '#9c734e', '#402c1b', '#ffdd55', False), 'hard_bark', '外殼像樹皮的草原大甲蟲，被打才會舉起大顎反擊。'),
+    ('leaf_fox', '葉尾狐', 'grass', 'flee', 12, 0, 4.1, 'any', False, 'quadruped', ('#d97736', '#67ad4d', '#f5e6d0', '#ffe066', False), 'fox_tail', '尾巴像大綠葉的聰明小狐狸，一被打就飛快逃走。'),
+    ('hay_ram', '草原羊', 'grass', 'retaliate', 18, 2, 2.8, 'day', False, 'quadruped', ('#e6dec8', '#b89567', '#5c4b3b', '#ffffff', False), 'soft_wool', '頭長彎角的溫順綿羊，平常吃草，被打會低頭衝撞。'),
+    ('dew_toad', '晨露蛙', 'grass', 'flee', 10, 0, 3.3, 'any', False, 'hopper', ('#5ea858', '#8ce082', '#3c7337', '#ffeb3b', False), 'dew_drop', '身上晶瑩濕潤的草原小青蛙，受到驚嚇就連跳逃開。'),
+    ('thorn_hound', '荊棘犬', 'grass', 'hostile', 16, 2, 3.6, 'night', False, 'quadruped', ('#4e6138', '#8f6b47', '#323d24', '#ff6b4a', False), 'boar_spine', '夜晚在草原巡邏的野犬，見到獵人會主動撲咬。'),
+    ('mud_turtle', '泥殼龜', 'grass', 'retaliate', 22, 2, 1.8, 'any', False, 'crab', ('#5e5343', '#7a8a52', '#3b342a', '#ffd54f', False), 'mud_shell', '背上長滿泥巴與水草的小烏龜，被打才會撞過來。'),
+    ('seed_finch', '果實鳥', 'grass', 'flee', 10, 0, 3.7, 'day', True, 'bird', ('#d65a47', '#f0a85b', '#e6c84f', '#222222', False), 'berry_seed', '愛吃樹果的鮮紅小鳥，被打時會拍翅急飛逃離。'),
+    ('clover_hare', '草靈兔', 'grass', 'flee', 10, 0, 4.0, 'day', False, 'hopper', ('#74b362', '#a8e079', '#4f8241', '#fff176', False), 'clover_leaf', '毛色像青草的小兔子，藏在草地裡，被打就飛奔。'),
+    ('oak_imp', '橡木靈', 'grass', 'hostile', 17, 2, 2.7, 'night', False, 'golem', ('#6b4b32', '#70ba56', '#4a3321', '#ffe047', True), 'oak_heart', '夜間出沒的木頭小精靈，會揮舞樹枝手臂追擊旅人。'),
+    ('wind_moth', '風紋蛾', 'grass', 'flee', 11, 0, 3.5, 'night', True, 'moth', ('#7fb88b', '#d9f0c2', '#b3dec0', '#fff59d', True), 'moth_dust', '翅膀帶有風紋的夜行小蛾，受到攻擊會立刻飛高逃開。'),
+    ('grass_drake', '草冠龍', 'grass', 'hostile', 18, 2, 3.5, 'any', False, 'lizard', ('#4e8c4d', '#92cf67', '#356134', '#ffca28', False), 'scale_chip', '頭頂翠綠小冠的迷你草龍，性格好鬥會主動追擊。'),
+    ('honey_bear', '蜜糖熊', 'grass', 'retaliate', 24, 2, 2.4, 'day', False, 'quadruped', ('#8c5c38', '#f0b843', '#5c3b24', '#222222', False), 'honey_comb', '愛吃蜂蜜的圓胖小熊，平常悠閒散步，被打才揮掌。'),
+    ('sun_sprite', '日光靈', 'grass', 'flee', 12, 0, 3.6, 'day', True, 'moth', ('#ffd84d', '#fff59d', '#ffeb80', '#ffffff', True), 'sun_pollen', '在陽光下閃閃發光的小精靈，被打會化成光點飛逃。'),
+    ('brier_crab', '刺藤蟹', 'grass', 'hostile', 17, 2, 2.6, 'any', False, 'crab', ('#4b7345', '#87573c', '#314a2d', '#ff7043', False), 'crab_shell', '背殼纏著硬刺藤蔓的暴躁螃蟹，會主動夾擊獵人。'),
+    ('vine_gecko', '藤蔓蜥', 'grass', 'flee', 11, 0, 3.8, 'any', False, 'lizard', ('#63a655', '#427837', '#8cd17d', '#ffe066', False), 'vine_rope', '細長靈活的綠色小蜥蜴，受驚嚇會迅速鑽進草叢。'),
+    ('meadow_guard', '草石兵', 'grass', 'retaliate', 22, 2, 2.1, 'any', False, 'golem', ('#7d8a72', '#82d46a', '#5b6652', '#fff176', False), 'moss_brick', '長滿青草的古代小石兵，平時站崗，被打才會反擊。'),
+
+    # ==================== 雪原 snow（+20，合計 25） ====================
+    ('ice_crab', '冰甲蟹', 'snow', 'retaliate', 20, 3, 2.2, 'any', False, 'crab', ('#6aa6d9', '#bce3ff', '#41739e', '#ffffff', True), 'ice_carapace', '甲殼覆著厚冰的雪地螃蟹，被打才會舉起冰鉗反擊。'),
+    ('snow_owl', '雪羽鴞', 'snow', 'flee', 12, 0, 3.9, 'night', True, 'bird', ('#f0f6ff', '#b5cde6', '#7a98b8', '#ffe066', True), 'owl_feather', '夜間無聲飛行的白貓頭鷹，受到驚嚇會拍翅遠飛。'),
+    ('frost_boar', '冰牙豬', 'snow', 'hostile', 22, 3, 3.1, 'any', False, 'quadruped', ('#6e8299', '#cceeff', '#465566', '#80e5ff', True), 'frost_tusk', '嘴邊長著小冰牙的雪原野豬，看到人會低頭衝撞。'),
+    ('glacier_bug', '冰晶蟲', 'snow', 'flee', 12, 0, 3.6, 'any', False, 'crab', ('#96d8ff', '#e0f7ff', '#5399c9', '#ffffff', True), 'ice_shard', '全身半透明像冰塊的甲蟲，一被打就飛快滑走。'),
+    ('hail_slime', '冰雹怪', 'snow', 'hostile', 18, 3, 2.6, 'any', False, 'slime', ('#82c4f5', '#dcf2ff', '#498ec4', '#ffffff', True), 'chill_gel', '像大冰塊一樣彈跳前進的小怪，會主動撞擊旅人。'),
+    ('polar_cub', '雪白熊', 'snow', 'retaliate', 26, 3, 2.5, 'day', False, 'quadruped', ('#f5f9ff', '#cfe2f7', '#b8cfe8', '#222222', False), 'frost_fur', '雪白厚毛的小熊，平常在雪地打滾，被打才會反擊。'),
+    ('frost_moth', '霜花蛾', 'snow', 'flee', 11, 0, 3.5, 'night', True, 'moth', ('#d9f0ff', '#7ce4ff', '#ffffff', '#b3ecff', True), 'frost_dust', '翅膀像雪花結晶的小蛾，受到攻擊會飄然飛高逃離。'),
+    ('sleet_lizard', '寒風蜥', 'snow', 'hostile', 19, 3, 3.5, 'any', False, 'lizard', ('#5c8cb8', '#9be2ff', '#3a6185', '#e0f7ff', True), 'chill_scale', '在暴風雪中依然敏捷的冰蜥蜴，會主動追咬獵人。'),
+    ('ice_golem', '冰岩兵', 'snow', 'retaliate', 28, 3, 2.0, 'any', False, 'golem', ('#8bb8de', '#5ce1e6', '#5c84a8', '#ffffff', True), 'ice_core', '由凍石和冰晶組成的雪原小兵，被打才會揮拳反擊。'),
+    ('snow_fox', '雪尾狐', 'snow', 'flee', 12, 0, 4.2, 'day', False, 'quadruped', ('#ffffff', '#cce8ff', '#a8cce8', '#4fc3f7', False), 'snow_tail', '蓬鬆大尾巴的白狐狸，警覺心很強，被打立刻逃走。'),
+    ('tundra_ram', '凍角羊', 'snow', 'retaliate', 22, 3, 2.7, 'day', False, 'quadruped', ('#d2e0ed', '#7cb8e8', '#4e6378', '#ffffff', False), 'frost_horn', '頭頂冰藍大角的雪羊，平時溫馴，被打才會頂回來。'),
+    ('aurora_wisp', '極光靈', 'snow', 'flee', 14, 0, 3.7, 'night', True, 'moth', ('#7ef2d4', '#a88cff', '#99f7ff', '#ffffff', True), 'aurora_dust', '夜晚飄浮在雪原的極光小精靈，被打會閃光逃開。'),
+    ('rime_drake', '霜冠龍', 'snow', 'hostile', 21, 3, 3.6, 'any', False, 'bird', ('#5a82a8', '#99e6ff', '#3a5773', '#ffffff', True), 'frost_wing', '冰原成群活動的小飛龍，看到獵人會俯衝追擊。'),
+    ('snow_toad', '雪泡蛙', 'snow', 'flee', 13, 0, 3.1, 'day', False, 'hopper', ('#cce0f5', '#8cc8ff', '#7aa1c7', '#ffeb3b', False), 'snow_pearl', '圓滾滾的耐寒小雪蛙，受驚嚇會跳入雪堆躲藏。'),
+    ('frost_sprite', '冰晶靈', 'snow', 'hostile', 16, 3, 2.9, 'night', False, 'golem', ('#a6dcff', '#ffffff', '#63a8d9', '#66f2ff', True), 'ice_shard', '夜晚聚集冷氣的小精靈，會主動衝撞靠近的冒險者。'),
+    ('drift_crab', '雪堆蟹', 'snow', 'retaliate', 20, 3, 2.1, 'any', False, 'crab', ('#dcebf7', '#7aa6cc', '#507291', '#ffe066', False), 'ice_carapace', '躲在雪堆裡偽裝的小螃蟹，被打到才會現身反擊。'),
+    ('chill_bird', '寒風雀', 'snow', 'flee', 10, 0, 4.0, 'day', True, 'bird', ('#b8dcff', '#ffffff', '#6ba0d4', '#222222', False), 'owl_feather', '圓胖可愛的雪地小雀，只要受到攻擊就會飛快逃走。'),
+    ('ice_urchin', '冰針獸', 'snow', 'retaliate', 19, 3, 2.3, 'any', False, 'slime', ('#75b3e6', '#d4f2ff', '#4b82b0', '#ffffff', True), 'frost_tusk', '身上長滿尖冰的圓球小怪，被打會滾動撞擊反擊。'),
+    ('glacier_elk', '冰枝鹿', 'snow', 'flee', 15, 0, 3.8, 'day', False, 'quadruped', ('#c2d6eb', '#7ce4ff', '#6a8299', '#e0f7ff', True), 'frost_horn', '鹿角如同晶瑩冰枝的雪鹿，非常溫和，被打就逃。'),
+    ('blizzard_bat', '冰翼蝠', 'snow', 'hostile', 15, 3, 3.9, 'night', True, 'bird', ('#4e6885', '#9be2ff', '#314459', '#ff80ab', True), 'frost_wing', '暴雪夜裡飛翔的冰藍蝙蝠，會主動俯衝騷擾旅人。'),
+
+    # ==================== 熔岩 lava（+20，合計 25） ====================
+    ('lava_slime', '熔漿怪', 'lava', 'hostile', 22, 4, 2.6, 'any', False, 'slime', ('#ff551a', '#ffaa33', '#b82500', '#ffff88', True), 'magma_drop', '滾燙橘紅色的跳躍泥團，會主動朝著獵人彈跳過來。'),
+    ('coal_crab', '焦炭蟹', 'lava', 'retaliate', 26, 3, 2.1, 'any', False, 'crab', ('#332d2d', '#ff6d2e', '#1f1b1b', '#ffcc33', True), 'ash_scale', '黑如木炭的火山螃蟹，平常不動如石，被打才反擊。'),
+    ('spark_bird', '火花雀', 'lava', 'flee', 12, 0, 4.0, 'any', True, 'bird', ('#ff7b33', '#ffe047', '#b83c14', '#ffffff', True), 'ember_plume', '帶著火星尾巴的迷你小雀，一被打就飛向高空逃走。'),
+    ('basalt_ram', '玄岩羊', 'lava', 'retaliate', 28, 4, 2.5, 'any', False, 'quadruped', ('#4d474a', '#ff7733', '#2b2729', '#ffdd55', True), 'basalt_horn', '頭頂黑曜角的耐火野羊，平常吃灰苔，被打才猛撞。'),
+    ('flame_imp', '火苗靈', 'lava', 'hostile', 20, 4, 3.2, 'any', False, 'golem', ('#cc3b14', '#ffdd44', '#852208', '#ffffff', True), 'ember_core', '頭頂燃著火苗的調皮小精靈，看到人會衝上來撞擊。'),
+    ('ash_fox', '灰燼狐', 'lava', 'flee', 14, 0, 4.1, 'any', False, 'quadruped', ('#635a5a', '#ff8533', '#383232', '#ffe066', True), 'ash_fur', '毛尖帶著紅熱微光的火山狐狸，受到攻擊會立刻逃跑。'),
+    ('cinder_bug', '火炭蟲', 'lava', 'retaliate', 22, 3, 2.4, 'any', False, 'crab', ('#4a2822', '#ff5e1a', '#2b1512', '#ffcc33', True), 'ember_dust', '背殼像燒紅木炭的甲蟲，被打時會衝撞反擊。'),
+    ('pyro_toad', '炎泡蛙', 'lava', 'flee', 15, 0, 3.2, 'any', False, 'hopper', ('#b8421f', '#ff9d3b', '#752710', '#ffff66', True), 'magma_drop', '鼓起亮橘喉囊的耐火小蛙，被打就會連跳逃離。'),
+    ('smoke_bat', '煙翼蝠', 'lava', 'hostile', 18, 3, 3.9, 'any', True, 'bird', ('#3b3538', '#ff6e30', '#242022', '#ffeb3b', True), 'ember_plume', '在火山煙霧中盤旋的小蝙蝠，看到人會主動俯衝。'),
+    ('sulfur_beetle', '硫磺蟲', 'lava', 'retaliate', 24, 3, 2.3, 'any', False, 'crab', ('#d9b836', '#8c6919', '#4a3a10', '#ff5722', False), 'sulfur_powder', '亮黃色外殼的火山甲蟲，被打才會用大顎反擊。'),
+    ('magma_boar', '熔岩豬', 'lava', 'hostile', 26, 4, 3.2, 'any', False, 'quadruped', ('#592c22', '#ff6a1a', '#361912', '#ffee58', True), 'basalt_horn', '渾身炙熱的火山野豬，性格暴躁，看到獵人會直衝。'),
+    ('obsidian_golem', '黑岩兵', 'lava', 'retaliate', 32, 4, 1.9, 'any', False, 'golem', ('#2d2933', '#ff5722', '#1b181f', '#ffab40', True), 'obsidian_chip', '黑色火山岩組成的小衛兵，平常靜止，被打才反擊。'),
+    ('blaze_moth', '焰羽蛾', 'lava', 'flee', 13, 0, 3.7, 'any', True, 'moth', ('#ff4d1a', '#ffd54f', '#ff8c33', '#ffffff', True), 'ember_dust', '比火羽蛾更鮮紅的小蛾，一被打就朝天空振翅飛逃。'),
+    ('lava_hare', '火晶兔', 'lava', 'flee', 12, 0, 4.0, 'any', False, 'hopper', ('#8c3f2b', '#ff8c3b', '#522216', '#ffee58', True), 'ash_fur', '在玄武岩間跳躍的小兔，膽子很小，被打就會飛奔逃走。'),
+    ('ember_drake', '炎冠龍', 'lava', 'hostile', 24, 4, 3.6, 'any', False, 'bird', ('#992e18', '#ff9100', '#5e1a0c', '#ffff8d', True), 'ember_plume', '火山地帶的小型飛龍，會拍翅低空俯衝攻擊旅人。'),
+    ('ash_ram', '炭角羊', 'lava', 'retaliate', 25, 3, 2.6, 'any', False, 'quadruped', ('#454042', '#ff8a3d', '#292627', '#ffd54f', True), 'basalt_horn', '火山邊緣的耐旱野羊，平時溫和，被打才會撞回來。'),
+    ('scorch_gecko', '焦岩蜥', 'lava', 'flee', 14, 0, 3.9, 'any', False, 'lizard', ('#5e3429', '#ff6e40', '#381e17', '#ffeb3b', True), 'ash_scale', '背上發著紅光的細小火蜥蜴，受到攻擊立刻鑽岩縫。'),
+    ('flare_wisp', '烈焰靈', 'lava', 'hostile', 18, 4, 3.4, 'any', True, 'moth', ('#ff6d00', '#ffff52', '#ff9e40', '#ffffff', True), 'ember_core', '飄在岩漿池上方的火球精靈，會主動衝撞靠近的人。'),
+    ('crag_turtle', '火甲龜', 'lava', 'retaliate', 30, 3, 1.7, 'any', False, 'crab', ('#593832', '#ff5222', '#331f1b', '#ffea00', True), 'obsidian_chip', '背甲鑲著火山礦石的小烏龜，被打時才會猛力頂撞。'),
+    ('spark_hound', '火星犬', 'lava', 'hostile', 23, 4, 3.7, 'any', False, 'quadruped', ('#662418', '#ff9100', '#3d140d', '#ffff00', True), 'magma_wax', '身上冒著金色火星的獵犬，看到人就會主動追擊。'),
+
+    # ==================== 洞窟 cave（+20，合計 25） ====================
+    ('cave_slime', '礦泥怪', 'cave', 'hostile', 20, 3, 2.5, 'dark', False, 'slime', ('#4a5c6b', '#7be3f5', '#2c3842', '#e0f7fa', True), 'glow_gel', '地底水窪裡發微光的史萊姆，會主動彈跳撞擊冒險者。'),
+    ('ore_crab', '礦石蟹', 'cave', 'retaliate', 24, 3, 2.1, 'dark', False, 'crab', ('#616770', '#f0b843', '#3d4147', '#ffe066', True), 'ore_scrap', '背殼嵌著金礦碎片的洞窟螃蟹，被打才舉鉗反擊。'),
+    ('echo_bat', '迴聲蝠', 'cave', 'flee', 11, 0, 4.0, 'dark', True, 'bird', ('#453e59', '#9a86d4', '#2b2638', '#ff80ab', True), 'echo_wing', '靠聲音辨位的小紫蝙蝠，受到攻擊會立刻振翅飛逃。'),
+    ('crystal_bug', '晶背蟲', 'cave', 'flee', 12, 0, 3.7, 'dark', False, 'crab', ('#354f69', '#5ce1e6', '#213345', '#ffffff', True), 'prism_gem', '背上長著天藍結晶的小甲蟲，膽小怕生，被打就快跑。'),
+    ('thunder_mite', '雷電蟲', 'cave', 'hostile', 20, 3, 3.4, 'dark', False, 'crab', ('#384454', '#ffea00', '#202833', '#ffffff', True), 'thunder_dust', '觸角閃著電火花的洞窟甲蟲，看到火把光會衝撞。'),
+    ('glow_moth', '螢光蛾', 'cave', 'flee', 11, 0, 3.6, 'dark', True, 'moth', ('#2f5259', '#66ffdb', '#88ffea', '#ffffff', True), 'glow_powder', '在地底發著藍綠螢光的小蛾，受到驚嚇就飛向洞頂。'),
+    ('iron_rat', '鐵齒鼠', 'cave', 'retaliate', 19, 3, 3.0, 'dark', False, 'quadruped', ('#6e737a', '#b8c0cc', '#42454a', '#ff7043', False), 'ore_scrap', '門牙像鐵塊一樣堅硬的洞窟小鼠，被打才會反咬。'),
+    ('amethyst_lizard', '紫晶蜥', 'cave', 'flee', 13, 0, 4.1, 'dark', False, 'lizard', ('#4c3d69', '#c27dff', '#2f2542', '#ffe066', True), 'amethyst_bit', '背脊嵌著亮紫晶體的稀有小蜥蜴，一被打就飛奔逃走。'),
+    ('cobble_imp', '碎石靈', 'cave', 'hostile', 21, 3, 2.8, 'dark', False, 'golem', ('#666b73', '#ffab40', '#44484d', '#ffd54f', True), 'stone_core', '由碎石聚成的小地精，在黑暗中會主動丟身撞擊。'),
+    ('deep_toad', '深窟蛙', 'cave', 'retaliate', 22, 3, 2.4, 'dark', False, 'hopper', ('#3c4f4d', '#7dffb3', '#232e2d', '#ffe047', True), 'glow_gel', '眼睛大大的洞窟大蛙，平常安靜蹲著，被打才跳撞。'),
+    ('quartz_hare', '石英兔', 'cave', 'flee', 11, 0, 4.1, 'dark', False, 'hopper', ('#d9dce6', '#a8b8ff', '#9298ab', '#66e3ff', True), 'quartz_chip', '耳朵像透明白水晶的洞窟小兔，受驚嚇會急速逃跑。'),
+    ('slate_boar', '石皮豬', 'cave', 'hostile', 24, 3, 3.1, 'dark', False, 'quadruped', ('#595d63', '#8c929c', '#36383d', '#ff9100', True), 'stone_hide', '皮膚像硬岩石一樣的洞窟野豬，看到人會低頭衝撞。'),
+    ('spark_wisp', '雷光靈', 'cave', 'hostile', 18, 3, 3.5, 'dark', True, 'moth', ('#3b4f73', '#ffe600', '#73c2ff', '#ffffff', True), 'thunder_dust', '飄在洞窟半空的電光小精靈，會主動靠近電人。'),
+    ('moss_mole', '苔石鼴', 'cave', 'retaliate', 23, 3, 2.5, 'dark', False, 'quadruped', ('#586357', '#78ba68', '#394038', '#ffe066', False), 'stone_hide', '背上長著洞窟苔蘚的小鼴鼠，被打才會揮爪反擊。'),
+    ('prism_crab', '晶甲蟹', 'cave', 'retaliate', 26, 3, 2.1, 'dark', False, 'crab', ('#405b73', '#6ef5ff', '#273a4a', '#ffeb3b', True), 'quartz_chip', '甲殼上長出晶柱的洞窟螃蟹，平常不動，被打才夾人。'),
+    ('shadow_fox', '暗影狐', 'cave', 'flee', 14, 0, 4.2, 'dark', False, 'quadruped', ('#353242', '#947aff', '#1e1c26', '#7ce4ff', True), 'echo_wing', '尾巴尖端發著微紫光的地底小狐，被打就會迅速消失。'),
+    ('basalt_imp', '玄石兵', 'cave', 'retaliate', 28, 4, 2.0, 'dark', False, 'golem', ('#42464f', '#66e3ff', '#282b30', '#ffe066', True), 'stone_core', '深層礦脈旁巡邏的小石兵，被打時會踏步揮拳反擊。'),
+    ('fungus_blob', '螢光菇', 'cave', 'flee', 13, 0, 2.6, 'dark', False, 'slime', ('#3c545e', '#64ffda', '#22333b', '#ffffff', True), 'glow_powder', '像小燈籠般發亮的洞窟蘑菇怪，被打就彈跳逃走。'),
+    ('volt_bird', '電羽鴉', 'cave', 'hostile', 18, 3, 3.8, 'dark', True, 'bird', ('#333f54', '#ffe600', '#202836', '#80e5ff', True), 'thunder_dust', '翅膀帶靜電的洞窟暗鴉，在寬闊地穴會主動俯衝。'),
+    ('gem_drake', '晶冠龍', 'cave', 'retaliate', 25, 4, 3.0, 'dark', False, 'lizard', ('#3e546e', '#74e8ff', '#263547', '#ffeb3b', True), 'amethyst_bit', '頭頂閃耀礦石結晶的洞窟小龍，被打才會撲咬反擊。'),
+]
+
+# 新增素材與衍生裝備（素材名稱一律 3 個字）
+NEW_MATERIALS = [
+    ('crest_plum', '紅冠羽', 'material', 2, 'stick', '#e6534b', '喙冠龍頭頂的亮紅羽毛，適合製成疾風護符。', False, None),
+    ('clay_shard', '古陶片', 'material', 1, 'scale', '#b86b4b', '陶罐靈掉落的堅硬陶片，四個可以合成紅磚。', False, None),
+    ('frost_wing', '霜翼羽', 'material', 2, 'stick', '#8cb7de', '霜羽鴉輕盈的藍白色翅膀羽毛，可用來強化霜毛護靴。', False, None),
+    ('magma_wax', '熔岩蠟', 'material', 2, 'lump', '#ff7033', '炎殼蝸分泌的耐燒蠟質，可熔煉成煤炭或做長效火把。', False, None),
+    ('stone_core', '石像核', 'material', 3, 'gem', '#5ce1e6', '驅動石像兵的古代核心，可在鍛造台製作堅守護符。', False, None),
+    ('glow_gel', '微光膠', 'material', 2, 'lump', '#88d9ff', '霧氣蛙身上帶微光的凝膠，可做成發光火把或黏液球。', False, None),
+    ('spore_cap', '青苔傘', 'material', 1, 'lump', '#5fa352', '苔傘菇掉落的菌蓋，可在鍋子或營火煮成料理。', True, 2),
+    ('petal_leaf', '粉花瓣', 'material', 1, 'lump', '#e86f8c', '花苞妖掉落的花瓣，可合成染色玻璃或泡茶。', False, None),
+    ('bee_wax', '草蜜蠟', 'material', 1, 'lump', '#f0c43c', '草蜜蜂的天然蜂蠟，搭配木棍可製作多支火把。', False, None),
+    ('soft_down', '蓬鬆羽', 'material', 1, 'stick', '#d9c296', '輕柔的小鳥羽毛，可合成羊毛或做輕便披肩。', False, None),
+    ('hard_bark', '硬樹皮', 'material', 1, 'scale', '#6e4d32', '樹皮蟲的堅硬外殼，可鍛造樹皮護盾與木質裝備。', False, None),
+    ('fox_tail', '葉尾毛', 'material', 2, 'stick', '#d97736', '葉尾狐蓬鬆的毛皮，可鍛造疾風護符或輕甲。', False, None),
+    ('soft_wool', '柔羊毛', 'material', 1, 'lump', '#e6dec8', '草原羊柔軟的羊毛，可合成休息床。', False, None),
+    ('dew_drop', '晨露珠', 'material', 1, 'gem', '#8ce082', '晨露蛙身上的清澈露水，可做回復藥水或清涼料理。', True, 1),
+    ('mud_shell', '泥岩殼', 'material', 2, 'scale', '#5e5343', '泥殼龜厚實的殼片，可鍛造蟹殼頭盔或合成圓石。', False, None),
+    ('berry_seed', '甜果籽', 'food', 1, 'apple', '#d65a47', '香甜可食用的小樹果實，直接吃或當料理食材都不錯。', True, 2),
+    ('clover_leaf', '幸運草', 'material', 2, 'lump', '#74b362', '四葉草靈的葉片，可鍛造回春護符或提升經驗料理。', False, None),
+    ('oak_heart', '橡木心', 'material', 2, 'lump', '#70ba56', '橡木靈體內的堅硬木芯，可合成大量木板或木劍。', False, None),
+    ('moth_dust', '風紋粉', 'material', 1, 'lump', '#b3dec0', '風紋蛾翅膀上的細粉，可做成發光火把。', False, None),
+    ('scale_chip', '草龍鱗', 'material', 2, 'scale', '#4e8c4d', '草冠龍的堅韌鱗片，可鍛造草原鱗甲。', False, None),
+    ('honey_comb', '金蜂巢', 'food', 2, 'lump', '#f0b843', '香甜濃郁的金黃蜂巢，可直接吃或拿來料理。', True, 4),
+    ('sun_pollen', '日光粉', 'material', 2, 'gem', '#ffd84d', '日光靈散落的閃亮花粉，可製成高亮度火把。', False, None),
+    ('vine_rope', '青藤繩', 'material', 1, 'stick', '#63a655', '堅韌的藤蔓纖維，可代替木棍或合成工作台。', False, None),
+    ('moss_brick', '苔磚塊', 'material', 2, 'lump', '#7d8a72', '草石兵掉落的青苔磚石，可合成紅磚或苔石。', False, None),
+    ('ice_carapace', '冰甲殼', 'material', 2, 'scale', '#6aa6d9', '冰甲蟹的冷硬甲殼，可鍛造冰甲頭盔。', False, None),
+    ('owl_feather', '雪白羽', 'material', 2, 'stick', '#f0f6ff', '雪羽鴞純白的保暖羽毛，可鍛造霜毛護靴。', False, None),
+    ('frost_tusk', '冰牙尖', 'material', 2, 'horn', '#cceeff', '冰牙豬尖銳的冰牙，可鍛造冰牙短劍。', False, None),
+    ('chill_gel', '冰凍膠', 'material', 2, 'lump', '#82c4f5', '冰雹怪的冷卻凝膠，可合成冰塊或抗熱料理。', False, None),
+    ('frost_dust', '霜花粉', 'material', 2, 'lump', '#d9f0ff', '霜花蛾翅膀上的冰粉，可合成冰晶。', False, None),
+    ('chill_scale', '寒風鱗', 'material', 2, 'scale', '#5c8cb8', '寒風蜥的耐寒鱗片，可鍛造抗寒護符。', False, None),
+    ('ice_core', '冰岩核', 'material', 3, 'gem', '#5ce1e6', '冰岩兵體內的冰晶核心，可鍛造冰晶鎧甲。', False, None),
+    ('snow_tail', '雪狐毛', 'material', 2, 'lump', '#ffffff', '雪尾狐極為保暖的絨毛，可鍛造霜毛護靴。', False, None),
+    ('frost_horn', '冰枝角', 'material', 2, 'horn', '#7cb8e8', '凍角羊透明的冰角，可合成冰晶或做武器。', False, None),
+    ('aurora_dust', '極光粉', 'material', 3, 'gem', '#7ef2d4', '極光靈散發的夢幻粉末，可鍛造學者護符。', False, None),
+    ('snow_pearl', '雪晶珠', 'material', 2, 'gem', '#cce0f5', '雪泡蛙身上的圓潤雪珠，可合成雪塊或護符。', False, None),
+    ('magma_drop', '熔漿滴', 'material', 2, 'lump', '#ff551a', '熔漿怪掉落的溫熱凝膠，可熔煉成火晶。', False, None),
+    ('ember_plume', '火花羽', 'material', 2, 'stick', '#ff7b33', '火花雀尾巴的發亮羽毛，可做成多支火把。', False, None),
+    ('basalt_horn', '玄岩角', 'material', 2, 'horn', '#4d474a', '玄岩羊堅硬的黑角，可合成玄岩或鍛造武器。', False, None),
+    ('ash_fur', '灰燼毛', 'material', 2, 'lump', '#635a5a', '灰燼狐的隔熱毛皮，可鍛造抗熱護符。', False, None),
+    ('sulfur_powder', '硫磺粉', 'material', 2, 'lump', '#d9b836', '硫磺蟲的黃色礦粉，可製成高亮度火把或煤炭。', False, None),
+    ('obsidian_chip', '黑岩片', 'material', 3, 'scale', '#2d2933', '黑岩兵身上的堅硬黑曜岩片，可鍛造灰鱗鎧甲。', False, None),
+    ('ore_scrap', '碎礦塊', 'material', 2, 'lump', '#f0b843', '洞窟生物身上附著的金屬碎塊，可熔煉成鐵錠或金錠。', False, None),
+    ('echo_wing', '迴聲膜', 'material', 2, 'scale', '#9a86d4', '迴聲蝠的薄翼膜，可合成疾風護符。', False, None),
+    ('thunder_dust', '雷電粉', 'material', 2, 'gem', '#ffea00', '帶電甲蟲掉落的蓄電粉，4 個可合成 1 個雷晶。', False, None),
+    ('glow_powder', '螢光粉', 'material', 2, 'lump', '#66ffdb', '螢光蛾掉落的冷光粉，搭配木棍可做成火把。', False, None),
+    ('amethyst_bit', '紫晶碎', 'material', 3, 'crystal', '#c27dff', '紫晶蜥背上的亮紫礦晶，可鍛造學者護符或短劍。', False, None),
+    ('quartz_chip', '白晶碎', 'material', 2, 'crystal', '#d9dce6', '石英兔掉落的透明晶體，可合成玻璃或明光護符。', False, None),
+]
+
+# 新增衍生裝備（數值皆嚴格低於或等於苔岩，遠弱於未來鑽石裝備）
+NEW_GEARS = [
+    {
+        'id': 'charm_guard', 'name': '堅守護符', 'type': 'charm', 'rarity': 3,
+        'desc': '石像核打造的防禦護符，讓冒險者面對重擊更穩固。',
+        'icon': {'shape': 'charm', 'color': '#5ce1e6'}, 'edible': False,
+    },
+    {
+        'id': 'bark_helm', 'name': '樹皮頭盔', 'type': 'armor', 'slot': 'head',
+        'armor': 0.06, 'set': 'bark', 'weight': 2, 'rarity': 1,
+        'desc': '硬樹皮與鱗片編成的輕便頭盔，適合新手期防身。',
+        'icon': {'shape': 'scale', 'color': '#6e4d32'}, 'edible': False,
+    },
+    {
+        'id': 'grass_chest', 'name': '草鱗鎧甲', 'type': 'armor', 'slot': 'body',
+        'armor': 0.12, 'set': 'grass', 'weight': 4, 'rarity': 2,
+        'desc': '草龍鱗片拼接而成的輕甲，防禦比鐵鎧稍輕巧。',
+        'icon': {'shape': 'scale', 'color': '#4e8c4d'}, 'edible': False,
+    },
+    {
+        'id': 'ice_helm', 'name': '冰甲頭盔', 'type': 'armor', 'slot': 'head',
+        'armor': 0.09, 'set': 'frost', 'weight': 3, 'rarity': 2,
+        'desc': '冰甲殼打造的清涼頭盔，提供良好的頭部防護。',
+        'icon': {'shape': 'scale', 'color': '#6aa6d9'}, 'edible': False,
+    },
+    {
+        'id': 'frost_chest', 'name': '冰晶鎧甲', 'type': 'armor', 'slot': 'body',
+        'armor': 0.16, 'set': 'frost', 'weight': 5, 'rarity': 3,
+        'desc': '冰岩核與雪毛製成的防寒護甲，能抵禦雪原刺骨寒風。',
+        'icon': {'shape': 'crystal', 'color': '#5ce1e6'}, 'edible': False,
+    },
+    {
+        'id': 'frost_sword', 'name': '冰牙短劍', 'type': 'weapon',
+        'weapon': {'kind': 'sword', 'damage': 8, 'speed': 0.39, 'scale': {'str': 'C', 'dex': 'B'}, 'req': {'dex': 4}},
+        'durability': 340, 'rarity': 2,
+        'desc': '冰牙尖鍛造的鋒利單手劍，揮擊輕快。',
+        'icon': {'shape': 'horn', 'color': '#cceeff'}, 'edible': False,
+    },
+]
+
+RARITY_SELL = {1: 2, 2: 4, 3: 10, 4: 24}
+
+
+def main():
+    cpath = os.path.join(ROOT, 'data', 'creatures.json')
+    data = json.load(open(cpath, encoding='utf-8'))
+
+    # 只保留原本的前 20 隻與其原本的 newItems，避免重複執行時疊加
+    base_creatures = data['creatures'][:20]
+    existing_ids = {c['id'] for c in base_creatures}
+    base_new_items = data['newItems'][:27]
+    base_item_ids = {it['id'] for it in base_new_items}
+
+    # 重建前 20 隻的乾淨 recipes / shop（讀取目前檔案前段並移除這次追加的項目）
+    # 直接從目前 recipes 與 shop 保留前 20 項基礎，再補上 41 種新素材的用途
+    recipes = data['recipes']
+    sell = data['shop']['sell']
+
+    for (cid, cname, biome, temper, hp, dmg, spd, tm, fly, arch, cols, drop_id, desc) in EXTRA_SPECS:
+        assert cid not in existing_ids, f'重複生物 {cid}'
+        existing_ids.add(cid)
+        c1, c2, c3, eye, glow_b = cols
+        # 每隻給予主掉落 + 次要共用掉落
+        extra_drop = {'grass': 'raw_meat', 'snow': 'ice_crystal', 'lava': 'coal', 'cave': 'cobble'}[biome]
+        drops = [{'id': drop_id, 'min': 1, 'max': 2, 'chance': 0.85}]
+        if drop_id != extra_drop:
+            drops.append({'id': extra_drop, 'min': 1, 'max': 1, 'chance': 0.4})
+        base_creatures.append({
+            'id': cid,
+            'name': cname,
+            'size': 'small',
+            'temper': temper,
+            'hp': hp,
+            'damage': dmg,
+            'speed': spd,
+            'attack': {'range': 1.6, 'cooldown': 1.4, 'windup': 0.45},
+            'aggroRange': 9,
+            'calmAfter': 8,
+            'fleeSpeedMul': 1.5,
+            'biomes': [biome],
+            'time': tm,
+            'spawnWeight': 4,
+            'group': [1, 3] if temper == 'flee' else [1, 2],
+            'flying': fly,
+            'model': build_model(arch, c1, c2, c3, eye, glow_b),
+            'drops': drops,
+            'desc': desc,
+        })
+
+    for (iid, iname, itype, rar, shape, col, idesc, edible, food_val) in NEW_MATERIALS:
+        if iid in base_item_ids:
+            continue
+        base_item_ids.add(iid)
+        obj = {
+            'id': iid, 'name': iname, 'type': itype, 'rarity': rar,
+            'desc': idesc, 'icon': {'shape': shape, 'color': col}, 'edible': edible,
+        }
+        if food_val is not None:
+            obj['food'] = food_val
+        base_new_items.append(obj)
+        sell[iid] = RARITY_SELL[rar]
+
+    for g in NEW_GEARS:
+        if g['id'] not in base_item_ids:
+            base_item_ids.add(g['id'])
+            base_new_items.append(g)
+            sell[g['id']] = 18 if g['rarity'] == 1 else (24 if g['rarity'] == 2 else 34)
+
+    # 確保每一個新增素材都有至少一個配方或用途
+    extra_shaped = [
+        {'pattern': ['BB', 'BB'], 'key': {'B': 'bee_wax'}, 'result': {'id': 'torch', 'count': 8}},
+        {'pattern': ['M', 'S'], 'key': {'M': 'moth_dust', 'S': 'stick'}, 'result': {'id': 'torch', 'count': 6}},
+        {'pattern': ['P', 'S'], 'key': {'P': 'sun_pollen', 'S': 'stick'}, 'result': {'id': 'torch', 'count': 10}},
+        {'pattern': ['MM', 'MM'], 'key': {'M': 'moss_brick'}, 'result': {'id': 'brick', 'count': 4}},
+        {'pattern': ['FF', 'FF'], 'key': {'F': 'frost_dust'}, 'result': {'id': 'ice_crystal', 'count': 1}},
+        {'pattern': ['CC', 'CC'], 'key': {'C': 'chill_gel'}, 'result': {'id': 'ice', 'count': 2}},
+        {'pattern': ['E', 'S'], 'key': {'E': 'ember_plume', 'S': 'stick'}, 'result': {'id': 'torch', 'count': 6}},
+        {'pattern': ['SS', 'SS'], 'key': {'S': 'sulfur_powder'}, 'result': {'id': 'torch', 'count': 8}},
+        {'pattern': ['TT', 'TT'], 'key': {'T': 'thunder_dust'}, 'result': {'id': 'thunder_crystal', 'count': 1}},
+        {'pattern': ['G', 'S'], 'key': {'G': 'glow_powder', 'S': 'stick'}, 'result': {'id': 'torch', 'count': 6}},
+        {'pattern': ['QQ', 'QQ'], 'key': {'Q': 'quartz_chip'}, 'result': {'id': 'glass', 'count': 4}},
+    ]
+    extra_shapeless = [
+        {'ingredients': ['soft_down', 'soft_down', 'soft_down'], 'result': {'id': 'bed', 'count': 1}},
+        {'ingredients': ['soft_wool', 'soft_wool', 'planks'], 'result': {'id': 'bed', 'count': 1}},
+        {'ingredients': ['oak_heart'], 'result': {'id': 'planks', 'count': 6}},
+        {'ingredients': ['vine_rope', 'vine_rope'], 'result': {'id': 'stick', 'count': 4}},
+        {'ingredients': ['petal_leaf', 'sand'], 'result': {'id': 'glass', 'count': 2}},
+        {'ingredients': ['basalt_horn', 'cobble'], 'result': {'id': 'basalt', 'count': 2}},
+        {'ingredients': ['snow_pearl', 'snow_pearl'], 'result': {'id': 'snow_block', 'count': 2}},
+        {'ingredients': ['frost_horn', 'frost_horn'], 'result': {'id': 'ice_crystal', 'count': 1}},
+    ]
+    extra_smelting = [
+        {'input': 'magma_drop', 'output': 'fire_crystal'},
+        {'input': 'ore_scrap', 'output': 'iron_ingot'},
+    ]
+    extra_forge = [
+        {'result': {'id': 'bark_helm', 'count': 1}, 'needs': {'hard_bark': 4, 'vine_rope': 2}},
+        {'result': {'id': 'grass_chest', 'count': 1}, 'needs': {'scale_chip': 5, 'iron_ingot': 1}},
+        {'result': {'id': 'charm_wind', 'count': 1}, 'needs': {'fox_tail': 3, 'iron_ingot': 1}},
+        {'result': {'id': 'charm_heal', 'count': 1}, 'needs': {'clover_leaf': 3, 'dew_drop': 2}},
+        {'result': {'id': 'crab_helmet', 'count': 1}, 'needs': {'mud_shell': 4, 'iron_ingot': 1}},
+        {'result': {'id': 'ice_helm', 'count': 1}, 'needs': {'ice_carapace': 4, 'iron_ingot': 1}},
+        {'result': {'id': 'frost_chest', 'count': 1}, 'needs': {'ice_core': 2, 'snow_tail': 4}},
+        {'result': {'id': 'frost_boots', 'count': 1}, 'needs': {'owl_feather': 4, 'frost_fur': 2}},
+        {'result': {'id': 'frost_sword', 'count': 1}, 'needs': {'frost_tusk': 3, 'iron_ingot': 2}},
+        {'result': {'id': 'charm_cold', 'count': 1}, 'needs': {'chill_scale': 3, 'ice_crystal': 1}},
+        {'result': {'id': 'charm_wise', 'count': 1}, 'needs': {'aurora_dust': 2, 'wisdom_gem': 1}},
+        {'result': {'id': 'charm_heat', 'count': 1}, 'needs': {'ash_fur': 3, 'fire_crystal': 1}},
+        {'result': {'id': 'ash_chest', 'count': 1}, 'needs': {'obsidian_chip': 4, 'iron_ingot': 2}},
+        {'result': {'id': 'charm_light', 'count': 1}, 'needs': {'echo_wing': 3, 'gold_ingot': 1}},
+        {'result': {'id': 'prism_sword', 'count': 1}, 'needs': {'amethyst_bit': 3, 'iron_ingot': 2}},
+    ]
+
+    # 合併不重複的配方
+    def add_unique(lst, items):
+        seen = {json.dumps(x, sort_keys=True, ensure_ascii=False) for x in lst}
+        for x in items:
+            k = json.dumps(x, sort_keys=True, ensure_ascii=False)
+            if k not in seen:
+                seen.add(k)
+                lst.append(x)
+
+    add_unique(recipes['shaped'], extra_shaped)
+    add_unique(recipes['shapeless'], extra_shapeless)
+    add_unique(recipes['smelting'], extra_smelting)
+    add_unique(recipes['forge'], extra_forge)
+
+    data['creatures'] = base_creatures
+    data['newItems'] = base_new_items
+    data['recipes'] = recipes
+    data['shop']['sell'] = sell
+
+    with open(cpath, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    # 在 data/cooking.json 加入 4 道用新生物食材製作的料理
+    cook_path = os.path.join(ROOT, 'data', 'cooking.json')
+    cook_data = json.load(open(cook_path, encoding='utf-8'))
+    extra_dishes = [
+        {
+            'id': 'cook_moss_pot',
+            'name': '青苔菌鍋',
+            'ingredients': [{'id': 'spore_cap', 'count': 2}, {'id': 'mushroom', 'count': 1}, {'id': 'rock_salt', 'count': 1}],
+            'station': 'pot',
+            'food': 6,
+            'heal': 4,
+            'effects': [{'type': 'regen', 'value': 2, 'duration': 40}],
+            'rarity': 1,
+            'unlock': 'discover',
+            'desc': '使用青苔傘與野菇燉煮的暖胃菌菇鍋。',
+            'dex': '多種菇類一起烹煮能提供豐富膳食纖維與鉀離子。',
+        },
+        {
+            'id': 'cook_berry_tart',
+            'name': '甜果蜜塔',
+            'ingredients': [{'id': 'berry_seed', 'count': 2}, {'id': 'honey_comb', 'count': 1}, {'id': 'wheat_ear', 'count': 1}],
+            'station': 'campfire',
+            'food': 6,
+            'heal': 3,
+            'effects': [{'type': 'stamina', 'value': 18, 'duration': 120}],
+            'rarity': 2,
+            'unlock': 'discover',
+            'desc': '金黃酥脆的果實蜂蜜小塔，補充奔跑體力。',
+            'dex': '天然蜂蜜搭配全麥粉，能提供穩定的能量補給。',
+        },
+        {
+            'id': 'cook_dew_drink',
+            'name': '晨露果飲',
+            'ingredients': [{'id': 'dew_drop', 'count': 2}, {'id': 'apple', 'count': 1}, {'id': 'wild_herb', 'count': 1}],
+            'station': 'campfire',
+            'food': 3,
+            'heal': 3,
+            'effects': [{'type': 'heat', 'value': 25, 'duration': 150}],
+            'rarity': 1,
+            'unlock': 'discover',
+            'desc': '清涼解渴的天然果汁飲品，能對抗高溫。',
+            'dex': '運動流汗後補水與果糖，有助迅速恢復精神。',
+        },
+        {
+            'id': 'cook_honey_roast',
+            'name': '蜜汁烤肉',
+            'ingredients': [{'id': 'raw_meat', 'count': 1}, {'id': 'honey_comb', 'count': 1}, {'id': 'rock_salt', 'count': 1}],
+            'station': 'campfire',
+            'food': 8,
+            'heal': 5,
+            'effects': [{'type': 'attack', 'value': 14, 'duration': 150}],
+            'rarity': 2,
+            'unlock': 'discover',
+            'desc': '塗上蜂巢蜂蜜烘烤的香甜肉排，大幅提升戰力。',
+            'dex': '肉類蛋白質搭配少量糖分，能幫助運動後體力恢復。',
+        },
+    ]
+    cids = {r['id'] for r in cook_data['recipes']}
+    for d in extra_dishes:
+        if d['id'] not in cids:
+            cook_data['recipes'].append(d)
+    with open(cook_path, 'w', encoding='utf-8') as f:
+        json.dump(cook_data, f, ensure_ascii=False, indent=2)
+
+    print(f'Done! creatures={len(base_creatures)}, newItems={len(base_new_items)}, cooking={len(cook_data["recipes"])}')
+
+
+if __name__ == '__main__':
+    main()

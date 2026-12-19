@@ -1,5 +1,27 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第三批再擴充：合計 100 種原創生物＋料理＋篩選預覽）
+
+### 完成項目
+- **原創小型生物擴充至 100 種**（`tools/build_creatures.py`、`data/creatures.json`）：
+  - 四個區域各再新增 20 種（草原 `grass` 25、雪原 `snow` 25、熔岩 `lava` 25、洞窟 `cave` 25），合計 **100 種**原創小型生物（兇猛 31、反擊 34、逃跑 35）。
+  - 新增 **41 種新素材**、**5 件新衍生裝備**（`樹皮頭盔`、`草鱗鎧甲`、`冰甲頭盔`、`冰晶鎧甲`、`冰牙短劍`，數值皆弱於鑽石裝備），共 **73 項 `newItems`**，並補齊全部對應的工作台／熔煉爐／鍛造台配方與雜貨攤收購價。
+- **新增 4 道新素材料理**（`data/cooking.json`）：
+  - 新增 `青苔菌鍋`、`甜果蜜塔`、`晨露果飲`、`蜜汁烤肉`，料理總數達 **30 道**。
+- **預覽頁區域篩選**（`tools/creature-preview.html`）：
+  - 新增「全部／草原／雪原／熔岩／洞窟」篩選按鈕，方便快速瀏覽 100 種生物模型與動畫。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`100 creatures, 73 newItems`、`30 recipes`、`ALL DATA CHECKS PASSED`）。
+- `http://localhost:8000/tools/creature-preview.html`：100 種生物清單、四區篩選與 3D 模型動畫皆正常顯示，主控台 0 錯誤。
+- `http://localhost:8000/tools/smoke-test.html`：因 Claude Code 正在修改中的 `src/net/cloud.js` 尚未匯出 `allowSelf`（`src/admin/admin.js:3`）與 `DB_URL`（`src/net/online.js:14`），導致遊戲與管理介面載入逾時；該部分為 Claude Code 檔案，Antigravity 未修改。
+
+### 需 Claude Code 配合的事
+- 請依 `data/creatures.json`（100 種生物、73 項 `newItems`、配方與 `shop.sell`）及 `data/cooking.json`（30 道料理）進行 C6／C7 接入。
+- 目前 `src/net/cloud.js` 缺少 `allowSelf` 與 `DB_URL` 匯出導致遊戲與管理介面無法載入，待您完成該模組後即可重跑 `smoke-test.html`。
+
+---
+
 ## 2026-12-19（第三批追加：擴充至 20 種原創生物）
 
 ### 完成項目
