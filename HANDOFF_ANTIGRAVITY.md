@@ -130,6 +130,7 @@
 | **A11 音效接入遊戲**（第四批） | 改寫 `src/game/audio.js`：保留現有的類別名稱、`ensure()`、`volume` 和所有方法名稱（見規格九），內部改用 `src/audio/sfx.js` 播放，讓遊戲裡的聲音換成你做的 28 種音效 | smoke-test 通過；遊戲裡挖掘、受傷、答題、打擊都有新音效，音效音量滑桿有效 |
 | **A12 料理系統（M9）**（第四批） | 新增 `src/game/cooking.js`（匯出 `setupCooking(game)`）與 `src/ui/cookingUI.js`：依 `data/cooking.json` 做料理畫面、扣食材、得到料理、吃了套用加成、料理圖鑑；存讀檔 | smoke-test 通過；營火堆出現「🍳 料理」可以做菜和吃，加成有效、存檔後還在 |
 | **A13 劇情與任務（M7 前半）**（第四批） | 新增 `src/game/story.js`（匯出 `setupStory(game)`）與 `src/ui/storyUI.js`：依 `data/story/*.json` 做對話畫面、任務日誌、任務進度（用遊戲事件）、獎勵；存讀檔 | smoke-test 通過；營火堆出現「📜 劇情與任務」，序章任務能從頭做到完成 |
+| **A14 生物外型與群毆**（第五批，2026-12-19） | Claude Code 已在 `creatures.js` 支援規格八新增的 `shape`（sphere／cylinder／cone）、`top`、`rot` 與 `temper: "pack"`，parts 上限改 32。請更新 `tools/check_data.py`（允許 pack、parts ≤ 32、檢查 shape／top／rot 格式）與 `tools/creature-preview.html`（畫出新形狀與旋轉），再用新形狀把生物做得不那麼方，並把成群的生物（狼、野豬、鳥龍等）改成 pack | `check_data.py` 通過；預覽頁看得到圓形部位；smoke-test 通過 |
 | **A10 原創生物與衍生素材**（第三批） | 依 3.4 規格八寫 `data/creatures.json`：新的小型生物（兇猛、被打會反擊、被打會逃跑三種個性）、方塊模型、掉落素材、素材的合成／鍛造／熔煉配方與雜貨攤收購價 | `check_data.py` 通過；至少 12 種生物、四個區域都有、三種個性都有；每種新素材至少有一個用途 |
 | **A9 料理食譜資料（M9）**（第二批） | 依 3.4 規格七寫 `data/cooking.json`：料理與新食材 | 至少 24 道料理、檢查程式通過、營養小知識都查證過 |
 
@@ -199,13 +200,14 @@
 }
 ```
 
-**個性 `temper`（三選一，一定要有）：**
+**個性 `temper`（四選一，一定要有）：**
 
 | 值 | 中文 | 行為（由 Claude Code 實作） | 會用到的欄位 |
 |---|---|---|---|
 | `hostile` | 兇猛 | 看到玩家（`aggroRange` 格內）就主動追上來攻擊 | `attack`、`aggroRange` |
 | `retaliate` | 被打反擊 | 平常悠閒走動；被打之後追著玩家反擊，`calmAfter` 秒沒再被打就冷靜下來 | `attack`、`calmAfter` |
 | `flee` | 被打逃跑 | 平常悠閒走動；被打之後用 `fleeSpeedMul` 倍速逃開 | `fleeSpeedMul`（`damage` 填 0） |
+| `pack` | 群毆（2026-12-19 新增） | 平常悠閒走動；打其中一隻，12 格內**同種**的會一起衝上來，`calmAfter` 秒沒再被打就冷靜。適合成群出現的（`group` 設 [2, 4]） | `attack`、`calmAfter`（`damage` 要大於 0） |
 
 **欄位說明：**
 - `id`：英文小寫加底線，不能和 `data/monsters.json`、`data/items.json` 已有的重複。`name`：小型生物一律**三個字**（例如現有的絨角兔、泥團怪、暗影蝠）。
@@ -213,7 +215,8 @@
 - 數值範圍（玩家生命 20）：`hp` 4～40、`damage` 0～5、`speed` 1.5～5、`attack.range` 1～3、`attack.cooldown` 0.8～3、`attack.windup`（出手前的預兆時間，讓孩子來得及閃）0.3～1。兇猛的不要太強：草原的 `damage` 最多 2，其他區域最多 4。
 - `biomes`：`grass` 草原平野、`snow` 雪原冰峰、`lava` 熔岩荒地、`cave` 地底洞窟（可以多選）。`time`：`day`、`night`、`dark`（夜晚或地底）、`any`。`spawnWeight` 1～10（越大越常見）。`group`：一次出現幾隻 [最少, 最多]，最多 4。
 - `flying`：會飛的生物設 true（會在離地 2～4 格的高度飛）。
-- **模型 `model`**：用方塊組合。單位是「格」（1 = 一個方塊大小）；`pos` 是方塊中心，相對於生物腳底中心；**臉朝 +z**（往前）。`parts` 最多 24 個；整隻大小在 0.3～2 格之間。`color` 用 `#rrggbb`；`glow: true` 會發光（眼睛、晶體）。`parent` 可以填另一個 part 的 id，表示跟著它動（`pos` 改成相對於 parent 中心）。
+- **模型 `model`**：用方塊組合。單位是「格」（1 = 一個方塊大小）；`pos` 是方塊中心，相對於生物腳底中心；**臉朝 +z**（往前）。`parts` 最多 32 個；整隻大小在 0.3～2 格之間。`color` 用 `#rrggbb`；`glow: true` 會發光（眼睛、晶體）。`parent` 可以填另一個 part 的 id，表示跟著它動（`pos` 改成相對於 parent 中心）。
+- **形狀與旋轉（2026-12-19 新增，選填）**：`shape` 可填 `box`（方塊，預設）、`sphere`（球）、`cylinder`（圓柱）、`cone`（圓錐，尖端朝上 +y）；`size` 一樣是 [寬, 高, 深]，球和圓柱會被拉成這個大小（例如 [0.4, 0.4, 0.6] 是橢圓球）。圓柱可加 `top`（0～1，上面半徑占下面的比例，0.5 就是上細下粗的腳）。`rot` 是 [x, y, z] 旋轉角度（度數，例如 [90, 0, 0] 讓圓錐尖端朝前 +z、[0, 0, 30] 往側邊歪 30 度）；旋轉是部位繞自己的中心轉，不影響 anim。建議：身體、頭用 sphere 或 box 混搭，腳用 cylinder 加 top，角、爪、牙、尾巴尖用 cone 加 rot。
 - `anim` 只能用：`none`、`legSwing` 走路擺腿（`phase` 填 0 或 0.5，讓左右腳交錯）、`wingFlap` 拍翅膀、`bob` 上下彈跳、`tailWag` 搖尾巴、`headLook` 轉頭。
 - `drops`：`id` 可以是現有物品或 `newItems` 裡的新素材；`chance` 0～1。每種生物至少一種掉落。
 - `newItems`：新素材名稱一律**三個字**（和現有的兔絨毛、黏液球、蝠翼膜一致）。`type`：`material` 素材或 `food` 食物（食物要加 `"food": 1～8`）。`rarity` 1～4（1 普通、4 稀有）。`icon.shape` 只能用現有的：`lump`、`ingot`、`gem`、`crystal`、`apple`、`meat`、`bread`、`coin`、`scale`、`horn`、`stick`、`charm`；需要新形狀寫在紀錄裡請 Claude Code 加。也可以當料理食材（在 `data/cooking.json` 的料理裡使用，id 用這裡的新素材）。

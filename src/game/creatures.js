@@ -3,6 +3,8 @@
 //   hostile 兇猛：看到玩家就主動攻擊
 //   retaliate 被打反擊：平常溫和，被打後追著反擊，一陣子沒被打就冷靜
 //   flee 被打逃跑：平常溫和，被打就逃
+//   pack 群毆：平常溫和，打其中一隻，附近同種的會一起衝上來
+// 模型部位可以用 shape（box 方塊、sphere 球、cylinder 圓柱、cone 圓錐）和 rot（[x, y, z] 角度）。
 // 也把新素材、配方、雜貨攤收購價、新護符併進遊戲。
 import * as THREE from 'three';
 import { Mob, groundY } from './mobs.js';
@@ -62,6 +64,22 @@ export async function loadCreatures(game) {
 }
 
 // ---------- 依資料組模型 ----------
+// 形狀共用同一份單位大小的幾何體，再用 scale 拉成 size（省記憶體）
+const DEG = Math.PI / 180;
+const GEO = {};
+function unitGeo(p) {
+  const shape = p.shape || 'box';
+  const top = shape === 'cylinder' && typeof p.top === 'number' ? Math.max(0, Math.min(1, p.top)) : 1;
+  const k = shape + top;
+  if (GEO[k]) return GEO[k];
+  if (shape === 'sphere') GEO[k] = new THREE.SphereGeometry(0.5, 12, 8);
+  else if (shape === 'cylinder') GEO[k] = new THREE.CylinderGeometry(0.5 * top, 0.5, 1, 12);
+  else if (shape === 'cone') GEO[k] = new THREE.ConeGeometry(0.5, 1, 12);
+  else GEO[k] = new THREE.BoxGeometry(1, 1, 1);
+  GEO[k].userData.shared = true;
+  return GEO[k];
+}
+
 function buildModel(mob, def) {
   const parts = (def.model && def.model.parts) || [];
   const nodes = {};
@@ -72,7 +90,9 @@ function buildModel(mob, def) {
     const [w, h, d] = p.size;
     const color = new THREE.Color(p.color || '#888888');
     const emissive = p.glow ? color.getHex() : 0x000000;
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, emissive }));
+    const mesh = new THREE.Mesh(unitGeo(p), new THREE.MeshLambertMaterial({ color, emissive }));
+    mesh.scale.set(w, h, d);
+    if (Array.isArray(p.rot)) mesh.rotation.set(p.rot[0] * DEG, (p.rot[1] || 0) * DEG, (p.rot[2] || 0) * DEG);
     mesh.userData.baseColor = color.clone();
     mesh.userData.emissive = emissive;
     mesh.userData.part = p.id === 'head' || (p.parent && byId[p.parent] && byId[p.parent].id === 'head') ? 'head' : 'body';
@@ -120,6 +140,13 @@ export class Creature extends Mob {
     const t = this.def.temper;
     if (t === 'flee') this.fleeT = 4;
     else if (t === 'retaliate') this.angryT = this.def.calmAfter || 8;
+    else if (t === 'pack') {
+      // 群毆：附近 12 格內同種的一起生氣
+      const calm = this.def.calmAfter || 10;
+      for (const m of this.game.mobs.list) {
+        if (m.alive && m.key === this.key && m.pos.distanceTo(this.pos) < 12) m.angryT = calm;
+      }
+    }
     const p = this.game.player.pos;
     _v.set(this.pos.x - p.x, 0, this.pos.z - p.z).normalize();
     this.knockback(_v, 5);

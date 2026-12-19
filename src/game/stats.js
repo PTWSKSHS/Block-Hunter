@@ -109,7 +109,7 @@ export function openDex(game) {
       const all = [...Object.entries(defs.small), ...Object.entries(defs.large)];
       body.innerHTML = all.map(([k, d]) => {
         const seen = S.seen[k] || S.kills[k];
-        return `<div class="book-item"><b style="font-size:19px">${seen ? esc(d.name) : '？？？'}</b> <span class="muted">${defs.large[k] ? '大型魔物' : d.temper ? ({ hostile: '兇猛', retaliate: '被打會反擊', flee: '被打會逃跑' }[d.temper]) : '小型魔物'}．打倒 ${S.kills[k] || 0} 次</span>
+        return `<div class="book-item"><b style="font-size:19px">${seen ? esc(d.name) : '？？？'}</b> <span class="muted">${defs.large[k] ? '大型魔物' : d.temper ? ({ hostile: '兇猛', retaliate: '被打會反擊', flee: '被打會逃跑', pack: '群毆' }[d.temper]) : '小型魔物'}．打倒 ${S.kills[k] || 0} 次</span>
           <div class="e">${seen ? esc(MONSTER_INFO[k] || d.desc || '') : '還沒有遇到過。'}</div></div>`;
       }).join('');
     } else if (tab === 'item') {

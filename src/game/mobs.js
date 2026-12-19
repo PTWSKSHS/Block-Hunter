@@ -109,7 +109,7 @@ export class Mob {
   remove() {
     this.alive = false;
     this.game.scene.remove(this.group);
-    this.group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    this.group.traverse((o) => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   }
 
   knockback(dir, power) {

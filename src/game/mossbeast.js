@@ -7,6 +7,23 @@ import { SEA_LEVEL } from '../engine/blocks.js';
 
 const _v = new THREE.Vector3();
 
+// 低多邊形形狀（球、圓柱、圓錐、方塊），rot 用角度；平面著色看起來像雕刻的岩石
+const GEO = {
+  box: new THREE.BoxGeometry(1, 1, 1),
+  sphere: new THREE.SphereGeometry(0.5, 10, 7),
+  cylinder: new THREE.CylinderGeometry(0.42, 0.5, 1, 9),
+  cone: new THREE.ConeGeometry(0.5, 1, 7),
+};
+for (const g of Object.values(GEO)) g.userData.shared = true;
+function sh(shape, w, h, d, color, x, y, z, rot) {
+  const m = new THREE.Mesh(GEO[shape], new THREE.MeshLambertMaterial({ color, flatShading: true }));
+  m.scale.set(w, h, d);
+  m.position.set(x, y, z);
+  if (rot) m.rotation.set(rot[0] * Math.PI / 180, rot[1] * Math.PI / 180, rot[2] * Math.PI / 180);
+  m.userData.baseColor = m.material.color.clone();
+  return m;
+}
+
 // 依種子決定巢穴位置（草原、離出生點 70~120 格）
 export function findNest(gen, seed) {
   const base = hash2(seed, 11, 22) * Math.PI * 2;
@@ -44,41 +61,71 @@ export class MossBeast extends Mob {
   build() {
     const G = this.group;
     this.root = new THREE.Group(); G.add(this.root);
-    const body = 0x77705e, dark = 0x5a5446, moss = 0x4f8f3a, rock = 0x85857c;
-    this.addPart(box(1.8, 1.3, 2.6, body, 0, 1.75, 0), 'body', this.root);
-    this.addPart(box(1.5, 0.3, 2.2, dark, 0, 1.05, 0), 'body', this.root);
-    // 背岩（可破壞）
+    const body = 0x77705e, belly = 0x9a917a, dark = 0x55503f, moss = 0x4f8f3a, moss2 = 0x6fb04a, rock = 0x8a8a80, rock2 = 0x6e6e66, bone = 0xeee6c8;
+    const P = (part, parent, ...a) => this.addPart(sh(...a), part, parent);
+    // 身體：低多邊形的圓胖軀幹，肩膀隆起
+    P('body', this.root, 'sphere', 2.0, 1.5, 2.8, body, 0, 1.8, 0);
+    P('body', this.root, 'sphere', 1.6, 0.9, 2.2, belly, 0, 1.3, 0.1);
+    for (const x of [-0.6, 0.6]) P('body', this.root, 'sphere', 1.0, 1.0, 1.1, body, x, 2.15, 0.75);
+    // 背上的青苔毯與肩上的苔
+    P('body', this.root, 'sphere', 1.9, 0.75, 2.6, moss, 0, 2.5, -0.05);
+    for (const x of [-0.6, 0.6]) P('body', this.root, 'sphere', 0.8, 0.35, 0.8, moss2, x, 2.62, 0.8);
+    // 垂下來的青苔
+    for (const [x, z, h] of [[-0.95, 0.4, 0.6], [-0.9, -0.5, 0.45], [0.95, 0.1, 0.55], [0.92, -0.7, 0.4], [-0.5, -1.25, 0.4], [0.4, -1.3, 0.5]]) {
+      P('body', this.root, 'box', 0.12, h, 0.3, moss, x, 1.75 - h / 2, z);
+    }
+    // 背岩（可破壞）：第 0 塊是主岩，破壞後只留它（縮小）
     this.backRock = new THREE.Group(); this.root.add(this.backRock);
-    this.addPart(box(1.5, 0.8, 1.9, rock, 0, 2.8, -0.1), 'backRock', this.backRock);
-    this.addPart(box(0.9, 0.6, 1.0, rock, 0.2, 3.4, -0.2), 'backRock', this.backRock);
-    for (const [x, z, s] of [[-0.5, 0.5, 0.5], [0.4, -0.7, 0.6], [0.6, 0.6, 0.4], [-0.4, -0.5, 0.45], [0, 0.1, 0.5]]) {
-      this.addPart(box(s, 0.25, s, moss, x, 3.28 + (s > 0.5 ? 0.35 : 0), z), 'backRock', this.backRock);
+    P('backRock', this.backRock, 'box', 1.5, 0.8, 1.9, rock, 0, 2.75, -0.1, [0, 12, 4]);
+    P('backRock', this.backRock, 'box', 0.9, 0.7, 1.0, rock2, 0.25, 3.3, -0.3, [10, -20, 8]);
+    P('backRock', this.backRock, 'box', 0.7, 0.5, 0.8, rock, -0.4, 3.15, 0.45, [-8, 30, -10]);
+    for (const [x, z, h, rz, rx] of [[0.1, 0.0, 0.9, 6, 0], [-0.45, -0.5, 0.7, -18, -10], [0.5, 0.35, 0.6, 22, 8], [0.45, -0.8, 0.55, 15, -15], [-0.2, 0.75, 0.5, -10, 20]]) {
+      P('backRock', this.backRock, 'cone', 0.32, h, 0.32, rock2, x, 3.35 + h / 2 - 0.15, z, [rx, 0, rz]);
+    }
+    for (const [x, z, sz] of [[-0.5, 0.5, 0.55], [0.45, -0.6, 0.65], [0.65, 0.55, 0.45], [-0.45, -0.3, 0.5], [0, 0.15, 0.6], [-0.1, -0.9, 0.45]]) {
+      P('backRock', this.backRock, 'sphere', sz, 0.22, sz, moss, x, 3.2, z);
+      P('backRock', this.backRock, 'sphere', sz * 0.55, 0.16, sz * 0.55, moss2, x + 0.05, 3.3, z - 0.04);
     }
     // 頭
-    this.head = new THREE.Group(); this.head.position.set(0, 1.9, 1.3); this.root.add(this.head);
-    this.addPart(box(1.15, 0.95, 1.1, body, 0, 0, 0.5), 'head', this.head);
-    this.addPart(box(1.0, 0.3, 0.9, dark, 0, -0.55, 0.55), 'head', this.head);
-    this.eyeMats = [];
+    this.head = new THREE.Group(); this.head.position.set(0, 1.95, 1.45); this.root.add(this.head);
+    P('head', this.head, 'box', 1.1, 0.85, 1.0, body, 0, 0.05, 0.4);
+    P('head', this.head, 'box', 0.9, 0.55, 0.65, body, 0, -0.12, 1.0, [8, 0, 0]);
+    P('head', this.head, 'box', 0.85, 0.25, 0.85, dark, 0, -0.5, 0.75);
+    P('head', this.head, 'box', 1.2, 0.22, 0.32, rock, 0, 0.36, 0.86, [-6, 0, 0]);
+    P('head', this.head, 'sphere', 0.8, 0.25, 0.7, moss, 0, 0.5, 0.3);
     for (const x of [-0.32, 0.32]) {
-      const e = box(0.22, 0.16, 0.05, 0xffe24a, x, 0.15, 1.06, 0xffc800);
+      P('head', this.head, 'cone', 0.12, 0.34, 0.12, bone, x, -0.3, 1.18, [-15, 0, 0]);                 // 下顎獠牙
+      P('head', this.head, 'cone', 0.3, 0.9, 0.3, rock, x * 1.5, 0.72, 0.15, [-40, 0, x < 0 ? 28 : -28]); // 岩角
+      P('head', this.head, 'box', 0.1, 0.08, 0.05, dark, x * 0.5, -0.05, 1.33);                          // 鼻孔
+    }
+    this.eyeMats = [];
+    for (const x of [-0.3, 0.3]) {
+      const e = box(0.2, 0.13, 0.05, 0xffe24a, x, 0.18, 0.92, 0xffc800);
       this.head.add(e); this.eyeMats.push(e.material);
     }
-    this.addPart(box(0.25, 0.4, 0.25, rock, -0.4, 0.6, 0.3), 'head', this.head);
-    this.addPart(box(0.25, 0.4, 0.25, rock, 0.4, 0.6, 0.3), 'head', this.head);
     // 腳（前腳 = 前爪，可破壞）
     this.legs = [];
     this.claws = [];
-    for (const [x, z, front] of [[-0.7, 0.85, true], [0.7, 0.85, true], [-0.7, -0.85, false], [0.7, -0.85, false]]) {
-      const pivot = new THREE.Group(); pivot.position.set(x, 1.2, z); this.root.add(pivot);
-      this.addPart(box(front ? 0.7 : 0.6, 1.2, front ? 0.7 : 0.6, front ? body : dark, 0, -0.6, 0), front ? 'claws' : 'body', pivot);
+    for (const [x, z, front] of [[-0.8, 0.9, true], [0.8, 0.9, true], [-0.8, -0.9, false], [0.8, -0.9, false]]) {
+      const pivot = new THREE.Group(); pivot.position.set(x, 1.35, z); this.root.add(pivot);
+      const part = front ? 'claws' : 'body';
+      P(part, pivot, 'sphere', front ? 0.85 : 0.75, 0.85, front ? 0.85 : 0.75, body, 0, -0.2, 0);
+      P(part, pivot, 'cylinder', front ? 0.6 : 0.52, 0.8, front ? 0.6 : 0.52, front ? body : dark, 0, -0.75, 0);
+      P(part, pivot, 'box', front ? 0.75 : 0.65, 0.28, front ? 0.85 : 0.75, dark, 0, -1.2, 0.08);
       if (front) {
+        P(part, pivot, 'sphere', 0.5, 0.18, 0.5, moss, x < 0 ? -0.15 : 0.15, 0.15, 0.1);
         const c = new THREE.Group(); pivot.add(c);
-        for (const cx of [-0.22, 0, 0.22]) this.addPart(box(0.14, 0.18, 0.35, 0xe8e0c0, cx, -1.12, 0.42), 'claws', c);
+        for (const cx of [-0.24, 0, 0.24]) P('claws', c, 'cone', 0.16, 0.38, 0.16, bone, cx, -1.22, 0.62, [90, 0, 0]);
         this.claws.push(c);
       }
       this.legs.push(pivot);
     }
-    this.tail = this.addPart(box(0.45, 0.45, 1.1, dark, 0, 1.7, -1.8), 'body', this.root);
+    // 尾巴：一節節變細，尾端是岩錘
+    this.tail = new THREE.Group(); this.tail.position.set(0, 1.75, -1.3); this.root.add(this.tail);
+    P('body', this.tail, 'sphere', 0.75, 0.65, 0.8, body, 0, 0, -0.3);
+    P('body', this.tail, 'sphere', 0.55, 0.5, 0.65, dark, 0, -0.08, -0.8);
+    P('body', this.tail, 'box', 0.6, 0.5, 0.55, rock, 0, -0.12, -1.25, [8, 25, 10]);
+    for (const x of [-0.2, 0.2]) P('body', this.tail, 'cone', 0.16, 0.35, 0.16, rock2, x, 0.2, -1.25, [-20, 0, x < 0 ? 30 : -30]);
     this.baseColors = this.hittables.map((m) => m.material.color.clone());
   }
 
@@ -118,7 +165,7 @@ export class MossBeast extends Mob {
     const pd = this.def.parts[part];
     if (part === 'backRock') {
       this.backRock.children.forEach((m, i) => { if (i > 0) m.visible = false; });
-      this.backRock.children[0].scale.set(0.8, 0.5, 0.8);
+      this.backRock.children[0].scale.multiply(new THREE.Vector3(0.8, 0.5, 0.8));
       this.backRock.children[0].position.y = 2.6;
     } else {
       this.claws.forEach((c) => { c.visible = false; });
