@@ -203,3 +203,16 @@ body.touch #info { font-size: 12px; }
 .opt-title { font-weight: bold; margin-bottom: 4px; }
 .opt { display: grid; grid-template-columns: 28px 92px 1fr; align-items: center; gap: 4px; padding: 6px 0; font-size: 17px; cursor: pointer; }
 .opt input { width: 22px; height: 22px; }
+
+/* 雜貨攤 */
+.panel.wide { width: min(720px, 94vw); }
+.shop-coin { display: flex; align-items: center; gap: 6px; font-size: 20px; background: #1a1d24; padding: 4px 12px; border-radius: 10px; }
+.shop-coin img { width: 28px; height: 28px; image-rendering: pixelated; }
+.shop-list { max-height: 58vh; overflow-y: auto; margin: 10px 0; }
+.shop-row { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; background: #1a1d24; border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; }
+.shop-ico { width: 44px; height: 44px; image-rendering: pixelated; }
+.shop-name b { font-size: 18px; }
+.shop-tag { font-size: 13px; border: 1px solid; border-radius: 6px; padding: 0 5px; margin-left: 4px; }
+.shop-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.shop-price { color: #ffd76a; font-weight: bold; margin-right: 4px; }
+@media (max-width: 600px) { .shop-row { grid-template-columns: 40px 1fr; } .shop-btns { grid-column: 1 / -1; } }

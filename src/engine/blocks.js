@@ -10,6 +10,7 @@ export const TILE_NAMES = [
   'chest_top', 'bed_top', 'bed_side', 'forge_top', 'forge_side', 'snow_block', 'pine_leaves', 'ash',
   'crack0', 'crack1', 'crack2', 'crack3', 'crack4', 'crack5', 'crack6', 'crack7',
   'crack8', 'crack9', 'brick', 'mossy', 'gravel', 'clay', 'ruin_stone', 'ruin_glyph',
+  'shop_top', 'shop_side',
 ];
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
@@ -21,7 +22,7 @@ export const B = {
   COAL_ORE: 9, IRON_ORE: 10, GOLD_ORE: 11, DIAMOND_ORE: 12, SNOW: 13, ICE: 14, BASALT: 15,
   LAVA: 16, BEDROCK: 17, COBBLE: 18, GLASS: 19, TORCH: 20, TABLE: 21, PUZZLE_ORE: 22,
   ICE_ORE: 23, FIRE_ORE: 24, THUNDER_ORE: 25, FURNACE: 26, CHEST: 27, BED: 28, SNOW_BLOCK: 29,
-  PINE_LEAVES: 30, ASH: 31, FORGE: 32, BRICK: 33, MOSSY: 34, GRAVEL: 35, RUIN: 36, RUIN_GLYPH: 37,
+  PINE_LEAVES: 30, ASH: 31, FORGE: 32, BRICK: 33, MOSSY: 34, GRAVEL: 35, RUIN: 36, RUIN_GLYPH: 37, SHOP: 38,
 };
 
 function def(id, key, name, o) {
@@ -85,6 +86,8 @@ add(B.FORGE, 'forge', '鍛造台', { tex: { top: 'forge_top', side: 'forge_side'
 add(B.BRICK, 'brick', '紅磚', { tex: 'brick', hardness: 2.0, tool: 'pickaxe', minTier: 1 });
 add(B.MOSSY, 'mossy', '苔石', { tex: 'mossy', hardness: 1.8, tool: 'pickaxe', minTier: 1 });
 add(B.GRAVEL, 'gravel', '礫石', { tex: 'gravel', hardness: 0.6, tool: 'shovel' });
+// 雜貨攤：右鍵打開商店（會微微發光，晚上也找得到）
+add(B.SHOP, 'shop', '雜貨攤', { tex: { top: 'shop_top', side: 'shop_side' }, hardness: 1.5, tool: 'axe', special: 'shop', light: 8 });
 add(B.RUIN, 'ruin', '遺石', { tex: 'ruin_stone', hardness: -1, drop: null });
 add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 6 });
 

@@ -418,6 +418,22 @@
     "id": "brick",
     "count": 4
    }
+  },
+  {
+   "pattern": [
+    "PGP",
+    "PCP",
+    "PPP"
+   ],
+   "key": {
+    "P": "planks",
+    "G": "gold_ingot",
+    "C": "chest"
+   },
+   "result": {
+    "id": "shop",
+    "count": 1
+   }
   }
  ],
  "shapeless": [

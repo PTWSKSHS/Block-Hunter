@@ -12,6 +12,7 @@ import { Combat } from './combat.js';
 import { openForge } from '../ui/forgeUI.js';
 import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
+import { setupShop } from './shop.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -71,6 +72,7 @@ export async function setupModules(game) {
     else if (special === 'furnace') game.invUI.open('furnace', pos);
     else if (special === 'chest') game.invUI.open('chest', pos);
     else if (special === 'bed') useBed(game, pos);
+    else if (special === 'shop') game.openShop();
     else if (game.onUseSpecial) game.onUseSpecial(special, hit);
   };
 
@@ -162,6 +164,7 @@ export async function setupModules(game) {
   game.newGameHandlers.push(() => { game.bossState = { mossbeast: { defeatedDay: null } }; game.furnaces = {}; game.chests = {}; game.bedSpawn = null; });
 
   setupDeathBag(game);
+  await setupShop(game);
   game.showDeath = () => {
     game.audio.hurt();
     const msg = game.dropOnDeath();

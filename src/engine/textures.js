@@ -146,6 +146,14 @@ const painters = {
   chest_top: (t) => { t.noise(0xa0703a, 8); t.rect(1, 1, 14, 14, 0xb07e44, 6); },
   bed_top: (t) => { t.noise(0xd84848, 8); t.rect(0, 0, 15, 4, 0xf4f4f4, 4); },
   bed_side: (t) => { t.noise(0xd84848, 8); t.rect(0, 8, 15, 15, 0xb58a52, 6); },
+  // 雜貨攤：紅白條紋的遮雨棚與木頭櫃台上的金幣
+  shop_top: (t) => { for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) t.set(x, y, hex(Math.floor(x / 4) % 2 ? 0xf4f0e8 : 0xd83c3c)); },
+  shop_side: (t) => {
+    painters.planks(t);
+    for (let x = 0; x < 16; x++) for (let y = 0; y < 4; y++) t.set(x, y, hex(Math.floor(x / 4) % 2 ? 0xf4f0e8 : 0xd83c3c));
+    for (let x = 0; x < 16; x++) t.set(x, 4, hex(0x8a2a2a));
+    t.rect(5, 8, 10, 12, 0xf6d040, 10); t.rect(6, 9, 9, 11, 0xffe880, 6); t.set(7, 10, hex(0xb8902a));
+  },
   forge_top: (t) => { t.noise(0x4a4a50, 8); t.rect(2, 2, 13, 13, 0x2a2a30, 4); t.rect(4, 5, 11, 10, 0x8a8a94, 10); },
   forge_side: (t) => { painters.cobble(t); t.rect(3, 3, 12, 6, 0x2a2a30); t.rect(5, 4, 10, 5, 0xff6a20, 20); },
   brick: (t) => {

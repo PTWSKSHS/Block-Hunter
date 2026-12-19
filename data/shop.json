@@ -1,0 +1,103 @@
+{
+ "_說明": "雜貨攤的價格表。buy：商人賣的東西（count 是一份的數量、price 是一份的金幣）。sell：收購價，每 1 個值多少金幣（可以是小數，例如 0.25 代表 4 個換 1 金幣）；沒列出的東西商人不收。工具、武器、防具依剩下的耐久度打折。收購價一定要比賣價低，避免買進賣出賺錢。",
+ "buy": [
+  {
+   "id": "bread",
+   "count": 1,
+   "price": 3
+  },
+  {
+   "id": "apple",
+   "count": 1,
+   "price": 2
+  },
+  {
+   "id": "cooked_meat",
+   "count": 1,
+   "price": 5
+  },
+  {
+   "id": "torch",
+   "count": 4,
+   "price": 2
+  },
+  {
+   "id": "coal",
+   "count": 2,
+   "price": 3
+  },
+  {
+   "id": "stick",
+   "count": 4,
+   "price": 1
+  },
+  {
+   "id": "planks",
+   "count": 8,
+   "price": 3
+  },
+  {
+   "id": "glass",
+   "count": 4,
+   "price": 3
+  },
+  {
+   "id": "bed",
+   "count": 1,
+   "price": 15
+  }
+ ],
+ "sell": {
+  "log": 1,
+  "planks": 0.2,
+  "stick": 0.1,
+  "cobble": 0.1,
+  "stone": 0.1,
+  "sand": 0.1,
+  "basalt": 0.1,
+  "brick": 0.1,
+  "mossy": 0.2,
+  "glass": 0.1,
+  "snow_block": 0.05,
+  "torch": 0.25,
+  "apple": 1,
+  "raw_meat": 1,
+  "cooked_meat": 2,
+  "bread": 1,
+  "coal": 1,
+  "iron_ore": 3,
+  "iron_ingot": 5,
+  "gold_ore": 6,
+  "gold_ingot": 10,
+  "diamond": 25,
+  "ice_crystal": 8,
+  "fire_crystal": 12,
+  "thunder_crystal": 14,
+  "wisdom_gem": 20,
+  "bun_fur": 2,
+  "slime_ball": 2,
+  "bat_wing": 3,
+  "moss_ball": 6,
+  "beast_bone": 8,
+  "moss_shell": 10,
+  "beast_claw": 35,
+  "moss_core": 40,
+  "iron_pickaxe": 10,
+  "iron_axe": 10,
+  "iron_shovel": 4,
+  "iron_sword": 9,
+  "gold_pickaxe": 20,
+  "gold_axe": 20,
+  "gold_shovel": 8,
+  "diamond_pickaxe": 60,
+  "diamond_axe": 60,
+  "diamond_shovel": 20,
+  "iron_helmet": 15,
+  "iron_chest": 25,
+  "iron_boots": 12,
+  "moss_helmet": 21,
+  "moss_chest": 60,
+  "moss_boots": 16,
+  "moss_sword": 70
+ }
+}
