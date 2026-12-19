@@ -154,8 +154,9 @@ function showNewGame(game, titlePanel) {
     <div class="opt-group"><div class="opt-title">倒下的時候</div>${radios('nDeath', DEATH_MODES, 'easy')}</div>
     <div class="opt-group"><div class="opt-title">晶核碎片的解鎖順序</div>${radios('nOrder', CRYSTAL_ORDERS, 'fixed')}
       <div class="muted">兩種都會有任務提示、地圖標記和村民的線索，不會不知道要去哪裡。（劇情章節之後的版本加入）</div></div>
-    <label class="set">世界種子（同一個數字會產生同樣的世界）<input id="nSeed" type="number" style="width:140px;font-size:18px" value="${Math.floor(Math.random() * 999999)}"></label>
-    <p class="muted">開始新冒險不會刪除手動存檔，但會覆蓋「自動存檔」。倒下的懲罰之後也可以在「設定」裡改。</p>
+    <details class="muted"><summary>進階：指定世界種子（不填會自動產生；想和線上的人一起玩，請按標題畫面的「進入線上世界」）</summary>
+      <label class="set">世界種子（同一個數字會產生同樣的世界）<input id="nSeed" type="number" style="width:140px;font-size:18px" value="${Math.floor(Math.random() * 999999)}"></label></details>
+    <p class="muted">這裡開始的是自己一個人的世界。開始新冒險不會刪除手動存檔，但會覆蓋「自動存檔」。倒下的懲罰之後也可以在「設定」裡改。</p>
     <div class="row" style="justify-content:flex-end"><button class="btn gray" id="nCancel">取消</button><button class="btn green" id="nGo">出發！</button></div>`);
   p.querySelector('#nCancel').onclick = () => p.close();
   p.querySelector('#nGo').onclick = async () => {
