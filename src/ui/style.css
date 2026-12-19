@@ -256,3 +256,18 @@ body.touch #info { font-size: 12px; }
 body.online .tb-chat { display: inline-block; }
 #onlineList { position: absolute; left: 10px; top: 120px; max-width: 40vw; padding: 4px 10px; border-radius: 8px;
   background: rgba(0, 0, 0, 0.45); font-size: 15px; text-shadow: 1px 1px 0 #000; pointer-events: none; }
+
+/* 小地圖 */
+#minimap { position: absolute; right: 12px; top: 10px; width: 180px; pointer-events: auto; text-align: right; }
+#minimap canvas { display: block; width: 180px; height: 180px; border: 3px solid #6c7488; border-radius: 10px; background: #10131a; box-shadow: 0 3px 0 #0008; cursor: zoom-in; }
+#minimap .mm-btns { display: flex; gap: 4px; justify-content: flex-end; margin-top: 4px; }
+#minimap .mm-btns button { width: 40px; height: 34px; font-size: 18px; border: 2px solid #6c7488; border-radius: 8px; background: #2b2f3acc; color: #fff; cursor: pointer; }
+#minimap .mm-boss { white-space: pre; font-size: 12px; margin-top: 3px; text-shadow: 1px 1px 2px #000; }
+#minimap.big { right: 50%; top: 50%; transform: translate(50%, -50%); width: auto; z-index: 30; background: #000c; padding: 10px; border-radius: 12px; }
+#minimap.big canvas { width: auto; height: auto; cursor: default; }
+#minimap.big .mm-boss { font-size: 15px; }
+body.touch #minimap { top: 70px; }
+body.touch #minimap canvas { width: 140px; height: 140px; }
+body.touch #minimap.big canvas { width: auto; height: auto; }
+body.touch #minimap .mm-btns button { width: 46px; height: 42px; }
+body.touch #ultWrap { top: 280px; }
