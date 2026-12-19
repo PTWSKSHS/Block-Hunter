@@ -125,6 +125,8 @@ function openCamp(game, pos) {
         <button class="btn ${gr.d.skillPoints ? 'green' : 'gray'}" id="cpSkill">技能樹${gr.d.skillPoints ? `（有 ${gr.d.skillPoints} 點技能點數）` : ''}</button>
         <button class="btn gray" id="cpReset">重置技能點數（免費）</button>
         ${game.isNight() ? '<button class="btn gray" id="cpSleep">💤 休息到早上</button>' : ''}
+        ${game.openCooking ? '<button class="btn gray" id="cpCook">🍳 料理</button>' : ''}
+        ${game.openStory ? '<button class="btn gray" id="cpStory">📜 劇情與任務</button>' : ''}
         ${others.length ? `<div style="margin-top:6px"><b>傳送到其他營火堆</b></div>${others.map((c, i) => `<button class="btn small gray" data-tp="${i}">${esc(c.name)}</button>`).join('')}` : '<div class="muted">在別的地方放營火堆（工作台：原木×3＋煤炭×1），就能在營火堆之間傳送。</div>'}
       </div>`;
     const lv = body.querySelector('#cpLv');
@@ -138,6 +140,10 @@ function openCamp(game, pos) {
       game.hud.toast(`退回了 ${back} 點技能點數`, 'good');
       render();
     };
+    const ck = body.querySelector('#cpCook');
+    if (ck) ck.onclick = () => { p.close(); game.openCooking(); };
+    const sb = body.querySelector('#cpStory');
+    if (sb) sb.onclick = () => { p.close(); game.openStory(); };
     const sl = body.querySelector('#cpSleep');
     if (sl) sl.onclick = () => {
       if (game.online) { game.hud.toast('線上世界大家共用同一個時間，不能睡覺跳過夜晚喔！', 'warn'); return; }

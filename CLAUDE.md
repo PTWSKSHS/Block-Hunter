@@ -259,11 +259,13 @@
 ## 8.5 與 Google Antigravity 分工（2026-12-19 起）
 
 - 專案由 Claude Code 與 Google Antigravity 同時開發，分工、檔案權限與對接規格寫在 **`HANDOFF_ANTIGRAVITY.md`**。
-- **Antigravity 專用、Claude Code 不可修改**：`tools/**`、`data/questions/**`、`src/quiz/generators.js`、`src/audio/**`、`data/story/**`、`data/cooking.json`、`data/creatures.json`、`docs/antigravity-log.md`。需要改時請家長轉告。
+- **Antigravity 專用、Claude Code 不可修改**：`tools/**`、`data/questions/**`、`src/quiz/generators.js`、`src/audio/**`、`data/story/**`、`data/cooking.json`、`data/creatures.json`、`docs/antigravity-log.md`，以及第四批起的 `src/game/audio.js`、`src/game/cooking.js`、`src/ui/cookingUI.js`、`src/game/story.js`、`src/ui/storyUI.js`。需要改時請家長轉告。
 - **兩邊共用同一個資料夾 `E:\Block-Hunter`、同一個本機網址 `http://localhost:8000`**（遊戲、`/admin.html`、`/tools/music-test.html`），不再各開一份。做法見 `HANDOFF_ANTIGRAVITY.md` 3.5。
 - 提交只提交自己的檔案（`git commit -m … -- <路徑>`），推送前 `git pull --rebase --autostash origin main`；禁止 `git add -A`、`git stash`、`git reset --hard`、`git clean`、強制推送等會動到對方工作的指令。有衝突就停下來回報。
 - 開工前先看對方的紀錄；做完要測合併後的整個遊戲；家長交代的事若屬對方分工，先直接說明，不要自己做。
 - `HANDOFF_ANTIGRAVITY.md` 第 3.4 節的對接規格（題目格式、動態題、背景音樂模組）不可單方面更改。
+
+- **省 token 原則（家長 2026-12-19）**：能清楚寫成規格、可獨立測試的工作，優先交給 Antigravity；Claude Code 負責核心架構、帳號與雲端、安全規則、存檔格式與對接介面，以及驗收。不保險的才自己做。
 
 ## 9. 部署到 GitHub Pages
 

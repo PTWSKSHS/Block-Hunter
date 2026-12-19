@@ -58,6 +58,7 @@ export class Growth {
     if (!this.canLevel) return false;
     this.d.xp -= this.need;
     this.d.level++;
+    this.game.emit && this.game.emit('level', { level: this.d.level });
     this.d.statPoints++;
     this.d.skillPoints++;
     this.game.audio.correct();
@@ -145,6 +146,7 @@ export class Growth {
     if (!correct) { this.addXp(XP.wrong, '答題'); return; }
     let xp = XP.correct * (1 + 0.05 * this.over('int'));
     if (this.charm('charm_wise')) xp *= 1.5;
+    if (g.buff && g.buff.xp) xp *= 1 + g.buff.xp;   // 料理加成
     if (isReview && this.has('wi_4')) xp *= 2;
     this.addXp(xp, isReview ? '複習錯題' : '答對');
     if (this.charm('charm_heal') && g.player.hp > 0) g.player.hp = Math.min(g.player.maxHp, g.player.hp + 3);

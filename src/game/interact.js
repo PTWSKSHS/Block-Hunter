@@ -57,6 +57,7 @@ export class Interact {
     let time = def.hardness * 1.5 / (right ? tool.speed : 1);
     if (!harvest) time *= 3.3;
     if (this.game.digSpeedMul) time /= this.game.digSpeedMul;   // 礦工護符等加成
+    if (this.game.buff && this.game.buff.dig) time /= 1 + this.game.buff.dig;   // 料理加成
     return { time: Math.max(0.05, time), harvest };
   }
 

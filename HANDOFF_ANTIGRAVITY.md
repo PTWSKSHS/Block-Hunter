@@ -127,6 +127,9 @@
 | **A6 音效模組**（第二批） | 依 3.4 規格四寫 `src/audio/sfx.js`，重做現有 16 種音效、加 12 種新音效；做試聽頁 `tools/sfx-test.html` | 試聽頁 28 種都能播、各種材質聽得出差別、主控台沒有錯誤 |
 | **A7 自動檢查工具**（第二批） | 依 3.4 規格五做 `tools/smoke-test.html`：一鍵自動跑遊戲的主要流程並列出通過／失敗 | 在 http://localhost:8000/tools/smoke-test.html 按一下就跑完、結果用中文表格顯示、不會動到孩子的存檔 |
 | **A8 劇情與對話文字（M7）**（第二批） | 依 3.4 規格六寫 `data/story/prologue.json`（序章）與 `data/story/chapter1.json`（第一章），含村民對話、主線任務、支線委託；寫 `tools/check_data.py` 檢查格式 | 檢查程式通過；序章主線 3～4 個任務、第一章主線 4～5 個、支線委託每章至少 4 個 |
+| **A11 音效接入遊戲**（第四批） | 改寫 `src/game/audio.js`：保留現有的類別名稱、`ensure()`、`volume` 和所有方法名稱（見規格九），內部改用 `src/audio/sfx.js` 播放，讓遊戲裡的聲音換成你做的 28 種音效 | smoke-test 通過；遊戲裡挖掘、受傷、答題、打擊都有新音效，音效音量滑桿有效 |
+| **A12 料理系統（M9）**（第四批） | 新增 `src/game/cooking.js`（匯出 `setupCooking(game)`）與 `src/ui/cookingUI.js`：依 `data/cooking.json` 做料理畫面、扣食材、得到料理、吃了套用加成、料理圖鑑；存讀檔 | smoke-test 通過；營火堆出現「🍳 料理」可以做菜和吃，加成有效、存檔後還在 |
+| **A13 劇情與任務（M7 前半）**（第四批） | 新增 `src/game/story.js`（匯出 `setupStory(game)`）與 `src/ui/storyUI.js`：依 `data/story/*.json` 做對話畫面、任務日誌、任務進度（用遊戲事件）、獎勵；存讀檔 | smoke-test 通過；營火堆出現「📜 劇情與任務」，序章任務能從頭做到完成 |
 | **A10 原創生物與衍生素材**（第三批） | 依 3.4 規格八寫 `data/creatures.json`：新的小型生物（兇猛、被打會反擊、被打會逃跑三種個性）、方塊模型、掉落素材、素材的合成／鍛造／熔煉配方與雜貨攤收購價 | `check_data.py` 通過；至少 12 種生物、四個區域都有、三種個性都有；每種新素材至少有一個用途 |
 | **A9 料理食譜資料（M9）**（第二批） | 依 3.4 規格七寫 `data/cooking.json`：料理與新食材 | 至少 24 道料理、檢查程式通過、營養小知識都查證過 |
 
@@ -140,6 +143,9 @@
 - `data/story/**`（第二批起，劇情與對話資料）
 - `data/cooking.json`（第二批起，料理資料）
 - `data/creatures.json`（第三批起，生物資料）
+- `src/game/audio.js`（第四批起，A11）
+- `src/game/cooking.js`、`src/ui/cookingUI.js`（第四批起，A12，新檔）
+- `src/game/story.js`、`src/ui/storyUI.js`（第四批起，A13，新檔）
 - `tools/creature-preview.html`（第三批起，生物模型預覽頁，屬於 tools/**）
 
 ### 3.3 Claude Code 負責
@@ -217,6 +223,35 @@
 - 原創規則：外型和名字都要自己設計，不能參考或改名自其他遊戲的生物。適合小六，可愛或帥氣，不血腥、不恐怖。
 - `tools/check_data.py` 要加檢查：格式、id 不重複、數值範圍、名稱字數、parts 數量、drops 和 recipes 用到的 id 都存在、每個新素材有用途、收購價範圍。
 - 另做 `tools/creature-preview.html`：用 Three.js（`vendor/three.module.js`）把每隻生物的模型畫出來、可以轉動、播放 anim，方便檢查外型（只讀 `data/creatures.json`，不改遊戲程式）。
+
+#### 規格九：給 Antigravity 模組用的遊戲介面（A11～A13，寫死不可改）
+
+Claude Code 已經在遊戲裡接好下面這些介面；你的模組**只能透過它們**和遊戲互動，不要改 `src/main.js`、`src/game/modules.js` 或其他 Claude Code 的檔案。需要新介面就寫在紀錄裡請家長轉告。
+
+**載入方式：** `modules.js` 會在遊戲啟動時試著 `import('./cooking.js')` 呼叫 `setupCooking(game)`、`import('./story.js')` 呼叫 `setupStory(game)`（可以是 async）。檔案不存在就略過；你的模組丟出錯誤也不會讓遊戲掛掉，但主控台會有警告，smoke-test 要通過。
+
+**入口按鈕：** 你在 setup 裡設定 `game.openCooking = () => {...}`、`game.openStory = () => {...}`，營火堆畫面就會自動出現「🍳 料理」「📜 劇情與任務」按鈕。
+
+**可以用的 `game` 介面：**
+| 介面 | 用法 |
+|---|---|
+| `game.on(type, fn)` | 訂閱事件，回傳取消函式。事件：`kill` {key, name, boss}、`collect` {id}（第一次拿到某物品時）、`craft` {id}、`answer` {correct, subject, entry}、`level` {level}、`biome` {biome: grass/snow/lava} |
+| `game.inv` | `add(id, n)`、`count(id)`、`remove(id, n)`、`changed()` |
+| `registerItems(list)`、`ITEMS` | 從 `src/game/items.js` 匯入；新料理、新食材用 `registerItems` 加進遊戲（格式同 `data/items.json`，食物要有 `"type":"food","food":數字`） |
+| `openPanel(html, opts)`、`confirmBox(msg)`、`esc(text)` | 從 `src/ui/panel.js` 匯入；畫面一律用它開，`p.close()` 關閉 |
+| `iconURL(id)` | 從 `src/ui/icons.js` 匯入，物品圖示 |
+| `game.hud.toast(text, 'good'|'warn'|'big')`、`game.hud.pickup(id, n)` | 提示訊息 |
+| `game.saveHandlers.push(d => { d.cooking = ... })`、`game.loadHandlers.push(d => ...)`、`game.newGameHandlers.push(() => ...)` | 存讀檔：只能用自己的欄位名稱（料理用 `d.cooking`，劇情用 `d.story`） |
+| `game.addUpdater((dt) => ...)` | 每幀呼叫（dt 秒） |
+| `game.player.hp`、`game.player.maxHp`、`game.player.food` | 回血、補飽食度可以直接改（不要超過上限） |
+| `game.buff` | 料理加成，數值是比例（0.2 = 提升 20%）：`attack`、`defense`（改完要呼叫 `game.updateArmor()`）、`stamina`、`dig`、`xp`，`cold`／`heat` 是 true/false。時間到要改回 0／false |
+| `game.growth.addXp(n, '原因')`、`game.stats` | 任務獎勵經驗值 |
+| `game.audio` | 播音效（A11 之後就是你的音效） |
+| `game.testMode` | 測試模式（網址 `?test`）時不要寫 localStorage |
+
+**A11 音效：** `src/game/audio.js` 目前被遊戲呼叫的方法（名稱與參數都要保留）：`ensure()`、`volume`（0～1，音量滑桿會改它）、`dig(mat)`、`breakBlock(mat)`、`place()`、`pickup()`、`hit()`、`bigHit()`、`hurt()`、`swing()`、`roll()`、`roar()`、`ult()`、`craft()`、`eat()`、`click()`、`correct()`、`wrong()`；動手前用搜尋確認 `src/` 裡所有 `audio.` 的呼叫，一個都不能少。背景音樂 `game.bgm` 是另一套，不要動。
+
+**A13 劇情：** 這一批先做對話、任務日誌、任務進度和獎勵，從營火堆的按鈕進入（村莊和 NPC 走進世界之後由 Claude Code 做）。`reach` 類任務用 `biome` 事件，`answer` 用 `answer` 事件，`talk` 在你的對話畫面裡完成。
 
 ### 3.5 共用資料夾的工作方式（2026-12-19 起，雙方都要遵守）
 
@@ -525,5 +560,33 @@ A9 料理 data/cooking.json：依規格七，至少 24 道料理，名稱一律�
 
 【回報方式】
 繁體中文白話，不貼程式碼：做了哪些生物（名字、區域、個性）、新素材和能做什麼、檢查結果、預覽頁網址 http://localhost:8000/tools/creature-preview.html、請轉告 Claude Code 的事。
+```
+
+## 7. 第四批工作的提示詞（A11～A13，整段複製貼上）
+
+```text
+你好，接下來是「方塊獵人」第四批工作：這次你要直接寫遊戲模組。照 HANDOFF_ANTIGRAVITY.md 第 3.5 節的方式工作（資料夾 E:\Block-Hunter、網址 http://localhost:8000）。
+
+【開工前】
+1. git pull --rebase --autostash origin main，看 git log --oneline -10。
+2. 讀 HANDOFF_ANTIGRAVITY.md 的 3.2（你這次多了哪些檔案）、3.4 規格九（遊戲介面，寫死不可改）、3.5（git 規則與「看到對方檔案的錯誤時」）。也讀 src/game/audio.js、src/audio/sfx.js、data/cooking.json、data/story/*.json、src/ui/panel.js、src/game/items.js、src/ui/growthUI.js 的營火堆畫面（只讀）。
+
+【工作內容】依序做，每做完一項就測試、提交推送一次：
+A11 音效接入：改寫 src/game/audio.js，保留所有方法名稱和 volume、ensure()，內部改用你的 Sfx。
+A12 料理系統：新增 src/game/cooking.js（export async function setupCooking(game)）和 src/ui/cookingUI.js。設定 game.openCooking；料理畫面列出食譜（缺的食材標灰）、做菜扣食材、吃料理套用 effects（用 game.buff、回血、補飽食度，時間到恢復）、料理圖鑑、存讀檔用 d.cooking。新食材和料理用 registerItems 加進遊戲。
+A13 劇情與任務：新增 src/game/story.js（export async function setupStory(game)）和 src/ui/storyUI.js。設定 game.openStory；對話畫面（一句一句點下一句）、任務日誌、用 game.on 的事件追蹤任務進度、完成給獎勵、存讀檔用 d.story。
+
+【完成後】
+1. python -I tools/check_data.py 通過；http://localhost:8000/tools/smoke-test.html 全部通過；在 http://localhost:8000/ 實際玩：營火堆按「🍳 料理」做一道菜並吃掉、按「📜 劇情與任務」把序章第一個任務做完、存檔後重新整理再讀檔，進度都還在；主控台沒有錯誤。
+2. 依 3.5 的 git 規則提交推送（只 add 自己的檔案）。
+3. 寫進 docs/antigravity-log.md：做了什麼、怎麼測的、需要 Claude Code 加的介面。
+
+【規則提醒】
+- 你只能改：tools/**、data/questions/**、src/quiz/generators.js、src/audio/**、data/story/**、data/cooking.json、data/creatures.json、docs/antigravity-log.md，以及這次的 src/game/audio.js、src/game/cooking.js、src/ui/cookingUI.js、src/game/story.js、src/ui/storyUI.js。
+- 只能透過規格九的介面和遊戲互動；不要改 src/main.js、src/game/modules.js 或其他 Claude Code 的檔案。缺介面就寫在紀錄裡，不要自己繞過去。
+- 程式註解用繁體中文；畫面文字是給小六學生看的白話繁體中文。
+
+【回報方式】
+繁體中文白話，不貼程式碼：做了什麼、怎麼試（網址都用 http://localhost:8000）、檢查結果、請轉告 Claude Code 的事。
 ```
 

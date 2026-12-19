@@ -19,6 +19,10 @@ import { setupOnline } from '../net/online.js';
 import { loadCreatures, Creature, findCaveSpot } from './creatures.js';
 
 export async function setupModules(game) {
+  // 事件：給劇情任務、料理等模組訂閱（kill／collect／craft／answer／level／biome）
+  const listeners = {};
+  game.on = (type, fn) => { (listeners[type] ||= []).push(fn); return () => { listeners[type] = listeners[type].filter((f) => f !== fn); }; };
+  game.emit = (type, data) => { for (const fn of listeners[type] || []) { try { fn(data); } catch (e) { console.warn('事件處理失敗', type, e); } } };
   const updaters = [];
   game.updateModules = (dt, st) => { for (const u of updaters) u(dt, st); };
   game.addUpdater = (fn) => updaters.push(fn);
@@ -162,6 +166,7 @@ export async function setupModules(game) {
     game.armorSet = sets.length === 3 && sets.every((x) => x === sets[0]) ? sets[0] : null;
     if (game.armorSet === 'iron') sum += 0.05;
     sum += game.extraArmor || 0;   // 堅毅之心
+    sum += (game.buff && game.buff.defense) || 0;   // 料理加成
     game.player.armorReduce = Math.min(0.7, sum);
   };
   game.saveHandlers.push((d) => { d.bossState = game.bossState; d.ult = game.combat ? game.combat.ult : 0; });
@@ -177,20 +182,34 @@ export async function setupModules(game) {
   // 原創生物（data/creatures.json）：併進小型魔物清單，依區域與時間出現
   Object.assign(monsters.small, await loadCreatures(game));
   game.CreatureClass = Creature;
+  // 料理加成（由料理模組設定；數值是比例，0.2 = 提升 20%）。改了 defense 要呼叫 game.updateArmor()
+  game.buff = { attack: 0, defense: 0, stamina: 0, dig: 0, xp: 0, cold: false, heat: false };
   game.findCaveSpot = findCaveSpot;
   // 荊棘護符：被打到時反彈傷害
   game.onPlayerHitBy = (mob) => {
     if (game.growth && game.growth.charm('charm_thorn') && mob.alive) mob.damage(2, 'body', game);
   };
-  // 抗寒護符：在雪原冰峰體力回復加快
+  // 抗寒護符：在雪原冰峰體力回復加快；換區域時發出 biome 事件
+  let lastBiome = -1;
   game.addUpdater(() => {
     const p = game.player;
+    if (game.world && game.running) {
+      const b = game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z));
+      if (b !== lastBiome) { lastBiome = b; game.emit('biome', { biome: ['grass', 'snow', 'lava'][b] }); }
+    }
     if (!p.staminaRegenBase || !game.world) return;
-    const cold = game.growth && game.growth.charm('charm_cold') && game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z)) === 1;
-    p.staminaRegen = p.staminaRegenBase * (cold ? 1.3 : 1);
+    const B = game.buff || {};
+    const cold = ((game.growth && game.growth.charm('charm_cold')) || B.cold) && game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z)) === 1;
+    p.staminaRegen = p.staminaRegenBase * (cold ? 1.3 : 1) * (1 + (B.stamina || 0));
+    p.lavaDamage = (game.growth && game.growth.charm('charm_heat')) || B.heat ? 1 : 3;
   });
   setupGrowth(game);
   setupBgm(game);
+  // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
+  for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {
+    try { const m = await import(path); if (m[fn]) await m[fn](game); }
+    catch (e) { if (!String(e && e.message).includes('Failed to fetch')) console.warn(`${path} 載入失敗`, e); }
+  }
   if (!game.testMode) setupOnline(game);
   game.showDeath = () => {
     game.audio.hurt();

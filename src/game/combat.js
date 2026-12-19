@@ -38,7 +38,7 @@ export class Combat {
     this.cd = w.speed;
     const gr = g.growth;
     const bonus = gr ? gr.onHit() : { mult: 1, crit: false };
-    let dmg = w.damage * bonus.mult;
+    let dmg = w.damage * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0));   // 料理加成
     let cls = '';
     if (hit.part === 'head') { dmg *= gr ? gr.weakMult() : 1.5; cls = 'weak'; }
     if (bonus.crit || Math.random() < 0.1) { dmg *= 1.5; cls = 'crit'; }

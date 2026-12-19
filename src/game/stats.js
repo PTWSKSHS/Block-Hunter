@@ -61,6 +61,7 @@ export class Stats {
   }
   placed() { if (++this.d.placed >= 100) this.unlock('builder'); }
   crafted(id) {
+    this.game.emit && this.game.emit('craft', { id });
     this.gotItem(id);
     if (id === 'wood_pickaxe') this.unlock('wood_pick');
     if (id === 'stone_pickaxe') this.unlock('stone_pick');
@@ -68,9 +69,10 @@ export class Stats {
     const it = ITEMS[id];
     if (it && (it.type === 'armor' || id === 'moss_sword')) this.unlock('forge');
   }
-  gotItem(id) { this.d.items[id] = 1; }
+  gotItem(id) { this.d.items[id] = 1; this.game.emit && this.game.emit('collect', { id }); }
   seen(key) { this.d.seen[key] = (this.d.seen[key] || 0) + 1; }
   killed(mob) {
+    this.game.emit && this.game.emit('kill', { key: mob.key, name: mob.name, boss: !!mob.isBoss });
     this.d.kills[mob.key] = (this.d.kills[mob.key] || 0) + 1;
     if (!mob.isBoss) this.unlock('first_kill');
   }
@@ -84,6 +86,7 @@ export class Stats {
   learned() { this.unlock('skill'); }
   ultCast(combo) { if (combo >= 3) this.unlock('combo3'); }
   quiz(q, correct, entry, info) {
+    this.game.emit && this.game.emit('answer', { correct, subject: q.subject, entry });
     if (correct && entry === 'ore') this.unlock('puzzle');
     const st = this.game.quiz.record.streak[q.subject] || 0;
     if (st >= 10) this.unlock(q.subject + '10');
