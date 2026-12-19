@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方塊獵人 — 原創生物模型預覽頁</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #121821;
+      color: #eef3f8;
+      margin: 0;
+      padding: 18px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .hint { color: #9fb0c7; font-size: 14px; margin: 0 0 14px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    .panel {
+      background: #1b2433;
+      border: 1px solid #2e3d54;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .list { display: flex; flex-direction: column; gap: 6px; max-height: 520px; overflow-y: auto; }
+    .cbtn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1px solid #354761;
+      border-radius: 8px;
+      background: #243145;
+      color: #eef3f8;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: left;
+    }
+    .cbtn:hover { background: #2f4059; }
+    .cbtn.active { background: #266b51; border-color: #4cd49b; font-weight: bold; }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #16202e;
+      color: #b7cae3;
+    }
+    .tag.hostile { background: #5c2529; color: #ff9a9a; }
+    .tag.retaliate { background: #5a461e; color: #ffd478; }
+    .tag.flee { background: #1e4b3c; color: #7ef0bf; }
+    #canvasBox {
+      width: 100%;
+      height: 380px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d131c;
+      border: 1px solid #2e3d54;
+      cursor: grab;
+    }
+    #canvasBox:active { cursor: grabbing; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .ctrl-btn {
+      padding: 7px 14px;
+      border: 1px solid #3d5270;
+      border-radius: 8px;
+      background: #263449;
+      color: #eef3f8;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .ctrl-btn.on { background: #2e7d5b; border-color: #4cd49b; }
+    #info {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #d6e2f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>原創生物模型預覽頁（data/creatures.json）</h1>
+    <p class="hint">可拖曳畫面旋轉視角、切換自動旋轉與動畫播放。紅色箭頭代表臉朝向（+Z 方向）。</p>
+
+    <div class="layout">
+      <div class="panel">
+        <strong>生物清單（共 <span id="count">0</span> 種）</strong>
+        <div class="list" id="list" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="panel">
+        <div id="canvasBox"></div>
+        <div class="controls">
+          <button class="ctrl-btn on" id="btnAnim">動畫：播放中</button>
+          <button class="ctrl-btn on" id="btnSpin">自動旋轉：開</button>
+          <button class="ctrl-btn" id="btnReset">重設視角</button>
+        </div>
+        <div id="info">載入中…</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from '../vendor/three.module.js';
+
+    const BIOME_ZH = { grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟' };
+    const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑' };
+
+    const box = document.getElementById('canvasBox');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0f1622');
+
+    const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 50);
+    camera.position.set(1.8, 1.4, 2.4);
+    camera.lookAt(0, 0.45, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(box.clientWidth, box.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    box.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+    dir.position.set(3, 5, 4);
+    scene.add(dir);
+
+    const grid = new THREE.GridHelper(3, 6, 0x3b4d68, 0x222e40);
+    scene.add(grid);
+
+    // +Z 前方指示箭頭
+    const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0.02, 0.65), 0.5, 0xff6666, 0.16, 0.1);
+    scene.add(arrow);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    let playAnim = true;
+    let autoSpin = true;
+    let dragging = false;
+    let prevX = 0, prevY = 0;
+    let yaw = 0.6, pitch = 0.25;
+    let animParts = [];
+    let itemNameMap = {};
+
+    box.addEventListener('pointerdown', (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      yaw += (e.clientX - prevX) * 0.01;
+      pitch = Math.max(-0.5, Math.min(1.1, pitch + (e.clientY - prevY) * 0.01));
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    document.getElementById('btnAnim').addEventListener('click', (e) => {
+      playAnim = !playAnim;
+      e.target.textContent = playAnim ? '動畫：播放中' : '動畫：暫停';
+      e.target.classList.toggle('on', playAnim);
+    });
+    document.getElementById('btnSpin').addEventListener('click', (e) => {
+      autoSpin = !autoSpin;
+      e.target.textContent = autoSpin ? '自動旋轉：開' : '自動旋轉：關';
+      e.target.classList.toggle('on', autoSpin);
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      yaw = 0.6;
+      pitch = 0.25;
+    });
+
+    function buildCreature(c) {
+      while (root.children.length) root.remove(root.children[0]);
+      animParts = [];
+      const partMap = {};
+
+      for (const p of c.model.parts) {
+        const geo = new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]);
+        const mat = new THREE.MeshLambertMaterial({
+          color: p.color,
+          emissive: p.glow ? new THREE.Color(p.color) : new THREE.Color(0x000000),
+          emissiveIntensity: p.glow ? 0.65 : 0,
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(p.pos[0], p.pos[1], p.pos[2]);
+        partMap[p.id] = { mesh, def: p, basePos: mesh.position.clone() };
+      }
+
+      for (const p of c.model.parts) {
+        const entry = partMap[p.id];
+        if (p.parent && partMap[p.parent]) {
+          partMap[p.parent].mesh.add(entry.mesh);
+        } else {
+          root.add(entry.mesh);
+        }
+        if (p.anim && p.anim !== 'none') animParts.push(entry);
+      }
+
+      const dropsText = c.drops.map((d) => `${itemNameMap[d.id] || d.id} ×${d.min}～${d.max}（${Math.round(d.chance * 100)}%）`).join('、');
+      document.getElementById('info').innerHTML = `
+        <strong>${c.name}</strong>（<code>${c.id}</code>）｜
+        區域：${c.biomes.map((b) => BIOME_ZH[b] || b).join('、')}｜
+        個性：${TEMPER_ZH[c.temper]}｜
+        血量：${c.hp}｜傷害：${c.damage}｜速度：${c.speed}${c.flying ? '｜會飛' : ''}<br>
+        掉落：${dropsText}<br>
+        圖鑑：${c.desc}
+      `;
+    }
+
+    async function init() {
+      const [cRes, iRes] = await Promise.all([
+        fetch('../data/creatures.json').then((r) => r.json()),
+        fetch('../data/items.json').then((r) => r.json()),
+      ]);
+      for (const it of iRes.items) itemNameMap[it.id] = it.name;
+      for (const it of cRes.newItems) itemNameMap[it.id] = it.name;
+
+      const listEl = document.getElementById('list');
+      document.getElementById('count').textContent = cRes.creatures.length;
+
+      cRes.creatures.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
+        btn.innerHTML = `
+          <span>${c.name} <small style="color:#9fb0c7;">(${c.biomes.map((b) => BIOME_ZH[b]).join('/')})</small></span>
+          <span class="tag ${c.temper}">${TEMPER_ZH[c.temper]}</span>
+        `;
+        btn.addEventListener('click', () => {
+          for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
+          btn.classList.add('active');
+          buildCreature(c);
+        });
+        listEl.appendChild(btn);
+      });
+
+      if (cRes.creatures.length) buildCreature(cRes.creatures[0]);
+    }
+
+    let t0 = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const t = (now - t0) / 1000;
+      if (autoSpin && !dragging) yaw += 0.008;
+
+      const dist = 2.6;
+      camera.position.set(
+        Math.sin(yaw) * Math.cos(pitch) * dist,
+        0.5 + Math.sin(pitch) * dist,
+        Math.cos(yaw) * Math.cos(pitch) * dist
+      );
+      camera.lookAt(0, 0.45, 0);
+
+      for (const { mesh, def, basePos } of animParts) {
+        if (!playAnim) {
+          mesh.rotation.set(0, 0, 0);
+          mesh.position.copy(basePos);
+          continue;
+        }
+        const ph = (def.phase || 0) * Math.PI * 2;
+        if (def.anim === 'legSwing') {
+          mesh.rotation.x = Math.sin(t * 7 + ph) * 0.55;
+        } else if (def.anim === 'wingFlap') {
+          const side = basePos.x < 0 ? -1 : 1;
+          mesh.rotation.z = side * Math.sin(t * 14) * 0.55;
+        } else if (def.anim === 'bob') {
+          mesh.position.y = basePos.y + Math.sin(t * 4) * 0.05;
+        } else if (def.anim === 'tailWag') {
+          mesh.rotation.y = Math.sin(t * 6) * 0.4;
+        } else if (def.anim === 'headLook') {
+          mesh.rotation.y = Math.sin(t * 2.2) * 0.28;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    init();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

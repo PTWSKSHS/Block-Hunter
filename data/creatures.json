@@ -1,0 +1,556 @@
+{
+  "creatures": [
+    {
+      "id": "thornboar",
+      "name": "刺背豬",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 14,
+      "damage": 2,
+      "speed": 3.0,
+      "attack": { "range": 1.6, "cooldown": 1.4, "windup": 0.45 },
+      "aggroRange": 9,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["grass"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.45,
+        "height": 0.9,
+        "parts": [
+          { "id": "body", "size": [0.58, 0.46, 0.86], "pos": [0, 0.42, 0], "color": "#7b5a3c" },
+          { "id": "spine1", "size": [0.14, 0.2, 0.16], "pos": [0, 0.72, 0.1], "color": "#c8b080" },
+          { "id": "spine2", "size": [0.14, 0.22, 0.16], "pos": [0, 0.73, -0.18], "color": "#c8b080" },
+          { "id": "head", "size": [0.44, 0.38, 0.38], "pos": [0, 0.5, 0.52], "color": "#6a4c30", "anim": "headLook" },
+          { "id": "snout", "size": [0.24, 0.16, 0.14], "pos": [0, -0.06, 0.22], "color": "#d49a89", "parent": "head" },
+          { "id": "eyeL", "size": [0.07, 0.07, 0.03], "pos": [-0.12, 0.08, 0.19], "color": "#ffdd44", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.07, 0.07, 0.03], "pos": [0.12, 0.08, 0.19], "color": "#ffdd44", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.14, 0.26, 0.14], "pos": [-0.18, 0.13, 0.26], "color": "#4c3724", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.14, 0.26, 0.14], "pos": [0.18, 0.13, 0.26], "color": "#4c3724", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.14, 0.26, 0.14], "pos": [-0.18, 0.13, -0.26], "color": "#4c3724", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.14, 0.26, 0.14], "pos": [0.18, 0.13, -0.26], "color": "#4c3724", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "raw_meat", "min": 1, "max": 2, "chance": 1 },
+        { "id": "boar_spine", "min": 1, "max": 1, "chance": 0.6 }
+      ],
+      "desc": "草原上脾氣急躁的小豬，背上有硬刺，看到獵人會低頭衝撞。"
+    },
+    {
+      "id": "clawcrab",
+      "name": "鉗甲蟹",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 16,
+      "damage": 2,
+      "speed": 2.3,
+      "attack": { "range": 1.5, "cooldown": 1.5, "windup": 0.45 },
+      "aggroRange": 7,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.3,
+      "biomes": ["grass"],
+      "time": "any",
+      "spawnWeight": 5,
+      "group": [1, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.45,
+        "height": 0.7,
+        "parts": [
+          { "id": "shell", "size": [0.76, 0.34, 0.62], "pos": [0, 0.32, 0], "color": "#3d7a9e", "anim": "bob" },
+          { "id": "top", "size": [0.52, 0.12, 0.44], "pos": [0, 0.2, 0], "color": "#5ca3c9", "parent": "shell" },
+          { "id": "eyeL", "size": [0.08, 0.14, 0.08], "pos": [-0.16, 0.22, 0.26], "color": "#ffe066", "glow": true, "parent": "shell" },
+          { "id": "eyeR", "size": [0.08, 0.14, 0.08], "pos": [0.16, 0.22, 0.26], "color": "#ffe066", "glow": true, "parent": "shell" },
+          { "id": "clawL", "size": [0.24, 0.2, 0.32], "pos": [-0.46, 0.02, 0.34], "color": "#e07a5f", "parent": "shell" },
+          { "id": "clawR", "size": [0.24, 0.2, 0.32], "pos": [0.46, 0.02, 0.34], "color": "#e07a5f", "parent": "shell" },
+          { "id": "legL1", "size": [0.1, 0.22, 0.1], "pos": [-0.36, 0.11, 0.1], "color": "#2f5d78", "anim": "legSwing", "phase": 0 },
+          { "id": "legL2", "size": [0.1, 0.22, 0.1], "pos": [-0.36, 0.11, -0.15], "color": "#2f5d78", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legR1", "size": [0.1, 0.22, 0.1], "pos": [0.36, 0.11, 0.1], "color": "#2f5d78", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legR2", "size": [0.1, 0.22, 0.1], "pos": [0.36, 0.11, -0.15], "color": "#2f5d78", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "crab_meat", "min": 1, "max": 2, "chance": 1 },
+        { "id": "crab_shell", "min": 1, "max": 1, "chance": 0.65 }
+      ],
+      "desc": "藍甲大鉗的草原螃蟹，平常很溫和，被打到才會舉起大鉗反擊。"
+    },
+    {
+      "id": "dewdeer",
+      "name": "露角鹿",
+      "size": "small",
+      "temper": "flee",
+      "hp": 12,
+      "damage": 0,
+      "speed": 3.2,
+      "attack": { "range": 1.2, "cooldown": 1.5, "windup": 0.4 },
+      "aggroRange": 8,
+      "calmAfter": 6,
+      "fleeSpeedMul": 1.55,
+      "biomes": ["grass"],
+      "time": "day",
+      "spawnWeight": 5,
+      "group": [1, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.4,
+        "height": 1.25,
+        "parts": [
+          { "id": "body", "size": [0.46, 0.44, 0.82], "pos": [0, 0.62, 0], "color": "#b98b5b" },
+          { "id": "tail", "size": [0.14, 0.14, 0.18], "pos": [0, 0.72, -0.46], "color": "#f4efe6", "anim": "tailWag" },
+          { "id": "neck", "size": [0.22, 0.34, 0.22], "pos": [0, 0.92, 0.3], "color": "#b98b5b" },
+          { "id": "head", "size": [0.32, 0.3, 0.38], "pos": [0, 1.12, 0.42], "color": "#c99a6b", "anim": "headLook" },
+          { "id": "hornL", "size": [0.07, 0.28, 0.07], "pos": [-0.1, 0.26, 0], "color": "#7ec868", "parent": "head" },
+          { "id": "hornR", "size": [0.07, 0.28, 0.07], "pos": [0.1, 0.26, 0], "color": "#7ec868", "parent": "head" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.11, 0.04, 0.19], "color": "#262626", "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.11, 0.04, 0.19], "color": "#262626", "parent": "head" },
+          { "id": "legFL", "size": [0.12, 0.44, 0.12], "pos": [-0.14, 0.22, 0.26], "color": "#8f653c", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.12, 0.44, 0.12], "pos": [0.14, 0.22, 0.26], "color": "#8f653c", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.12, 0.44, 0.12], "pos": [-0.14, 0.22, -0.26], "color": "#8f653c", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.12, 0.44, 0.12], "pos": [0.14, 0.22, -0.26], "color": "#8f653c", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "raw_meat", "min": 1, "max": 2, "chance": 1 },
+        { "id": "dew_horn", "min": 1, "max": 1, "chance": 0.55 }
+      ],
+      "desc": "頭頂長著嫩綠枝角的膽小小鹿，白天出沒草原，受到驚嚇會飛快逃跑。"
+    },
+    {
+      "id": "frostlynx",
+      "name": "霜爪貓",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 18,
+      "damage": 3,
+      "speed": 3.6,
+      "attack": { "range": 1.7, "cooldown": 1.2, "windup": 0.4 },
+      "aggroRange": 10,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["snow"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.42,
+        "height": 0.95,
+        "parts": [
+          { "id": "body", "size": [0.46, 0.42, 0.84], "pos": [0, 0.48, 0], "color": "#d8ecff" },
+          { "id": "tail", "size": [0.14, 0.14, 0.34], "pos": [0, 0.58, -0.52], "color": "#9ec8f0", "anim": "tailWag" },
+          { "id": "head", "size": [0.4, 0.36, 0.38], "pos": [0, 0.68, 0.48], "color": "#eaf5ff", "anim": "headLook" },
+          { "id": "earL", "size": [0.1, 0.18, 0.08], "pos": [-0.14, 0.24, 0], "color": "#5ea8e6", "parent": "head" },
+          { "id": "earR", "size": [0.1, 0.18, 0.08], "pos": [0.14, 0.24, 0], "color": "#5ea8e6", "parent": "head" },
+          { "id": "eyeL", "size": [0.07, 0.06, 0.02], "pos": [-0.1, 0.05, 0.19], "color": "#66e3ff", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.07, 0.06, 0.02], "pos": [0.1, 0.05, 0.19], "color": "#66e3ff", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.13, 0.32, 0.13], "pos": [-0.15, 0.16, 0.26], "color": "#a8cce8", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.13, 0.32, 0.13], "pos": [0.15, 0.16, 0.26], "color": "#a8cce8", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.13, 0.32, 0.13], "pos": [-0.15, 0.16, -0.26], "color": "#a8cce8", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.13, 0.32, 0.13], "pos": [0.15, 0.16, -0.26], "color": "#a8cce8", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "frost_fur", "min": 1, "max": 2, "chance": 1 },
+        { "id": "raw_meat", "min": 1, "max": 1, "chance": 0.6 }
+      ],
+      "desc": "敏捷的雪原山貓，雙眼泛著冰藍微光，看到旅人會主動撲上來。"
+    },
+    {
+      "id": "snowpuff",
+      "name": "雪球羊",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 18,
+      "damage": 2,
+      "speed": 2.4,
+      "attack": { "range": 1.5, "cooldown": 1.6, "windup": 0.5 },
+      "aggroRange": 7,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.3,
+      "biomes": ["snow"],
+      "time": "any",
+      "spawnWeight": 6,
+      "group": [2, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.48,
+        "height": 0.95,
+        "parts": [
+          { "id": "wool", "size": [0.72, 0.64, 0.82], "pos": [0, 0.52, 0], "color": "#f4f8ff", "anim": "bob" },
+          { "id": "head", "size": [0.38, 0.36, 0.36], "pos": [0, 0.64, 0.48], "color": "#5f6c7b", "anim": "headLook" },
+          { "id": "hornL", "size": [0.1, 0.14, 0.16], "pos": [-0.18, 0.14, -0.02], "color": "#9ec5e8", "parent": "head" },
+          { "id": "hornR", "size": [0.1, 0.14, 0.16], "pos": [0.18, 0.14, -0.02], "color": "#9ec5e8", "parent": "head" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.1, 0.05, 0.18], "color": "#ffffff", "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.1, 0.05, 0.18], "color": "#ffffff", "parent": "head" },
+          { "id": "legFL", "size": [0.14, 0.24, 0.14], "pos": [-0.2, 0.12, 0.24], "color": "#4f5b69", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.14, 0.24, 0.14], "pos": [0.2, 0.12, 0.24], "color": "#4f5b69", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.14, 0.24, 0.14], "pos": [-0.2, 0.12, -0.24], "color": "#4f5b69", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.14, 0.24, 0.14], "pos": [0.2, 0.12, -0.24], "color": "#4f5b69", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "frost_fur", "min": 1, "max": 2, "chance": 1 },
+        { "id": "ice_crystal", "min": 1, "max": 1, "chance": 0.35 }
+      ],
+      "desc": "毛茸茸像雪球的小羊，個性溫馴，被攻擊才會用冰角頂回來。"
+    },
+    {
+      "id": "icehare",
+      "name": "冰晶兔",
+      "size": "small",
+      "temper": "flee",
+      "hp": 10,
+      "damage": 0,
+      "speed": 3.8,
+      "attack": { "range": 1.2, "cooldown": 1.5, "windup": 0.4 },
+      "aggroRange": 8,
+      "calmAfter": 6,
+      "fleeSpeedMul": 1.6,
+      "biomes": ["snow"],
+      "time": "day",
+      "spawnWeight": 5,
+      "group": [1, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.35,
+        "height": 0.85,
+        "parts": [
+          { "id": "body", "size": [0.36, 0.34, 0.52], "pos": [0, 0.28, 0], "color": "#eef7ff", "anim": "bob" },
+          { "id": "tail", "size": [0.16, 0.16, 0.16], "pos": [0, 0.32, -0.32], "color": "#80e5ff", "glow": true },
+          { "id": "head", "size": [0.3, 0.28, 0.3], "pos": [0, 0.5, 0.26], "color": "#ffffff", "anim": "headLook" },
+          { "id": "earL", "size": [0.08, 0.26, 0.08], "pos": [-0.09, 0.24, -0.02], "color": "#bfe6ff", "parent": "head" },
+          { "id": "earR", "size": [0.08, 0.26, 0.08], "pos": [0.09, 0.24, -0.02], "color": "#bfe6ff", "parent": "head" },
+          { "id": "eyeL", "size": [0.05, 0.05, 0.02], "pos": [-0.09, 0.03, 0.15], "color": "#38b6ff", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.05, 0.05, 0.02], "pos": [0.09, 0.03, 0.15], "color": "#38b6ff", "glow": true, "parent": "head" },
+          { "id": "legL", "size": [0.1, 0.14, 0.2], "pos": [-0.12, 0.07, -0.06], "color": "#cce7ff", "anim": "legSwing", "phase": 0 },
+          { "id": "legR", "size": [0.1, 0.14, 0.2], "pos": [0.12, 0.07, -0.06], "color": "#cce7ff", "anim": "legSwing", "phase": 0.5 }
+        ]
+      },
+      "drops": [
+        { "id": "ice_shard", "min": 1, "max": 2, "chance": 1 },
+        { "id": "frost_fur", "min": 1, "max": 1, "chance": 0.5 }
+      ],
+      "desc": "尾巴閃耀冰晶光芒的小雪兔，膽子很小，被打就會跳進雪裡逃走。"
+    },
+    {
+      "id": "emberhound",
+      "name": "炭火犬",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 24,
+      "damage": 4,
+      "speed": 3.5,
+      "attack": { "range": 1.8, "cooldown": 1.3, "windup": 0.45 },
+      "aggroRange": 10,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["lava"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.45,
+        "height": 0.95,
+        "parts": [
+          { "id": "body", "size": [0.5, 0.44, 0.84], "pos": [0, 0.46, 0], "color": "#3c2828" },
+          { "id": "crest", "size": [0.14, 0.18, 0.5], "pos": [0, 0.72, 0], "color": "#ff6a2b", "glow": true },
+          { "id": "tail", "size": [0.12, 0.12, 0.3], "pos": [0, 0.56, -0.52], "color": "#ff8c3b", "glow": true, "anim": "tailWag" },
+          { "id": "head", "size": [0.4, 0.36, 0.4], "pos": [0, 0.64, 0.48], "color": "#4d3232", "anim": "headLook" },
+          { "id": "earL", "size": [0.1, 0.18, 0.1], "pos": [-0.14, 0.22, -0.04], "color": "#2b1c1c", "parent": "head" },
+          { "id": "earR", "size": [0.1, 0.18, 0.1], "pos": [0.14, 0.22, -0.04], "color": "#2b1c1c", "parent": "head" },
+          { "id": "eyeL", "size": [0.07, 0.06, 0.02], "pos": [-0.1, 0.05, 0.2], "color": "#ffae2b", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.07, 0.06, 0.02], "pos": [0.1, 0.05, 0.2], "color": "#ffae2b", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.13, 0.3, 0.13], "pos": [-0.16, 0.15, 0.26], "color": "#2b1c1c", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.13, 0.3, 0.13], "pos": [0.16, 0.15, 0.26], "color": "#2b1c1c", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.13, 0.3, 0.13], "pos": [-0.16, 0.15, -0.26], "color": "#2b1c1c", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.13, 0.3, 0.13], "pos": [0.16, 0.15, -0.26], "color": "#2b1c1c", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "ember_core", "min": 1, "max": 1, "chance": 0.7 },
+        { "id": "fire_crystal", "min": 1, "max": 1, "chance": 0.35 }
+      ],
+      "desc": "熔岩荒地的小型火犬，背脊發著紅熱火光，見到外來者會衝過來。"
+    },
+    {
+      "id": "ashshell",
+      "name": "灰甲龜",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 28,
+      "damage": 3,
+      "speed": 1.8,
+      "attack": { "range": 1.5, "cooldown": 1.8, "windup": 0.55 },
+      "aggroRange": 7,
+      "calmAfter": 9,
+      "fleeSpeedMul": 1.2,
+      "biomes": ["lava"],
+      "time": "any",
+      "spawnWeight": 5,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.5,
+        "height": 0.75,
+        "parts": [
+          { "id": "shell", "size": [0.76, 0.42, 0.84], "pos": [0, 0.36, 0], "color": "#4f4b52" },
+          { "id": "ridge", "size": [0.48, 0.14, 0.58], "pos": [0, 0.24, 0], "color": "#8f4e38", "parent": "shell" },
+          { "id": "head", "size": [0.3, 0.26, 0.32], "pos": [0, 0.34, 0.52], "color": "#6b656e", "anim": "headLook" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.09, 0.04, 0.16], "color": "#ff9933", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.09, 0.04, 0.16], "color": "#ff9933", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.16, 0.2, 0.16], "pos": [-0.28, 0.1, 0.28], "color": "#3c383e", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.16, 0.2, 0.16], "pos": [0.28, 0.1, 0.28], "color": "#3c383e", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.16, 0.2, 0.16], "pos": [-0.28, 0.1, -0.28], "color": "#3c383e", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.16, 0.2, 0.16], "pos": [0.28, 0.1, -0.28], "color": "#3c383e", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "ash_scale", "min": 1, "max": 2, "chance": 1 },
+        { "id": "coal", "min": 1, "max": 2, "chance": 0.7 }
+      ],
+      "desc": "背著厚實火山岩甲的慢動作烏龜，平常很安靜，被打才會猛撞反擊。"
+    },
+    {
+      "id": "magmamoth",
+      "name": "火羽蛾",
+      "size": "small",
+      "temper": "flee",
+      "hp": 14,
+      "damage": 0,
+      "speed": 3.2,
+      "attack": { "range": 1.2, "cooldown": 1.5, "windup": 0.4 },
+      "aggroRange": 8,
+      "calmAfter": 6,
+      "fleeSpeedMul": 1.5,
+      "biomes": ["lava"],
+      "time": "any",
+      "spawnWeight": 5,
+      "group": [1, 3],
+      "flying": true,
+      "model": {
+        "radius": 0.45,
+        "height": 0.65,
+        "parts": [
+          { "id": "body", "size": [0.24, 0.24, 0.54], "pos": [0, 0.35, 0], "color": "#5c2a1e", "anim": "bob" },
+          { "id": "head", "size": [0.22, 0.2, 0.2], "pos": [0, 0.04, 0.32], "color": "#7a3b28", "parent": "body" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.07, 0.03, 0.1], "color": "#ffdd55", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.07, 0.03, 0.1], "color": "#ffdd55", "glow": true, "parent": "head" },
+          { "id": "wingL", "size": [0.48, 0.05, 0.42], "pos": [-0.36, 0.06, 0], "color": "#ff7b33", "glow": true, "anim": "wingFlap", "parent": "body" },
+          { "id": "wingR", "size": [0.48, 0.05, 0.42], "pos": [0.36, 0.06, 0], "color": "#ff7b33", "glow": true, "anim": "wingFlap", "parent": "body" }
+        ]
+      },
+      "drops": [
+        { "id": "ember_dust", "min": 1, "max": 2, "chance": 1 }
+      ],
+      "desc": "拍動橘紅亮翅在熔岩上飛舞的小蛾，受到攻擊會立刻振翅逃開。"
+    },
+    {
+      "id": "sparkmite",
+      "name": "電光蟲",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 20,
+      "damage": 3,
+      "speed": 3.3,
+      "attack": { "range": 1.6, "cooldown": 1.3, "windup": 0.4 },
+      "aggroRange": 9,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["cave"],
+      "time": "dark",
+      "spawnWeight": 5,
+      "group": [1, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.42,
+        "height": 0.7,
+        "parts": [
+          { "id": "body", "size": [0.48, 0.34, 0.68], "pos": [0, 0.28, 0], "color": "#2f3e4e" },
+          { "id": "bulb", "size": [0.32, 0.26, 0.3], "pos": [0, 0.32, -0.4], "color": "#ffe047", "glow": true },
+          { "id": "head", "size": [0.34, 0.26, 0.28], "pos": [0, 0.28, 0.44], "color": "#23303d", "anim": "headLook" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.1, 0.04, 0.14], "color": "#7dffea", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.1, 0.04, 0.14], "color": "#7dffea", "glow": true, "parent": "head" },
+          { "id": "legL1", "size": [0.1, 0.18, 0.1], "pos": [-0.26, 0.09, 0.18], "color": "#1a242e", "anim": "legSwing", "phase": 0 },
+          { "id": "legL2", "size": [0.1, 0.18, 0.1], "pos": [-0.26, 0.09, -0.16], "color": "#1a242e", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legR1", "size": [0.1, 0.18, 0.1], "pos": [0.26, 0.09, 0.18], "color": "#1a242e", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legR2", "size": [0.1, 0.18, 0.1], "pos": [0.26, 0.09, -0.16], "color": "#1a242e", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "spark_gland", "min": 1, "max": 2, "chance": 1 },
+        { "id": "thunder_crystal", "min": 1, "max": 1, "chance": 0.3 }
+      ],
+      "desc": "洞窟裡尾巴會發光的甲蟲，喜歡在暗處活動，看到亮光會主動衝撞。"
+    },
+    {
+      "id": "rockmole",
+      "name": "岩甲鼴",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 22,
+      "damage": 3,
+      "speed": 2.5,
+      "attack": { "range": 1.6, "cooldown": 1.5, "windup": 0.5 },
+      "aggroRange": 7,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.3,
+      "biomes": ["cave"],
+      "time": "dark",
+      "spawnWeight": 5,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.45,
+        "height": 0.85,
+        "parts": [
+          { "id": "body", "size": [0.58, 0.48, 0.72], "pos": [0, 0.38, 0], "color": "#5e554d" },
+          { "id": "helm", "size": [0.46, 0.2, 0.46], "pos": [0, 0.66, 0.26], "color": "#8c8c94" },
+          { "id": "head", "size": [0.4, 0.32, 0.34], "pos": [0, 0.44, 0.44], "color": "#73685e", "anim": "headLook" },
+          { "id": "nose", "size": [0.16, 0.12, 0.12], "pos": [0, -0.04, 0.19], "color": "#d99282", "parent": "head" },
+          { "id": "eyeL", "size": [0.06, 0.05, 0.02], "pos": [-0.1, 0.05, 0.17], "color": "#262626", "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.05, 0.02], "pos": [0.1, 0.05, 0.17], "color": "#262626", "parent": "head" },
+          { "id": "legFL", "size": [0.16, 0.22, 0.18], "pos": [-0.22, 0.11, 0.22], "color": "#423c36", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.16, 0.22, 0.18], "pos": [0.22, 0.11, 0.22], "color": "#423c36", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.16, 0.22, 0.18], "pos": [-0.22, 0.11, -0.22], "color": "#423c36", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.16, 0.22, 0.18], "pos": [0.22, 0.11, -0.22], "color": "#423c36", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "stone_hide", "min": 1, "max": 2, "chance": 1 },
+        { "id": "iron_ore", "min": 1, "max": 1, "chance": 0.45 }
+      ],
+      "desc": "頭頂戴著石甲的洞窟小鼴鼠，平時埋頭挖石，被打才會揮爪反擊。"
+    },
+    {
+      "id": "prismgecko",
+      "name": "晶鱗蜥",
+      "size": "small",
+      "temper": "flee",
+      "hp": 12,
+      "damage": 0,
+      "speed": 4.0,
+      "attack": { "range": 1.2, "cooldown": 1.5, "windup": 0.4 },
+      "aggroRange": 8,
+      "calmAfter": 6,
+      "fleeSpeedMul": 1.6,
+      "biomes": ["cave"],
+      "time": "dark",
+      "spawnWeight": 3,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.38,
+        "height": 0.7,
+        "parts": [
+          { "id": "body", "size": [0.36, 0.26, 0.68], "pos": [0, 0.24, 0], "color": "#3d5e7a" },
+          { "id": "gem1", "size": [0.16, 0.22, 0.16], "pos": [0, 0.44, 0.08], "color": "#5ce1e6", "glow": true },
+          { "id": "gem2", "size": [0.14, 0.18, 0.14], "pos": [0, 0.42, -0.16], "color": "#a87dff", "glow": true },
+          { "id": "tail", "size": [0.14, 0.14, 0.42], "pos": [0, 0.22, -0.5], "color": "#3d5e7a", "anim": "tailWag" },
+          { "id": "head", "size": [0.3, 0.24, 0.3], "pos": [0, 0.28, 0.44], "color": "#4f7799", "anim": "headLook" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.1, 0.04, 0.15], "color": "#fff066", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.1, 0.04, 0.15], "color": "#fff066", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.1, 0.16, 0.1], "pos": [-0.2, 0.08, 0.22], "color": "#2f4961", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.1, 0.16, 0.1], "pos": [0.2, 0.08, 0.22], "color": "#2f4961", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.1, 0.16, 0.1], "pos": [-0.2, 0.08, -0.22], "color": "#2f4961", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.1, 0.16, 0.1], "pos": [0.2, 0.08, -0.22], "color": "#2f4961", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "prism_gem", "min": 1, "max": 1, "chance": 1 },
+        { "id": "wisdom_gem", "min": 1, "max": 1, "chance": 0.35 }
+      ],
+      "desc": "背上長滿發光晶體的稀有小蜥蜴，十分膽小，一被打就會飛快逃走。"
+    }
+  ],
+  "newItems": [
+    { "id": "boar_spine", "name": "刺背針", "type": "material", "rarity": 2, "desc": "刺背豬背上的堅硬尖刺，可在鍛造台製作荊棘護符。", "icon": { "shape": "horn", "color": "#c8b080" }, "edible": false },
+    { "id": "crab_meat", "name": "鮮蟹肉", "type": "food", "food": 3, "rarity": 1, "desc": "鮮甜的螃蟹肉，可直接吃或拿來煮成美味料理。", "icon": { "shape": "meat", "color": "#f08a6c" }, "edible": true },
+    { "id": "crab_shell", "name": "硬蟹殼", "type": "material", "rarity": 2, "desc": "堅固的藍色蟹殼，能在鍛造台打造成蟹殼頭盔。", "icon": { "shape": "scale", "color": "#4f94bd" }, "edible": false },
+    { "id": "dew_horn", "name": "嫩枝角", "type": "material", "rarity": 2, "desc": "帶著草木氣息的鹿角，可做成疾風護符或大量木棍。", "icon": { "shape": "horn", "color": "#7ec868" }, "edible": false },
+    { "id": "frost_fur", "name": "霜雪毛", "type": "material", "rarity": 2, "desc": "保暖柔軟的雪原獸毛，可鍛造霜毛護靴或抗寒護符。", "icon": { "shape": "lump", "color": "#e3f2ff" }, "edible": false },
+    { "id": "ice_shard", "name": "碎冰晶", "type": "material", "rarity": 2, "desc": "閃亮細小的冰晶碎片，四個可合成本體冰晶。", "icon": { "shape": "crystal", "color": "#7ce4ff" }, "edible": false },
+    { "id": "ember_core", "name": "餘燼石", "type": "material", "rarity": 3, "desc": "散發餘溫的火紅結晶，可熔煉成火晶或做抗熱護符。", "icon": { "shape": "gem", "color": "#ff6a2b" }, "edible": false },
+    { "id": "ash_scale", "name": "耐火鱗", "type": "material", "rarity": 2, "desc": "灰甲龜背上的隔熱甲片，能鍛造耐高溫的灰鱗鎧甲。", "icon": { "shape": "scale", "color": "#8f4e38" }, "edible": false },
+    { "id": "ember_dust", "name": "暖光粉", "type": "material", "rarity": 2, "desc": "火羽蛾翅膀上的發光鱗粉，搭配木棍可做出多支火把。", "icon": { "shape": "lump", "color": "#ff9e4a" }, "edible": false },
+    { "id": "spark_gland", "name": "發光囊", "type": "material", "rarity": 2, "desc": "電光蟲尾部的蓄光囊袋，可製成火把或明光護符。", "icon": { "shape": "gem", "color": "#ffe047" }, "edible": false },
+    { "id": "stone_hide", "name": "硬岩皮", "type": "material", "rarity": 2, "desc": "岩甲鼴厚實的皮毛，可合成苔石或做成石製單手劍。", "icon": { "shape": "lump", "color": "#787068" }, "edible": false },
+    { "id": "prism_gem", "name": "晶鱗石", "type": "material", "rarity": 3, "desc": "晶鱗蜥背上的閃耀寶石，可鍛造晶鱗短劍或學者護符。", "icon": { "shape": "crystal", "color": "#5ce1e6" }, "edible": false },
+    { "id": "charm_thorn", "name": "荊棘護符", "type": "charm", "rarity": 3, "desc": "以刺背針製成的護符，讓反擊更有威勢。", "icon": { "shape": "charm", "color": "#c8b080" }, "edible": false },
+    { "id": "charm_cold", "name": "抗寒護符", "type": "charm", "rarity": 3, "desc": "霜雪毛編織的暖心護符，能抵禦雪原低溫。", "icon": { "shape": "charm", "color": "#9ec8f0" }, "edible": false },
+    { "id": "charm_heat", "name": "抗熱護符", "type": "charm", "rarity": 3, "desc": "餘燼石打造的隔熱護符，適合探索熔岩荒地。", "icon": { "shape": "charm", "color": "#ff7b33" }, "edible": false },
+    { "id": "charm_light", "name": "明光護符", "type": "charm", "rarity": 3, "desc": "發光囊封存的微光護符，在洞窟裡也能安心照明。", "icon": { "shape": "charm", "color": "#ffe047" }, "edible": false },
+    { "id": "crab_helmet", "name": "蟹殼頭盔", "type": "armor", "slot": "head", "armor": 0.09, "set": "crab", "weight": 3, "rarity": 2, "desc": "硬蟹殼製成的輕便頭盔，防禦力略高於鐵盔。", "icon": { "shape": "scale", "color": "#4f94bd" }, "edible": false },
+    { "id": "frost_boots", "name": "霜毛護靴", "type": "armor", "slot": "feet", "armor": 0.07, "set": "frost", "weight": 2, "rarity": 2, "desc": "內襯霜雪毛的暖呼呼靴子，輕巧又防寒。", "icon": { "shape": "lump", "color": "#cce7ff" }, "edible": false },
+    { "id": "ash_chest", "name": "灰鱗鎧甲", "type": "armor", "slot": "body", "armor": 0.16, "set": "ash", "weight": 6, "rarity": 3, "desc": "耐火鱗片鑲嵌的護甲，能阻擋熔岩地帶的熱浪。", "icon": { "shape": "scale", "color": "#8f4e38" }, "edible": false },
+    { "id": "prism_sword", "name": "晶鱗短劍", "type": "weapon", "weapon": { "kind": "sword", "damage": 8, "speed": 0.39, "scale": { "str": "C", "dex": "B" }, "req": { "dex": 5 } }, "durability": 360, "rarity": 3, "desc": "晶鱗石鍛造的輕快單手劍，威力介於鐵劍與苔岩劍之間。", "icon": { "shape": "crystal", "color": "#5ce1e6" }, "edible": false }
+  ],
+  "recipes": {
+    "shaped": [
+      {
+        "pattern": ["II", "II"],
+        "key": { "I": "ice_shard" },
+        "result": { "id": "ice_crystal", "count": 1 }
+      },
+      {
+        "pattern": ["E", "S"],
+        "key": { "E": "ember_dust", "S": "stick" },
+        "result": { "id": "torch", "count": 6 }
+      },
+      {
+        "pattern": ["G", "S"],
+        "key": { "G": "spark_gland", "S": "stick" },
+        "result": { "id": "torch", "count": 8 }
+      }
+    ],
+    "shapeless": [
+      { "ingredients": ["dew_horn"], "result": { "id": "stick", "count": 6 } },
+      { "ingredients": ["stone_hide", "cobble"], "result": { "id": "mossy", "count": 2 } }
+    ],
+    "smelting": [
+      { "input": "ember_core", "output": "fire_crystal" }
+    ],
+    "forge": [
+      { "result": { "id": "charm_thorn", "count": 1 }, "needs": { "boar_spine": 3, "iron_ingot": 1 } },
+      { "result": { "id": "crab_helmet", "count": 1 }, "needs": { "crab_shell": 4, "iron_ingot": 1 } },
+      { "result": { "id": "charm_wind", "count": 1 }, "needs": { "dew_horn": 3, "iron_ingot": 1 } },
+      { "result": { "id": "frost_boots", "count": 1 }, "needs": { "frost_fur": 4, "ice_shard": 2 } },
+      { "result": { "id": "charm_cold", "count": 1 }, "needs": { "frost_fur": 3, "ice_crystal": 1 } },
+      { "result": { "id": "charm_heat", "count": 1 }, "needs": { "ember_core": 2, "ash_scale": 2 } },
+      { "result": { "id": "ash_chest", "count": 1 }, "needs": { "ash_scale": 5, "iron_ingot": 2 } },
+      { "result": { "id": "charm_light", "count": 1 }, "needs": { "spark_gland": 3, "gold_ingot": 1 } },
+      { "result": { "id": "stone_sword", "count": 1 }, "needs": { "stone_hide": 2, "cobble": 2 } },
+      { "result": { "id": "prism_sword", "count": 1 }, "needs": { "prism_gem": 3, "iron_ingot": 2 } },
+      { "result": { "id": "charm_wise", "count": 1 }, "needs": { "prism_gem": 2, "wisdom_gem": 1 } }
+    ]
+  },
+  "shop": {
+    "sell": {
+      "boar_spine": 4,
+      "crab_meat": 2,
+      "crab_shell": 4,
+      "dew_horn": 4,
+      "frost_fur": 3,
+      "ice_shard": 4,
+      "ember_core": 8,
+      "ash_scale": 5,
+      "ember_dust": 4,
+      "spark_gland": 5,
+      "stone_hide": 4,
+      "prism_gem": 10,
+      "charm_thorn": 18,
+      "charm_cold": 18,
+      "charm_heat": 28,
+      "charm_light": 20,
+      "crab_helmet": 22,
+      "frost_boots": 22,
+      "ash_chest": 32,
+      "prism_sword": 36
+    }
+  }
+}

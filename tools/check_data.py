@@ -125,11 +125,11 @@ def check_story(base_items, base_monsters):
         print(f'story OK: {fname} (main={main_cnt}, side={side_cnt}, dialogues={len(dialogues)})')
 
 
-def check_cooking(base_items):
+def check_cooking(base_items, extra_items=None):
     cook_path = os.path.join(ROOT, 'data', 'cooking.json')
     if not os.path.exists(cook_path):
         print('cooking.json 尚未建立，略過檢查')
-        return
+        return set()
     data = json.load(open(cook_path, encoding='utf-8'))
     recipes = data.get('recipes', [])
     new_ing = data.get('newIngredients', [])
@@ -143,13 +143,14 @@ def check_cooking(base_items):
         assert len(ing['name']) == 4, f'新食材名稱須為四個字：{ing["name"]}'
         assert isinstance(ing.get('edible'), bool), f'新食材 {iid} edible 必須為布林值'
 
-    known_items = base_items | new_ids
+    known_items = base_items | new_ids | (extra_items or set())
     valid_stations = {'campfire', 'pot'}
     valid_effects = {'regen', 'attack', 'defense', 'stamina', 'cold', 'heat', 'dig', 'xp'}
     valid_unlocks = {'start', 'discover', 'shop', 'quest'}
 
     recipe_ids = set()
     recipe_names = set()
+    used_ingredients = set()
     for r in recipes:
         rid = r['id']
         rname = r['name']
@@ -170,15 +171,152 @@ def check_cooking(base_items):
         for ing in ings:
             assert ing['id'] in known_items, f'{rid} 使用不存在食材：{ing["id"]}'
             assert ing.get('count', 0) >= 1, f'{rid} 食材數量錯誤'
+            used_ingredients.add(ing['id'])
         for ef in r.get('effects', []):
             assert ef.get('type') in valid_effects, f'{rid} effect.type 錯誤：{ef.get("type")}'
             assert 1 <= ef.get('duration', 0) <= 300, f'{rid} duration 超出 1~300'
 
     print(f'cooking OK: {len(recipes)} recipes, {len(new_ing)} newIngredients')
+    return used_ingredients
+
+
+def check_creatures(base_items, base_monsters):
+    cpath = os.path.join(ROOT, 'data', 'creatures.json')
+    if not os.path.exists(cpath):
+        print('creatures.json 尚未建立，略過檢查')
+        return set()
+    data = json.load(open(cpath, encoding='utf-8'))
+    creatures = data.get('creatures', [])
+    new_items = data.get('newItems', [])
+    recipes = data.get('recipes', {})
+    sell = data.get('shop', {}).get('sell', {})
+
+    assert len(creatures) >= 12, f'原創生物數量 {len(creatures)} 少於 12 種'
+
+    valid_shapes = {'lump', 'ingot', 'gem', 'crystal', 'apple', 'meat', 'bread', 'coin', 'scale', 'horn', 'stick', 'charm'}
+    new_item_map = {}
+    for it in new_items:
+        iid = it['id']
+        assert iid not in new_item_map and iid not in base_items, f'newItems id 重複或已存在：{iid}'
+        new_item_map[iid] = it
+        if it.get('type') in ('material', 'food'):
+            assert len(it['name']) == 3, f'新素材名稱須為三個字：{it["name"]}'
+        if it.get('type') == 'food':
+            assert 1 <= it.get('food', 0) <= 8, f'食物 {iid} food 超出 1~8'
+        assert 1 <= it.get('rarity', 0) <= 4, f'{iid} rarity 超出 1~4'
+        assert it.get('icon', {}).get('shape') in valid_shapes, f'{iid} icon.shape 不合法'
+        assert it.get('desc'), f'{iid} 缺少 desc'
+
+    known_items = base_items | set(new_item_map.keys())
+    valid_tempers = {'hostile', 'retaliate', 'flee'}
+    valid_biomes = {'grass', 'snow', 'lava', 'cave'}
+    valid_times = {'day', 'night', 'dark', 'any'}
+    valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
+
+    c_ids = set()
+    c_names = set()
+    biome_counts = {b: 0 for b in valid_biomes}
+    temper_counts = {t: 0 for t in valid_tempers}
+
+    for c in creatures:
+        cid = c['id']
+        cname = c['name']
+        assert cid not in c_ids and cid not in base_monsters, f'生物 id 重複或與既有衝突：{cid}'
+        assert cname not in c_names, f'生物名稱重複：{cname}'
+        c_ids.add(cid)
+        c_names.add(cname)
+        assert len(cname) == 3, f'生物名稱須為三個字：{cname}'
+        assert c.get('size') == 'small', f'{cid} size 須為 small'
+        temper = c.get('temper')
+        assert temper in valid_tempers, f'{cid} temper 不合法：{temper}'
+        temper_counts[temper] += 1
+
+        assert 4 <= c.get('hp', 0) <= 40, f'{cid} hp 超出 4~40'
+        dmg = c.get('damage', -1)
+        assert 0 <= dmg <= 5, f'{cid} damage 超出 0~5'
+        if temper == 'flee':
+            assert dmg == 0, f'{cid} flee 生物 damage 須為 0'
+        assert 1.5 <= c.get('speed', 0) <= 5, f'{cid} speed 超出 1.5~5'
+
+        atk = c.get('attack', {})
+        assert 1 <= atk.get('range', 0) <= 3, f'{cid} attack.range 超出 1~3'
+        assert 0.8 <= atk.get('cooldown', 0) <= 3, f'{cid} attack.cooldown 超出 0.8~3'
+        assert 0.3 <= atk.get('windup', 0) <= 1, f'{cid} attack.windup 超出 0.3~1'
+
+        bs = c.get('biomes', [])
+        assert bs and all(b in valid_biomes for b in bs), f'{cid} biomes 不合法'
+        for b in bs:
+            biome_counts[b] += 1
+        if 'grass' in bs and temper == 'hostile':
+            assert dmg <= 2, f'{cid} 草原兇猛生物 damage 最多 2'
+        elif temper == 'hostile':
+            assert dmg <= 4, f'{cid} 兇猛生物 damage 最多 4'
+
+        assert c.get('time') in valid_times, f'{cid} time 不合法'
+        assert 1 <= c.get('spawnWeight', 0) <= 10, f'{cid} spawnWeight 超出 1~10'
+        grp = c.get('group', [])
+        assert len(grp) == 2 and 1 <= grp[0] <= grp[1] <= 4, f'{cid} group 不合法'
+
+        parts = c.get('model', {}).get('parts', [])
+        assert 1 <= len(parts) <= 24, f'{cid} parts 數量須在 1~24 內'
+        part_ids = {p['id'] for p in parts}
+        for p in parts:
+            assert re.match(r'^#[0-9a-fA-F]{6}$', p.get('color', '')), f'{cid}.{p["id"]} color 格式錯誤'
+            assert p.get('anim', 'none') in valid_anims, f'{cid}.{p["id"]} anim 不合法'
+            par = p.get('parent')
+            assert par is None or par in part_ids, f'{cid}.{p["id"]} parent={par} 不存在'
+
+        drops = c.get('drops', [])
+        assert drops, f'{cid} 至少須有一種掉落'
+        for dr in drops:
+            assert dr['id'] in known_items, f'{cid} 掉落未知物品：{dr["id"]}'
+            assert 0 <= dr.get('chance', -1) <= 1, f'{cid} 掉落機率錯誤'
+
+        desc = c.get('desc', '')
+        assert desc and len(desc) <= 40, f'{cid} desc 字數({len(desc)})須在 1~40 內'
+
+    for b, cnt in biome_counts.items():
+        assert cnt >= 3, f'區域 {b} 生物數量 {cnt} 少於 3 種'
+    for t, cnt in temper_counts.items():
+        assert cnt >= 1, f'缺少個性為 {t} 的生物'
+
+    used_in_recipes = set()
+    for r in recipes.get('shaped', []):
+        for v in r.get('key', {}).values():
+            assert v in known_items, f'shaped 配方未知材料：{v}'
+            used_in_recipes.add(v)
+        assert r['result']['id'] in known_items, f'shaped 配方未知成品：{r["result"]["id"]}'
+    for r in recipes.get('shapeless', []):
+        for v in r.get('ingredients', []):
+            assert v in known_items, f'shapeless 配方未知材料：{v}'
+            used_in_recipes.add(v)
+        assert r['result']['id'] in known_items, f'shapeless 配方未知成品：{r["result"]["id"]}'
+    for r in recipes.get('smelting', []):
+        assert r['input'] in known_items and r['output'] in known_items, f'smelting 配方未知物品：{r}'
+        used_in_recipes.add(r['input'])
+    for r in recipes.get('forge', []):
+        for v in r.get('needs', {}):
+            assert v in known_items, f'forge 配方未知材料：{v}'
+            used_in_recipes.add(v)
+        assert r['result']['id'] in known_items, f'forge 配方未知成品：{r["result"]["id"]}'
+
+    rarity_ranges = {1: (1, 2), 2: (3, 6), 3: (8, 15), 4: (20, 40)}
+    for iid, price in sell.items():
+        assert iid in known_items, f'shop.sell 未知物品：{iid}'
+        if iid in new_item_map and new_item_map[iid].get('type') in ('material', 'food'):
+            lo, hi = rarity_ranges[new_item_map[iid]['rarity']]
+            assert lo <= price <= hi, f'{iid} 收購價 {price} 不在稀有度範圍 {lo}~{hi}'
+
+    print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems, biomes={biome_counts}, tempers={temper_counts}')
+    return used_in_recipes | set(sell.keys()), new_item_map
 
 
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     check_story(items, monsters)
-    check_cooking(items)
+    creature_used, new_item_map = check_creatures(items, monsters)
+    cook_used = check_cooking(items, set(new_item_map.keys()))
+    all_used = creature_used | cook_used
+    for iid, it in new_item_map.items():
+        assert iid in all_used, f'新物品 {iid} 沒有任何用途（配方、料理或收購）'
     print('ALL DATA CHECKS PASSED')

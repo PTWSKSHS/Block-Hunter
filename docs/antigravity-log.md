@@ -1,5 +1,32 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第三批：A10 原創生物與衍生素材）
+
+### 完成項目
+- **12 種原創小型生物**（`data/creatures.json`），四個區域各 3 種，且每個區域皆涵蓋「兇猛 hostile／被打反擊 retaliate／被打逃跑 flee」三種個性：
+  - **草原（grass）**：`刺背豬`（兇猛，掉生肉、刺背針）、`鉗甲蟹`（反擊，掉鮮蟹肉、硬蟹殼）、`露角鹿`（逃跑，掉生肉、嫩枝角）
+  - **雪原（snow）**：`霜爪貓`（兇猛，掉霜雪毛、生肉）、`雪球羊`（反擊，掉霜雪毛、冰晶）、`冰晶兔`（逃跑，掉碎冰晶、霜雪毛）
+  - **熔岩（lava）**：`炭火犬`（兇猛，掉餘燼石、火晶）、`灰甲龜`（反擊，掉耐火鱗、煤炭）、`火羽蛾`（逃跑／會飛，掉暖光粉）
+  - **地底洞窟（cave）**：`電光蟲`（兇猛，掉發光囊、雷晶）、`岩甲鼴`（反擊，掉硬岩皮、鐵礦石）、`晶鱗蜥`（逃跑，掉晶鱗石、智慧晶石）
+- **新素材、衍生裝備與配方**（`data/creatures.json` `newItems`、`recipes`、`shop.sell`；`data/cooking.json`）：
+  - 新增 12 種掉落素材（`刺背針`、`鮮蟹肉`、`硬蟹殼`、`嫩枝角`、`霜雪毛`、`碎冰晶`、`餘燼石`、`耐火鱗`、`暖光粉`、`發光囊`、`硬岩皮`、`晶鱗石`）與 8 種衍生裝備／護符（`荊棘護符`、`抗寒護符`、`抗熱護符`、`明光護符`、`蟹殼頭盔`、`霜毛護靴`、`灰鱗鎧甲`、`晶鱗短劍`），數值皆弱於鑽石裝備。
+  - 新增工作台（`shaped` 3 個、`shapeless` 2 個）、熔煉爐（`smelting` 1 個）、鍛造台（`forge` 11 個）配方及雜貨攤收購價（`shop.sell`）。
+  - 同步於 `data/cooking.json` 新增 2 道用 `鮮蟹肉` 做的料理（`鮮蟹濃湯`、`香辣炒蟹`），總料理數達 26 道。
+- **資料檢查與模型預覽**（`tools/check_data.py`、`tools/creature-preview.html`）
+  - `check_data.py` 已補齊規格八檢查；`creature-preview.html` 可切換 12 隻生物、拖曳旋轉與播放動畫。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`12 creatures, 20 newItems`、`26 recipes`、`ALL DATA CHECKS PASSED`）。
+- `http://localhost:8000/tools/creature-preview.html`：12 種生物模型、動畫與資訊切換正常，主控台 0 錯誤。
+- `http://localhost:8000/tools/smoke-test.html`：**16 / 16 項全部通過**，主控台 0 錯誤。
+
+### 需 Claude Code 配合的事
+- 請依 `data/creatures.json` 進行 **C7 接入**：
+  1. 依 `model.parts` 與 `anim` 生成 3D 方塊模型與動畫，並依 `temper`（`hostile` / `retaliate` / `flee`）、`biomes`、`time`、`flying` 實作生成與行為。
+  2. 將 `newItems`（20 項）、`recipes` 與 `shop.sell` 合併至 `data/items.json`、`data/recipes.json`、`data/shop.json`，並將生物登錄至冒險圖鑑。
+
+---
+
 ## 2026-12-19（第二批：A9 料理食譜資料）
 
 ### 完成項目

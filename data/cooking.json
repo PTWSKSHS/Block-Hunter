@@ -311,6 +311,32 @@
       "unlock": "quest",
       "desc": "集結肉類、穀物與水果的豪華大餐，一次補滿元氣。",
       "dex": "均衡攝取六大類食物，才能讓身體發揮最佳表現。"
+    },
+    {
+      "id": "cook_crab_soup",
+      "name": "鮮蟹濃湯",
+      "ingredients": [ { "id": "crab_meat", "count": 2 }, { "id": "fresh_milk", "count": 1 }, { "id": "wild_herb", "count": 1 } ],
+      "station": "pot",
+      "food": 7,
+      "heal": 5,
+      "effects": [ { "type": "regen", "value": 2, "duration": 45 } ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "用草原鉗甲蟹的鮮肉熬煮的濃湯，鮮美又暖胃。",
+      "dex": "蟹肉脂肪含量低且富含鋅與優質蛋白，適合修復體力。"
+    },
+    {
+      "id": "cook_chili_crab",
+      "name": "香辣炒蟹",
+      "ingredients": [ { "id": "crab_meat", "count": 2 }, { "id": "chili_pod", "count": 1 }, { "id": "rock_salt", "count": 1 } ],
+      "station": "campfire",
+      "food": 7,
+      "heal": 4,
+      "effects": [ { "type": "attack", "value": 12, "duration": 120 }, { "type": "cold", "value": 15, "duration": 120 } ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "香辣爽口的快炒蟹肉，既能暖身又能提升戰力。",
+      "dex": "甲殼類海鮮需徹底加熱煮熟，才能吃得安全健康。"
     }
   ],
   "newIngredients": [
