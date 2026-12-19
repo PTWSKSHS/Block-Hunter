@@ -20,7 +20,7 @@
 | 存檔 | 本機 `localStorage`，登入後同步到 Firebase（專案 `blockhunter-c4465`，Firestore 台灣區） |
 | 音效／音樂 | 全部用 WebAudio 程式合成，**不放任何音檔或圖檔** |
 | 貼圖 | Canvas 程式繪製 16×16 像素貼圖 |
-| 本機測試 | `python -m http.server <埠號>`，瀏覽器開 `http://localhost:<埠號>` |
+| 本機測試 | 共用一個網址 **http://localhost:8000**（見 3.5） |
 | 題庫產生 | Python（`tools/`）產生 `data/questions/*.json` |
 
 ### 1.2 必守規範
@@ -82,6 +82,9 @@
 | M5.5 雲端帳號 | Google 或帳號密碼登入、存檔與答題紀錄雲端同步、家長遠端報告、自取名字、倒下懲罰三選一（遺落包） |
 | 雜貨攤商店 | 買基本食物與耗材、賣身上物品（依稀有度定價） |
 | M6 成長系統 | 經驗等級、六項素質、武器加成與強化、負重、護符、單手劍技能樹與三招大絕招、智慧之道、技能試煉、營火堆（升級、重生、傳送）、物品說明 |
+| 背景音樂接入 | `src/game/bgm.js` 依情境呼叫 MusicPlayer；設定有音樂音量（2026-12-19） |
+| 管理介面一鍵發布 | 「儲存並發布」按鈕，Token 第一次貼上後記住（2026-12-19） |
+| 協作方式 | 改為共用資料夾 `E:\Block-Hunter` 與 http://localhost:8000（2026-12-19，見 3.5） |
 | 題庫（六上期末） | 國語康軒第3～4單元、數學翰林第5～8單元、自然康軒第3～4單元、社會翰林第3～5單元，共 188 題；英語為通用範例 30 題 |
 
 ### 2.2 半成品
@@ -109,10 +112,8 @@
 
 1. **每個檔案只有一個主人**。不是自己的檔案**只能讀，不能改**。
 2. 需要對方改檔案時，不要自己動手：寫在自己的回報裡，請家長轉告。
-3. **提交時只加自己的檔案**（`git add <自己的路徑>`），**禁止** `git add -A`、`git add .`、`git commit -a`。
-4. **推送前一定先** `git pull --rebase origin main`；因為檔案不重疊，不會有衝突。萬一出現衝突，**停下來回報家長**，不要強制推送（禁止 `git push --force`）。
-5. **Antigravity 使用另一個資料夾**：`E:\Block-Hunter-AG`（從 GitHub clone 同一個儲存庫）。兩邊不在同一個資料夾裡同時操作 git。
-6. 本機測試埠號：Claude Code 用 **8000／8001**，Antigravity 用 **8002**。
+3. **兩邊共用同一個資料夾 `E:\Block-Hunter`、同一個網址 `http://localhost:8000`**。舊的 `E:\Block-Hunter-AG` 和 8002 埠**停用**。詳細做法見 3.5。
+4. 提交只提交自己的檔案，推送前先同步 GitHub，詳細指令見 3.5。萬一出現衝突，**停下來回報家長**，禁止 `git push --force`。
 
 ### 3.2 Antigravity 負責
 
@@ -143,6 +144,36 @@
 | C5 修 bug、文件 | README、規劃書、CLAUDE.md、本文件 |
 
 **Claude Code 可以修改的檔案：** 除了 3.2 列給 Antigravity 的檔案以外的**全部檔案**（`src/` 其他部分、`data/` 的非題庫檔、`index.html`、`admin.html`、`firestore.rules`、`README.md`、`CLAUDE.md`、`docs/規劃書.md`、本文件、`.claude/` 等）。Claude Code **不改** `tools/**`、`data/questions/**`、`src/quiz/generators.js`、`src/audio/**`、`docs/antigravity-log.md`。
+
+### 3.5 共用資料夾的工作方式（2026-12-19 起，雙方都要遵守）
+
+因為每個檔案只有一個主人，兩邊在同一個資料夾工作不會互相改到。好處是：任何一方存檔，另一方和家長在同一個網址馬上看得到合併後的樣子，不必再等推送或拉取。
+
+**資料夾與網址**
+- 工作資料夾：`E:\Block-Hunter`（唯一一份）。
+- 本機網址：家長和雙方都只看這三個：
+  - 遊戲：http://localhost:8000/
+  - 家長管理介面：http://localhost:8000/admin.html
+  - 音樂試聽頁：http://localhost:8000/tools/music-test.html
+- 測試伺服器：先開 http://localhost:8000/ 看看；**已經開著就直接用，不要再開第二個**。沒開才在 `E:\Block-Hunter` 執行 `python -m http.server 8000`。
+- 正式網站（GitHub Pages）：https://ptwskshs.github.io/Block-Hunter/ ，推送後 1～10 分鐘更新。
+
+**git 指令（照抄，不要改）**
+1. 提交只提交自己的檔案，用「路徑限定」的寫法，這樣就算對方有暫存的檔案也不會被一起提交：
+   `git add <自己的檔案…>` 然後 `git commit -m "繁體中文說明" -- <同樣那些檔案…>`
+2. 推送前同步 GitHub（家長管理介面會直接改 GitHub 上的 `settings.json`，所以仍要同步）：
+   `git pull --rebase --autostash origin main`，然後 `git push origin main`。
+3. **絕對禁止**會動到別人未存檔工作的指令：`git add -A`、`git add .`、`git commit -a`、`git stash`（自己手動下）、`git checkout -- .`、`git restore .`、`git reset --hard`、`git clean`、`git push --force`。
+4. 看到 `index.lock` 之類「另一個 git 程序正在執行」的訊息：等 10 秒再試，**不要自己刪鎖定檔**；一分鐘後還在就回報家長。
+5. 只要碰到衝突或看不懂的 git 錯誤，就停下來回報家長，不要自己想辦法硬解。
+
+**同步，不讓家長自己發現問題**
+1. **開工前**：讀 `git log --oneline -10`、這份文件第 2、3 節，以及對方的紀錄（Claude Code 讀 `docs/antigravity-log.md`；Antigravity 讀這份文件第 2 節）。知道對方剛做了什麼再開始。
+2. **做完後**：在 http://localhost:8000 測**合併後的整個遊戲**（不只測自己的部分），主控台沒有錯誤才提交。
+3. **寫下紀錄**：Antigravity 寫進 `docs/antigravity-log.md`；Claude Code 更新這份文件第 2 節。內容包含做了什麼、測試結果、需要對方配合的事。
+4. **需要對方配合**：寫在紀錄裡，並在給家長的回報中寫一句「請轉告 Claude Code／Antigravity：……」。
+5. 給家長的回報**只用上面那三個網址**，不要出現其他埠號或資料夾。
+6. 家長交代的事如果屬於對方的分工，**先直接說「這是對方負責的」**，不要自己做。
 
 ### 3.4 對接規格（寫死，雙方都不可擅自改；要改先經家長同意）
 
@@ -205,32 +236,33 @@ export class MusicPlayer {
 ## 4. 給 Antigravity 的開工指令（整段複製貼上）
 
 ```text
-你好，你要加入「方塊獵人：小六學習冒險」這個網頁遊戲專案，和另一位 AI（Claude Code）分工合作。家長全程用對話指揮、不看程式碼。
+你好，你和另一位 AI（Claude Code）一起開發「方塊獵人：小六學習冒險」網頁遊戲。家長全程用對話指揮、不看程式碼。從現在起改用新的協作方式，請照做：
 
-【第一步：準備資料夾】
-1. 如果 E:\Block-Hunter-AG 不存在，執行 git clone https://github.com/PTWSKSHS/Block-Hunter.git E:\Block-Hunter-AG。已經存在就進去執行 git pull --rebase origin main。
-2. 之後所有工作都在 E:\Block-Hunter-AG 進行，不要動 E:\Block-Hunter（那是 Claude Code 的資料夾）。
+【一、改用共用資料夾和網址】
+1. 停止使用 E:\Block-Hunter-AG 和 8002 埠。先確認 E:\Block-Hunter-AG 沒有還沒推送的修改（git status 和 git log origin/main..HEAD 都是空的）；如果有，先依舊規則提交推送，再回報家長。關掉你在 8002 開的伺服器。
+2. 之後所有工作都在 E:\Block-Hunter 進行（和 Claude Code 同一個資料夾）。
+3. 本機網址只用這三個：遊戲 http://localhost:8000/ 、家長管理介面 http://localhost:8000/admin.html 、音樂試聽頁 http://localhost:8000/tools/music-test.html 。先打開看看，已經能開就直接用；開不了才在 E:\Block-Hunter 執行 python -m http.server 8000，不要開第二個伺服器。
 
-【第二步：先讀規則】
-依序完整閱讀：HANDOFF_ANTIGRAVITY.md、CLAUDE.md、docs/規劃書.md。規則有衝突時以 CLAUDE.md 為準。特別注意：
-- 你只能修改 HANDOFF_ANTIGRAVITY.md 第 3.2 節列出的檔案（tools/**、data/questions/**、src/quiz/generators.js、src/audio/**、docs/antigravity-log.md）。其他檔案只能讀。需要改別的檔案時，寫在回報裡請家長轉告 Claude Code。
-- 第 3.4 節的對接規格不可擅自修改。
-- 課本、電子書、考卷的原文絕對不能寫進儲存庫，題目要依單元重點改寫成原創題。
+【二、先讀規則】
+完整閱讀 HANDOFF_ANTIGRAVITY.md（特別是 3.1、3.2、3.4、3.5 節）、CLAUDE.md、docs/規劃書.md。重點：
+- 你只能修改：tools/**、data/questions/**、src/quiz/generators.js、src/audio/**、docs/antigravity-log.md。其他檔案只能讀。HANDOFF_ANTIGRAVITY.md 也只能讀。
+- 家長交代的事如果不屬於你的分工，先直接告訴家長「這是 Claude Code 負責的」，不要自己做。
+- 第 3.4 節的對接規格不可擅自修改。課本、考卷原文絕對不能寫進儲存庫，題目要改寫成原創題。
 
-【第三步：工作內容（依序）】
-A1 六上前段題庫：國語康軒第1～2單元、數學翰林第1～4單元、自然康軒第1～2單元、社會翰林第1～2單元。電子書在 C 槽（康軒：C:\康軒電子教科書\，單元目錄在 Resource\SystemResource\knsh_book\SystemResource\Config\config_page.json；翰林：C:\翰林電子教科書\115翰林國小{數學,社會}6上-{1,2}\resources\app\entry\ebook\files\教學資源\）。仿照 tools/ 裡現有的 q_*.py 寫法新增題目，每單元至少 15 題、每題都有解說，數學答案用 Python 驗算，自然與社會不確定的知識點上網查證。
-A2 為 A1 的每個數學單元在 src/quiz/generators.js 加至少 1 個動態題產生器，並登記到 UNIT_GENERATORS。
-A3 讓 tools/make_questions.py 每個單元可以指定冊次（6上／6下，六下編號用 6b），舊題目編號完全不能變。
-A4 依第 3.4 節規格三寫 src/audio/music.js 背景音樂模組，並做 tools/music-test.html 試聽頁（每個情境一個按鈕，可調音量、可測試答題降音量）。
+【三、git 規則（照抄，不要改）】
+- 提交：git add <自己的檔案> 然後 git commit -m "繁體中文說明" -- <同樣那些檔案>
+- 推送：git pull --rebase --autostash origin main，再 git push origin main
+- 絕對禁止：git add -A、git add .、git commit -a、自己下 git stash、git checkout -- .、git restore .、git reset --hard、git clean、git push --force。這些會毀掉 Claude Code 還沒存的工作。
+- 看到 index.lock 或「另一個 git 程序正在執行」：等 10 秒再試，不要刪鎖定檔；一分鐘後還在就回報家長。碰到衝突或看不懂的錯誤就停下來回報。
 
-【第四步：完成後自己測試驗證】
-1. 執行 python -I tools/make_questions.py data/questions，必須通過格式檢查，並確認舊的 218 題編號沒有變。
-2. 每個動態題產生器用 node 隨機跑 500 次，檢查答案正確、選項不重複。
-3. 在 E:\Block-Hunter-AG 執行 python -m http.server 8002，用瀏覽器開 http://localhost:8002 開始新冒險，挖謎題礦或放大絕招確認新題目會出現、主控台沒有錯誤；開 http://localhost:8002/admin.html 確認新單元出現在勾選樹。
-4. 開 http://localhost:8002/tools/music-test.html 逐一試聽每個情境，確認切換有淡入淡出、主控台沒有錯誤。
-5. 全部通過才提交：只用 git add 加入自己負責的檔案（禁止 git add -A、git add .、git commit -a），提交訊息用繁體中文；推送前先 git pull --rebase origin main，有衝突就停下來回報，禁止強制推送。
-6. 把做了什麼、測試結果、遇到的問題寫進 docs/antigravity-log.md（附日期），一起提交。
+【四、每次工作的流程】
+1. 開工前：看 git log --oneline -10 和 HANDOFF_ANTIGRAVITY.md 第 2 節，了解 Claude Code 最近做了什麼。
+2. 做你被交代的工作（目前的工作項目見 HANDOFF_ANTIGRAVITY.md 第 3.2 節）。
+3. 做完後在 http://localhost:8000 測合併後的整個遊戲（開始新冒險、挖謎題礦或放大絕招出題、管理介面勾選樹、音樂試聽頁），主控台不能有錯誤。題庫改過要執行 python -I tools/make_questions.py data/questions 通過格式檢查；動態題用 node 隨機跑 500 次驗算。
+4. 把做了什麼、測試結果、需要 Claude Code 配合的事寫進 docs/antigravity-log.md（附日期），和你的檔案一起提交推送。
 
 【回報方式】
-只用繁體中文白話回報給家長，不要貼程式碼。內容包含：完成了哪些工作、每個單元出了幾題、測試結果（通過／沒通過及原因）、需要家長決定或提供的事、需要轉告 Claude Code 的事。一次做完一項就回報一次。
+只用繁體中文白話回報家長，不貼程式碼。內容：完成了什麼、測試結果、需要家長決定的事、「請轉告 Claude Code：……」（如果有）。回報裡只出現上面那三個網址，不要出現其他埠號或資料夾。
+
+第一件事：完成【一】和【二】後，回報家長「已改用共用資料夾 E:\Block-Hunter 和 http://localhost:8000」，以及 E:\Block-Hunter-AG 有沒有未推送的東西。
 ```
