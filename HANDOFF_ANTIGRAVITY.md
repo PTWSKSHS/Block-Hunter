@@ -124,6 +124,10 @@
 | A3 題庫產生程式支援六下 | 讓 `tools/make_questions.py` 每個單元可以指定冊次（六上／六下），六下題目編號用 `6b` | 舊的 218 題編號完全不變 |
 | A4 背景音樂模組（M5.7 前半） | 依 3.4 的規格寫 `src/audio/music.js`，加上試聽頁 `tools/music-test.html` | 試聽頁每個情境都能播、切換有淡入淡出、主控台沒有錯誤 |
 | A5 六下題庫、英語題庫 | 等家長提供六下電子書與英語照片（放在 `materials/`）再做 | 同 A1 |
+| **A6 音效模組**（第二批） | 依 3.4 規格四寫 `src/audio/sfx.js`，重做現有 16 種音效、加 12 種新音效；做試聽頁 `tools/sfx-test.html` | 試聽頁 28 種都能播、各種材質聽得出差別、主控台沒有錯誤 |
+| **A7 自動檢查工具**（第二批） | 依 3.4 規格五做 `tools/smoke-test.html`：一鍵自動跑遊戲的主要流程並列出通過／失敗 | 在 http://localhost:8000/tools/smoke-test.html 按一下就跑完、結果用中文表格顯示、不會動到孩子的存檔 |
+| **A8 劇情與對話文字（M7）**（第二批） | 依 3.4 規格六寫 `data/story/prologue.json`（序章）與 `data/story/chapter1.json`（第一章），含村民對話、主線任務、支線委託；寫 `tools/check_data.py` 檢查格式 | 檢查程式通過；序章主線 3～4 個任務、第一章主線 4～5 個、支線委託每章至少 4 個 |
+| **A9 料理食譜資料（M9）**（第二批） | 依 3.4 規格七寫 `data/cooking.json`：料理與新食材 | 至少 24 道料理、檢查程式通過、營養小知識都查證過 |
 
 **Antigravity 可以修改的檔案（只有這些）：**
 
@@ -132,6 +136,8 @@
 - `src/quiz/generators.js`
 - `src/audio/**`（新資料夾）
 - `docs/antigravity-log.md`（自己的工作紀錄）
+- `data/story/**`（第二批起，劇情與對話資料）
+- `data/cooking.json`（第二批起，料理資料）
 
 ### 3.3 Claude Code 負責
 
@@ -142,6 +148,8 @@
 | C3 M6 成長系統 | ✅ 已完成第一版（2026-12-19） |
 | C4 M7 之後的里程碑 | 劇情、夥伴騎乘、料理村莊、其他三個區域與大型魔物 |
 | C5 修 bug、文件 | README、規劃書、CLAUDE.md、本文件 |
+| C6 接入第二批成果 | 遊戲改用 `src/audio/sfx.js` 的音效；依 `data/story/*.json` 做對話系統、任務日誌、村民（M7）；依 `data/cooking.json` 做料理系統與料理圖鑑（M9），並把 `requests`／`newIngredients` 列的新物品加進 `data/items.json` |
+| ✅ 自動測試介面 | 網址加 `?test` 進入測試模式（不存檔、不連雲端），提供 `window.__test`（規格五），2026-12-19 完成 |
 
 **Claude Code 可以修改的檔案：** 除了 3.2 列給 Antigravity 的檔案以外的**全部檔案**（`src/` 其他部分、`data/` 的非題庫檔、`index.html`、`admin.html`、`firestore.rules`、`README.md`、`CLAUDE.md`、`docs/規劃書.md`、本文件、`.claude/` 等）。Claude Code **不改** `tools/**`、`data/questions/**`、`src/quiz/generators.js`、`src/audio/**`、`docs/antigravity-log.md`。
 
@@ -229,6 +237,119 @@ export class MusicPlayer {
 - 情境名稱（固定這 9 個）：`title`（標題）、`day`（草原白天）、`night`（夜晚）、`snow`（雪原冰峰）、`lava`（熔岩荒地）、`cave`（幽暗洞窟）、`boss`（大型魔物戰）、`boss_rage`（魔物憤怒）、`village`（村莊）。收到不認識的名稱就維持目前的音樂、不報錯。
 - 曲風依 `docs/規劃書.md` 7.0。原創旋律、隨機變化聽久不膩；同時發聲數要有上限（建議 8 個以內），不影響平板效能。
 - 不可讀寫 `localStorage`、不可碰 DOM（試聽頁除外）、不可 `import` 其他遊戲檔案、不可載入任何音檔或外部網址。
+
+#### 規格四：音效模組（`src/audio/sfx.js`，A6）
+
+```js
+export class Sfx {
+  constructor(audioContext)   // 用遊戲給的 AudioContext，自己建一個 GainNode 接到 destination
+  setVolume(v)                // 0～1
+  play(name, opts = {})       // 播一個音效；不認識的 name 安靜略過、不報錯
+}
+```
+
+- `name` 固定以下 28 個（名稱不可改，可以只做聲音不同）：
+  - 現有 16 個：`dig` 挖一下、`break` 方塊碎掉、`place` 放方塊、`hurt` 玩家受傷、`hit` 打中、`bigHit` 重擊或大絕命中、`pickup` 撿東西、`eat` 吃東西、`correct` 答對、`wrong` 答錯、`click` 按鈕、`swing` 揮空、`roll` 翻滾、`ult` 大絕發動、`roar` 魔物吼叫、`craft` 合成完成
+  - 新增 12 個：`levelup` 升級、`learn` 學會技能、`camp` 在營火堆休息、`enhance` 強化成功、`coin` 買賣金幣、`shield` 守護劍陣張開、`thrust` 疾風連刺一下、`whirl` 旋風迴斬、`deathbag` 撿回遺落包、`door` 機關門開啟、`splash` 落水、`step` 腳步
+- `opts.mat`（只對 `dig`、`break`、`place`、`step` 有用）：`stone` 石頭、`wood` 木頭、`dirt` 泥土、`sand` 沙子、`leaf` 樹葉、`glass` 玻璃、`snow` 雪、`metal` 金屬、`ore` 礦石。沒給就當 `stone`。
+- `opts.pitch`：0.8～1.2，音高微調（讓連續打擊不單調）。
+- 限制：同時最多 6 個聲音（超過就略過最舊的）；每個音效 1.2 秒內，`roar`、`levelup` 可到 2 秒。其他限制同規格三（不碰 localStorage／DOM、不 import、不載音檔）。
+- 遊戲端（Claude Code）會在音效音量改變時呼叫 `setVolume`。
+
+#### 規格五：自動測試介面（`window.__test`，A7 使用）
+
+用網址 `http://localhost:8000/index.html?test` 打開遊戲就是**測試模式**：不寫存檔、不寫答題紀錄、不連雲端，不會動到孩子的進度。測試模式提供 `window.__test`，**自動檢查工具只能用它，不可直接碰 `window.__game` 或其他內部物件**。需要新功能時寫在紀錄裡請 Claude Code 加。
+
+| 函式 | 作用 | 回傳 |
+|---|---|---|
+| `ready()` | 遊戲載入完了沒 | `true/false` |
+| `await newGame({ seed, name })` | 開始新冒險，等世界和營火堆就緒 | `state()` |
+| `state()` | 目前狀態 | `{ running, scene, hp, maxHp, food, pos:{x,y,z}, level, xp, gold, itemKinds, panelOpen, questions }` |
+| `step(n)` | 讓遊戲前進 n 格畫面 | — |
+| `await quiz({ entry, correct })` | 出一題並自動答對或答錯 | `{ shown, correct, recorded }` 或 `{ shown:false, error }` |
+| `await open(name)` | 打開畫面看會不會出錯，`name`：`bag`、`char`、`skill`、`camp`、`shop`、`forge`、`dex`、`pause`、`settings` | `{ ok }` |
+| `roundTrip()` | 存檔再讀回，比較等級、生命上限、物品數 | `{ ok, before, after, bytes }` |
+| `give(id, count)` | 給物品 | 放不下的數量 |
+| `closeAll()` | 關掉所有畫面 | — |
+| `errors` | 從開啟到現在主控台的錯誤（陣列） | — |
+
+- 測試頁用 `<iframe src="/index.html?test">` 載入遊戲（同網域，可以讀 `iframe.contentWindow.__test`）。
+- 另外用 iframe 載入 `/admin.html`，確認沒有主控台錯誤（不用輸入 PIN）。
+- 結果用中文表格顯示每一項「通過／失敗＋原因」，最上面一行總結；也把結果放在 `window.smokeResult` 讓 AI 可以讀。
+
+#### 規格六：劇情與對話（`data/story/*.json`，A8）
+
+每章一個檔案：`prologue.json`（序章）、`chapter1.json`（第一章），之後的章節同格式。內容依 `docs/規劃書.md` 2.1～2.3 的世界觀、角色與章節。
+
+```json
+{
+  "chapter": 0,
+  "title": "序章　青苔村的新獵人",
+  "npcs": [
+    { "id": "elder", "name": "林長老", "role": "青苔村長老", "where": "village", "desc": "一句話介紹" }
+  ],
+  "dialogues": {
+    "elder_hello": [
+      { "who": "elder", "text": "歡迎你，{name}！" },
+      { "who": "player", "text": "請多指教！" },
+      { "choice": [ { "text": "我想幫忙", "next": "elder_help" }, { "text": "我先逛逛", "next": null } ] }
+    ]
+  },
+  "quests": [
+    {
+      "id": "p-01", "type": "main", "title": "第一把工具", "giver": "elder",
+      "desc": "任務日誌裡顯示的說明（一兩句）",
+      "goal": { "type": "craft", "target": "wood_pickaxe", "count": 1 },
+      "reward": { "items": [ { "id": "bread", "count": 3 } ], "gold": 10, "xp": 20 },
+      "requires": [], "start": "elder_quest1", "done": "elder_quest1_done"
+    }
+  ],
+  "requests": [ { "kind": "item", "id": "moss_letter", "name": "長老的信", "why": "p-03 要用" } ]
+}
+```
+
+- `who`：`npcs` 的 id、`player` 或 `narrator`（旁白）。`{name}` 會換成孩子取的名字。
+- 每句 `text` 最多 40 個字；一段對話最多 8 句。
+- `goal.type` 只能用：`talk`（找某人說話，target 填 npc id）、`collect`（身上有某物品）、`craft`（做出某物品）、`kill`（打倒魔物，target 填魔物 id）、`reach`（走到某地點：`village`、`nest_moss`、`camp`）、`answer`（答對題目 count 題，target 填科目或 `any`）、`level`（升到某等級）。
+- `type`：`main` 主線、`side` 支線委託（村民委託）。
+- 物品、魔物 id 必須是 `data/items.json`、`data/monsters.json` 已有的；**需要新的物品就寫在 `requests`**，由 Claude Code 加進遊戲（`requests` 裡的 id 可以在任務中使用）。
+- NPC 名字照規劃書 2.2，不要自己改（家長可能會和孩子一起改名）。
+- 內容要適合小六：沒有血腥、不嚇人；不可用其他遊戲的角色、名稱或台詞。
+- 可以自然帶入一點知識（例如長老講到季風、苔蘚喜歡潮濕），但知識要正確，不確定就上網查證。
+- `tools/check_data.py` 要檢查：JSON 格式、id 不重複、`next`／`start`／`done` 指到存在的對話、`who` 存在、物品與魔物 id 存在（或在 `requests` 裡）、字數上限。
+
+#### 規格七：料理（`data/cooking.json`，A9）
+
+內容依 `docs/規劃書.md` 6.2。
+
+```json
+{
+  "recipes": [
+    {
+      "id": "cook_mushroom_soup", "name": "野菇濃湯",
+      "ingredients": [ { "id": "mushroom", "count": 2 }, { "id": "apple", "count": 1 } ],
+      "station": "campfire",
+      "food": 6, "heal": 4,
+      "effects": [ { "type": "regen", "value": 1, "duration": 30 } ],
+      "rarity": 1, "unlock": "discover",
+      "desc": "背包裡顯示的一句話說明",
+      "dex": "料理圖鑑的介紹，附一個正確的營養或食物小知識（40 字內）"
+    }
+  ],
+  "newIngredients": [
+    { "id": "mushroom", "name": "野生菇菇", "desc": "一句話", "source": "gather", "biome": "grass", "edible": false }
+  ]
+}
+```
+
+- 料理名稱**一律四個字**；食材名稱一律四個字（命名守則：同類字數相同）。
+- `station`：`campfire`（營火堆）或 `pot`（料理鍋，之後做）。
+- `effects.type` 只能用：`regen` 慢慢回血、`attack` 攻擊提升（value 是百分比）、`defense` 防禦提升（百分比）、`stamina` 體力回復加快（百分比）、`cold` 抗寒、`heat` 抗熱、`dig` 挖掘加速（百分比）、`xp` 答題經驗提升（百分比）。`duration` 單位是秒，最多 300。
+- `food` 1～10、`heal` 0～10。效果要平衡：越稀有的食材效果越好，但不能比武器強化還強。
+- `unlock`：`start`（一開始就會）、`discover`（第一次做出來才登錄圖鑑）、`shop`（跟廚娘學）、`quest`（任務獎勵）。
+- 食材 id 必須是 `data/items.json` 已有的；新的寫在 `newIngredients`，由 Claude Code 加進遊戲。`edible` 表示能不能直接生吃。
+- 營養小知識要正確，查證過再寫。
+- `tools/check_data.py` 同時檢查這個檔案。
 - 遊戲端（Claude Code）會用 `new MusicPlayer(game.audio.ensure())` 建立，決定什麼時候切換哪個情境、處理音量設定與存檔。
 
 ---
@@ -266,3 +387,34 @@ export class MusicPlayer {
 
 第一件事：完成【一】和【二】後，回報家長「已改用共用資料夾 E:\Block-Hunter 和 http://localhost:8000」，以及 E:\Block-Hunter-AG 有沒有未推送的東西。
 ```
+
+## 5. 第二批工作的提示詞（A6～A9，整段複製貼上）
+
+```text
+你好，接下來是「方塊獵人」第二批工作。請先照 HANDOFF_ANTIGRAVITY.md 第 3.5 節的方式工作：資料夾只用 E:\Block-Hunter，網址只用 http://localhost:8000（如果你還在用 E:\Block-Hunter-AG 或 8002，先依第 4 節的提示詞切換過來）。
+
+【開工前】
+1. 在 E:\Block-Hunter 執行 git pull --rebase --autostash origin main，再看 git log --oneline -10。
+2. 重新閱讀 HANDOFF_ANTIGRAVITY.md：3.2（你的工作與可改的檔案，這次多了 data/story/** 和 data/cooking.json）、3.4 規格四～七（這次的格式，寫死不可改）、3.5（共用資料夾與 git 規則）。也讀 docs/規劃書.md 的 2.1～2.3（劇情）、6.2（料理）、7.0（音效）。
+
+【工作內容，依序做，每做完一項就提交並回報一次】
+A7 自動檢查工具 tools/smoke-test.html（先做，之後每項都用它檢查）：依規格五，只能使用 window.__test。至少檢查：遊戲載入、開始新冒險、出題答對與答錯、九個畫面都打得開、存讀檔來回、主控台沒有錯誤、管理介面載入沒有錯誤。結果用中文表格顯示，也放在 window.smokeResult。
+A6 音效模組 src/audio/sfx.js 與試聽頁 tools/sfx-test.html：依規格四，28 種音效、九種材質聽得出差別。全部原創合成，不模仿其他遊戲的音效。
+A8 劇情與對話 data/story/prologue.json、data/story/chapter1.json，以及檢查程式 tools/check_data.py：依規格六。序章主線 3～4 個任務、第一章主線 4～5 個（追查苔岩巨獸），支線委託每章至少 4 個。適合小六、原創、知識正確。
+A9 料理 data/cooking.json：依規格七，至少 24 道料理，名稱一律四個字，營養小知識要查證。check_data.py 也要檢查這個檔案。
+
+【每項完成後】
+1. 執行 python -I tools/check_data.py（A8、A9）。
+2. 開 http://localhost:8000/tools/smoke-test.html 跑一次，全部通過才提交。
+3. 依 3.5 的 git 規則提交推送：git add <自己的檔案>、git commit -m "繁體中文說明" -- <同樣那些檔案>、git pull --rebase --autostash origin main、git push origin main。禁止 git add -A、git add .、git commit -a、git stash、git reset --hard、git clean、git checkout -- .、強制推送。
+4. 寫進 docs/antigravity-log.md：做了什麼、測試結果、需要 Claude Code 配合的事（例如 requests、newIngredients 列了哪些新物品）。
+
+【規則提醒】
+- 你只能改：tools/**、data/questions/**、src/quiz/generators.js、src/audio/**、data/story/**、data/cooking.json、docs/antigravity-log.md。
+- 家長交代的事不屬於你的分工，就直接說「這是 Claude Code 負責的」，不要自己做。
+- 規格不夠用或需要新的測試功能，寫在紀錄裡並在回報中寫「請轉告 Claude Code：……」，不要自己去改遊戲程式。
+
+【回報方式】
+只用繁體中文白話回報家長，不貼程式碼：完成了什麼、檢查結果、需要家長決定的事、請轉告 Claude Code 的事。網址只寫 http://localhost:8000 開頭的。
+```
+

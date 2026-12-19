@@ -22,9 +22,10 @@ export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint
     const finish = (resp) => {
       if (answered) return;
       answered = true;
-      const correct = eng.check(q, resp);
+      // 自動測試（window.__test.quiz）用特殊回答直接指定對錯
+      const correct = resp === '__test_right__' ? true : resp === '__test_wrong__' ? false : eng.check(q, resp);
       const info = eng.recordAnswer(q, correct, game.currentQuizEntry || 'other');
-      markAnswer(body, q, resp, correct);
+      try { markAnswer(body, q, resp, correct); } catch (e) { if (typeof resp !== 'string' || !resp.startsWith('__test_')) throw e; }
       if (correct) game.audio.correct(); else game.audio.wrong();
       const res = p.querySelector('#qResult');
       res.innerHTML = `
@@ -39,6 +40,10 @@ export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint
       res.scrollIntoView && res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
+    if (game.testMode && game.__testAnswer) {
+      const want = game.__testAnswer; game.__testAnswer = null;
+      setTimeout(() => { finish(want); setTimeout(() => { const n = p.querySelector('#qNext'); if (n) n.click(); }, 30); }, 30);
+    }
     if (q.type === 'choice') {
       body.innerHTML = `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`;
       // 提示之光（技能）：刪掉一個錯誤選項

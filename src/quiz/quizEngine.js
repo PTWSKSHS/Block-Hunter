@@ -56,6 +56,7 @@ export function loadRecord() {
 // 雲端同步用：答題紀錄存檔後通知
 export const recordHooks = { saved: null };
 export function saveRecord(r, { silent = false } = {}) {
+  if (window.__game && window.__game.testMode) return;   // 自動測試不寫入答題紀錄
   try {
     if (r.history.length > 3000) r.history = r.history.slice(-3000);
     if (!silent) r.updatedAt = Date.now();

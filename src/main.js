@@ -79,8 +79,9 @@ class Game {
     this.saveHandlers = []; this.loadHandlers = []; this.newGameHandlers = [];
     await setupModules(this);
     // 雲端帳號：曾經登入過就在背景恢復；存檔寫入時自動上傳
-    setupSync(this);
-    initCloud();
+    // 測試模式（網址加 ?test）：不存檔、不連雲端，避免動到孩子的進度
+    if (!this.testMode) { setupSync(this); initCloud(); }
+    else { const { setupTestApi } = await import('./game/testApi.js'); setupTestApi(this); }
     this.applySettings();
     this.resize();
     document.getElementById('loading').classList.add('hide');
@@ -93,7 +94,7 @@ class Game {
 
   applySettings() {
     const s = this.settings;
-    storeSettings(s);
+    if (!this.testMode) storeSettings(s);
     this.renderer.setPixelRatio(s.pixelRatio);
     this.input.sensitivity = s.sensitivity;
     this.audio.volume = s.volume;
@@ -197,7 +198,7 @@ class Game {
   }
 
   autoSave() {
-    if (!this.running || this.dead) return;
+    if (!this.running || this.dead || this.testMode) return;
     writeSave('auto', this.serialize());
   }
 
@@ -346,6 +347,7 @@ class Game {
 const game = new Game();
 window.__game = game;
 game.debug = new URLSearchParams(location.search).has('debug');
+game.testMode = new URLSearchParams(location.search).has('test');
 game.init().catch((e) => {
   console.error(e);
   const m = document.getElementById('loadMsg');

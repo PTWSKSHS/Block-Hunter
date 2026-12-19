@@ -103,7 +103,9 @@ export function showTitle(game) {
   };
   const renderAcct = () => {
     const el = p.querySelector('#tAcct');
-    if (cloud.user) {
+    if (game.testMode) {
+      el.innerHTML = '<div class="muted">🧪 自動測試模式：不存檔、不連雲端</div>';
+    } else if (cloud.user) {
       el.innerHTML = `<div>☁ 已登入：<b>${esc(cloud.user.name || cloud.user.account || cloud.user.email)}</b></div><div class="muted">${esc(syncState.status || '')}</div>
         <button class="btn small gray" id="aOut">登出</button>`;
       el.querySelector('#aOut').onclick = async () => {
