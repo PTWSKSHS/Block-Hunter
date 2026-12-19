@@ -1,5 +1,20 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（A14 外型調整：方配圓多重組合）
+
+### 完成項目
+- 依家長回饋「之前太圓，應為方配圓的多重組合」，調整 `tools/build_creatures.py` 全部 9 種體型範本並重新產生 `data/creatures.json`：
+  - 主體（軀幹、頭顱、四肢、甲殼、翅膀、菌蓋）改回方塊（`box`）保留方塊獵人風格，搭配圓球（`sphere` 眼睛、吻鼻、核心、關節、斑點）、圓柱（`cylinder` 粗腿、長尾、眼柄）與圓錐（`cone` 背鰭、利角、耳朵、鳥喙、尾尖）做出層次。
+  - 全 124 種生物部件統計：`box` 1026 個、`sphere` 459 個、`cone` 294 個、`cylinder` 122 個。
+
+### 測試結果
+- `python -I tools/build_creatures.py` 與 `python -I tools/check_data.py`：全部通過（`creatures=124`、`ALL DATA CHECKS PASSED`）。
+
+### 需轉告家長／Claude Code 的事項
+- 家長詢問「沒有看到中型與大型、甚至超大型怪物」：依 `HANDOFF_ANTIGRAVITY.md` 分工，小型生物以外的中型、大型、超大型魔物（含 `size` 擴充、生成與戰鬥邏輯、雪原／熔岩／洞窟大型魔物）屬於 **Claude Code 負責範圍**，Antigravity 未修改遊戲程式。
+
+---
+
 ## 2026-12-19（A14 生物外型圓潤化、群毆個性與恐龍／企鵝擴充）
 
 ### 完成項目
