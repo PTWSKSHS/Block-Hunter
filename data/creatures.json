@@ -39544,6 +39544,137 @@
         "color": "#cceeff"
       },
       "edible": false
+    },
+    {
+      "id": "stone_helm",
+      "name": "石像頭盔",
+      "type": "armor",
+      "slot": "head",
+      "armor": 0.09,
+      "set": "stone_guard",
+      "weight": 4,
+      "rarity": 3,
+      "desc": "石像核與硬岩打造的堅實頭盔，提供穩定防護。",
+      "icon": {
+        "shape": "gem",
+        "color": "#757a82"
+      },
+      "edible": false
+    },
+    {
+      "id": "obsidian_helm",
+      "name": "黑岩頭盔",
+      "type": "armor",
+      "slot": "head",
+      "armor": 0.1,
+      "set": "ash",
+      "weight": 4,
+      "rarity": 3,
+      "desc": "黑岩片鍛造的抗熱頭盔，防禦力與苔岩頭盔相當。",
+      "icon": {
+        "shape": "scale",
+        "color": "#2d2933"
+      },
+      "edible": false
+    },
+    {
+      "id": "obsidian_sword",
+      "name": "黑岩戰劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 9,
+        "speed": 0.4,
+        "scale": {
+          "str": "B",
+          "dex": "C"
+        },
+        "req": {
+          "str": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "黑岩片與餘燼石鍛造的厚重單手劍，威力強勁。",
+      "icon": {
+        "shape": "scale",
+        "color": "#ff5722"
+      },
+      "edible": false
+    },
+    {
+      "id": "amethyst_helm",
+      "name": "紫晶頭盔",
+      "type": "armor",
+      "slot": "head",
+      "armor": 0.09,
+      "set": "crystal",
+      "weight": 3,
+      "rarity": 3,
+      "desc": "紫晶碎鑲嵌的輕巧頭盔，閃耀著洞窟礦石微光。",
+      "icon": {
+        "shape": "crystal",
+        "color": "#c27dff"
+      },
+      "edible": false
+    },
+    {
+      "id": "dino_sword",
+      "name": "龍牙戰劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 9,
+        "speed": 0.38,
+        "scale": {
+          "str": "B",
+          "dex": "B"
+        },
+        "req": {
+          "str": 5,
+          "dex": 5
+        }
+      },
+      "durability": 450,
+      "rarity": 3,
+      "desc": "恐龍牙鍛造的精良單手劍，出手俐落且耐久度高。",
+      "icon": {
+        "shape": "horn",
+        "color": "#f5ecd7"
+      },
+      "edible": false
+    },
+    {
+      "id": "dino_chest",
+      "name": "龍甲戰鎧",
+      "type": "armor",
+      "slot": "body",
+      "armor": 0.17,
+      "set": "dino",
+      "weight": 6,
+      "rarity": 3,
+      "desc": "龍背甲層層鍛造的堅固鎧甲，防護力接近苔岩鎧甲。",
+      "icon": {
+        "shape": "scale",
+        "color": "#789e54"
+      },
+      "edible": false
+    },
+    {
+      "id": "dino_boots",
+      "name": "龍甲護靴",
+      "type": "armor",
+      "slot": "feet",
+      "armor": 0.08,
+      "set": "dino",
+      "weight": 3,
+      "rarity": 3,
+      "desc": "龍背甲製成的戰靴，能承受崎嶇地形的衝擊。",
+      "icon": {
+        "shape": "scale",
+        "color": "#628544"
+      },
+      "edible": false
     }
   ],
   "recipes": {
@@ -40218,6 +40349,139 @@
           "dino_fang": 2,
           "iron_ingot": 1
         }
+      },
+      {
+        "result": {
+          "id": "stone_helm",
+          "count": 1
+        },
+        "needs": {
+          "stone_core": 2,
+          "cobble": 4
+        }
+      },
+      {
+        "result": {
+          "id": "frost_sword",
+          "count": 1
+        },
+        "needs": {
+          "ice_core": 2,
+          "frost_tusk": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "ice_helm",
+          "count": 1
+        },
+        "needs": {
+          "ice_core": 2,
+          "ice_carapace": 2
+        }
+      },
+      {
+        "result": {
+          "id": "charm_cold",
+          "count": 1
+        },
+        "needs": {
+          "aurora_dust": 2,
+          "frost_fur": 2
+        }
+      },
+      {
+        "result": {
+          "id": "prism_sword",
+          "count": 1
+        },
+        "needs": {
+          "aurora_dust": 2,
+          "prism_gem": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "obsidian_helm",
+          "count": 1
+        },
+        "needs": {
+          "obsidian_chip": 3,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "obsidian_sword",
+          "count": 1
+        },
+        "needs": {
+          "obsidian_chip": 3,
+          "ember_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "charm_wise",
+          "count": 1
+        },
+        "needs": {
+          "amethyst_bit": 2,
+          "wisdom_gem": 1
+        }
+      },
+      {
+        "result": {
+          "id": "amethyst_helm",
+          "count": 1
+        },
+        "needs": {
+          "amethyst_bit": 3,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "dino_sword",
+          "count": 1
+        },
+        "needs": {
+          "dino_fang": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "charm_thorn",
+          "count": 1
+        },
+        "needs": {
+          "dino_fang": 2,
+          "boar_spine": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dino_chest",
+          "count": 1
+        },
+        "needs": {
+          "dino_plate": 4,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dino_boots",
+          "count": 1
+        },
+        "needs": {
+          "dino_plate": 2,
+          "iron_ingot": 1
+        }
       }
     ]
   },
@@ -40297,7 +40561,14 @@
       "frost_chest": 34,
       "frost_sword": 24,
       "dino_fang": 10,
-      "dino_plate": 10
+      "dino_plate": 10,
+      "stone_helm": 34,
+      "obsidian_helm": 34,
+      "obsidian_sword": 34,
+      "amethyst_helm": 34,
+      "dino_sword": 34,
+      "dino_chest": 34,
+      "dino_boots": 34
     }
   }
 }

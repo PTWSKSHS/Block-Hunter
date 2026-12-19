@@ -165,7 +165,7 @@ def check_cooking(base_items, extra_items=None):
 
     recipe_ids = set()
     recipe_names = set()
-    used_ingredients = set()
+    used_ingredients = {}
     for r in recipes:
         rid = r['id']
         rname = r['name']
@@ -186,10 +186,13 @@ def check_cooking(base_items, extra_items=None):
         for ing in ings:
             assert ing['id'] in known_items, f'{rid} 使用不存在食材：{ing["id"]}'
             assert ing.get('count', 0) >= 1, f'{rid} 食材數量錯誤'
-            used_ingredients.add(ing['id'])
+            used_ingredients[ing['id']] = used_ingredients.get(ing['id'], 0) + 1
         for ef in r.get('effects', []):
             assert ef.get('type') in valid_effects, f'{rid} effect.type 錯誤：{ef.get("type")}'
             assert 1 <= ef.get('duration', 0) <= 300, f'{rid} duration 超出 1~300'
+
+    for ing in new_ing:
+        assert used_ingredients.get(ing['id'], 0) >= 2, f'新食材 {ing["id"]} 只用於少於 2 道料理'
 
     print(f'cooking OK: {len(recipes)} recipes, {len(new_ing)} newIngredients')
     return used_ingredients
@@ -305,25 +308,28 @@ def check_creatures(base_items, base_monsters):
     for t, cnt in temper_counts.items():
         assert cnt >= 1, f'缺少個性為 {t} 的生物'
 
-    used_in_recipes = set()
+    craft_targets = {}
     for r in recipes.get('shaped', []):
-        for v in r.get('key', {}).values():
+        res = r['result']['id']
+        assert res in known_items, f'shaped 配方未知成品：{res}'
+        for v in set(r.get('key', {}).values()):
             assert v in known_items, f'shaped 配方未知材料：{v}'
-            used_in_recipes.add(v)
-        assert r['result']['id'] in known_items, f'shaped 配方未知成品：{r["result"]["id"]}'
+            craft_targets.setdefault(v, set()).add(res)
     for r in recipes.get('shapeless', []):
-        for v in r.get('ingredients', []):
+        res = r['result']['id']
+        assert res in known_items, f'shapeless 配方未知成品：{res}'
+        for v in set(r.get('ingredients', [])):
             assert v in known_items, f'shapeless 配方未知材料：{v}'
-            used_in_recipes.add(v)
-        assert r['result']['id'] in known_items, f'shapeless 配方未知成品：{r["result"]["id"]}'
+            craft_targets.setdefault(v, set()).add(res)
     for r in recipes.get('smelting', []):
         assert r['input'] in known_items and r['output'] in known_items, f'smelting 配方未知物品：{r}'
-        used_in_recipes.add(r['input'])
+        craft_targets.setdefault(r['input'], set()).add(r['output'])
     for r in recipes.get('forge', []):
+        res = r['result']['id']
+        assert res in known_items, f'forge 配方未知成品：{res}'
         for v in r.get('needs', {}):
             assert v in known_items, f'forge 配方未知材料：{v}'
-            used_in_recipes.add(v)
-        assert r['result']['id'] in known_items, f'forge 配方未知成品：{r["result"]["id"]}'
+            craft_targets.setdefault(v, set()).add(res)
 
     rarity_ranges = {1: (1, 2), 2: (3, 6), 3: (8, 15), 4: (20, 40)}
     for iid, price in sell.items():
@@ -333,16 +339,23 @@ def check_creatures(base_items, base_monsters):
             assert lo <= price <= hi, f'{iid} 收購價 {price} 不在稀有度範圍 {lo}~{hi}'
 
     print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems, biomes={biome_counts}, tempers={temper_counts}')
-    return used_in_recipes | set(sell.keys()), new_item_map
+    return craft_targets, set(sell.keys()), new_item_map
 
 
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     extra_items, extra_monsters = load_extra_story_ids()
     check_story(items | extra_items, monsters | extra_monsters)
-    creature_used, new_item_map = check_creatures(items, monsters)
-    cook_used = check_cooking(items, set(new_item_map.keys()))
-    all_used = creature_used | cook_used
+    craft_targets, sell_keys, new_item_map = check_creatures(items, monsters)
+    cook_counts = check_cooking(items, set(new_item_map.keys()))
     for iid, it in new_item_map.items():
-        assert iid in all_used, f'新物品 {iid} 沒有任何用途（配方、料理或收購）'
+        c_cnt = len(craft_targets.get(iid, set()))
+        k_cnt = cook_counts.get(iid, 0)
+        if it.get('type') in ('material', 'food'):
+            assert c_cnt >= 1 or k_cnt >= 1, f'素材/食物 {iid} 不能只有收購價，必須有製造或料理用途'
+        if it.get('type') == 'material' and it.get('rarity', 1) >= 3:
+            assert c_cnt >= 2, f'稀有素材 {iid} 只能做 {c_cnt} 種成品，應至少能製造 2 種以上'
+        if it.get('type') == 'food' or (it.get('type') == 'material' and it.get('edible')):
+            assert k_cnt >= 2, f'可食用食材 {iid} 只用於 {k_cnt} 道料理，應至少用於 2 道以上'
+        assert c_cnt >= 1 or k_cnt >= 1 or iid in sell_keys, f'新物品 {iid} 沒有任何用途'
     print('ALL DATA CHECKS PASSED')

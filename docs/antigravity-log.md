@@ -1,5 +1,22 @@
 # Antigravity 工作紀錄
 
+## 2026-12-20（素材用途全面補齊與稀有素材多樣武防）
+
+### 完成項目
+- **稀有素材可製造多種武防**（`tools/build_creatures.py`、`data/creatures.json`）：
+  - 新增 7 件衍生武器與防具（皆弱於或等於苔岩級，不超過鑽石裝備）：`石像頭盔`、`黑岩頭盔`、`黑岩戰劍`、`紫晶頭盔`、`龍牙戰劍`、`龍甲戰鎧`、`龍甲護靴`（`newItems` 共 **82 項**）。
+  - 補齊全部 11 種 `rarity >= 3` 稀有素材的鍛造台配方，確保每種稀有素材至少能製作 **2 種以上**不同的武器、防具或護符。
+- **資料檢查程式強化**（`tools/check_data.py`）：
+  - 新增嚴格檢查：所有素材／食物不能只有收購價，必須有製造或料理用途；所有 `rarity >= 3` 稀有素材必須能做至少 2 種成品；所有可食用食材必須用於至少 2 道料理。
+
+### 測試結果
+- `python -I tools/build_creatures.py` 與 `python -I tools/check_data.py`：全部通過（124 種生物、82 項 `newItems`、36 道料理、`ALL DATA CHECKS PASSED`）。
+
+### 需轉告 Claude Code 的事項
+- `data/creatures.json` 新增了 7 件武防與對應 `forge` 配方／`shop.sell`，因遊戲啟動時直接讀取 `data/creatures.json`，重整遊戲即可在鍛造台看到。
+
+---
+
 ## 2026-12-19（擴充料理與第一章支線任務）
 
 ### 完成項目
