@@ -1,5 +1,23 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（生物模型第一階段精細化＋待轉告 Claude Code 需求）
+
+### 完成項目
+- **原創生物模型精細化（先行版）**（`tools/build_creatures.py`、`data/creatures.json`）：
+  - 在現行規格八（24 個 `parts` 上限、方塊組合）內，將 8 種生物體型範本（`quadruped`、`bird`、`crab`、`golem`、`lizard`、`slime`、`moth`、`hopper`）從原本 6～12 塊擴充至 **15～21 塊多層次部位**，補上吻部／鼻頭、胸甲／腹甲、頸部、雙層耳／觸角／眼柄、多段漸細尾巴、螯夾／拳頭、羽冠／尾扇、斑點與瞳孔等細節，並重新產生 `data/creatures.json` 內對應的 80 種生物模型（全數維持 100 種生物、73 項 `newItems`）。
+
+### 測試結果
+- `python -I tools/build_creatures.py`：成功重新產生 100 種生物與 73 項 `newItems`。
+- `python -I tools/check_data.py`：全部通過（`ALL DATA CHECKS PASSED`）。
+
+### 需 Claude Code 配合的事
+1. **新增植物種類**：植物方塊定義、貼圖與群系生成屬於 `src/engine/blocks.js`、`src/engine/textures.js`、`src/engine/worldgen.js`、`data/items.json`（Claude Code 負責）。
+2. **武器造型區分**：目前 `src/ui/icons.js` 僅有單一 `sword` 模板，且 `src/game/creatures.js` 第 35 行會將新單手劍圖示統一設為 `sword`，需請 Claude Code 為不同武器／材質設計獨立圖示與手持 3D 造型。
+3. **怪物新增「群毆」個性**：需請 Claude Code 在 `src/game/creatures.js` 新增群體仇恨（例如 `temper: "pack"`，打其中一隻時附近同類一起進入 `angryT` 追擊玩家）並更新 `HANDOFF_ANTIGRAVITY.md` 規格八，之後 Antigravity 即可在 `data/creatures.json` 將狼群、野豬、鳥龍等設為群毆個性。
+4. **怪物外觀擺脫純方塊**：目前 `src/game/creatures.js` 的 `buildModel` 僅支援無旋轉的 `BoxGeometry`。若要讓怪物更精細不四四方方，需請 Claude Code 擴充 `buildModel` 支援 `rot: [rx, ry, rz]` 與幾何形狀 `shape`（如 `sphere`、`cylinder`、`cone`）並更新規格八。
+
+---
+
 ## 2026-12-19（第四批：A13 劇情與任務系統）
 
 ### 完成項目
