@@ -92,6 +92,7 @@ export function showTitle(game) {
       <button class="btn" id="tNew">開始新冒險</button>
       <button class="btn gray" id="tLoad">讀取存檔</button>
       <button class="btn gray" id="tSettings">設定</button>
+      <button class="btn small gray" id="tAdmin" style="align-self:center;margin-top:6px">👪 家長管理（需要 PIN 碼）</button>
       <p class="muted" style="text-align:center;margin-top:14px">${game.input.isTouch ? '左下拖曳移動、右半邊拖曳轉視角' : 'WASD 移動、滑鼠轉視角、左鍵挖掘、右鍵放置、E 背包'}</p>
     </div>`, { closable: false, onClose: () => off && off() });
   const renderCont = () => {
@@ -132,6 +133,7 @@ export function showTitle(game) {
   p.querySelector('#tNew').onclick = () => showNewGame(game, p);
   p.querySelector('#tLoad').onclick = () => showSaves(game, 'load', p);
   p.querySelector('#tSettings').onclick = () => showSettings(game);
+  p.querySelector('#tAdmin').onclick = () => openAdmin(game);
 }
 
 function showNewGame(game, titlePanel) {
@@ -294,6 +296,15 @@ export function showSaves(game, mode, titlePanel) {
   };
 }
 
+// 家長管理介面：同一個網站的 admin.html，進去要輸入 PIN 碼；遊戲中先自動存檔
+async function openAdmin(game) {
+  if (game.running) {
+    if (!await confirmBox('要離開遊戲、進入家長管理介面嗎？進度會先自動存檔，之後按「回到遊戲」→「繼續冒險」就能接著玩。', '進入家長管理', '取消')) return;
+    game.autoSave();
+  }
+  location.href = 'admin.html';
+}
+
 export function showSettings(game) {
   const s = game.settings;
   const p = openPanel(`
@@ -309,7 +320,7 @@ export function showSettings(game) {
     <label class="set">自動跳上一格高的方塊<input type="checkbox" id="sAuto" ${s.autoJump ? 'checked' : ''}></label>
     <label class="set">顯示座標與 FPS<input type="checkbox" id="sFps" ${s.showInfo ? 'checked' : ''}></label>
     ${game.running && game.options ? `<label class="set">倒下的時候<select id="sDeath" style="font-size:17px">${Object.entries(DEATH_MODES).map(([k, v]) => `<option value="${k}" ${game.options.deathMode === k ? 'selected' : ''}>${v.name}：${v.desc}</option>`).join('')}</select></label>` : ''}
-    <div class="row" style="justify-content:flex-end"><button class="btn green" id="sOk">完成</button></div>`);
+    <div class="row" style="justify-content:space-between"><button class="btn small gray" id="sAdmin">👪 家長管理（需要 PIN 碼）</button><button class="btn green" id="sOk">完成</button></div>`);
   const bindRange = (id, key, num = true) => {
     const el = p.querySelector('#' + id);
     el.oninput = () => { s[key] = num ? Number(el.value) : el.value; p.querySelector('#' + id + 'V').textContent = el.value; game.applySettings(); };
@@ -321,6 +332,7 @@ export function showSettings(game) {
   const sd = p.querySelector('#sDeath');
   if (sd) sd.onchange = () => { game.options.deathMode = sd.value; game.hud && game.hud.toast(`倒下懲罰改為「${DEATH_MODES[sd.value].name}」`, 'good'); };
   p.querySelector('#sOk').onclick = () => p.close();
+  p.querySelector('#sAdmin').onclick = () => openAdmin(game);
 }
 
 export function showHelp(game) {
