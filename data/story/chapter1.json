@@ -1,0 +1,208 @@
+{
+  "chapter": 1,
+  "title": "第一章　草原上的巨獸足跡",
+  "npcs": [
+    { "id": "elder", "name": "林長老", "role": "青苔村長老", "where": "village", "desc": "憂心村莊北側圍牆被撞壞的長老。" },
+    { "id": "smith", "name": "鐵匠阿岩", "role": "鍛造師", "where": "village", "desc": "從巨獸留下的碎石判斷出牠棲息在草原深處。" },
+    { "id": "chef", "name": "廚娘小米", "role": "料理師", "where": "village", "desc": "提醒獵人出發前要帶足熟食與水。" },
+    { "id": "scholar", "name": "學者書書", "role": "圖書館學者", "where": "village", "desc": "負責協助淨化取回的國語晶核碎片。" },
+    { "id": "traveler", "name": "神秘旅人", "role": "謎樣人物", "where": "village", "desc": "在巨獸倒下後現身，指出下一塊碎片在北方雪原。" }
+  ],
+  "dialogues": {
+    "c1_q1_start": [
+      { "who": "elder", "text": "大事不好了，{name}！昨晚村北圍牆被撞出一道缺口。" },
+      { "who": "smith", "text": "現場留下長滿青苔的巨大石塊，一定是苔岩巨獸！" },
+      { "who": "player", "text": "苔岩巨獸？是不是牠吞下了晶核碎片？" },
+      { "who": "smith", "text": "沒錯，晶核力量讓牠變得暴躁。先來找我整頓裝備吧！" }
+    ],
+    "c1_q1_done": [
+      { "who": "smith", "text": "苔岩巨獸背上的岩石很硬，但前爪與背岩都能破壞。" },
+      { "who": "smith", "text": "出招前牠會蓄力發光，看到預兆記得按下翻滾閃避！" }
+    ],
+    "c1_q2_start": [
+      { "who": "smith", "text": "木劍太輕了，先做一把石製單手劍防身再出發。" }
+    ],
+    "c1_q2_done": [
+      { "who": "smith", "text": "這把石製單手劍很趁手！連段後還能舉盾格擋喔。" }
+    ],
+    "c1_q3_start": [
+      { "who": "elder", "text": "草原深處有一座營火堆，先去那裡紮營休息並記錄位置。" }
+    ],
+    "c1_q3_done": [
+      { "who": "narrator", "text": "溫暖的營火點亮草原，遠方傳來沉重的腳步聲。" }
+    ],
+    "c1_q4_start": [
+      { "who": "elder", "text": "苔岩巨獸就在草原巢穴一帶！小心應戰，取回碎片！" }
+    ],
+    "c1_q4_done": [
+      { "who": "narrator", "text": "苔岩巨獸化作方塊散開，一顆泛著微光的晶核碎片落下。" },
+      { "who": "player", "text": "成功了！我得趕快帶回去請學者書書幫忙淨化。" }
+    ],
+    "c1_q5_start": [
+      { "who": "scholar", "text": "這塊碎片裡充滿混亂的文字能量，是「國語」晶核碎片！" },
+      { "who": "scholar", "text": "連續答對 3 題國語題目，就能讓它恢復清澈光芒！" }
+    ],
+    "c1_q5_done": [
+      { "who": "scholar", "text": "太厲害了！國語晶核碎片已經完全淨化！" },
+      { "who": "traveler", "text": "做得很好，{name}。北方吹來冰冷的季風……" },
+      { "who": "traveler", "text": "下一塊碎片就在雪原冰峰，記得做好保暖準備。" }
+    ],
+    "c1_s1_start": [
+      { "who": "chef", "text": "草原上有很多食材，幫我帶 3 塊生肉回來。" },
+      { "who": "chef", "text": "生肉直接吃容易肚子痛，用熔煉爐或營火煮熟才安全！" }
+    ],
+    "c1_s1_done": [
+      { "who": "chef", "text": "太感謝了！高溫烹煮能殺菌，吃起來也更香！" }
+    ],
+    "c1_s2_start": [
+      { "who": "elder", "text": "最近草原水窪邊出現好多泥團怪，大家不敢去打水。" },
+      { "who": "elder", "text": "請幫忙趕走 3 隻泥團怪，保護村子的水源。" }
+    ],
+    "c1_s2_done": [
+      { "who": "elder", "text": "水源恢復清澈了，謝謝你的幫忙！" }
+    ],
+    "c1_s3_start": [
+      { "who": "scholar", "text": "苔蘚喜歡生長在潮濕陰涼的石頭上，巨獸巢穴就在附近。" },
+      { "who": "scholar", "text": "去草原巢穴附近勘查一下，順便觀察那裡的岩石吧。" }
+    ],
+    "c1_s3_done": [
+      { "who": "scholar", "text": "辛苦你了，這些探索紀錄對研究晶核很有幫助！" }
+    ],
+    "c1_s4_start": [
+      { "who": "scholar", "text": "草原的季節變化和空氣水氣很有關係，來答 2 題自然題吧！" }
+    ],
+    "c1_s4_done": [
+      { "who": "scholar", "text": "觀察入微！把自然知識用在冒險裡就能事半功倍。" }
+    ],
+    "c1_s5_start": [
+      { "who": "elder", "text": "村莊運作需要大家遵守約定，也別忘了聰明消費與理財。" },
+      { "who": "elder", "text": "去挑戰 2 題社會題目，展現小六獵人的公民素養！" }
+    ],
+    "c1_s5_done": [
+      { "who": "elder", "text": "真棒！懂得為村子著想的人，才是最可靠的獵人。" }
+    ]
+  },
+  "quests": [
+    {
+      "id": "c1-01",
+      "type": "main",
+      "title": "村北的巨獸線索",
+      "giver": "elder",
+      "desc": "找鐵匠阿岩詢問村北圍牆受損的線索。",
+      "goal": { "type": "talk", "target": "smith", "count": 1 },
+      "reward": { "items": [ { "id": "bread", "count": 2 } ], "gold": 15, "xp": 25 },
+      "requires": [],
+      "start": "c1_q1_start",
+      "done": "c1_q1_done"
+    },
+    {
+      "id": "c1-02",
+      "type": "main",
+      "title": "鍛造石製單手劍",
+      "giver": "smith",
+      "desc": "在工作台製作 1 把石製單手劍，準備面對草原魔物。",
+      "goal": { "type": "craft", "target": "stone_sword", "count": 1 },
+      "reward": { "items": [ { "id": "iron_ingot", "count": 2 } ], "gold": 25, "xp": 40 },
+      "requires": ["c1-01"],
+      "start": "c1_q2_start",
+      "done": "c1_q2_done"
+    },
+    {
+      "id": "c1-03",
+      "type": "main",
+      "title": "草原營火據點",
+      "giver": "elder",
+      "desc": "前往草原的營火堆處整備休息，確認重生與傳送點。",
+      "goal": { "type": "reach", "target": "camp", "count": 1 },
+      "reward": { "items": [ { "id": "cooked_meat", "count": 2 } ], "gold": 25, "xp": 40 },
+      "requires": ["c1-02"],
+      "start": "c1_q3_start",
+      "done": "c1_q3_done"
+    },
+    {
+      "id": "c1-04",
+      "type": "main",
+      "title": "討伐苔岩巨獸",
+      "giver": "elder",
+      "desc": "打倒在草原巢穴作亂的苔岩巨獸，奪回晶核碎片。",
+      "goal": { "type": "kill", "target": "mossbeast", "count": 1 },
+      "reward": { "items": [ { "id": "moss_core", "count": 1 }, { "id": "moss_shell", "count": 2 } ], "gold": 80, "xp": 120 },
+      "requires": ["c1-03"],
+      "start": "c1_q4_start",
+      "done": "c1_q4_done"
+    },
+    {
+      "id": "c1-05",
+      "type": "main",
+      "title": "淨化國語晶核",
+      "giver": "scholar",
+      "desc": "答對 3 題國語題目，協助學者書書淨化第一塊晶核碎片。",
+      "goal": { "type": "answer", "target": "chinese", "count": 3 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 3 } ], "gold": 60, "xp": 100 },
+      "requires": ["c1-04"],
+      "start": "c1_q5_start",
+      "done": "c1_q5_done"
+    },
+    {
+      "id": "c1s-01",
+      "type": "side",
+      "title": "熟食才安心",
+      "giver": "chef",
+      "desc": "蒐集 3 塊生肉交給廚娘小米，學習食物加熱衛生。",
+      "goal": { "type": "collect", "target": "raw_meat", "count": 3 },
+      "reward": { "items": [ { "id": "cooked_meat", "count": 3 } ], "gold": 25, "xp": 35 },
+      "requires": ["c1-01"],
+      "start": "c1_s1_start",
+      "done": "c1_s1_done"
+    },
+    {
+      "id": "c1s-02",
+      "type": "side",
+      "title": "守護村口水源",
+      "giver": "elder",
+      "desc": "趕走 3 隻泥團怪，保護青苔村周圍的水源清潔。",
+      "goal": { "type": "kill", "target": "mudblob", "count": 3 },
+      "reward": { "items": [ { "id": "apple", "count": 4 } ], "gold": 30, "xp": 45 },
+      "requires": ["c1-02"],
+      "start": "c1_s2_start",
+      "done": "c1_s2_done"
+    },
+    {
+      "id": "c1s-03",
+      "type": "side",
+      "title": "踏查苔岩巢穴",
+      "giver": "scholar",
+      "desc": "前往苔岩巨獸的巢穴位置進行實地勘查。",
+      "goal": { "type": "reach", "target": "nest_moss", "count": 1 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 2 } ], "gold": 35, "xp": 50 },
+      "requires": ["c1-02"],
+      "start": "c1_s3_start",
+      "done": "c1_s3_done"
+    },
+    {
+      "id": "c1s-04",
+      "type": "side",
+      "title": "草原自然觀察",
+      "giver": "scholar",
+      "desc": "答對 2 題自然題目，累積野外生態知識。",
+      "goal": { "type": "answer", "target": "science", "count": 2 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 2 } ], "gold": 30, "xp": 40 },
+      "requires": ["c1-01"],
+      "start": "c1_s4_start",
+      "done": "c1_s4_done"
+    },
+    {
+      "id": "c1s-05",
+      "type": "side",
+      "title": "村莊生活公約",
+      "giver": "elder",
+      "desc": "答對 2 題社會題目，了解規範與理財的重要。",
+      "goal": { "type": "answer", "target": "social", "count": 2 },
+      "reward": { "items": [ { "id": "gold_coin", "count": 30 } ], "gold": 20, "xp": 40 },
+      "requires": ["c1-01"],
+      "start": "c1_s5_start",
+      "done": "c1_s5_done"
+    }
+  ],
+  "requests": []
+}

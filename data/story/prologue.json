@@ -1,0 +1,182 @@
+{
+  "chapter": 0,
+  "title": "序章　青苔村的新獵人",
+  "npcs": [
+    { "id": "elder", "name": "林長老", "role": "青苔村長老", "where": "village", "desc": "守護青苔村的慈祥長老，熟悉晶核大陸的歷史。" },
+    { "id": "smith", "name": "鐵匠阿岩", "role": "鍛造師", "where": "village", "desc": "擅長打造工具與武器，對各種礦石瞭若指掌。" },
+    { "id": "chef", "name": "廚娘小米", "role": "料理師", "where": "village", "desc": "熱愛研發健康美味料理，總把冒險者的肚子照顧得很好。" },
+    { "id": "scholar", "name": "學者書書", "role": "圖書館學者", "where": "village", "desc": "研究知識晶核的學者，最喜歡用小測驗考考大家。" },
+    { "id": "keeper", "name": "飼育員蛋蛋", "role": "孵化所管理員", "where": "village", "desc": "細心照料魔物蛋與夥伴的大哥哥。" },
+    { "id": "traveler", "name": "神秘旅人", "role": "謎樣人物", "where": "village", "desc": "身穿斗篷的旅人，似乎知道晶核碎裂的秘密。" }
+  ],
+  "dialogues": {
+    "elder_intro": [
+      { "who": "narrator", "text": "微風吹過青苔村，你背起行囊，準備展開冒險。" },
+      { "who": "elder", "text": "歡迎你，{name}！從今天起你就是見習獵人了。" },
+      { "who": "elder", "text": "守護大陸的知識晶核碎成五塊，散落到各地。" },
+      { "who": "player", "text": "長老，我該怎麼幫忙找回晶核碎片呢？" },
+      { "who": "elder", "text": "別急，先在村子附近熟習採集與製作工具吧。" },
+      { "choice": [
+        { "text": "我準備好了，請給我第一個任務！", "next": "elder_q1_start" },
+        { "text": "我先在村裡四處看看", "next": null }
+      ] }
+    ],
+    "elder_q1_start": [
+      { "who": "elder", "text": "很好！先去跟鍛造師阿岩與村裡的夥伴打聲招呼吧。" },
+      { "who": "elder", "text": "遇到不懂的地方，隨時回來找我。" }
+    ],
+    "elder_q1_done": [
+      { "who": "elder", "text": "太棒了，{name}！大家都很期待你的表現。" },
+      { "who": "elder", "text": "這份小點心送給你，接下來要練習做工具囉。" }
+    ],
+    "elder_q2_start": [
+      { "who": "elder", "text": "想開採石頭與礦脈，一定要有一把堅固的木鎬。" },
+      { "who": "elder", "text": "去砍些原木，在工作台合成一把木鎬吧！" }
+    ],
+    "elder_q2_done": [
+      { "who": "elder", "text": "手藝真不錯！有了木鎬就能去挖掘更硬的岩石了。" }
+    ],
+    "scholar_q3_start": [
+      { "who": "scholar", "text": "{name}，知識晶核只能靠答對問題來淨化能量。" },
+      { "who": "scholar", "text": "去挖發光的謎題礦，或在戰鬥中累積大絕招試試看！" }
+    ],
+    "scholar_q3_done": [
+      { "who": "scholar", "text": "答得漂亮！每一次思考都會讓晶核恢復一點光芒。" },
+      { "who": "player", "text": "原來動腦答題也能成為冒險的力量！" }
+    ],
+    "chef_q4_start": [
+      { "who": "chef", "text": "肚子餓了可是會沒力氣揮劍的喔，{name}！" },
+      { "who": "chef", "text": "幫我準備兩份麵包當乾糧，以後出遠門才不會餓到。" }
+    ],
+    "chef_q4_done": [
+      { "who": "chef", "text": "真棒！以後找到新食材，記得拿來營火堆一起料理！" },
+      { "who": "traveler", "text": "……看來這孩子已經準備好踏入真正的草原了。" }
+    ],
+    "smith_side1_start": [
+      { "who": "smith", "text": "想學鍛造，得先認識石頭！幫我蒐集 6 塊圓石來。" },
+      { "who": "smith", "text": "用木鎬敲開地底常見的岩石，就能拿到圓石。" }
+    ],
+    "smith_side1_done": [
+      { "who": "smith", "text": "好樣的！圓石很適合拿來做熔煉爐和石製工具。" }
+    ],
+    "elder_side2_start": [
+      { "who": "elder", "text": "天黑後視野會變暗，小魔物也會變多。" },
+      { "who": "elder", "text": "做 4 支火把吧，夜晚和進洞窟時都很需要它！" }
+    ],
+    "elder_side2_done": [
+      { "who": "elder", "text": "溫暖的火光能保護你安全度過黑夜。" }
+    ],
+    "keeper_side3_start": [
+      { "who": "keeper", "text": "草原上有許多活潑的絨角兔，偶爾會跑進菜園。" },
+      { "who": "keeper", "text": "去練習一下身手，順便蒐集材料吧！" }
+    ],
+    "keeper_side3_done": [
+      { "who": "keeper", "text": "動作真敏捷！收集到的兔絨毛可以做保暖布甲喔。" }
+    ],
+    "scholar_side4_start": [
+      { "who": "scholar", "text": "冒險前先來兩題數學暖身吧，算對會有智慧晶石！" }
+    ],
+    "scholar_side4_done": [
+      { "who": "scholar", "text": "頭腦真清楚！智慧晶石以後在強化武器時非常有用。" }
+    ]
+  },
+  "quests": [
+    {
+      "id": "p-01",
+      "type": "main",
+      "title": "青苔村的招呼",
+      "giver": "elder",
+      "desc": "與青苔村的林長老對話，了解知識晶核碎裂的現況。",
+      "goal": { "type": "talk", "target": "elder", "count": 1 },
+      "reward": { "items": [ { "id": "apple", "count": 2 } ], "gold": 10, "xp": 15 },
+      "requires": [],
+      "start": "elder_q1_start",
+      "done": "elder_q1_done"
+    },
+    {
+      "id": "p-02",
+      "type": "main",
+      "title": "第一把工具",
+      "giver": "elder",
+      "desc": "砍伐原木並合成木板與木棍，在工作台做出 1 把木鎬。",
+      "goal": { "type": "craft", "target": "wood_pickaxe", "count": 1 },
+      "reward": { "items": [ { "id": "bread", "count": 2 } ], "gold": 15, "xp": 25 },
+      "requires": ["p-01"],
+      "start": "elder_q2_start",
+      "done": "elder_q2_done"
+    },
+    {
+      "id": "p-03",
+      "type": "main",
+      "title": "知識就是力量",
+      "giver": "scholar",
+      "desc": "挖掘謎題礦或施放大絕招，成功答對 1 題題目。",
+      "goal": { "type": "answer", "target": "any", "count": 1 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 1 } ], "gold": 20, "xp": 30 },
+      "requires": ["p-02"],
+      "start": "scholar_q3_start",
+      "done": "scholar_q3_done"
+    },
+    {
+      "id": "p-04",
+      "type": "main",
+      "title": "冒險前的乾糧",
+      "giver": "chef",
+      "desc": "準備 2 個麵包帶在身上，確保探索時不會挨餓。",
+      "goal": { "type": "collect", "target": "bread", "count": 2 },
+      "reward": { "items": [ { "id": "cooked_meat", "count": 2 } ], "gold": 25, "xp": 35 },
+      "requires": ["p-03"],
+      "start": "chef_q4_start",
+      "done": "chef_q4_done"
+    },
+    {
+      "id": "ps-01",
+      "type": "side",
+      "title": "石匠的基礎課",
+      "giver": "smith",
+      "desc": "用木鎬開採岩石，蒐集 6 塊圓石交給鐵匠阿岩。",
+      "goal": { "type": "collect", "target": "cobble", "count": 6 },
+      "reward": { "items": [ { "id": "stone_pickaxe", "count": 1 } ], "gold": 15, "xp": 25 },
+      "requires": ["p-02"],
+      "start": "smith_side1_start",
+      "done": "smith_side1_done"
+    },
+    {
+      "id": "ps-02",
+      "type": "side",
+      "title": "點亮微光",
+      "giver": "elder",
+      "desc": "利用煤炭與木棍製作 4 支火把，照亮夜晚的路。",
+      "goal": { "type": "craft", "target": "torch", "count": 4 },
+      "reward": { "items": [ { "id": "coal", "count": 4 } ], "gold": 15, "xp": 20 },
+      "requires": ["p-02"],
+      "start": "elder_side2_start",
+      "done": "elder_side2_done"
+    },
+    {
+      "id": "ps-03",
+      "type": "side",
+      "title": "草原熱身練習",
+      "giver": "keeper",
+      "desc": "在青苔村外圍打倒 2 隻絨角兔，熟習閃避與攻擊節奏。",
+      "goal": { "type": "kill", "target": "fluffbun", "count": 2 },
+      "reward": { "items": [ { "id": "apple", "count": 3 } ], "gold": 20, "xp": 30 },
+      "requires": ["p-01"],
+      "start": "keeper_side3_start",
+      "done": "keeper_side3_done"
+    },
+    {
+      "id": "ps-04",
+      "type": "side",
+      "title": "學者的數學試煉",
+      "giver": "scholar",
+      "desc": "在冒險中答對 2 題數學題目，鍛鍊邏輯思考。",
+      "goal": { "type": "answer", "target": "math", "count": 2 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 2 } ], "gold": 25, "xp": 35 },
+      "requires": ["p-03"],
+      "start": "scholar_side4_start",
+      "done": "scholar_side4_done"
+    }
+  ],
+  "requests": []
+}

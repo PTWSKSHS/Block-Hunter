@@ -1,5 +1,25 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第二批：A8 劇情與對話＋資料檢查程式）
+
+### 完成項目
+- **A8 序章與第一章劇情對話**（`data/story/prologue.json`、`data/story/chapter1.json`）
+  - 依 `HANDOFF_ANTIGRAVITY.md` 規格六與 `docs/規劃書.md` 2.1～2.3 撰寫：
+    - `prologue.json`（序章 青苔村的新獵人）：主線任務 4 個（`p-01`～`p-04`）、支線委託 4 個（`ps-01`～`ps-04`）、對話 17 段。
+    - `chapter1.json`（第一章 草原上的巨獸足跡）：主線任務 5 個（`c1-01`～`c1-05`，追查並討伐苔岩巨獸、淨化國語晶核碎片）、支線委託 5 個（`c1s-01`～`c1s-05`）、對話 20 段。
+  - 所有對白皆控制於 40 字內、每段對話不超過 8 句，使用既有物品與魔物 ID（無額外 `requests`）。
+- **資料檢查程式**（`tools/check_data.py`）
+  - 自動檢查 `data/story/*.json`（章節欄位、NPC/任務 ID 唯一性、對話長度與字數、跳轉目標、物品與魔物 ID 存在性）及 `data/cooking.json`。
+
+### 測試結果
+- `python -I tools/check_data.py`：通過全部檢查（`ALL DATA CHECKS PASSED`）。
+- `http://localhost:8000/tools/smoke-test.html`：**16 / 16 項全部通過**，主控台 0 錯誤。
+
+### 需 Claude Code 配合的事
+- M7 實作對話系統與任務日誌時，可直接讀取 `data/story/prologue.json` 與 `data/story/chapter1.json`（`requests` 為空，無需新增物品）。
+
+---
+
 ## 2026-12-19（第二批：A6 音效模組）
 
 ### 完成項目
