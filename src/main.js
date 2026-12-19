@@ -47,7 +47,7 @@ class Game {
     this.settings = loadSettings({
       viewDist: touchDefault ? 3 : 6,
       pixelRatio: touchDefault ? 1 : Math.min(devicePixelRatio || 1, 1.5),
-      sensitivity: 1, volume: 0.5,
+      sensitivity: 1, volume: 0.5, musicVolume: 0.4,
       touchSize: 64, touchOpacity: 0.55, showTouch: touchDefault,
       autoJump: touchDefault, showInfo: false,
     });
@@ -97,6 +97,7 @@ class Game {
     this.renderer.setPixelRatio(s.pixelRatio);
     this.input.sensitivity = s.sensitivity;
     this.audio.volume = s.volume;
+    if (this.applyMusicVolume) this.applyMusicVolume();
     this.touch.size = s.touchSize; this.touch.opacity = s.touchOpacity; this.touch.applyStyle();
     this.touch.show(s.showTouch && this.running);
     document.body.classList.toggle('touch', !!s.showTouch);

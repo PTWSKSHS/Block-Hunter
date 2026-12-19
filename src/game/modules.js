@@ -14,6 +14,7 @@ import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
 import { setupShop } from './shop.js';
 import { setupGrowth } from '../ui/growthUI.js';
+import { setupBgm } from './bgm.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -172,6 +173,7 @@ export async function setupModules(game) {
   setupDeathBag(game);
   await setupShop(game);
   setupGrowth(game);
+  setupBgm(game);
   game.showDeath = () => {
     game.audio.hurt();
     const msg = game.dropOnDeath();

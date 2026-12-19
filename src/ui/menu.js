@@ -299,7 +299,8 @@ export function showSettings(game) {
     <label class="set">視距（chunk）<span><input type="range" id="sView" min="2" max="10" value="${s.viewDist}"> <b id="sViewV">${s.viewDist}</b></span></label>
     <label class="set">畫面解析度<span><input type="range" id="sRes" min="0.5" max="2" step="0.25" value="${s.pixelRatio}"> <b id="sResV">${s.pixelRatio}</b></span></label>
     <label class="set">視角靈敏度<span><input type="range" id="sSens" min="0.3" max="2.5" step="0.1" value="${s.sensitivity}"> <b id="sSensV">${s.sensitivity}</b></span></label>
-    <label class="set">音量<span><input type="range" id="sVol" min="0" max="1" step="0.1" value="${s.volume}"> <b id="sVolV">${s.volume}</b></span></label>
+    <label class="set">音樂音量<span><input type="range" id="sMus" min="0" max="1" step="0.1" value="${s.musicVolume ?? 0.4}"> <b id="sMusV">${s.musicVolume ?? 0.4}</b></span></label>
+    <label class="set">音效音量<span><input type="range" id="sVol" min="0" max="1" step="0.1" value="${s.volume}"> <b id="sVolV">${s.volume}</b></span></label>
     <label class="set">觸控按鈕大小<span><input type="range" id="sTb" min="56" max="100" step="4" value="${s.touchSize}"> <b id="sTbV">${s.touchSize}</b></span></label>
     <label class="set">觸控按鈕透明度<span><input type="range" id="sTo" min="0.2" max="1" step="0.05" value="${s.touchOpacity}"> <b id="sToV">${s.touchOpacity}</b></span></label>
     <label class="set">顯示觸控按鈕<input type="checkbox" id="sTouch" ${s.showTouch ? 'checked' : ''}></label>
@@ -312,7 +313,7 @@ export function showSettings(game) {
     el.oninput = () => { s[key] = num ? Number(el.value) : el.value; p.querySelector('#' + id + 'V').textContent = el.value; game.applySettings(); };
   };
   bindRange('sView', 'viewDist'); bindRange('sRes', 'pixelRatio'); bindRange('sSens', 'sensitivity');
-  bindRange('sVol', 'volume'); bindRange('sTb', 'touchSize'); bindRange('sTo', 'touchOpacity');
+  bindRange('sVol', 'volume'); bindRange('sMus', 'musicVolume'); bindRange('sTb', 'touchSize'); bindRange('sTo', 'touchOpacity');
   const bindCheck = (id, key) => { const el = p.querySelector('#' + id); el.onchange = () => { s[key] = el.checked; game.applySettings(); }; };
   bindCheck('sTouch', 'showTouch'); bindCheck('sAuto', 'autoJump'); bindCheck('sFps', 'showInfo');
   const sd = p.querySelector('#sDeath');
