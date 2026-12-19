@@ -245,41 +245,50 @@ def check_creatures(base_items, base_monsters):
         c_ids.add(cid)
         c_names.add(cname)
         assert len(cname) == 3, f'生物名稱須為三個字：{cname}'
-        assert c.get('size') == 'small', f'{cid} size 須為 small'
+        assert c.get('size') in ('small', 'medium'), f'{cid} size 須為 small 或 medium'
+        is_med = c.get('size') == 'medium'
         temper = c.get('temper')
         assert temper in valid_tempers, f'{cid} temper 不合法：{temper}'
         temper_counts[temper] += 1
 
-        assert 4 <= c.get('hp', 0) <= 40, f'{cid} hp 超出 4~40'
         dmg = c.get('damage', -1)
-        assert 0 <= dmg <= 5, f'{cid} damage 超出 0~5'
-        if temper == 'flee':
-            assert dmg == 0, f'{cid} flee 生物 damage 須為 0'
-        elif temper == 'pack':
-            assert dmg > 0, f'{cid} pack 生物 damage 須大於 0'
-        assert 1.5 <= c.get('speed', 0) <= 5, f'{cid} speed 超出 1.5~5'
-
         atk = c.get('attack', {})
-        assert 1 <= atk.get('range', 0) <= 3, f'{cid} attack.range 超出 1~3'
-        assert 0.8 <= atk.get('cooldown', 0) <= 3, f'{cid} attack.cooldown 超出 0.8~3'
-        assert 0.3 <= atk.get('windup', 0) <= 1, f'{cid} attack.windup 超出 0.3~1'
-
         bs = c.get('biomes', [])
         assert bs and all(b in valid_biomes for b in bs), f'{cid} biomes 不合法'
         for b in bs:
             biome_counts[b] += 1
-        if 'grass' in bs and temper == 'hostile':
-            assert dmg <= 2, f'{cid} 草原兇猛生物 damage 最多 2'
-        elif temper == 'hostile':
-            assert dmg <= 4, f'{cid} 兇猛生物 damage 最多 4'
 
+        if is_med:
+            assert 60 <= c.get('hp', 0) <= 150, f'{cid} 中型 hp 超出 60~150'
+            assert 3 <= dmg <= 7, f'{cid} 中型 damage 超出 3~7'
+            assert 0.5 <= atk.get('windup', 0) <= 1.5, f'{cid} 中型 attack.windup 須 >= 0.5'
+            assert 1 <= c.get('spawnWeight', 0) <= 3, f'{cid} 中型 spawnWeight 須在 1~3'
+            grp = c.get('group', [])
+            assert len(grp) == 2 and 1 <= grp[0] <= grp[1] <= 2, f'{cid} 中型 group 須為 1~2'
+        else:
+            assert 4 <= c.get('hp', 0) <= 40, f'{cid} hp 超出 4~40'
+            assert 0 <= dmg <= 5, f'{cid} damage 超出 0~5'
+            if temper == 'flee':
+                assert dmg == 0, f'{cid} flee 生物 damage 須為 0'
+            elif temper == 'pack':
+                assert dmg > 0, f'{cid} pack 生物 damage 須大於 0'
+            if 'grass' in bs and temper == 'hostile':
+                assert dmg <= 2, f'{cid} 草原兇猛生物 damage 最多 2'
+            elif temper == 'hostile':
+                assert dmg <= 4, f'{cid} 兇猛生物 damage 最多 4'
+            assert 0.3 <= atk.get('windup', 0) <= 1, f'{cid} attack.windup 超出 0.3~1'
+            assert 1 <= c.get('spawnWeight', 0) <= 10, f'{cid} spawnWeight 超出 1~10'
+            grp = c.get('group', [])
+            assert len(grp) == 2 and 1 <= grp[0] <= grp[1] <= 4, f'{cid} group 不合法'
+
+        assert 1.5 <= c.get('speed', 0) <= 5, f'{cid} speed 超出 1.5~5'
+        assert 1 <= atk.get('range', 0) <= 3.5, f'{cid} attack.range 超出 1~3.5'
+        assert 0.8 <= atk.get('cooldown', 0) <= 3, f'{cid} attack.cooldown 超出 0.8~3'
         assert c.get('time') in valid_times, f'{cid} time 不合法'
-        assert 1 <= c.get('spawnWeight', 0) <= 10, f'{cid} spawnWeight 超出 1~10'
-        grp = c.get('group', [])
-        assert len(grp) == 2 and 1 <= grp[0] <= grp[1] <= 4, f'{cid} group 不合法'
 
         parts = c.get('model', {}).get('parts', [])
-        assert 1 <= len(parts) <= 32, f'{cid} parts 數量須在 1~32 內'
+        max_parts = 48 if is_med else 32
+        assert 1 <= len(parts) <= max_parts, f'{cid} parts 數量須在 1~{max_parts} 內'
         part_ids = {p['id'] for p in parts}
         for p in parts:
             assert re.match(r'^#[0-9a-fA-F]{6}$', p.get('color', '')), f'{cid}.{p["id"]} color 格式錯誤'
@@ -299,6 +308,12 @@ def check_creatures(base_items, base_monsters):
         for dr in drops:
             assert dr['id'] in known_items, f'{cid} 掉落未知物品：{dr["id"]}'
             assert 0 <= dr.get('chance', -1) <= 1, f'{cid} 掉落機率錯誤'
+        if is_med:
+            assert any(
+                (dr['id'] in new_item_map and new_item_map[dr['id']].get('rarity', 1) >= 2)
+                or dr['id'] in ('ice_crystal', 'fire_crystal', 'thunder_crystal', 'iron_ore', 'wisdom_gem')
+                for dr in drops
+            ), f'{cid} 中型生物須掉落至少一種 rarity>=2 素材'
 
         desc = c.get('desc', '')
         assert desc and len(desc) <= 40, f'{cid} desc 字數({len(desc)})須在 1~40 內'
@@ -339,14 +354,86 @@ def check_creatures(base_items, base_monsters):
             assert lo <= price <= hi, f'{iid} 收購價 {price} 不在稀有度範圍 {lo}~{hi}'
 
     print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems, biomes={biome_counts}, tempers={temper_counts}')
-    return craft_targets, set(sell.keys()), new_item_map
+    return craft_targets, set(sell.keys()), new_item_map, c_ids
+
+
+def check_bosses(known_items, known_monsters):
+    bpath = os.path.join(ROOT, 'data', 'bosses.json')
+    if not os.path.exists(bpath):
+        print('bosses.json 尚未建立，略過檢查')
+        return
+    data = json.load(open(bpath, encoding='utf-8'))
+    bosses = data.get('bosses', [])
+    assert bosses, 'bosses 不可為空'
+
+    valid_biomes = {'grass', 'snow', 'lava'}
+    valid_elements = {'none', 'rock', 'ice', 'fire', 'thunder', 'poison', 'water', 'light'}
+    valid_attacks = {'bite', 'slam', 'stomp', 'tailSwipe', 'charge', 'leap', 'projectile', 'breath', 'rain', 'roar', 'summon'}
+    valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
+    valid_shapes_3d = {'box', 'sphere', 'cylinder', 'cone'}
+
+    bids = set()
+    for b in bosses:
+        bid = b['id']
+        assert bid not in bids and bid not in known_monsters, f'boss id 重複或與既有衝突：{bid}'
+        bids.add(bid)
+        assert len(b.get('name', '')) == 4, f'boss 名稱須為四個字：{b.get("name")}'
+        sz = b.get('size')
+        assert sz in ('large', 'giant'), f'{bid} size 須為 large 或 giant'
+        assert b.get('biome') in valid_biomes, f'{bid} biome 錯誤'
+        assert b.get('element') in valid_elements, f'{bid} element 錯誤'
+
+        parts = b.get('model', {}).get('parts', [])
+        assert 1 <= len(parts) <= 80, f'{bid} parts 須在 1~80 內'
+        part_ids = {p['id'] for p in parts}
+        assert any(pid.startswith('eye') for pid in part_ids), f'{bid} 須至少一個 eye 開頭的眼睛部位'
+        brk = b.get('breakable', {})
+        for bk, binfo in brk.items():
+            assert 2 <= len(binfo.get('name', '')) <= 3, f'{bid} 部位名須為 2~3 字'
+            assert binfo.get('drop') in known_items, f'{bid} 部位掉落未知：{binfo.get("drop")}'
+
+        for p in parts:
+            assert re.match(r'^#[0-9a-fA-F]{6}$', p.get('color', '')), f'{bid}.{p["id"]} color 錯誤'
+            assert p.get('anim', 'none') in valid_anims, f'{bid}.{p["id"]} anim 錯誤'
+            assert p.get('shape', 'box') in valid_shapes_3d, f'{bid}.{p["id"]} shape 錯誤'
+            par = p.get('parent')
+            assert par is None or par in part_ids, f'{bid}.{p["id"]} parent={par} 不存在'
+            if 'breakable' in p:
+                assert p['breakable'] in brk, f'{bid}.{p["id"]} breakable={p["breakable"]} 未定義'
+
+        atks = b.get('attacks', [])
+        enraged_cnt = sum(1 for a in atks if a.get('enragedOnly'))
+        if sz == 'large':
+            assert 400 <= b.get('hp', 0) <= 900, f'{bid} large hp 超出 400~900'
+            assert 1.5 <= b.get('scale', 0) <= 2.2, f'{bid} large scale 超出 1.5~2.2'
+            assert len(atks) >= 4 and enraged_cnt >= 1, f'{bid} large 招式或 enragedOnly 不足'
+        else:
+            assert 1500 <= b.get('hp', 0) <= 3000, f'{bid} giant hp 超出 1500~3000'
+            assert 2.2 <= b.get('scale', 0) <= 3.5, f'{bid} giant scale 超出 2.2~3.5'
+            assert len(atks) >= 6 and enraged_cnt >= 2, f'{bid} giant 招式或 enragedOnly 不足'
+
+        for a in atks:
+            assert a.get('type') in valid_attacks, f'{bid} 未知招式 type：{a.get("type")}'
+            assert 0.5 <= a.get('windup', 0) <= 1.5, f'{bid}.{a.get("name")} windup 須在 0.5~1.5'
+            if 'needPart' in a:
+                assert a['needPart'] in brk, f'{bid}.{a.get("name")} needPart 不存在'
+            if a.get('type') == 'summon':
+                assert a.get('creature') in known_monsters, f'{bid} summon creature 不存在：{a.get("creature")}'
+
+        for item_id, _w in b.get('carve', []):
+            assert item_id in known_items, f'{bid} carve 未知物品：{item_id}'
+        desc = b.get('desc', '')
+        assert desc and len(desc) <= 50, f'{bid} desc 字數({len(desc)})須在 1~50 內'
+
+    print(f'bosses OK: {len(bosses)} bosses ({", ".join(b["name"] for b in bosses)})')
 
 
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     extra_items, extra_monsters = load_extra_story_ids()
     check_story(items | extra_items, monsters | extra_monsters)
-    craft_targets, sell_keys, new_item_map = check_creatures(items, monsters)
+    craft_targets, sell_keys, new_item_map, c_ids = check_creatures(items, monsters)
+    check_bosses(items | set(new_item_map.keys()), monsters | c_ids)
     cook_counts = check_cooking(items, set(new_item_map.keys()))
     for iid, it in new_item_map.items():
         c_cnt = len(craft_targets.get(iid, set()))

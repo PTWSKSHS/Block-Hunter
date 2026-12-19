@@ -38583,6 +38583,2641 @@
         }
       ],
       "desc": "漆黑身軀帶著紫晶微光的地底異獸，在黑暗中會敏捷伏擊。"
+    },
+    {
+      "id": "gale_wyvern",
+      "name": "蒼翼龍",
+      "size": "medium",
+      "temper": "hostile",
+      "hp": 85,
+      "damage": 4,
+      "speed": 3.4,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "grass"
+      ],
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.76,
+        "height": 1.71,
+        "parts": [
+          {
+            "id": "body",
+            "size": [
+              0.72,
+              0.65,
+              1.06
+            ],
+            "pos": [
+              0.0,
+              0.91,
+              0.0
+            ],
+            "color": "#3f7359",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "size": [
+              0.57,
+              0.46,
+              0.53
+            ],
+            "pos": [
+              0.0,
+              -0.08,
+              0.3
+            ],
+            "color": "#d9e8b5",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "size": [
+              0.53,
+              0.49,
+              0.53
+            ],
+            "pos": [
+              0.0,
+              0.38,
+              0.57
+            ],
+            "color": "#3f7359",
+            "parent": "body"
+          },
+          {
+            "id": "crest",
+            "size": [
+              0.19,
+              0.38,
+              0.23
+            ],
+            "pos": [
+              0.0,
+              0.34,
+              -0.08
+            ],
+            "color": "#7ee081",
+            "shape": "cone",
+            "rot": [
+              -30,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "beak",
+            "size": [
+              0.23,
+              0.19,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.02,
+              0.38
+            ],
+            "color": "#d9e8b5",
+            "shape": "cone",
+            "rot": [
+              90,
+              0,
+              0
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "cheekL",
+            "size": [
+              0.11,
+              0.15,
+              0.15
+            ],
+            "pos": [
+              -0.27,
+              -0.04,
+              0.1
+            ],
+            "color": "#7ee081",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "cheekR",
+            "size": [
+              0.11,
+              0.15,
+              0.15
+            ],
+            "pos": [
+              0.27,
+              -0.04,
+              0.1
+            ],
+            "color": "#7ee081",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.11,
+              0.11,
+              0.08
+            ],
+            "pos": [
+              -0.19,
+              0.08,
+              0.27
+            ],
+            "color": "#ffdd44",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.11,
+              0.11,
+              0.08
+            ],
+            "pos": [
+              0.19,
+              0.08,
+              0.27
+            ],
+            "color": "#ffdd44",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "size": [
+              0.87,
+              0.11,
+              0.65
+            ],
+            "pos": [
+              -0.68,
+              0.11,
+              0.0
+            ],
+            "color": "#7ee081",
+            "rot": [
+              0,
+              0,
+              8
+            ],
+            "anim": "wingFlap",
+            "parent": "body"
+          },
+          {
+            "id": "wingR",
+            "size": [
+              0.87,
+              0.11,
+              0.65
+            ],
+            "pos": [
+              0.68,
+              0.11,
+              0.0
+            ],
+            "color": "#7ee081",
+            "rot": [
+              0,
+              0,
+              -8
+            ],
+            "anim": "wingFlap",
+            "parent": "body"
+          },
+          {
+            "id": "tail",
+            "size": [
+              0.42,
+              0.11,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.08,
+              -0.72
+            ],
+            "color": "#7ee081",
+            "rot": [
+              -15,
+              0,
+              0
+            ],
+            "parent": "body"
+          },
+          {
+            "id": "legL",
+            "size": [
+              0.13,
+              0.42,
+              0.13
+            ],
+            "pos": [
+              -0.19,
+              0.21,
+              0.04
+            ],
+            "color": "#d9e8b5",
+            "shape": "cylinder",
+            "top": 0.65,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "size": [
+              0.13,
+              0.42,
+              0.13
+            ],
+            "pos": [
+              0.19,
+              0.21,
+              0.04
+            ],
+            "color": "#d9e8b5",
+            "shape": "cylinder",
+            "top": 0.65,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "wyvern_scale",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "raw_meat",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "草原上展開寬大雙翼的中型飛龍，出手前會先展翅蓄力。"
+    },
+    {
+      "id": "moss_tusker",
+      "name": "巨牙豬",
+      "size": "medium",
+      "temper": "retaliate",
+      "hp": 100,
+      "damage": 5,
+      "speed": 2.8,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "grass"
+      ],
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.84,
+        "height": 1.8,
+        "parts": [
+          {
+            "id": "body",
+            "size": [
+              0.91,
+              0.8,
+              1.56
+            ],
+            "pos": [
+              0.0,
+              0.87,
+              0.0
+            ],
+            "color": "#5c432d"
+          },
+          {
+            "id": "chest",
+            "size": [
+              0.87,
+              0.68,
+              0.61
+            ],
+            "pos": [
+              0.0,
+              0.91,
+              0.49
+            ],
+            "color": "#88b85a"
+          },
+          {
+            "id": "belly",
+            "size": [
+              0.68,
+              0.23,
+              1.06
+            ],
+            "pos": [
+              0.0,
+              0.49,
+              0.04
+            ],
+            "color": "#e6d8b8"
+          },
+          {
+            "id": "ridge",
+            "size": [
+              0.23,
+              0.27,
+              0.84
+            ],
+            "pos": [
+              0.0,
+              1.33,
+              -0.04
+            ],
+            "color": "#88b85a"
+          },
+          {
+            "id": "tail",
+            "size": [
+              0.23,
+              0.23,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.99,
+              -0.91
+            ],
+            "color": "#88b85a",
+            "shape": "cylinder",
+            "top": 0.6,
+            "rot": [
+              65,
+              0,
+              0
+            ],
+            "anim": "tailWag"
+          },
+          {
+            "id": "tailTip",
+            "size": [
+              0.21,
+              0.34,
+              0.21
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              -0.34
+            ],
+            "color": "#e6d8b8",
+            "shape": "cone",
+            "rot": [
+              -55,
+              0,
+              0
+            ],
+            "parent": "tail"
+          },
+          {
+            "id": "neck",
+            "size": [
+              0.53,
+              0.49,
+              0.46
+            ],
+            "pos": [
+              0.0,
+              1.1,
+              0.72
+            ],
+            "color": "#88b85a",
+            "rot": [
+              20,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "size": [
+              0.68,
+              0.65,
+              0.68
+            ],
+            "pos": [
+              0.0,
+              1.29,
+              0.99
+            ],
+            "color": "#5c432d",
+            "anim": "headLook"
+          },
+          {
+            "id": "snout",
+            "size": [
+              0.38,
+              0.28,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.1,
+              0.38
+            ],
+            "color": "#e6d8b8",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "nose",
+            "size": [
+              0.17,
+              0.13,
+              0.11
+            ],
+            "pos": [
+              0.0,
+              -0.04,
+              0.59
+            ],
+            "color": "#88b85a",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "size": [
+              0.19,
+              0.42,
+              0.15
+            ],
+            "pos": [
+              -0.27,
+              0.4,
+              -0.06
+            ],
+            "color": "#88b85a",
+            "shape": "cone",
+            "rot": [
+              -10,
+              0,
+              18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "earR",
+            "size": [
+              0.19,
+              0.42,
+              0.15
+            ],
+            "pos": [
+              0.27,
+              0.4,
+              -0.06
+            ],
+            "color": "#88b85a",
+            "shape": "cone",
+            "rot": [
+              -10,
+              0,
+              -18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.23,
+              0.11,
+              0.34
+            ],
+            "color": "#ff9100",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.23,
+              0.11,
+              0.34
+            ],
+            "color": "#ff9100",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "legFL",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              -0.28,
+              0.28,
+              0.47
+            ],
+            "color": "#e6d8b8",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              0.28,
+              0.28,
+              0.47
+            ],
+            "color": "#e6d8b8",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              -0.28,
+              0.28,
+              -0.47
+            ],
+            "color": "#e6d8b8",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              0.28,
+              0.28,
+              -0.47
+            ],
+            "color": "#e6d8b8",
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "dino_fang",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "raw_meat",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "長著一對巨型彎牙的中型野豬，平常吃草，被打會猛烈衝撞。"
+    },
+    {
+      "id": "frost_stag",
+      "name": "雪原鹿",
+      "size": "medium",
+      "temper": "retaliate",
+      "hp": 95,
+      "damage": 4,
+      "speed": 3.2,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "snow"
+      ],
+      "time": "day",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.84,
+        "height": 1.8,
+        "parts": [
+          {
+            "id": "body",
+            "size": [
+              0.91,
+              0.8,
+              1.56
+            ],
+            "pos": [
+              0.0,
+              0.87,
+              0.0
+            ],
+            "color": "#c7d9eb"
+          },
+          {
+            "id": "chest",
+            "size": [
+              0.87,
+              0.68,
+              0.61
+            ],
+            "pos": [
+              0.0,
+              0.91,
+              0.49
+            ],
+            "color": "#6ee7ff"
+          },
+          {
+            "id": "belly",
+            "size": [
+              0.68,
+              0.23,
+              1.06
+            ],
+            "pos": [
+              0.0,
+              0.49,
+              0.04
+            ],
+            "color": "#7590ab"
+          },
+          {
+            "id": "ridge",
+            "size": [
+              0.23,
+              0.27,
+              0.84
+            ],
+            "pos": [
+              0.0,
+              1.33,
+              -0.04
+            ],
+            "color": "#6ee7ff",
+            "glow": true
+          },
+          {
+            "id": "tail",
+            "size": [
+              0.23,
+              0.23,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.99,
+              -0.91
+            ],
+            "color": "#6ee7ff",
+            "shape": "cylinder",
+            "top": 0.6,
+            "rot": [
+              65,
+              0,
+              0
+            ],
+            "anim": "tailWag"
+          },
+          {
+            "id": "tailTip",
+            "size": [
+              0.21,
+              0.34,
+              0.21
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              -0.34
+            ],
+            "color": "#7590ab",
+            "shape": "cone",
+            "rot": [
+              -55,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "tail"
+          },
+          {
+            "id": "neck",
+            "size": [
+              0.53,
+              0.49,
+              0.46
+            ],
+            "pos": [
+              0.0,
+              1.1,
+              0.72
+            ],
+            "color": "#6ee7ff",
+            "rot": [
+              20,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "size": [
+              0.68,
+              0.65,
+              0.68
+            ],
+            "pos": [
+              0.0,
+              1.29,
+              0.99
+            ],
+            "color": "#c7d9eb",
+            "anim": "headLook"
+          },
+          {
+            "id": "snout",
+            "size": [
+              0.38,
+              0.28,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.1,
+              0.38
+            ],
+            "color": "#7590ab",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "nose",
+            "size": [
+              0.17,
+              0.13,
+              0.11
+            ],
+            "pos": [
+              0.0,
+              -0.04,
+              0.59
+            ],
+            "color": "#6ee7ff",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "size": [
+              0.19,
+              0.42,
+              0.15
+            ],
+            "pos": [
+              -0.27,
+              0.4,
+              -0.06
+            ],
+            "color": "#6ee7ff",
+            "shape": "cone",
+            "rot": [
+              -10,
+              0,
+              18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "earR",
+            "size": [
+              0.19,
+              0.42,
+              0.15
+            ],
+            "pos": [
+              0.27,
+              0.4,
+              -0.06
+            ],
+            "color": "#6ee7ff",
+            "shape": "cone",
+            "rot": [
+              -10,
+              0,
+              -18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.23,
+              0.11,
+              0.34
+            ],
+            "color": "#ffffff",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.23,
+              0.11,
+              0.34
+            ],
+            "color": "#ffffff",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "legFL",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              -0.28,
+              0.28,
+              0.47
+            ],
+            "color": "#7590ab",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              0.28,
+              0.28,
+              0.47
+            ],
+            "color": "#7590ab",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              -0.28,
+              0.28,
+              -0.47
+            ],
+            "color": "#7590ab",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              0.28,
+              0.28,
+              -0.47
+            ],
+            "color": "#7590ab",
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "ice_core",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "ice_crystal",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "頭頂閃耀冰晶巨角的高大雪鹿，氣質優雅，受攻擊才會反擊。"
+    },
+    {
+      "id": "ice_goliath",
+      "name": "冰甲獸",
+      "size": "medium",
+      "temper": "hostile",
+      "hp": 120,
+      "damage": 5,
+      "speed": 2.6,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "snow"
+      ],
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.8,
+        "height": 2.18,
+        "parts": [
+          {
+            "id": "torso",
+            "size": [
+              1.03,
+              0.95,
+              0.72
+            ],
+            "pos": [
+              0.0,
+              1.22,
+              0.0
+            ],
+            "color": "#5882a8"
+          },
+          {
+            "id": "core",
+            "size": [
+              0.38,
+              0.38,
+              0.23
+            ],
+            "pos": [
+              0.0,
+              1.33,
+              0.36
+            ],
+            "color": "#9be2ff",
+            "shape": "sphere",
+            "glow": true
+          },
+          {
+            "id": "waist",
+            "size": [
+              0.72,
+              0.3,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.72,
+              0.0
+            ],
+            "color": "#d6ecff"
+          },
+          {
+            "id": "shoulderL",
+            "size": [
+              0.46,
+              0.42,
+              0.46
+            ],
+            "pos": [
+              -0.68,
+              1.52,
+              0.0
+            ],
+            "color": "#9be2ff",
+            "shape": "sphere"
+          },
+          {
+            "id": "shoulderR",
+            "size": [
+              0.46,
+              0.42,
+              0.46
+            ],
+            "pos": [
+              0.68,
+              1.52,
+              0.0
+            ],
+            "color": "#9be2ff",
+            "shape": "sphere"
+          },
+          {
+            "id": "head",
+            "size": [
+              0.72,
+              0.65,
+              0.68
+            ],
+            "pos": [
+              0.0,
+              2.01,
+              0.0
+            ],
+            "color": "#5882a8",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "size": [
+              0.19,
+              0.38,
+              0.19
+            ],
+            "pos": [
+              -0.27,
+              0.38,
+              0.0
+            ],
+            "color": "#9be2ff",
+            "shape": "cone",
+            "rot": [
+              0,
+              0,
+              20
+            ],
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "hornR",
+            "size": [
+              0.19,
+              0.38,
+              0.19
+            ],
+            "pos": [
+              0.27,
+              0.38,
+              0.0
+            ],
+            "color": "#9be2ff",
+            "shape": "cone",
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.15,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.17,
+              0.06,
+              0.34
+            ],
+            "color": "#66f2ff",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.15,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.17,
+              0.06,
+              0.34
+            ],
+            "color": "#66f2ff",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "armL",
+            "size": [
+              0.3,
+              0.72,
+              0.3
+            ],
+            "pos": [
+              -0.72,
+              1.06,
+              0.08
+            ],
+            "color": "#d6ecff",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "armR",
+            "size": [
+              0.3,
+              0.72,
+              0.3
+            ],
+            "pos": [
+              0.72,
+              1.06,
+              0.08
+            ],
+            "color": "#d6ecff",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "fistL",
+            "size": [
+              0.38,
+              0.34,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.38,
+              0.04
+            ],
+            "color": "#9be2ff",
+            "shape": "sphere",
+            "parent": "armL"
+          },
+          {
+            "id": "fistR",
+            "size": [
+              0.38,
+              0.34,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.38,
+              0.04
+            ],
+            "color": "#9be2ff",
+            "shape": "sphere",
+            "parent": "armR"
+          },
+          {
+            "id": "legL",
+            "size": [
+              0.34,
+              0.65,
+              0.34
+            ],
+            "pos": [
+              -0.28,
+              0.32,
+              0.0
+            ],
+            "color": "#d6ecff",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "size": [
+              0.34,
+              0.65,
+              0.34
+            ],
+            "pos": [
+              0.28,
+              0.32,
+              0.0
+            ],
+            "color": "#d6ecff",
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "ice_core",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "ice_crystal",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "身披厚實冰甲的中型重裝獸，雙拳沉重，看見紅圈預兆要記得閃。"
+    },
+    {
+      "id": "magma_wyvern",
+      "name": "炎翼龍",
+      "size": "medium",
+      "temper": "hostile",
+      "hp": 115,
+      "damage": 6,
+      "speed": 3.4,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "lava"
+      ],
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.76,
+        "height": 1.71,
+        "parts": [
+          {
+            "id": "body",
+            "size": [
+              0.72,
+              0.65,
+              1.06
+            ],
+            "pos": [
+              0.0,
+              0.91,
+              0.0
+            ],
+            "color": "#6e2318",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "size": [
+              0.57,
+              0.46,
+              0.53
+            ],
+            "pos": [
+              0.0,
+              -0.08,
+              0.3
+            ],
+            "color": "#ffbb55",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "size": [
+              0.53,
+              0.49,
+              0.53
+            ],
+            "pos": [
+              0.0,
+              0.38,
+              0.57
+            ],
+            "color": "#6e2318",
+            "parent": "body"
+          },
+          {
+            "id": "crest",
+            "size": [
+              0.19,
+              0.38,
+              0.23
+            ],
+            "pos": [
+              0.0,
+              0.34,
+              -0.08
+            ],
+            "color": "#ff6a2b",
+            "shape": "cone",
+            "rot": [
+              -30,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "beak",
+            "size": [
+              0.23,
+              0.19,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.02,
+              0.38
+            ],
+            "color": "#ffbb55",
+            "shape": "cone",
+            "rot": [
+              90,
+              0,
+              0
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "cheekL",
+            "size": [
+              0.11,
+              0.15,
+              0.15
+            ],
+            "pos": [
+              -0.27,
+              -0.04,
+              0.1
+            ],
+            "color": "#ff6a2b",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "cheekR",
+            "size": [
+              0.11,
+              0.15,
+              0.15
+            ],
+            "pos": [
+              0.27,
+              -0.04,
+              0.1
+            ],
+            "color": "#ff6a2b",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.11,
+              0.11,
+              0.08
+            ],
+            "pos": [
+              -0.19,
+              0.08,
+              0.27
+            ],
+            "color": "#ffff66",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.11,
+              0.11,
+              0.08
+            ],
+            "pos": [
+              0.19,
+              0.08,
+              0.27
+            ],
+            "color": "#ffff66",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "size": [
+              0.87,
+              0.11,
+              0.65
+            ],
+            "pos": [
+              -0.68,
+              0.11,
+              0.0
+            ],
+            "color": "#ff6a2b",
+            "rot": [
+              0,
+              0,
+              8
+            ],
+            "anim": "wingFlap",
+            "parent": "body"
+          },
+          {
+            "id": "wingR",
+            "size": [
+              0.87,
+              0.11,
+              0.65
+            ],
+            "pos": [
+              0.68,
+              0.11,
+              0.0
+            ],
+            "color": "#ff6a2b",
+            "rot": [
+              0,
+              0,
+              -8
+            ],
+            "anim": "wingFlap",
+            "parent": "body"
+          },
+          {
+            "id": "tail",
+            "size": [
+              0.42,
+              0.11,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.08,
+              -0.72
+            ],
+            "color": "#ff6a2b",
+            "rot": [
+              -15,
+              0,
+              0
+            ],
+            "parent": "body"
+          },
+          {
+            "id": "legL",
+            "size": [
+              0.13,
+              0.42,
+              0.13
+            ],
+            "pos": [
+              -0.19,
+              0.21,
+              0.04
+            ],
+            "color": "#ffbb55",
+            "shape": "cylinder",
+            "top": 0.65,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "size": [
+              0.13,
+              0.42,
+              0.13
+            ],
+            "pos": [
+              0.19,
+              0.21,
+              0.04
+            ],
+            "color": "#ffbb55",
+            "shape": "cylinder",
+            "top": 0.65,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "ember_core",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "fire_crystal",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "翼膜流轉火光的中型火山飛龍，會以強風與利爪追擊獵人。"
+    },
+    {
+      "id": "basalt_rammer",
+      "name": "熔岩牛",
+      "size": "medium",
+      "temper": "retaliate",
+      "hp": 135,
+      "damage": 6,
+      "speed": 2.5,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "lava"
+      ],
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.84,
+        "height": 1.8,
+        "parts": [
+          {
+            "id": "body",
+            "size": [
+              0.91,
+              0.8,
+              1.56
+            ],
+            "pos": [
+              0.0,
+              0.87,
+              0.0
+            ],
+            "color": "#383336"
+          },
+          {
+            "id": "chest",
+            "size": [
+              0.87,
+              0.68,
+              0.61
+            ],
+            "pos": [
+              0.0,
+              0.91,
+              0.49
+            ],
+            "color": "#ff5722"
+          },
+          {
+            "id": "belly",
+            "size": [
+              0.68,
+              0.23,
+              1.06
+            ],
+            "pos": [
+              0.0,
+              0.49,
+              0.04
+            ],
+            "color": "#1f1c1e"
+          },
+          {
+            "id": "ridge",
+            "size": [
+              0.23,
+              0.27,
+              0.84
+            ],
+            "pos": [
+              0.0,
+              1.33,
+              -0.04
+            ],
+            "color": "#ff5722",
+            "glow": true
+          },
+          {
+            "id": "tail",
+            "size": [
+              0.23,
+              0.23,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.99,
+              -0.91
+            ],
+            "color": "#ff5722",
+            "shape": "cylinder",
+            "top": 0.6,
+            "rot": [
+              65,
+              0,
+              0
+            ],
+            "anim": "tailWag"
+          },
+          {
+            "id": "tailTip",
+            "size": [
+              0.21,
+              0.34,
+              0.21
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              -0.34
+            ],
+            "color": "#1f1c1e",
+            "shape": "cone",
+            "rot": [
+              -55,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "tail"
+          },
+          {
+            "id": "neck",
+            "size": [
+              0.53,
+              0.49,
+              0.46
+            ],
+            "pos": [
+              0.0,
+              1.1,
+              0.72
+            ],
+            "color": "#ff5722",
+            "rot": [
+              20,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "size": [
+              0.68,
+              0.65,
+              0.68
+            ],
+            "pos": [
+              0.0,
+              1.29,
+              0.99
+            ],
+            "color": "#383336",
+            "anim": "headLook"
+          },
+          {
+            "id": "snout",
+            "size": [
+              0.38,
+              0.28,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.1,
+              0.38
+            ],
+            "color": "#1f1c1e",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "nose",
+            "size": [
+              0.17,
+              0.13,
+              0.11
+            ],
+            "pos": [
+              0.0,
+              -0.04,
+              0.59
+            ],
+            "color": "#ff5722",
+            "shape": "sphere",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "size": [
+              0.19,
+              0.42,
+              0.15
+            ],
+            "pos": [
+              -0.27,
+              0.4,
+              -0.06
+            ],
+            "color": "#ff5722",
+            "shape": "cone",
+            "rot": [
+              -10,
+              0,
+              18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "earR",
+            "size": [
+              0.19,
+              0.42,
+              0.15
+            ],
+            "pos": [
+              0.27,
+              0.4,
+              -0.06
+            ],
+            "color": "#ff5722",
+            "shape": "cone",
+            "rot": [
+              -10,
+              0,
+              -18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.23,
+              0.11,
+              0.34
+            ],
+            "color": "#ffea00",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.23,
+              0.11,
+              0.34
+            ],
+            "color": "#ffea00",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "legFL",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              -0.28,
+              0.28,
+              0.47
+            ],
+            "color": "#1f1c1e",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              0.28,
+              0.28,
+              0.47
+            ],
+            "color": "#1f1c1e",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              -0.28,
+              0.28,
+              -0.47
+            ],
+            "color": "#1f1c1e",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "size": [
+              0.25,
+              0.57,
+              0.25
+            ],
+            "pos": [
+              0.28,
+              0.28,
+              -0.47
+            ],
+            "color": "#1f1c1e",
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "obsidian_chip",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "fire_crystal",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "頭頂黑曜石巨角的中型蠻牛，防禦極高，被打後會憤怒頂撞。"
+    },
+    {
+      "id": "thunder_mantis",
+      "name": "雷鐮蟲",
+      "size": "medium",
+      "temper": "hostile",
+      "hp": 110,
+      "damage": 5,
+      "speed": 3.3,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "cave"
+      ],
+      "time": "dark",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.87,
+        "height": 1.37,
+        "parts": [
+          {
+            "id": "shell",
+            "size": [
+              1.33,
+              0.61,
+              1.18
+            ],
+            "pos": [
+              0.0,
+              0.61,
+              0.0
+            ],
+            "color": "#2b3d4f",
+            "anim": "bob"
+          },
+          {
+            "id": "plate",
+            "size": [
+              0.91,
+              0.27,
+              0.84
+            ],
+            "pos": [
+              0.0,
+              0.34,
+              -0.04
+            ],
+            "color": "#ffe600",
+            "glow": true,
+            "parent": "shell"
+          },
+          {
+            "id": "rim",
+            "size": [
+              1.44,
+              0.15,
+              1.29
+            ],
+            "pos": [
+              0.0,
+              -0.11,
+              0.0
+            ],
+            "color": "#1c2733",
+            "parent": "shell"
+          },
+          {
+            "id": "eyeStalkL",
+            "size": [
+              0.1,
+              0.23,
+              0.1
+            ],
+            "pos": [
+              -0.28,
+              0.3,
+              0.46
+            ],
+            "color": "#1c2733",
+            "shape": "cylinder",
+            "top": 0.8,
+            "rot": [
+              15,
+              0,
+              -10
+            ],
+            "parent": "shell"
+          },
+          {
+            "id": "eyeStalkR",
+            "size": [
+              0.1,
+              0.23,
+              0.1
+            ],
+            "pos": [
+              0.28,
+              0.3,
+              0.46
+            ],
+            "color": "#1c2733",
+            "shape": "cylinder",
+            "top": 0.8,
+            "rot": [
+              15,
+              0,
+              10
+            ],
+            "parent": "shell"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.15,
+              0.15,
+              0.15
+            ],
+            "pos": [
+              -0.3,
+              0.44,
+              0.49
+            ],
+            "color": "#80e5ff",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "shell"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.15,
+              0.15,
+              0.15
+            ],
+            "pos": [
+              0.3,
+              0.44,
+              0.49
+            ],
+            "color": "#80e5ff",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "shell"
+          },
+          {
+            "id": "armL",
+            "size": [
+              0.23,
+              0.23,
+              0.42
+            ],
+            "pos": [
+              -0.72,
+              -0.02,
+              0.38
+            ],
+            "color": "#1c2733",
+            "rot": [
+              0,
+              20,
+              0
+            ],
+            "parent": "shell"
+          },
+          {
+            "id": "armR",
+            "size": [
+              0.23,
+              0.23,
+              0.42
+            ],
+            "pos": [
+              0.72,
+              -0.02,
+              0.38
+            ],
+            "color": "#1c2733",
+            "rot": [
+              0,
+              -20,
+              0
+            ],
+            "parent": "shell"
+          },
+          {
+            "id": "clawL",
+            "size": [
+              0.42,
+              0.34,
+              0.49
+            ],
+            "pos": [
+              -0.84,
+              0.04,
+              0.66
+            ],
+            "color": "#ffe600",
+            "shape": "sphere",
+            "parent": "shell"
+          },
+          {
+            "id": "clawR",
+            "size": [
+              0.42,
+              0.34,
+              0.49
+            ],
+            "pos": [
+              0.84,
+              0.04,
+              0.66
+            ],
+            "color": "#ffe600",
+            "shape": "sphere",
+            "parent": "shell"
+          },
+          {
+            "id": "pincerL",
+            "size": [
+              0.19,
+              0.3,
+              0.19
+            ],
+            "pos": [
+              -0.76,
+              0.08,
+              0.91
+            ],
+            "color": "#1c2733",
+            "shape": "cone",
+            "rot": [
+              85,
+              15,
+              0
+            ],
+            "parent": "shell"
+          },
+          {
+            "id": "pincerR",
+            "size": [
+              0.19,
+              0.3,
+              0.19
+            ],
+            "pos": [
+              0.76,
+              0.08,
+              0.91
+            ],
+            "color": "#1c2733",
+            "shape": "cone",
+            "rot": [
+              85,
+              -15,
+              0
+            ],
+            "parent": "shell"
+          },
+          {
+            "id": "legL1",
+            "size": [
+              0.19,
+              0.42,
+              0.19
+            ],
+            "pos": [
+              -0.65,
+              0.21,
+              0.23
+            ],
+            "color": "#1c2733",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legL2",
+            "size": [
+              0.19,
+              0.42,
+              0.19
+            ],
+            "pos": [
+              -0.65,
+              0.21,
+              -0.27
+            ],
+            "color": "#1c2733",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legR1",
+            "size": [
+              0.19,
+              0.42,
+              0.19
+            ],
+            "pos": [
+              0.65,
+              0.21,
+              0.23
+            ],
+            "color": "#1c2733",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legR2",
+            "size": [
+              0.19,
+              0.42,
+              0.19
+            ],
+            "pos": [
+              0.65,
+              0.21,
+              -0.27
+            ],
+            "color": "#1c2733",
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "amethyst_bit",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "iron_ore",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "舉著發光電光雙鐮的中型洞窟巨蟲，在暗處會主動揮鐮突襲。"
+    },
+    {
+      "id": "ruin_warden",
+      "name": "巨石兵",
+      "size": "medium",
+      "temper": "retaliate",
+      "hp": 140,
+      "damage": 6,
+      "speed": 2.2,
+      "attack": {
+        "range": 2.4,
+        "cooldown": 1.6,
+        "windup": 0.65
+      },
+      "aggroRange": 12,
+      "calmAfter": 10,
+      "fleeSpeedMul": 1.4,
+      "biomes": [
+        "cave"
+      ],
+      "time": "dark",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "flying": false,
+      "model": {
+        "radius": 0.8,
+        "height": 2.18,
+        "parts": [
+          {
+            "id": "torso",
+            "size": [
+              1.03,
+              0.95,
+              0.72
+            ],
+            "pos": [
+              0.0,
+              1.22,
+              0.0
+            ],
+            "color": "#5e636b"
+          },
+          {
+            "id": "core",
+            "size": [
+              0.38,
+              0.38,
+              0.23
+            ],
+            "pos": [
+              0.0,
+              1.33,
+              0.36
+            ],
+            "color": "#5ce1e6",
+            "shape": "sphere",
+            "glow": true
+          },
+          {
+            "id": "waist",
+            "size": [
+              0.72,
+              0.3,
+              0.57
+            ],
+            "pos": [
+              0.0,
+              0.72,
+              0.0
+            ],
+            "color": "#3e4247"
+          },
+          {
+            "id": "shoulderL",
+            "size": [
+              0.46,
+              0.42,
+              0.46
+            ],
+            "pos": [
+              -0.68,
+              1.52,
+              0.0
+            ],
+            "color": "#5ce1e6",
+            "shape": "sphere"
+          },
+          {
+            "id": "shoulderR",
+            "size": [
+              0.46,
+              0.42,
+              0.46
+            ],
+            "pos": [
+              0.68,
+              1.52,
+              0.0
+            ],
+            "color": "#5ce1e6",
+            "shape": "sphere"
+          },
+          {
+            "id": "head",
+            "size": [
+              0.72,
+              0.65,
+              0.68
+            ],
+            "pos": [
+              0.0,
+              2.01,
+              0.0
+            ],
+            "color": "#5e636b",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "size": [
+              0.19,
+              0.38,
+              0.19
+            ],
+            "pos": [
+              -0.27,
+              0.38,
+              0.0
+            ],
+            "color": "#5ce1e6",
+            "shape": "cone",
+            "rot": [
+              0,
+              0,
+              20
+            ],
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "hornR",
+            "size": [
+              0.19,
+              0.38,
+              0.19
+            ],
+            "pos": [
+              0.27,
+              0.38,
+              0.0
+            ],
+            "color": "#5ce1e6",
+            "shape": "cone",
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.15,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.17,
+              0.06,
+              0.34
+            ],
+            "color": "#ffe066",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.15,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.17,
+              0.06,
+              0.34
+            ],
+            "color": "#ffe066",
+            "shape": "sphere",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "armL",
+            "size": [
+              0.3,
+              0.72,
+              0.3
+            ],
+            "pos": [
+              -0.72,
+              1.06,
+              0.08
+            ],
+            "color": "#3e4247",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "armR",
+            "size": [
+              0.3,
+              0.72,
+              0.3
+            ],
+            "pos": [
+              0.72,
+              1.06,
+              0.08
+            ],
+            "color": "#3e4247",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "fistL",
+            "size": [
+              0.38,
+              0.34,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.38,
+              0.04
+            ],
+            "color": "#5ce1e6",
+            "shape": "sphere",
+            "parent": "armL"
+          },
+          {
+            "id": "fistR",
+            "size": [
+              0.38,
+              0.34,
+              0.38
+            ],
+            "pos": [
+              0.0,
+              -0.38,
+              0.04
+            ],
+            "color": "#5ce1e6",
+            "shape": "sphere",
+            "parent": "armR"
+          },
+          {
+            "id": "legL",
+            "size": [
+              0.34,
+              0.65,
+              0.34
+            ],
+            "pos": [
+              -0.28,
+              0.32,
+              0.0
+            ],
+            "color": "#3e4247",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "size": [
+              0.34,
+              0.65,
+              0.34
+            ],
+            "pos": [
+              0.28,
+              0.32,
+              0.0
+            ],
+            "color": "#3e4247",
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "stone_core",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "iron_ore",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        }
+      ],
+      "desc": "胸口鑲著發光晶核的高大遺跡守衛，出手緩慢但威力驚人。"
     }
   ],
   "newItems": [
@@ -39445,6 +42080,54 @@
       "edible": false
     },
     {
+      "id": "wyvern_scale",
+      "name": "飛龍鱗",
+      "type": "material",
+      "rarity": 2,
+      "desc": "蒼翼龍掉落的堅韌鱗片，可鍛造飛龍戰劍或草鱗鎧甲。",
+      "icon": {
+        "shape": "scale",
+        "color": "#5ca676"
+      },
+      "edible": false
+    },
+    {
+      "id": "flame_scale",
+      "name": "炎龍鱗",
+      "type": "material",
+      "rarity": 3,
+      "desc": "熔核方龍身上的熾熱龍鱗，可鍛造炎龍頭盔與熔核戰鎧。",
+      "icon": {
+        "shape": "scale",
+        "color": "#ff5722"
+      },
+      "edible": false
+    },
+    {
+      "id": "molten_core",
+      "name": "熔核晶",
+      "type": "material",
+      "rarity": 4,
+      "desc": "熔核方龍體內的稀有火晶核，可鍛造熔核戰鎧與炎龍頭盔。",
+      "icon": {
+        "shape": "gem",
+        "color": "#ff8c2b"
+      },
+      "edible": false
+    },
+    {
+      "id": "thunder_horn",
+      "name": "雷獸角",
+      "type": "material",
+      "rarity": 4,
+      "desc": "雷角岩獸頭頂的蓄電巨角，可鍛造雷角戰劍與光亮護符。",
+      "icon": {
+        "shape": "horn",
+        "color": "#ffe600"
+      },
+      "edible": false
+    },
+    {
       "id": "charm_guard",
       "name": "堅守護符",
       "type": "charm",
@@ -39673,6 +42356,89 @@
       "icon": {
         "shape": "scale",
         "color": "#628544"
+      },
+      "edible": false
+    },
+    {
+      "id": "wyvern_sword",
+      "name": "飛龍戰劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 9,
+        "speed": 0.38,
+        "scale": {
+          "str": "C",
+          "dex": "B"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "飛龍鱗鍛造的輕快戰劍，揮舞時像疾風一樣俐落。",
+      "icon": {
+        "shape": "scale",
+        "color": "#7ee081"
+      },
+      "edible": false
+    },
+    {
+      "id": "flame_helm",
+      "name": "炎龍頭盔",
+      "type": "armor",
+      "slot": "head",
+      "armor": 0.1,
+      "set": "molten",
+      "weight": 4,
+      "rarity": 4,
+      "desc": "炎龍鱗與熔核晶鍛造的戰盔，散發威嚴的火光。",
+      "icon": {
+        "shape": "scale",
+        "color": "#ff5722"
+      },
+      "edible": false
+    },
+    {
+      "id": "molten_chest",
+      "name": "熔核戰鎧",
+      "type": "armor",
+      "slot": "body",
+      "armor": 0.18,
+      "set": "molten",
+      "weight": 7,
+      "rarity": 4,
+      "desc": "熔核晶打造的頂級重鎧，防禦力與苔岩鎧甲並駕齊驅。",
+      "icon": {
+        "shape": "gem",
+        "color": "#ff8c2b"
+      },
+      "edible": false
+    },
+    {
+      "id": "thunder_sword",
+      "name": "雷角戰劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 10,
+        "speed": 0.38,
+        "scale": {
+          "str": "B",
+          "dex": "B"
+        },
+        "req": {
+          "str": 6,
+          "dex": 6
+        }
+      },
+      "durability": 500,
+      "rarity": 4,
+      "desc": "雷獸角鍛造的精良戰劍，威力與苔岩單手劍不相上下。",
+      "icon": {
+        "shape": "horn",
+        "color": "#ffe600"
       },
       "edible": false
     }
@@ -40482,6 +43248,70 @@
           "dino_plate": 2,
           "iron_ingot": 1
         }
+      },
+      {
+        "result": {
+          "id": "wyvern_sword",
+          "count": 1
+        },
+        "needs": {
+          "wyvern_scale": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "grass_chest",
+          "count": 1
+        },
+        "needs": {
+          "wyvern_scale": 4,
+          "scale_chip": 2
+        }
+      },
+      {
+        "result": {
+          "id": "flame_helm",
+          "count": 1
+        },
+        "needs": {
+          "flame_scale": 3,
+          "molten_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "molten_chest",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "flame_scale": 4,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "thunder_sword",
+          "count": 1
+        },
+        "needs": {
+          "thunder_horn": 2,
+          "thunder_crystal": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "charm_light",
+          "count": 1
+        },
+        "needs": {
+          "thunder_horn": 1,
+          "spark_gland": 2,
+          "gold_ingot": 1
+        }
       }
     ]
   },
@@ -40568,7 +43398,15 @@
       "amethyst_helm": 34,
       "dino_sword": 34,
       "dino_chest": 34,
-      "dino_boots": 34
+      "dino_boots": 34,
+      "wyvern_scale": 4,
+      "flame_scale": 10,
+      "molten_core": 24,
+      "thunder_horn": 24,
+      "wyvern_sword": 34,
+      "flame_helm": 34,
+      "molten_chest": 34,
+      "thunder_sword": 34
     }
   }
 }

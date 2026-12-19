@@ -229,41 +229,69 @@
       };
       for (const p of c.model.parts) make(p);
 
-      const dropsText = c.drops.map((d) => `${itemNameMap[d.id] || d.id} ×${d.min}～${d.max}（${Math.round(d.chance * 100)}%）`).join('、');
-      document.getElementById('info').innerHTML = `
-        <strong>${c.name}</strong>（<code>${c.id}</code>）｜
-        區域：${c.biomes.map((b) => BIOME_ZH[b] || b).join('、')}｜
-        個性：${TEMPER_ZH[c.temper]}｜
-        血量：${c.hp}｜傷害：${c.damage}｜速度：${c.speed}${c.flying ? '｜會飛' : ''}<br>
-        掉落：${dropsText}<br>
-        圖鑑：${c.desc}
-      `;
+      const isBoss = c._isBoss;
+      camDist = Math.max(2.6, (c.model.height || 1) * 1.9);
+      camTargetY = (c.model.height || 1) * 0.48;
+
+      if (isBoss) {
+        const carveText = (c.carve || []).map(([id, w]) => `${itemNameMap[id] || id} (${Math.round(w * 100)}%)`).join('、');
+        const atkText = (c.attacks || []).map((a) => `${a.name}${a.enragedOnly ? '(憤怒)' : ''}`).join('、');
+        document.getElementById('info').innerHTML = `
+          <strong>${c.name}</strong>（<code>${c.id}</code>｜${c.size === 'giant' ? '超大型頭目' : '大型頭目'} ×${c.scale}）｜
+          區域：${BIOME_ZH[c.biome] || c.biome}｜屬性：${c.element}｜血量：${c.hp}${c.flying ? '｜會飛' : ''}<br>
+          招式（${c.attacks.length}招）：${atkText}<br>
+          剝取：${carveText}<br>
+          圖鑑：${c.desc}
+        `;
+      } else {
+        const dropsText = c.drops.map((d) => `${itemNameMap[d.id] || d.id} ×${d.min}～${d.max}（${Math.round(d.chance * 100)}%）`).join('、');
+        document.getElementById('info').innerHTML = `
+          <strong>${c.name}</strong>（<code>${c.id}</code>${c.size === 'medium' ? '｜中型魔物' : ''}）｜
+          區域：${c.biomes.map((b) => BIOME_ZH[b] || b).join('、')}｜
+          個性：${TEMPER_ZH[c.temper]}｜
+          血量：${c.hp}｜傷害：${c.damage}｜速度：${c.speed}${c.flying ? '｜會飛' : ''}<br>
+          掉落：${dropsText}<br>
+          圖鑑：${c.desc}
+        `;
+      }
     }
 
+    let camDist = 2.6;
+    let camTargetY = 0.45;
+
     async function init() {
-      const [cRes, iRes] = await Promise.all([
+      const [cRes, iRes, bRes] = await Promise.all([
         fetch('../data/creatures.json').then((r) => r.json()),
         fetch('../data/items.json').then((r) => r.json()),
+        fetch('../data/bosses.json').then((r) => r.json()).catch(() => ({ bosses: [] })),
       ]);
       for (const it of iRes.items) itemNameMap[it.id] = it.name;
       for (const it of cRes.newItems) itemNameMap[it.id] = it.name;
 
+      const bossList = (bRes.bosses || []).map((b) => ({ ...b, _isBoss: true, biomes: [b.biome], temper: 'hostile' }));
+      const allEntries = [...cRes.creatures, ...bossList];
+
       const listEl = document.getElementById('list');
       const filtersEl = document.getElementById('filters');
-      document.getElementById('count').textContent = cRes.creatures.length;
+      document.getElementById('count').textContent = allEntries.length;
 
       let activeBiome = 'all';
       function renderList() {
         listEl.innerHTML = '';
         const shown = activeBiome === 'all'
-          ? cRes.creatures
-          : cRes.creatures.filter((c) => c.biomes.includes(activeBiome));
+          ? allEntries
+          : activeBiome === 'medium'
+            ? cRes.creatures.filter((c) => c.size === 'medium')
+            : activeBiome === 'boss'
+              ? bossList
+              : allEntries.filter((c) => c.biomes.includes(activeBiome));
         shown.forEach((c, idx) => {
           const btn = document.createElement('button');
           btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
+          const tagText = c._isBoss ? '頭目' : (c.size === 'medium' ? '中型' : TEMPER_ZH[c.temper]);
           btn.innerHTML = `
-            <span>${c.name} <small style="color:#9fb0c7;">(${c.biomes.map((b) => BIOME_ZH[b]).join('/')})</small></span>
-            <span class="tag ${c.temper}">${TEMPER_ZH[c.temper]}</span>
+            <span>${c.name} <small style="color:#9fb0c7;">(${c.biomes.map((b) => BIOME_ZH[b] || b).join('/')})</small></span>
+            <span class="tag ${c.temper}">${tagText}</span>
           `;
           btn.addEventListener('click', () => {
             for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
@@ -275,7 +303,7 @@
         if (shown.length) buildCreature(shown[0]);
       }
 
-      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟']]) {
+      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目']]) {
         const fb = document.createElement('button');
         fb.className = 'ctrl-btn' + (key === 'all' ? ' on' : '');
         fb.textContent = label;
@@ -297,13 +325,13 @@
       const t = (now - t0) / 1000;
       if (autoSpin && !dragging) yaw += 0.008;
 
-      const dist = 2.6;
+      const dist = camDist;
       camera.position.set(
         Math.sin(yaw) * Math.cos(pitch) * dist,
-        0.5 + Math.sin(pitch) * dist,
+        camTargetY + Math.sin(pitch) * dist,
         Math.cos(yaw) * Math.cos(pitch) * dist
       );
-      camera.lookAt(0, 0.45, 0);
+      camera.lookAt(0, camTargetY, 0);
 
       for (const { mesh, def, basePos } of animParts) {
         if (!playAnim) {

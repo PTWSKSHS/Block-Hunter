@@ -345,6 +345,18 @@ EXTRA_SPECS = [
     ('amethyst_prowler', '暗晶獸', 'cave', 'hostile', 26, 4, 4.2, 'dark', False, 'quadruped', ('#24242e', '#c27dff', '#3d364f', '#ff80ab', True), 'amethyst_bit', '漆黑身軀帶著紫晶微光的地底異獸，在黑暗中會敏捷伏擊。'),
 ]
 
+# 新增 8 種中型魔物（size: "medium"，四區各 2 種，參考魔物獵人中型體型與出招節奏）
+MEDIUM_SPECS = [
+    ('gale_wyvern', '蒼翼龍', 'grass', 'hostile', 85, 4, 3.4, 'any', False, 'bird', ('#3f7359', '#7ee081', '#d9e8b5', '#ffdd44', True), 'wyvern_scale', '草原上展開寬大雙翼的中型飛龍，出手前會先展翅蓄力。'),
+    ('moss_tusker', '巨牙豬', 'grass', 'retaliate', 100, 5, 2.8, 'any', False, 'quadruped', ('#5c432d', '#88b85a', '#e6d8b8', '#ff9100', False), 'dino_fang', '長著一對巨型彎牙的中型野豬，平常吃草，被打會猛烈衝撞。'),
+    ('frost_stag', '雪原鹿', 'snow', 'retaliate', 95, 4, 3.2, 'day', False, 'quadruped', ('#c7d9eb', '#6ee7ff', '#7590ab', '#ffffff', True), 'ice_core', '頭頂閃耀冰晶巨角的高大雪鹿，氣質優雅，受攻擊才會反擊。'),
+    ('ice_goliath', '冰甲獸', 'snow', 'hostile', 120, 5, 2.6, 'any', False, 'golem', ('#5882a8', '#9be2ff', '#d6ecff', '#66f2ff', True), 'ice_core', '身披厚實冰甲的中型重裝獸，雙拳沉重，看見紅圈預兆要記得閃。'),
+    ('magma_wyvern', '炎翼龍', 'lava', 'hostile', 115, 6, 3.4, 'any', False, 'bird', ('#6e2318', '#ff6a2b', '#ffbb55', '#ffff66', True), 'ember_core', '翼膜流轉火光的中型火山飛龍，會以強風與利爪追擊獵人。'),
+    ('basalt_rammer', '熔岩牛', 'lava', 'retaliate', 135, 6, 2.5, 'any', False, 'quadruped', ('#383336', '#ff5722', '#1f1c1e', '#ffea00', True), 'obsidian_chip', '頭頂黑曜石巨角的中型蠻牛，防禦極高，被打後會憤怒頂撞。'),
+    ('thunder_mantis', '雷鐮蟲', 'cave', 'hostile', 110, 5, 3.3, 'dark', False, 'crab', ('#2b3d4f', '#ffe600', '#1c2733', '#80e5ff', True), 'amethyst_bit', '舉著發光電光雙鐮的中型洞窟巨蟲，在暗處會主動揮鐮突襲。'),
+    ('ruin_warden', '巨石兵', 'cave', 'retaliate', 140, 6, 2.2, 'dark', False, 'golem', ('#5e636b', '#5ce1e6', '#3e4247', '#ffe066', True), 'stone_core', '胸口鑲著發光晶核的高大遺跡守衛，出手緩慢但威力驚人。'),
+]
+
 # 新增素材與衍生裝備（素材名稱一律 3 個字）
 NEW_MATERIALS = [
     ('crest_plum', '紅冠羽', 'material', 2, 'stick', '#e6534b', '喙冠龍頭頂的亮紅羽毛，適合製成疾風護符。', False, None),
@@ -396,6 +408,10 @@ NEW_MATERIALS = [
     ('quartz_chip', '白晶碎', 'material', 2, 'crystal', '#d9dce6', '石英兔掉落的透明晶體，可合成玻璃或明光護符。', False, None),
     ('dino_fang', '恐龍牙', 'material', 3, 'horn', '#f2e8cf', '雙足恐龍掉落的尖銳巨牙，可搭配鐵錠鍛造長劍。', False, None),
     ('dino_plate', '龍背甲', 'material', 3, 'scale', '#5c6b57', '恐龍背脊上的厚實背甲片，可鍛造堅守護符或重甲。', False, None),
+    ('wyvern_scale', '飛龍鱗', 'material', 2, 'scale', '#5ca676', '蒼翼龍掉落的堅韌鱗片，可鍛造飛龍戰劍或草鱗鎧甲。', False, None),
+    ('flame_scale', '炎龍鱗', 'material', 3, 'scale', '#ff5722', '熔核方龍身上的熾熱龍鱗，可鍛造炎龍頭盔與熔核戰鎧。', False, None),
+    ('molten_core', '熔核晶', 'material', 4, 'gem', '#ff8c2b', '熔核方龍體內的稀有火晶核，可鍛造熔核戰鎧與炎龍頭盔。', False, None),
+    ('thunder_horn', '雷獸角', 'material', 4, 'horn', '#ffe600', '雷角岩獸頭頂的蓄電巨角，可鍛造雷角戰劍與光亮護符。', False, None),
 ]
 
 # 新增衍生裝備（數值皆嚴格低於或等於苔岩，遠弱於未來鑽石裝備）
@@ -480,6 +496,32 @@ NEW_GEARS = [
         'desc': '龍背甲製成的戰靴，能承受崎嶇地形的衝擊。',
         'icon': {'shape': 'scale', 'color': '#628544'}, 'edible': False,
     },
+    {
+        'id': 'wyvern_sword', 'name': '飛龍戰劍', 'type': 'weapon',
+        'weapon': {'kind': 'sword', 'damage': 9, 'speed': 0.38, 'scale': {'str': 'C', 'dex': 'B'}, 'req': {'dex': 5}},
+        'durability': 420, 'rarity': 3,
+        'desc': '飛龍鱗鍛造的輕快戰劍，揮舞時像疾風一樣俐落。',
+        'icon': {'shape': 'scale', 'color': '#7ee081'}, 'edible': False,
+    },
+    {
+        'id': 'flame_helm', 'name': '炎龍頭盔', 'type': 'armor', 'slot': 'head',
+        'armor': 0.1, 'set': 'molten', 'weight': 4, 'rarity': 4,
+        'desc': '炎龍鱗與熔核晶鍛造的戰盔，散發威嚴的火光。',
+        'icon': {'shape': 'scale', 'color': '#ff5722'}, 'edible': False,
+    },
+    {
+        'id': 'molten_chest', 'name': '熔核戰鎧', 'type': 'armor', 'slot': 'body',
+        'armor': 0.18, 'set': 'molten', 'weight': 7, 'rarity': 4,
+        'desc': '熔核晶打造的頂級重鎧，防禦力與苔岩鎧甲並駕齊驅。',
+        'icon': {'shape': 'gem', 'color': '#ff8c2b'}, 'edible': False,
+    },
+    {
+        'id': 'thunder_sword', 'name': '雷角戰劍', 'type': 'weapon',
+        'weapon': {'kind': 'sword', 'damage': 10, 'speed': 0.38, 'scale': {'str': 'B', 'dex': 'B'}, 'req': {'str': 6, 'dex': 6}},
+        'durability': 500, 'rarity': 4,
+        'desc': '雷獸角鍛造的精良戰劍，威力與苔岩單手劍不相上下。',
+        'icon': {'shape': 'horn', 'color': '#ffe600'}, 'edible': False,
+    },
 ]
 
 RARITY_SELL = {1: 2, 2: 4, 3: 10, 4: 24}
@@ -528,6 +570,44 @@ def main():
             'flying': fly,
             'model': build_model(arch, c1, c2, c3, eye, glow_b),
             'drops': drops,
+            'desc': desc,
+        })
+
+    # 加入 8 種中型魔物（模型等比放大 1.9 倍，整隻落在 1.5～4 格之間）
+    for (cid, cname, biome, temper, hp, dmg, spd, tm, fly, arch, cols, drop_id, desc) in MEDIUM_SPECS:
+        assert cid not in existing_ids, f'重複中型生物 {cid}'
+        existing_ids.add(cid)
+        c1, c2, c3, eye, glow_b = cols
+        m = build_model(arch, c1, c2, c3, eye, glow_b)
+        sc = 1.9
+        m['radius'] = round(m['radius'] * sc, 2)
+        m['height'] = round(m['height'] * sc, 2)
+        for p in m['parts']:
+            p['size'] = [round(v * sc, 2) for v in p['size']]
+            p['pos'] = [round(v * sc, 2) for v in p['pos']]
+        extra_drop = {'grass': 'raw_meat', 'snow': 'ice_crystal', 'lava': 'fire_crystal', 'cave': 'iron_ore'}[biome]
+        base_creatures.append({
+            'id': cid,
+            'name': cname,
+            'size': 'medium',
+            'temper': temper,
+            'hp': hp,
+            'damage': dmg,
+            'speed': spd,
+            'attack': {'range': 2.4, 'cooldown': 1.6, 'windup': 0.65},
+            'aggroRange': 12,
+            'calmAfter': 10,
+            'fleeSpeedMul': 1.4,
+            'biomes': [biome],
+            'time': tm,
+            'spawnWeight': 2,
+            'group': [1, 1],
+            'flying': fly,
+            'model': m,
+            'drops': [
+                {'id': drop_id, 'min': 1, 'max': 2, 'chance': 0.9},
+                {'id': extra_drop, 'min': 1, 'max': 2, 'chance': 0.6},
+            ],
             'desc': desc,
         })
 
@@ -609,6 +689,12 @@ def main():
         {'result': {'id': 'charm_thorn', 'count': 1}, 'needs': {'dino_fang': 2, 'boar_spine': 2}},
         {'result': {'id': 'dino_chest', 'count': 1}, 'needs': {'dino_plate': 4, 'iron_ingot': 2}},
         {'result': {'id': 'dino_boots', 'count': 1}, 'needs': {'dino_plate': 2, 'iron_ingot': 1}},
+        {'result': {'id': 'wyvern_sword', 'count': 1}, 'needs': {'wyvern_scale': 3, 'iron_ingot': 2}},
+        {'result': {'id': 'grass_chest', 'count': 1}, 'needs': {'wyvern_scale': 4, 'scale_chip': 2}},
+        {'result': {'id': 'flame_helm', 'count': 1}, 'needs': {'flame_scale': 3, 'molten_core': 1, 'gold_ingot': 1}},
+        {'result': {'id': 'molten_chest', 'count': 1}, 'needs': {'molten_core': 2, 'flame_scale': 4, 'iron_ingot': 2}},
+        {'result': {'id': 'thunder_sword', 'count': 1}, 'needs': {'thunder_horn': 2, 'thunder_crystal': 2, 'iron_ingot': 2}},
+        {'result': {'id': 'charm_light', 'count': 1}, 'needs': {'thunder_horn': 1, 'spark_gland': 2, 'gold_ingot': 1}},
     ]
 
     # 合併不重複的配方
