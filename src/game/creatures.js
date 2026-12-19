@@ -105,13 +105,17 @@ function buildModel(mob, def) {
     else if (anim === 'wingFlap') off = [Math.sign(px || 1) * w / 2, 0, 0];
     else if (anim === 'tailWag') off = [0, 0, pz < 0 ? -d / 2 : d / 2];
     pivot.position.set(px - off[0], py - off[1], pz - off[2]);
-    mesh.position.set(off[0], off[1], off[2]);
-    pivot.add(mesh);
-    const parent = p.parent && byId[p.parent] ? make(byId[p.parent]).mesh : mob.group;
+    // holder 在部位中心、不縮放：子部位掛在這裡，才不會跟著父部位的 scale 變形
+    const holder = new THREE.Group();
+    holder.position.set(off[0], off[1], off[2]);
+    holder.rotation.copy(mesh.rotation); mesh.rotation.set(0, 0, 0);
+    holder.add(mesh);
+    pivot.add(holder);
+    const parent = p.parent && byId[p.parent] ? make(byId[p.parent]).holder : mob.group;
     parent.add(pivot);
     mob.hittables.push(mesh);
     if (anim !== 'none') anims.push({ anim, pivot, side: Math.sign(px || 1), phase: (p.phase || 0) * Math.PI * 2, baseY: pivot.position.y });
-    nodes[p.id] = { mesh, pivot };
+    nodes[p.id] = { mesh, pivot, holder };
     return nodes[p.id];
   };
   for (const p of parts) make(p);
