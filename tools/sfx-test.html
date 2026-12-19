@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方塊獵人 — 音效試聽頁 (Sfx)</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #141a24;
+      color: #eef3f8;
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .hint { color: #9fb0c7; font-size: 14px; margin-bottom: 16px; }
+    .panel {
+      background: #1e2736;
+      border: 1px solid #2f3e55;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 8px;
+      border: 1px solid #3c4f6b;
+      border-radius: 8px;
+      background: #273449;
+      color: #eef3f8;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #334561; }
+    button.active {
+      background: #2e7d5b;
+      border-color: #4bd196;
+      font-weight: bold;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 8px; }
+    #status { color: #8de0b5; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>音效模組試聽頁（28 種音效 × 9 種材質）</h1>
+  <p class="hint">全部音效由 WebAudio 即時合成（同時最多 6 聲），可先選材質再按「挖 / 碎 / 放 / 腳步」聽出差別。</p>
+
+  <div class="panel">
+    <strong>1. 音量與音高微調</strong>
+    <div class="row">
+      <label>音效音量：<input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"> <span id="volVal">70%</span></label>
+      <label>音高 (pitch)：<input type="range" id="pitch" min="0.8" max="1.2" step="0.05" value="1.0"> <span id="pitchVal">1.00</span></label>
+      <button id="btnUnknown">測試未知音效（應安靜略過）</button>
+    </div>
+    <div id="status">準備就緒（點選任一按鈕即可試聽）</div>
+  </div>
+
+  <div class="panel">
+    <strong>2. 選擇材質（套用於 dig / break / place / step）</strong>
+    <div class="grid" id="mats"></div>
+  </div>
+
+  <div class="panel">
+    <strong>3. 全部 28 種音效</strong>
+    <div class="grid" id="sfxGrid"></div>
+  </div>
+
+  <script type="module">
+    import { Sfx } from '../src/audio/sfx.js';
+
+    const MATS = [
+      ['stone', '石頭 (stone)'],
+      ['wood', '木頭 (wood)'],
+      ['dirt', '泥土 (dirt)'],
+      ['sand', '沙子 (sand)'],
+      ['leaf', '樹葉 (leaf)'],
+      ['glass', '玻璃 (glass)'],
+      ['snow', '雪 (snow)'],
+      ['metal', '金屬 (metal)'],
+      ['ore', '礦石 (ore)'],
+    ];
+
+    const SFX_LIST = [
+      ['dig', '挖一下 (dig)'],
+      ['break', '方塊碎掉 (break)'],
+      ['place', '放方塊 (place)'],
+      ['step', '腳步 (step)'],
+      ['hurt', '玩家受傷 (hurt)'],
+      ['hit', '打中 (hit)'],
+      ['bigHit', '重擊／大絕命中 (bigHit)'],
+      ['pickup', '撿東西 (pickup)'],
+      ['eat', '吃東西 (eat)'],
+      ['correct', '答對 (correct)'],
+      ['wrong', '答錯 (wrong)'],
+      ['click', '按鈕 (click)'],
+      ['swing', '揮空 (swing)'],
+      ['roll', '翻滾 (roll)'],
+      ['ult', '大絕發動 (ult)'],
+      ['roar', '魔物吼叫 (roar)'],
+      ['craft', '合成完成 (craft)'],
+      ['levelup', '升級 (levelup)'],
+      ['learn', '學會技能 (learn)'],
+      ['camp', '營火休息 (camp)'],
+      ['enhance', '強化成功 (enhance)'],
+      ['coin', '買賣金幣 (coin)'],
+      ['shield', '守護劍陣 (shield)'],
+      ['thrust', '疾風連刺 (thrust)'],
+      ['whirl', '旋風迴斬 (whirl)'],
+      ['deathbag', '撿回遺落包 (deathbag)'],
+      ['door', '機關門開啟 (door)'],
+      ['splash', '落水 (splash)'],
+    ];
+
+    let sfx = null;
+    let currentMat = 'stone';
+    const statusEl = document.getElementById('status');
+    const volEl = document.getElementById('vol');
+    const pitchEl = document.getElementById('pitch');
+
+    function ensureSfx() {
+      if (!sfx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        sfx = new Sfx(new AudioCtx());
+        sfx.setVolume(Number(volEl.value));
+      }
+      return sfx;
+    }
+
+    const matsEl = document.getElementById('mats');
+    for (const [id, label] of MATS) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.dataset.mat = id;
+      if (id === currentMat) btn.classList.add('active');
+      btn.addEventListener('click', () => {
+        currentMat = id;
+        for (const b of matsEl.querySelectorAll('button')) {
+          b.classList.toggle('active', b.dataset.mat === id);
+        }
+        ensureSfx().play('step', { mat: currentMat, pitch: Number(pitchEl.value) });
+        statusEl.textContent = `已切換材質：${label}（試播腳步聲）`;
+      });
+      matsEl.appendChild(btn);
+    }
+
+    const sfxGrid = document.getElementById('sfxGrid');
+    for (const [id, label] of SFX_LIST) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        const p = Number(pitchEl.value);
+        ensureSfx().play(id, { mat: currentMat, pitch: p });
+        statusEl.textContent = `已播放：${label}（材質 ${currentMat}，pitch ${p.toFixed(2)}）`;
+      });
+      sfxGrid.appendChild(btn);
+    }
+
+    volEl.addEventListener('input', () => {
+      const v = Number(volEl.value);
+      document.getElementById('volVal').textContent = `${Math.round(v * 100)}%`;
+      if (sfx) sfx.setVolume(v);
+    });
+
+    pitchEl.addEventListener('input', () => {
+      document.getElementById('pitchVal').textContent = Number(pitchEl.value).toFixed(2);
+    });
+
+    document.getElementById('btnUnknown').addEventListener('click', () => {
+      ensureSfx().play('not_a_real_sfx');
+      statusEl.textContent = '已呼叫未知音效名稱（安靜略過、無錯誤）';
+    });
+  </script>
+</body>
+</html>

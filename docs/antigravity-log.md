@@ -1,5 +1,22 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第二批：A6 音效模組）
+
+### 完成項目
+- **A6 音效模組與試聽頁**（`src/audio/sfx.js`、`tools/sfx-test.html`）
+  - 依 `HANDOFF_ANTIGRAVITY.md` 規格四實作 `Sfx` 類別，使用純 WebAudio 即時合成全部 **28 種**原創音效（16 種既有＋12 種新增），限制同時最多 6 個聲音（超過停止並移除最舊聲音），不碰 `localStorage`／DOM。
+  - 支援 9 種材質（`stone`、`wood`、`dirt`、`sand`、`leaf`、`glass`、`snow`、`metal`、`ore`）與 `pitch`（0.8～1.2）微調；未知音效名稱安靜略過不報錯。
+  - 建立 `tools/sfx-test.html` 試聽測試頁，可切換材質、音量與音高，並逐一試聽全部 28 種音效。
+
+### 測試結果
+- `http://localhost:8000/tools/sfx-test.html`：切換材質、依序播放全部 28 種音效及未知音效測試皆正常，主控台 0 錯誤。
+- `http://localhost:8000/tools/smoke-test.html`：**16 / 16 項全部通過**，主控台 0 錯誤。
+
+### 需 Claude Code 配合的事
+- 遊戲端可於 C6 將音效改接 `src/audio/sfx.js` 的 `Sfx` 類別。
+
+---
+
 ## 2026-12-19（第二批：A7 自動檢查工具）
 
 ### 完成項目
