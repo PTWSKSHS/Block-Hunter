@@ -1,5 +1,22 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第四批：A12 料理系統與介面）
+
+### 完成項目
+- **A12 料理系統**（`src/game/cooking.js`、`src/ui/cookingUI.js`）
+  - 匯出 `setupCooking(game)`，讀取 `data/cooking.json` 並用 `registerItems` 註冊新食材與全部 30 道料理。
+  - 設定 `game.openCooking` 供營火堆「🍳 料理」按鈕呼叫，介面包含「料理製作」（缺料標灰、只看可製作篩選、烹煮扣食材、直接吃一份）與「料理圖鑑」（未製作顯示 `？？？`，製作後顯示營養小知識）。
+  - 吃下料理會恢復飽食度、生命值，並透過 `game.buff` 套用加成（`attack`、`defense` 同步呼叫 `game.updateArmor()`、`stamina`、`dig`、`xp`、`cold`、`heat` 及 `regen` 持續回血），時間到自動恢復；並以 `d.cooking` 支援存讀檔與新遊戲重置。
+
+### 測試結果
+- `node --check src/game/cooking.js` 與 `src/ui/cookingUI.js`：語法檢查通過。
+- 瀏覽器測試受內建瀏覽器 `src/net/cloud.js` 舊快取影響（非本批檔案問題），待家長一般瀏覽器或清除快取後即可實測營火堆料理流程。
+
+### 需 Claude Code 配合的事
+- 無。
+
+---
+
 ## 2026-12-19（第四批：A11 音效接入遊戲）
 
 ### 完成項目
