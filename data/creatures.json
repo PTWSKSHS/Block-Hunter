@@ -466,6 +466,306 @@
         { "id": "wisdom_gem", "min": 1, "max": 1, "chance": 0.35 }
       ],
       "desc": "背上長滿發光晶體的稀有小蜥蜴，十分膽小，一被打就會飛快逃走。"
+    },
+    {
+      "id": "crestbird",
+      "name": "喙冠龍",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 15,
+      "damage": 2,
+      "speed": 3.7,
+      "attack": { "range": 1.7, "cooldown": 1.2, "windup": 0.4 },
+      "aggroRange": 10,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["grass"],
+      "time": "day",
+      "spawnWeight": 4,
+      "group": [2, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.4,
+        "height": 1.05,
+        "parts": [
+          { "id": "body", "size": [0.38, 0.36, 0.68], "pos": [0, 0.52, 0], "color": "#4f8a5b" },
+          { "id": "tail", "size": [0.14, 0.14, 0.46], "pos": [0, 0.54, -0.52], "color": "#3d6e47", "anim": "tailWag" },
+          { "id": "neck", "size": [0.2, 0.28, 0.2], "pos": [0, 0.78, 0.26], "color": "#5ca169" },
+          { "id": "head", "size": [0.28, 0.26, 0.34], "pos": [0, 0.94, 0.38], "color": "#68b577", "anim": "headLook" },
+          { "id": "crest", "size": [0.08, 0.2, 0.26], "pos": [0, 0.2, -0.02], "color": "#e6534b", "parent": "head" },
+          { "id": "beak", "size": [0.16, 0.12, 0.18], "pos": [0, -0.03, 0.24], "color": "#f0c24b", "parent": "head" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.1, 0.04, 0.17], "color": "#ffe866", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.1, 0.04, 0.17], "color": "#ffe866", "glow": true, "parent": "head" },
+          { "id": "legL", "size": [0.11, 0.36, 0.12], "pos": [-0.14, 0.18, 0], "color": "#c9a453", "anim": "legSwing", "phase": 0 },
+          { "id": "legR", "size": [0.11, 0.36, 0.12], "pos": [0.14, 0.18, 0], "color": "#c9a453", "anim": "legSwing", "phase": 0.5 }
+        ]
+      },
+      "drops": [
+        { "id": "raw_meat", "min": 1, "max": 2, "chance": 1 },
+        { "id": "crest_plum", "min": 1, "max": 1, "chance": 0.65 }
+      ],
+      "desc": "成群在草原奔跑的羽冠小龍，速度很快，看到獵人會一起撲上來。"
+    },
+    {
+      "id": "jarspirit",
+      "name": "陶罐靈",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 18,
+      "damage": 2,
+      "speed": 2.2,
+      "attack": { "range": 1.5, "cooldown": 1.5, "windup": 0.45 },
+      "aggroRange": 7,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.3,
+      "biomes": ["grass"],
+      "time": "any",
+      "spawnWeight": 3,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.42,
+        "height": 0.95,
+        "parts": [
+          { "id": "jar", "size": [0.58, 0.62, 0.58], "pos": [0, 0.48, 0], "color": "#b86b4b", "anim": "bob" },
+          { "id": "lid", "size": [0.48, 0.14, 0.48], "pos": [0, 0.36, 0], "color": "#8f4e34", "parent": "jar" },
+          { "id": "band", "size": [0.62, 0.1, 0.62], "pos": [0, 0.12, 0], "color": "#d9a362", "parent": "jar" },
+          { "id": "armL", "size": [0.14, 0.3, 0.14], "pos": [-0.36, -0.02, 0.1], "color": "#c97a57", "parent": "jar" },
+          { "id": "armR", "size": [0.14, 0.3, 0.14], "pos": [0.36, -0.02, 0.1], "color": "#c97a57", "parent": "jar" },
+          { "id": "eyeL", "size": [0.07, 0.07, 0.02], "pos": [-0.12, 0.06, 0.3], "color": "#fff088", "glow": true, "parent": "jar" },
+          { "id": "eyeR", "size": [0.07, 0.07, 0.02], "pos": [0.12, 0.06, 0.3], "color": "#fff088", "glow": true, "parent": "jar" },
+          { "id": "legL", "size": [0.14, 0.2, 0.14], "pos": [-0.16, 0.1, 0], "color": "#8f4e34", "anim": "legSwing", "phase": 0 },
+          { "id": "legR", "size": [0.14, 0.2, 0.14], "pos": [0.16, 0.1, 0], "color": "#8f4e34", "anim": "legSwing", "phase": 0.5 }
+        ]
+      },
+      "drops": [
+        { "id": "clay_shard", "min": 1, "max": 3, "chance": 1 }
+      ],
+      "desc": "長著小手小腳的古樸陶罐精靈，平常晃來晃去很友善，被打才會揮拳。"
+    },
+    {
+      "id": "frostwing",
+      "name": "霜羽鴉",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 14,
+      "damage": 3,
+      "speed": 3.8,
+      "attack": { "range": 1.8, "cooldown": 1.3, "windup": 0.4 },
+      "aggroRange": 11,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["snow"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [1, 3],
+      "flying": true,
+      "model": {
+        "radius": 0.42,
+        "height": 0.7,
+        "parts": [
+          { "id": "body", "size": [0.3, 0.28, 0.56], "pos": [0, 0.4, 0], "color": "#4f6d8c", "anim": "bob" },
+          { "id": "head", "size": [0.24, 0.24, 0.26], "pos": [0, 0.1, 0.34], "color": "#6c8eb0", "parent": "body" },
+          { "id": "beak", "size": [0.1, 0.08, 0.16], "pos": [0, -0.02, 0.18], "color": "#cce8ff", "parent": "head" },
+          { "id": "eyeL", "size": [0.05, 0.05, 0.02], "pos": [-0.08, 0.03, 0.13], "color": "#7ce4ff", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.05, 0.05, 0.02], "pos": [0.08, 0.03, 0.13], "color": "#7ce4ff", "glow": true, "parent": "head" },
+          { "id": "wingL", "size": [0.54, 0.06, 0.36], "pos": [-0.38, 0.06, 0], "color": "#8cb7de", "anim": "wingFlap", "parent": "body" },
+          { "id": "wingR", "size": [0.54, 0.06, 0.36], "pos": [0.38, 0.06, 0], "color": "#8cb7de", "anim": "wingFlap", "parent": "body" },
+          { "id": "tail", "size": [0.2, 0.06, 0.28], "pos": [0, 0, -0.38], "color": "#3d556e", "parent": "body" }
+        ]
+      },
+      "drops": [
+        { "id": "frost_wing", "min": 1, "max": 2, "chance": 1 },
+        { "id": "raw_meat", "min": 1, "max": 1, "chance": 0.5 }
+      ],
+      "desc": "在雪原空中盤旋的藍羽飛鳥，看到獵人會從高處俯衝下來啄擊。"
+    },
+    {
+      "id": "glintwolf",
+      "name": "冰原狼",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 22,
+      "damage": 3,
+      "speed": 3.6,
+      "attack": { "range": 1.7, "cooldown": 1.3, "windup": 0.4 },
+      "aggroRange": 9,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["snow"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [2, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.45,
+        "height": 1.0,
+        "parts": [
+          { "id": "body", "size": [0.46, 0.44, 0.88], "pos": [0, 0.5, 0], "color": "#8a99ad" },
+          { "id": "mane", "size": [0.54, 0.48, 0.34], "pos": [0, 0.56, 0.26], "color": "#c9d6e8" },
+          { "id": "tail", "size": [0.16, 0.16, 0.38], "pos": [0, 0.58, -0.54], "color": "#aebccf", "anim": "tailWag" },
+          { "id": "head", "size": [0.38, 0.34, 0.42], "pos": [0, 0.68, 0.54], "color": "#9eadc2", "anim": "headLook" },
+          { "id": "earL", "size": [0.1, 0.18, 0.08], "pos": [-0.13, 0.22, -0.06], "color": "#6d7c91", "parent": "head" },
+          { "id": "earR", "size": [0.1, 0.18, 0.08], "pos": [0.13, 0.22, -0.06], "color": "#6d7c91", "parent": "head" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.1, 0.05, 0.21], "color": "#99e6ff", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.1, 0.05, 0.21], "color": "#99e6ff", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.13, 0.34, 0.13], "pos": [-0.15, 0.17, 0.28], "color": "#6d7c91", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.13, 0.34, 0.13], "pos": [0.15, 0.17, 0.28], "color": "#6d7c91", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.13, 0.34, 0.13], "pos": [-0.15, 0.17, -0.28], "color": "#6d7c91", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.13, 0.34, 0.13], "pos": [0.15, 0.17, -0.28], "color": "#6d7c91", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "frost_fur", "min": 1, "max": 2, "chance": 1 },
+        { "id": "raw_meat", "min": 1, "max": 2, "chance": 0.8 }
+      ],
+      "desc": "結伴在雪原巡邏的銀灰野狼，平常不主動惹事，被打才會追擊反抗。"
+    },
+    {
+      "id": "cinderlizard",
+      "name": "熔岩蜥",
+      "size": "small",
+      "temper": "hostile",
+      "hp": 22,
+      "damage": 4,
+      "speed": 3.4,
+      "attack": { "range": 1.6, "cooldown": 1.3, "windup": 0.4 },
+      "aggroRange": 9,
+      "calmAfter": 8,
+      "fleeSpeedMul": 1.4,
+      "biomes": ["lava"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [1, 3],
+      "flying": false,
+      "model": {
+        "radius": 0.42,
+        "height": 0.75,
+        "parts": [
+          { "id": "body", "size": [0.4, 0.28, 0.76], "pos": [0, 0.26, 0], "color": "#45231c" },
+          { "id": "fin", "size": [0.08, 0.2, 0.52], "pos": [0, 0.46, 0], "color": "#ff5722", "glow": true },
+          { "id": "tail", "size": [0.14, 0.14, 0.46], "pos": [0, 0.24, -0.54], "color": "#5e2d22", "anim": "tailWag" },
+          { "id": "head", "size": [0.34, 0.26, 0.34], "pos": [0, 0.3, 0.48], "color": "#5e2d22", "anim": "headLook" },
+          { "id": "eyeL", "size": [0.06, 0.06, 0.02], "pos": [-0.1, 0.04, 0.17], "color": "#ffeb3b", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.06, 0.06, 0.02], "pos": [0.1, 0.04, 0.17], "color": "#ffeb3b", "glow": true, "parent": "head" },
+          { "id": "legFL", "size": [0.12, 0.18, 0.12], "pos": [-0.22, 0.09, 0.24], "color": "#2e1612", "anim": "legSwing", "phase": 0 },
+          { "id": "legFR", "size": [0.12, 0.18, 0.12], "pos": [0.22, 0.09, 0.24], "color": "#2e1612", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBL", "size": [0.12, 0.18, 0.12], "pos": [-0.22, 0.09, -0.24], "color": "#2e1612", "anim": "legSwing", "phase": 0.5 },
+          { "id": "legBR", "size": [0.12, 0.18, 0.12], "pos": [0.22, 0.09, -0.24], "color": "#2e1612", "anim": "legSwing", "phase": 0 }
+        ]
+      },
+      "drops": [
+        { "id": "ash_scale", "min": 1, "max": 2, "chance": 1 },
+        { "id": "ember_core", "min": 1, "max": 1, "chance": 0.4 }
+      ],
+      "desc": "背鰭發著紅熱火光的耐高溫蜥蜴，動作迅速，會主動衝出岩石攻擊。"
+    },
+    {
+      "id": "slagsnail",
+      "name": "炎殼蝸",
+      "size": "small",
+      "temper": "flee",
+      "hp": 20,
+      "damage": 0,
+      "speed": 2.0,
+      "attack": { "range": 1.2, "cooldown": 1.5, "windup": 0.4 },
+      "aggroRange": 7,
+      "calmAfter": 6,
+      "fleeSpeedMul": 1.8,
+      "biomes": ["lava"],
+      "time": "any",
+      "spawnWeight": 4,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.42,
+        "height": 0.75,
+        "parts": [
+          { "id": "foot", "size": [0.36, 0.18, 0.74], "pos": [0, 0.09, 0], "color": "#8c5346", "anim": "bob" },
+          { "id": "shell", "size": [0.5, 0.48, 0.5], "pos": [0, 0.4, -0.08], "color": "#423338" },
+          { "id": "spiral", "size": [0.54, 0.24, 0.24], "pos": [0, 0.04, 0], "color": "#ff7033", "glow": true, "parent": "shell" },
+          { "id": "head", "size": [0.26, 0.24, 0.26], "pos": [0, 0.26, 0.36], "color": "#a86757", "anim": "headLook" },
+          { "id": "feelL", "size": [0.05, 0.16, 0.05], "pos": [-0.08, 0.18, 0.06], "color": "#ffaa55", "glow": true, "parent": "head" },
+          { "id": "feelR", "size": [0.05, 0.16, 0.05], "pos": [0.08, 0.18, 0.06], "color": "#ffaa55", "glow": true, "parent": "head" }
+        ]
+      },
+      "drops": [
+        { "id": "magma_wax", "min": 1, "max": 2, "chance": 1 }
+      ],
+      "desc": "背著發光熔岩螺殼的小蝸牛，平時慢吞吞爬行，被打時會急速滑走逃生。"
+    },
+    {
+      "id": "stoneling",
+      "name": "石像兵",
+      "size": "small",
+      "temper": "retaliate",
+      "hp": 26,
+      "damage": 4,
+      "speed": 2.1,
+      "attack": { "range": 1.6, "cooldown": 1.6, "windup": 0.55 },
+      "aggroRange": 8,
+      "calmAfter": 9,
+      "fleeSpeedMul": 1.2,
+      "biomes": ["cave"],
+      "time": "dark",
+      "spawnWeight": 4,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.42,
+        "height": 1.15,
+        "parts": [
+          { "id": "torso", "size": [0.52, 0.54, 0.34], "pos": [0, 0.62, 0], "color": "#757a82" },
+          { "id": "core", "size": [0.18, 0.18, 0.06], "pos": [0, 0.64, 0.18], "color": "#5ce1e6", "glow": true },
+          { "id": "head", "size": [0.36, 0.34, 0.34], "pos": [0, 1.06, 0], "color": "#888e96", "anim": "headLook" },
+          { "id": "eyeL", "size": [0.07, 0.05, 0.02], "pos": [-0.09, 0.03, 0.17], "color": "#66f2ff", "glow": true, "parent": "head" },
+          { "id": "eyeR", "size": [0.07, 0.05, 0.02], "pos": [0.09, 0.03, 0.17], "color": "#66f2ff", "glow": true, "parent": "head" },
+          { "id": "armL", "size": [0.16, 0.44, 0.16], "pos": [-0.36, 0.6, 0.06], "color": "#636870", "anim": "legSwing", "phase": 0.5 },
+          { "id": "armR", "size": [0.16, 0.44, 0.16], "pos": [0.36, 0.6, 0.06], "color": "#636870", "anim": "legSwing", "phase": 0 },
+          { "id": "legL", "size": [0.18, 0.36, 0.18], "pos": [-0.14, 0.18, 0], "color": "#555a61", "anim": "legSwing", "phase": 0 },
+          { "id": "legR", "size": [0.18, 0.36, 0.18], "pos": [0.14, 0.18, 0], "color": "#555a61", "anim": "legSwing", "phase": 0.5 }
+        ]
+      },
+      "drops": [
+        { "id": "stone_core", "min": 1, "max": 1, "chance": 0.8 },
+        { "id": "cobble", "min": 1, "max": 3, "chance": 1 }
+      ],
+      "desc": "古代遺跡留下的石頭小衛兵，平時只管巡邏，被打後才會舉拳反擊。"
+    },
+    {
+      "id": "gloomfrog",
+      "name": "霧氣蛙",
+      "size": "small",
+      "temper": "flee",
+      "hp": 14,
+      "damage": 0,
+      "speed": 3.2,
+      "attack": { "range": 1.2, "cooldown": 1.5, "windup": 0.4 },
+      "aggroRange": 8,
+      "calmAfter": 6,
+      "fleeSpeedMul": 1.6,
+      "biomes": ["cave"],
+      "time": "dark",
+      "spawnWeight": 4,
+      "group": [1, 2],
+      "flying": false,
+      "model": {
+        "radius": 0.38,
+        "height": 0.65,
+        "parts": [
+          { "id": "body", "size": [0.5, 0.34, 0.52], "pos": [0, 0.26, 0], "color": "#4b5e54", "anim": "bob" },
+          { "id": "cheekL", "size": [0.14, 0.14, 0.14], "pos": [-0.26, 0.04, 0.18], "color": "#88d9ff", "glow": true, "parent": "body" },
+          { "id": "cheekR", "size": [0.14, 0.14, 0.14], "pos": [0.26, 0.04, 0.18], "color": "#88d9ff", "glow": true, "parent": "body" },
+          { "id": "eyeL", "size": [0.12, 0.12, 0.12], "pos": [-0.14, 0.2, 0.2], "color": "#ffe666", "glow": true, "parent": "body" },
+          { "id": "eyeR", "size": [0.12, 0.12, 0.12], "pos": [0.14, 0.2, 0.2], "color": "#ffe666", "glow": true, "parent": "body" },
+          { "id": "legL", "size": [0.14, 0.16, 0.24], "pos": [-0.24, 0.08, -0.14], "color": "#38473f", "anim": "legSwing", "phase": 0 },
+          { "id": "legR", "size": [0.14, 0.16, 0.24], "pos": [0.24, 0.08, -0.14], "color": "#38473f", "anim": "legSwing", "phase": 0.5 }
+        ]
+      },
+      "drops": [
+        { "id": "glow_gel", "min": 1, "max": 2, "chance": 1 }
+      ],
+      "desc": "臉頰鼓鼓會發微光的洞窟小青蛙，受到驚嚇就會連跳逃進暗處。"
     }
   ],
   "newItems": [
@@ -488,7 +788,14 @@
     { "id": "crab_helmet", "name": "蟹殼頭盔", "type": "armor", "slot": "head", "armor": 0.09, "set": "crab", "weight": 3, "rarity": 2, "desc": "硬蟹殼製成的輕便頭盔，防禦力略高於鐵盔。", "icon": { "shape": "scale", "color": "#4f94bd" }, "edible": false },
     { "id": "frost_boots", "name": "霜毛護靴", "type": "armor", "slot": "feet", "armor": 0.07, "set": "frost", "weight": 2, "rarity": 2, "desc": "內襯霜雪毛的暖呼呼靴子，輕巧又防寒。", "icon": { "shape": "lump", "color": "#cce7ff" }, "edible": false },
     { "id": "ash_chest", "name": "灰鱗鎧甲", "type": "armor", "slot": "body", "armor": 0.16, "set": "ash", "weight": 6, "rarity": 3, "desc": "耐火鱗片鑲嵌的護甲，能阻擋熔岩地帶的熱浪。", "icon": { "shape": "scale", "color": "#8f4e38" }, "edible": false },
-    { "id": "prism_sword", "name": "晶鱗短劍", "type": "weapon", "weapon": { "kind": "sword", "damage": 8, "speed": 0.39, "scale": { "str": "C", "dex": "B" }, "req": { "dex": 5 } }, "durability": 360, "rarity": 3, "desc": "晶鱗石鍛造的輕快單手劍，威力介於鐵劍與苔岩劍之間。", "icon": { "shape": "crystal", "color": "#5ce1e6" }, "edible": false }
+    { "id": "prism_sword", "name": "晶鱗短劍", "type": "weapon", "weapon": { "kind": "sword", "damage": 8, "speed": 0.39, "scale": { "str": "C", "dex": "B" }, "req": { "dex": 5 } }, "durability": 360, "rarity": 3, "desc": "晶鱗石鍛造的輕快單手劍，威力介於鐵劍與苔岩劍之間。", "icon": { "shape": "crystal", "color": "#5ce1e6" }, "edible": false },
+    { "id": "crest_plum", "name": "紅冠羽", "type": "material", "rarity": 2, "desc": "喙冠龍頭頂的亮紅羽毛，適合製成疾風護符。", "icon": { "shape": "stick", "color": "#e6534b" }, "edible": false },
+    { "id": "clay_shard", "name": "古陶片", "type": "material", "rarity": 1, "desc": "陶罐靈掉落的堅硬陶片，四個可以合成紅磚。", "icon": { "shape": "scale", "color": "#b86b4b" }, "edible": false },
+    { "id": "frost_wing", "name": "霜翼羽", "type": "material", "rarity": 2, "desc": "霜羽鴉輕盈的藍白色翅膀羽毛，可用來強化霜毛護靴。", "icon": { "shape": "stick", "color": "#8cb7de" }, "edible": false },
+    { "id": "magma_wax", "name": "熔岩蠟", "type": "material", "rarity": 2, "desc": "炎殼蝸分泌的耐燒蠟質，可熔煉成煤炭或做長效火把。", "icon": { "shape": "lump", "color": "#ff7033" }, "edible": false },
+    { "id": "stone_core", "name": "石像核", "type": "material", "rarity": 3, "desc": "驅動石像兵的古代核心，可在鍛造台製作堅守護符。", "icon": { "shape": "gem", "color": "#5ce1e6" }, "edible": false },
+    { "id": "glow_gel", "name": "微光膠", "type": "material", "rarity": 2, "desc": "霧氣蛙身上帶微光的凝膠，可做成發光火把或黏液球。", "icon": { "shape": "lump", "color": "#88d9ff" }, "edible": false },
+    { "id": "charm_guard", "name": "堅守護符", "type": "charm", "rarity": 3, "desc": "石像核打造的防禦護符，讓冒險者面對重擊更穩固。", "icon": { "shape": "charm", "color": "#5ce1e6" }, "edible": false }
   ],
   "recipes": {
     "shaped": [
@@ -506,27 +813,47 @@
         "pattern": ["G", "S"],
         "key": { "G": "spark_gland", "S": "stick" },
         "result": { "id": "torch", "count": 8 }
+      },
+      {
+        "pattern": ["CC", "CC"],
+        "key": { "C": "clay_shard" },
+        "result": { "id": "brick", "count": 4 }
+      },
+      {
+        "pattern": ["M", "S"],
+        "key": { "M": "magma_wax", "S": "stick" },
+        "result": { "id": "torch", "count": 6 }
+      },
+      {
+        "pattern": ["L", "S"],
+        "key": { "L": "glow_gel", "S": "stick" },
+        "result": { "id": "torch", "count": 6 }
       }
     ],
     "shapeless": [
       { "ingredients": ["dew_horn"], "result": { "id": "stick", "count": 6 } },
-      { "ingredients": ["stone_hide", "cobble"], "result": { "id": "mossy", "count": 2 } }
+      { "ingredients": ["stone_hide", "cobble"], "result": { "id": "mossy", "count": 2 } },
+      { "ingredients": ["glow_gel", "glow_gel"], "result": { "id": "slime_ball", "count": 2 } }
     ],
     "smelting": [
-      { "input": "ember_core", "output": "fire_crystal" }
+      { "input": "ember_core", "output": "fire_crystal" },
+      { "input": "magma_wax", "output": "coal" }
     ],
     "forge": [
       { "result": { "id": "charm_thorn", "count": 1 }, "needs": { "boar_spine": 3, "iron_ingot": 1 } },
       { "result": { "id": "crab_helmet", "count": 1 }, "needs": { "crab_shell": 4, "iron_ingot": 1 } },
       { "result": { "id": "charm_wind", "count": 1 }, "needs": { "dew_horn": 3, "iron_ingot": 1 } },
+      { "result": { "id": "charm_wind", "count": 1 }, "needs": { "crest_plum": 4, "iron_ingot": 1 } },
       { "result": { "id": "frost_boots", "count": 1 }, "needs": { "frost_fur": 4, "ice_shard": 2 } },
+      { "result": { "id": "frost_boots", "count": 1 }, "needs": { "frost_wing": 4, "frost_fur": 2 } },
       { "result": { "id": "charm_cold", "count": 1 }, "needs": { "frost_fur": 3, "ice_crystal": 1 } },
       { "result": { "id": "charm_heat", "count": 1 }, "needs": { "ember_core": 2, "ash_scale": 2 } },
       { "result": { "id": "ash_chest", "count": 1 }, "needs": { "ash_scale": 5, "iron_ingot": 2 } },
       { "result": { "id": "charm_light", "count": 1 }, "needs": { "spark_gland": 3, "gold_ingot": 1 } },
       { "result": { "id": "stone_sword", "count": 1 }, "needs": { "stone_hide": 2, "cobble": 2 } },
       { "result": { "id": "prism_sword", "count": 1 }, "needs": { "prism_gem": 3, "iron_ingot": 2 } },
-      { "result": { "id": "charm_wise", "count": 1 }, "needs": { "prism_gem": 2, "wisdom_gem": 1 } }
+      { "result": { "id": "charm_wise", "count": 1 }, "needs": { "prism_gem": 2, "wisdom_gem": 1 } },
+      { "result": { "id": "charm_guard", "count": 1 }, "needs": { "stone_core": 2, "iron_ingot": 2 } }
     ]
   },
   "shop": {
@@ -543,10 +870,17 @@
       "spark_gland": 5,
       "stone_hide": 4,
       "prism_gem": 10,
+      "crest_plum": 4,
+      "clay_shard": 2,
+      "frost_wing": 4,
+      "magma_wax": 4,
+      "stone_core": 9,
+      "glow_gel": 4,
       "charm_thorn": 18,
       "charm_cold": 18,
       "charm_heat": 28,
       "charm_light": 20,
+      "charm_guard": 24,
       "crab_helmet": 22,
       "frost_boots": 22,
       "ash_chest": 32,
