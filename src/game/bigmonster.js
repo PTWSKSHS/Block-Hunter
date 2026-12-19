@@ -180,7 +180,7 @@ export class BigMonster extends Mob {
     this.vel.y -= 25 * dt;
     this.pos.y += this.vel.y * dt;
     const g2 = groundY(w, this.pos.x, this.pos.z, this.pos.y + step);
-    if (this.pos.y <= g2) { this.pos.y = Math.min(g2, this.pos.y + 8 * dt + 0.2); if (this.pos.y >= g2 - 0.01) { this.pos.y = g2; this.vel.y = 0; } this.onGround = true; } else this.onGround = false;
+    if (this.pos.y <= g2) { this.vel.y = 0; this.pos.y = Math.min(g2, this.pos.y + 10 * dt + 0.15); this.onGround = true; } else this.onGround = false;
   }
 
   hurtPlayer(dmg, knock) {

@@ -313,7 +313,7 @@ export class MobManager {
       const far = !m.isBoss && m.pos.distanceTo(p) > 64;
       const fallen = m.pos.y < -20;
       // 白天時，地表的夜行魔物慢慢消失
-      const sunburn = m.def.time === 'night' && dl > 0.9 && Math.random() < dt * 0.1;
+      const sunburn = !m.isBoss && m.def.time === 'night' && dl > 0.9 && Math.random() < dt * 0.1;
       if (!m.alive || far || fallen || sunburn) {
         if (m.alive) { if (sunburn) g.particles.colorBurst(m.pos.x, m.pos.y + 0.4, m.pos.z, 0x998866, 8); m.remove(); }
         this.list.splice(i, 1);
