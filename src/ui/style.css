@@ -136,8 +136,8 @@ input[type=checkbox] { width: 22px; height: 22px; }
 .quiz { width: min(680px, 94vw); }
 .quiz .qhead { display: flex; justify-content: space-between; color: #aab; font-size: 14px; margin-bottom: 6px; }
 .quiz .qtext { font-size: 24px; line-height: 1.5; margin: 8px 0 16px; white-space: pre-wrap; }
-.quiz .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.quiz .opt { min-height: 60px; font-size: 20px; text-align: left; padding: 10px 16px; background: #3a4258; border: 3px solid #5a6488; border-radius: 10px; color: #fff; cursor: pointer; }
+.quiz .opts, .panel .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz .opt, .panel .opts .opt { min-height: 60px; font-size: 20px; text-align: left; padding: 10px 16px; background: #3a4258; border: 3px solid #5a6488; border-radius: 10px; color: #fff; cursor: pointer; }
 .quiz .opt.correct { background: #2e7d32; border-color: #8f8; }
 .quiz .opt.wrong { background: #b71c1c; border-color: #f88; }
 .quiz .opt.picked { border-color: #ffe27a; }
@@ -201,8 +201,8 @@ body.touch #info { font-size: 12px; }
 .acct .btn { margin: 6px auto 2px; }
 .opt-group { background: #1a1d24; border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
 .opt-title { font-weight: bold; margin-bottom: 4px; }
-.opt { display: grid; grid-template-columns: 28px 92px 1fr; align-items: center; gap: 4px; padding: 6px 0; font-size: 17px; cursor: pointer; }
-.opt input { width: 22px; height: 22px; }
+.opt-group .opt { display: grid; grid-template-columns: 28px 92px 1fr; align-items: center; gap: 4px; padding: 6px 0; font-size: 17px; cursor: pointer; }
+.opt-group .opt input { width: 22px; height: 22px; }
 
 /* 雜貨攤 */
 .panel.wide { width: min(720px, 94vw); }
