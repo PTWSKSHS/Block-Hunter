@@ -1,681 +1,4326 @@
 {
- "_說明": "大型／超大型魔物（規格十）。範例由 Claude Code 提供，之後由 Antigravity 維護。",
- "bosses": [
-  {
-   "id": "frostfang",
-   "name": "霜牙雪狼",
-   "size": "giant",
-   "biome": "snow",
-   "time": "any",
-   "scale": 2.4,
-   "hp": 1500,
-   "speed": 3.6,
-   "aggroRange": 26,
-   "element": "ice",
-   "rageColor": "#5a8cff",
-   "enrageAt": 0.5,
-   "fleeAt": 0.15,
-   "respawnDays": 2,
-   "nestDistance": [
-    160,
-    420
-   ],
-   "model": {
-    "radius": 1.1,
-    "height": 2.9,
-    "parts": [
-     {
-      "id": "body",
-      "shape": "sphere",
-      "size": [
-       1.3,
-       1.1,
-       2.3
+  "_說明": "大型／超大型魔物（規格十）。範例由 Claude Code 提供，之後由 Antigravity 維護。",
+  "bosses": [
+    {
+      "id": "frostfang",
+      "name": "霜牙雪狼",
+      "size": "giant",
+      "biome": "snow",
+      "time": "any",
+      "scale": 2.4,
+      "hp": 1500,
+      "speed": 3.6,
+      "aggroRange": 26,
+      "element": "ice",
+      "rageColor": "#5a8cff",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        160,
+        420
       ],
-      "pos": [
-       0,
-       1.5,
-       0
+      "model": {
+        "radius": 1.1,
+        "height": 2.9,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "sphere",
+            "size": [
+              1.3,
+              1.1,
+              2.3
+            ],
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#dfe8f0"
+          },
+          {
+            "id": "chest",
+            "shape": "sphere",
+            "size": [
+              1.2,
+              1.2,
+              1.0
+            ],
+            "pos": [
+              0,
+              1.6,
+              0.75
+            ],
+            "color": "#dfe8f0"
+          },
+          {
+            "id": "mane",
+            "shape": "sphere",
+            "size": [
+              1.5,
+              1.0,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.0,
+              0.6
+            ],
+            "color": "#f4f8fc"
+          },
+          {
+            "id": "back",
+            "shape": "box",
+            "size": [
+              0.5,
+              0.35,
+              1.6
+            ],
+            "pos": [
+              0,
+              2.1,
+              -0.2
+            ],
+            "color": "#8aa0b8"
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "top": 0.8,
+            "size": [
+              0.6,
+              0.7,
+              0.6
+            ],
+            "pos": [
+              0,
+              2.1,
+              1.15
+            ],
+            "color": "#dfe8f0",
+            "rot": [
+              50,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.75,
+              0.65,
+              0.8
+            ],
+            "pos": [
+              0,
+              2.4,
+              1.55
+            ],
+            "color": "#dfe8f0",
+            "anim": "headLook"
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.45,
+              0.35,
+              0.55
+            ],
+            "pos": [
+              0,
+              -0.12,
+              0.6
+            ],
+            "color": "#dfe8f0",
+            "parent": "head"
+          },
+          {
+            "id": "nose",
+            "size": [
+              0.18,
+              0.12,
+              0.08
+            ],
+            "pos": [
+              0,
+              -0.02,
+              0.9
+            ],
+            "color": "#30384a",
+            "parent": "head"
+          },
+          {
+            "id": "fangL",
+            "shape": "cone",
+            "size": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              -0.42,
+              0.78
+            ],
+            "color": "#9fe8ff",
+            "rot": [
+              180,
+              0,
+              0
+            ],
+            "parent": "head",
+            "breakable": "fangs",
+            "glow": true
+          },
+          {
+            "id": "fangR",
+            "shape": "cone",
+            "size": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              -0.42,
+              0.78
+            ],
+            "color": "#9fe8ff",
+            "rot": [
+              180,
+              0,
+              0
+            ],
+            "parent": "head",
+            "breakable": "fangs",
+            "glow": true
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.4,
+              0.15
+            ],
+            "pos": [
+              -0.25,
+              0.48,
+              -0.1
+            ],
+            "color": "#8aa0b8",
+            "parent": "head"
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.4,
+              0.15
+            ],
+            "pos": [
+              0.25,
+              0.48,
+              -0.1
+            ],
+            "color": "#8aa0b8",
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "size": [
+              0.14,
+              0.08,
+              0.04
+            ],
+            "pos": [
+              -0.2,
+              0.1,
+              0.41
+            ],
+            "color": "#4ad8ff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "size": [
+              0.14,
+              0.08,
+              0.04
+            ],
+            "pos": [
+              0.2,
+              0.1,
+              0.41
+            ],
+            "color": "#4ad8ff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "top": 1,
+            "size": [
+              0.38,
+              1.2,
+              0.38
+            ],
+            "pos": [
+              -0.45,
+              0.6,
+              0.8
+            ],
+            "color": "#dfe8f0",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "top": 1,
+            "size": [
+              0.38,
+              1.2,
+              0.38
+            ],
+            "pos": [
+              0.45,
+              0.6,
+              0.8
+            ],
+            "color": "#dfe8f0",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "top": 1,
+            "size": [
+              0.42,
+              1.2,
+              0.42
+            ],
+            "pos": [
+              -0.45,
+              0.6,
+              -0.8
+            ],
+            "color": "#dfe8f0",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "top": 1,
+            "size": [
+              0.42,
+              1.2,
+              0.42
+            ],
+            "pos": [
+              0.45,
+              0.6,
+              -0.8
+            ],
+            "color": "#dfe8f0",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "tail",
+            "shape": "sphere",
+            "size": [
+              0.5,
+              0.5,
+              1.2
+            ],
+            "pos": [
+              0,
+              1.8,
+              -1.6
+            ],
+            "color": "#dfe8f0",
+            "anim": "tailWag",
+            "rot": [
+              -20,
+              0,
+              0
+            ],
+            "breakable": "tail"
+          },
+          {
+            "id": "tailIce",
+            "shape": "cone",
+            "size": [
+              0.35,
+              0.8,
+              0.35
+            ],
+            "pos": [
+              0,
+              0.15,
+              -0.7
+            ],
+            "color": "#9fe8ff",
+            "rot": [
+              -110,
+              0,
+              0
+            ],
+            "parent": "tail",
+            "glow": true
+          },
+          {
+            "id": "spike1",
+            "shape": "cone",
+            "size": [
+              0.25,
+              0.6,
+              0.25
+            ],
+            "pos": [
+              0,
+              2.45,
+              0.1
+            ],
+            "color": "#9fe8ff",
+            "rot": [
+              -20,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "spike2",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.5,
+              0.22
+            ],
+            "pos": [
+              0,
+              2.35,
+              -0.5
+            ],
+            "color": "#9fe8ff",
+            "rot": [
+              -25,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "spike3",
+            "shape": "cone",
+            "size": [
+              0.18,
+              0.4,
+              0.18
+            ],
+            "pos": [
+              0,
+              2.25,
+              -1.0
+            ],
+            "color": "#9fe8ff",
+            "rot": [
+              -30,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "breakable": {
+        "fangs": {
+          "name": "冰牙",
+          "hp": 180,
+          "drop": "ice_crystal"
+        },
+        "tail": {
+          "name": "尾巴",
+          "hp": 160,
+          "drop": "ice_crystal"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "冰牙撕咬",
+          "damage": 7,
+          "range": 3,
+          "angle": 50,
+          "windup": 0.6,
+          "cooldown": 2.5,
+          "maxDist": 4,
+          "announce": false
+        },
+        {
+          "type": "leap",
+          "name": "飛撲",
+          "damage": 8,
+          "radius": 4.5,
+          "windup": 0.8,
+          "cooldown": 6,
+          "minDist": 5,
+          "maxDist": 18
+        },
+        {
+          "type": "breath",
+          "name": "寒冰吐息",
+          "element": "ice",
+          "damage": 2,
+          "range": 10,
+          "angle": 28,
+          "duration": 2.2,
+          "windup": 1.0,
+          "cooldown": 8,
+          "maxDist": 10
+        },
+        {
+          "type": "tailSwipe",
+          "name": "冰尾橫掃",
+          "damage": 6,
+          "radius": 6.5,
+          "windup": 0.8,
+          "cooldown": 6,
+          "maxDist": 4,
+          "needPart": "tail"
+        },
+        {
+          "type": "projectile",
+          "name": "冰錐連射",
+          "element": "ice",
+          "damage": 4,
+          "count": 3,
+          "spread": 4,
+          "radius": 1.8,
+          "size": 0.8,
+          "windup": 0.9,
+          "cooldown": 7,
+          "minDist": 6,
+          "maxDist": 24
+        },
+        {
+          "type": "rain",
+          "name": "暴風雪冰雹",
+          "element": "ice",
+          "damage": 5,
+          "count": 7,
+          "spread": 9,
+          "radius": 2.2,
+          "windup": 1.2,
+          "delay": 0.8,
+          "cooldown": 11,
+          "maxDist": 30,
+          "enragedOnly": true
+        },
+        {
+          "type": "roar",
+          "name": "雪原狼嚎",
+          "damage": 2,
+          "radius": 10,
+          "knock": 16,
+          "windup": 0.8,
+          "cooldown": 12,
+          "maxDist": 8,
+          "enragedOnly": true
+        },
+        {
+          "type": "charge",
+          "name": "冰原疾奔",
+          "damage": 8,
+          "speed": 16,
+          "duration": 1.2,
+          "windup": 0.8,
+          "cooldown": 7,
+          "minDist": 8,
+          "maxDist": 28,
+          "enragedOnly": true
+        }
       ],
-      "color": "#dfe8f0"
-     },
-     {
-      "id": "chest",
-      "shape": "sphere",
-      "size": [
-       1.2,
-       1.2,
-       1.0
+      "carve": [
+        [
+          "ice_crystal",
+          0.6
+        ],
+        [
+          "beast_bone",
+          0.4
+        ]
       ],
-      "pos": [
-       0,
-       1.6,
-       0.75
-      ],
-      "color": "#dfe8f0"
-     },
-     {
-      "id": "mane",
-      "shape": "sphere",
-      "size": [
-       1.5,
-       1.0,
-       0.9
-      ],
-      "pos": [
-       0,
-       2.0,
-       0.6
-      ],
-      "color": "#f4f8fc"
-     },
-     {
-      "id": "back",
-      "shape": "box",
-      "size": [
-       0.5,
-       0.35,
-       1.6
-      ],
-      "pos": [
-       0,
-       2.1,
-       -0.2
-      ],
-      "color": "#8aa0b8"
-     },
-     {
-      "id": "neck",
-      "shape": "cylinder",
-      "top": 0.8,
-      "size": [
-       0.6,
-       0.7,
-       0.6
-      ],
-      "pos": [
-       0,
-       2.1,
-       1.15
-      ],
-      "color": "#dfe8f0",
-      "rot": [
-       50,
-       0,
-       0
-      ]
-     },
-     {
-      "id": "head",
-      "shape": "box",
-      "size": [
-       0.75,
-       0.65,
-       0.8
-      ],
-      "pos": [
-       0,
-       2.4,
-       1.55
-      ],
-      "color": "#dfe8f0",
-      "anim": "headLook"
-     },
-     {
-      "id": "snout",
-      "shape": "box",
-      "size": [
-       0.45,
-       0.35,
-       0.55
-      ],
-      "pos": [
-       0,
-       -0.12,
-       0.6
-      ],
-      "color": "#dfe8f0",
-      "parent": "head"
-     },
-     {
-      "id": "nose",
-      "size": [
-       0.18,
-       0.12,
-       0.08
-      ],
-      "pos": [
-       0,
-       -0.02,
-       0.9
-      ],
-      "color": "#30384a",
-      "parent": "head"
-     },
-     {
-      "id": "fangL",
-      "shape": "cone",
-      "size": [
-       0.12,
-       0.45,
-       0.12
-      ],
-      "pos": [
-       -0.15,
-       -0.42,
-       0.78
-      ],
-      "color": "#9fe8ff",
-      "rot": [
-       180,
-       0,
-       0
-      ],
-      "parent": "head",
-      "breakable": "fangs",
-      "glow": true
-     },
-     {
-      "id": "fangR",
-      "shape": "cone",
-      "size": [
-       0.12,
-       0.45,
-       0.12
-      ],
-      "pos": [
-       0.15,
-       -0.42,
-       0.78
-      ],
-      "color": "#9fe8ff",
-      "rot": [
-       180,
-       0,
-       0
-      ],
-      "parent": "head",
-      "breakable": "fangs",
-      "glow": true
-     },
-     {
-      "id": "earL",
-      "shape": "cone",
-      "size": [
-       0.22,
-       0.4,
-       0.15
-      ],
-      "pos": [
-       -0.25,
-       0.48,
-       -0.1
-      ],
-      "color": "#8aa0b8",
-      "parent": "head"
-     },
-     {
-      "id": "earR",
-      "shape": "cone",
-      "size": [
-       0.22,
-       0.4,
-       0.15
-      ],
-      "pos": [
-       0.25,
-       0.48,
-       -0.1
-      ],
-      "color": "#8aa0b8",
-      "parent": "head"
-     },
-     {
-      "id": "eyeL",
-      "size": [
-       0.14,
-       0.08,
-       0.04
-      ],
-      "pos": [
-       -0.2,
-       0.1,
-       0.41
-      ],
-      "color": "#4ad8ff",
-      "glow": true,
-      "parent": "head"
-     },
-     {
-      "id": "eyeR",
-      "size": [
-       0.14,
-       0.08,
-       0.04
-      ],
-      "pos": [
-       0.2,
-       0.1,
-       0.41
-      ],
-      "color": "#4ad8ff",
-      "glow": true,
-      "parent": "head"
-     },
-     {
-      "id": "legFL",
-      "shape": "cylinder",
-      "top": 1,
-      "size": [
-       0.38,
-       1.2,
-       0.38
-      ],
-      "pos": [
-       -0.45,
-       0.6,
-       0.8
-      ],
-      "color": "#dfe8f0",
-      "anim": "legSwing",
-      "phase": 0
-     },
-     {
-      "id": "legFR",
-      "shape": "cylinder",
-      "top": 1,
-      "size": [
-       0.38,
-       1.2,
-       0.38
-      ],
-      "pos": [
-       0.45,
-       0.6,
-       0.8
-      ],
-      "color": "#dfe8f0",
-      "anim": "legSwing",
-      "phase": 0.5
-     },
-     {
-      "id": "legBL",
-      "shape": "cylinder",
-      "top": 1,
-      "size": [
-       0.42,
-       1.2,
-       0.42
-      ],
-      "pos": [
-       -0.45,
-       0.6,
-       -0.8
-      ],
-      "color": "#dfe8f0",
-      "anim": "legSwing",
-      "phase": 0.5
-     },
-     {
-      "id": "legBR",
-      "shape": "cylinder",
-      "top": 1,
-      "size": [
-       0.42,
-       1.2,
-       0.42
-      ],
-      "pos": [
-       0.45,
-       0.6,
-       -0.8
-      ],
-      "color": "#dfe8f0",
-      "anim": "legSwing",
-      "phase": 0
-     },
-     {
-      "id": "tail",
-      "shape": "sphere",
-      "size": [
-       0.5,
-       0.5,
-       1.2
-      ],
-      "pos": [
-       0,
-       1.8,
-       -1.6
-      ],
-      "color": "#dfe8f0",
-      "anim": "tailWag",
-      "rot": [
-       -20,
-       0,
-       0
-      ],
-      "breakable": "tail"
-     },
-     {
-      "id": "tailIce",
-      "shape": "cone",
-      "size": [
-       0.35,
-       0.8,
-       0.35
-      ],
-      "pos": [
-       0,
-       0.15,
-       -0.7
-      ],
-      "color": "#9fe8ff",
-      "rot": [
-       -110,
-       0,
-       0
-      ],
-      "parent": "tail",
-      "glow": true
-     },
-     {
-      "id": "spike1",
-      "shape": "cone",
-      "size": [
-       0.25,
-       0.6,
-       0.25
-      ],
-      "pos": [
-       0,
-       2.45,
-       0.1
-      ],
-      "color": "#9fe8ff",
-      "rot": [
-       -20,
-       0,
-       0
-      ]
-     },
-     {
-      "id": "spike2",
-      "shape": "cone",
-      "size": [
-       0.22,
-       0.5,
-       0.22
-      ],
-      "pos": [
-       0,
-       2.35,
-       -0.5
-      ],
-      "color": "#9fe8ff",
-      "rot": [
-       -25,
-       0,
-       0
-      ]
-     },
-     {
-      "id": "spike3",
-      "shape": "cone",
-      "size": [
-       0.18,
-       0.4,
-       0.18
-      ],
-      "pos": [
-       0,
-       2.25,
-       -1.0
-      ],
-      "color": "#9fe8ff",
-      "rot": [
-       -30,
-       0,
-       0
-      ]
-     }
-    ]
-   },
-   "breakable": {
-    "fangs": {
-     "name": "冰牙",
-     "hp": 180,
-     "drop": "ice_crystal"
+      "carveTimes": 3,
+      "desc": "雪原冰峰的王者，全身覆蓋冰霜毛皮。會吐寒冰吐息、召來冰雹，生氣時速度飛快。"
     },
-    "tail": {
-     "name": "尾巴",
-     "hp": 160,
-     "drop": "ice_crystal"
+    {
+      "id": "moltendragon",
+      "name": "熔核方龍",
+      "size": "giant",
+      "biome": "lava",
+      "time": "any",
+      "scale": 2.6,
+      "hp": 2200,
+      "speed": 3.8,
+      "aggroRange": 28,
+      "element": "fire",
+      "rageColor": "#ff3b1f",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        180,
+        440
+      ],
+      "flying": true,
+      "flyHeight": 5,
+      "model": {
+        "radius": 1.2,
+        "height": 3.2,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.3,
+              1.0,
+              2.2
+            ],
+            "pos": [
+              0,
+              1.6,
+              0
+            ],
+            "color": "#45221c"
+          },
+          {
+            "id": "core",
+            "shape": "sphere",
+            "size": [
+              0.75,
+              0.75,
+              0.45
+            ],
+            "pos": [
+              0,
+              1.55,
+              1.05
+            ],
+            "color": "#ff6d1a",
+            "glow": true
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "top": 0.8,
+            "size": [
+              0.55,
+              0.9,
+              0.55
+            ],
+            "pos": [
+              0,
+              2.15,
+              1.25
+            ],
+            "color": "#5e2d22",
+            "rot": [
+              35,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.75,
+              0.65,
+              0.95
+            ],
+            "pos": [
+              0,
+              2.55,
+              1.75
+            ],
+            "color": "#6e3326",
+            "anim": "headLook"
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.52,
+              0.35,
+              0.55
+            ],
+            "pos": [
+              0,
+              -0.08,
+              0.62
+            ],
+            "color": "#5e2d22",
+            "parent": "head"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.75,
+              0.22
+            ],
+            "pos": [
+              -0.26,
+              0.48,
+              -0.15
+            ],
+            "color": "#ffaa33",
+            "rot": [
+              -35,
+              0,
+              18
+            ],
+            "breakable": "horns",
+            "parent": "head"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.75,
+              0.22
+            ],
+            "pos": [
+              0.26,
+              0.48,
+              -0.15
+            ],
+            "color": "#ffaa33",
+            "rot": [
+              -35,
+              0,
+              -18
+            ],
+            "breakable": "horns",
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              -0.26,
+              0.1,
+              0.44
+            ],
+            "color": "#ffff55",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              0.26,
+              0.1,
+              0.44
+            ],
+            "color": "#ffff55",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "shape": "box",
+            "size": [
+              2.2,
+              0.14,
+              1.2
+            ],
+            "pos": [
+              -1.75,
+              2.05,
+              0.1
+            ],
+            "color": "#992e18",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "wingTipL",
+            "shape": "box",
+            "size": [
+              0.8,
+              0.1,
+              0.85
+            ],
+            "pos": [
+              -1.1,
+              0,
+              -0.1
+            ],
+            "color": "#ff6a2b",
+            "glow": true,
+            "parent": "wingL"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              2.2,
+              0.14,
+              1.2
+            ],
+            "pos": [
+              1.75,
+              2.05,
+              0.1
+            ],
+            "color": "#992e18",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "wingTipR",
+            "shape": "box",
+            "size": [
+              0.8,
+              0.1,
+              0.85
+            ],
+            "pos": [
+              1.1,
+              0,
+              -0.1
+            ],
+            "color": "#ff6a2b",
+            "glow": true,
+            "parent": "wingR"
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "top": 0.45,
+            "size": [
+              0.55,
+              1.8,
+              0.55
+            ],
+            "pos": [
+              0,
+              1.4,
+              -1.75
+            ],
+            "color": "#45221c",
+            "rot": [
+              -80,
+              0,
+              0
+            ],
+            "anim": "tailWag",
+            "breakable": "tail"
+          },
+          {
+            "id": "tailClub",
+            "shape": "cone",
+            "size": [
+              0.42,
+              0.7,
+              0.42
+            ],
+            "pos": [
+              0,
+              -0.95,
+              0
+            ],
+            "color": "#ff7033",
+            "glow": true,
+            "rot": [
+              180,
+              0,
+              0
+            ],
+            "parent": "tail"
+          },
+          {
+            "id": "spine1",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.5,
+              0.22
+            ],
+            "pos": [
+              0,
+              2.25,
+              0.45
+            ],
+            "color": "#ff8c2b",
+            "glow": true
+          },
+          {
+            "id": "spine2",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.55,
+              0.22
+            ],
+            "pos": [
+              0,
+              2.28,
+              -0.15
+            ],
+            "color": "#ff8c2b",
+            "glow": true
+          },
+          {
+            "id": "spine3",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.45,
+              0.2
+            ],
+            "pos": [
+              0,
+              2.22,
+              -0.75
+            ],
+            "color": "#ff8c2b",
+            "glow": true
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "top": 0.75,
+            "size": [
+              0.45,
+              1.1,
+              0.45
+            ],
+            "pos": [
+              -0.52,
+              0.55,
+              -0.25
+            ],
+            "color": "#361912",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "top": 0.75,
+            "size": [
+              0.45,
+              1.1,
+              0.45
+            ],
+            "pos": [
+              0.52,
+              0.55,
+              -0.25
+            ],
+            "color": "#361912",
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "horns": {
+          "name": "龍角",
+          "hp": 220,
+          "drop": "fire_crystal"
+        },
+        "wings": {
+          "name": "龍翼",
+          "hp": 260,
+          "drop": "flame_scale"
+        },
+        "tail": {
+          "name": "龍尾",
+          "hp": 200,
+          "drop": "molten_core"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "炎牙啃咬",
+          "damage": 8,
+          "range": 3.5,
+          "angle": 55,
+          "windup": 0.65,
+          "cooldown": 2.6,
+          "maxDist": 4.5,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "tailSwipe",
+          "name": "烈焰尾掃",
+          "damage": 7,
+          "radius": 7.0,
+          "windup": 0.85,
+          "cooldown": 6,
+          "maxDist": 5,
+          "recover": 1.0,
+          "needPart": "tail"
+        },
+        {
+          "type": "charge",
+          "name": "低空火衝",
+          "damage": 10,
+          "speed": 15,
+          "duration": 1.3,
+          "windup": 0.9,
+          "cooldown": 7,
+          "minDist": 6,
+          "maxDist": 26,
+          "recover": 1.3,
+          "needPart": "wings"
+        },
+        {
+          "type": "projectile",
+          "name": "熔岩火球",
+          "element": "fire",
+          "damage": 6,
+          "count": 3,
+          "spread": 5,
+          "radius": 2.2,
+          "size": 0.9,
+          "windup": 0.9,
+          "cooldown": 6.5,
+          "minDist": 6,
+          "maxDist": 28,
+          "recover": 0.9
+        },
+        {
+          "type": "breath",
+          "name": "烈焰龍息",
+          "element": "fire",
+          "damage": 3,
+          "range": 12,
+          "angle": 32,
+          "duration": 2.4,
+          "windup": 1.0,
+          "cooldown": 8.5,
+          "maxDist": 12,
+          "recover": 1.2
+        },
+        {
+          "type": "rain",
+          "name": "火山隕石雨",
+          "element": "fire",
+          "damage": 7,
+          "count": 8,
+          "spread": 10,
+          "radius": 2.5,
+          "windup": 1.2,
+          "delay": 0.9,
+          "cooldown": 11,
+          "maxDist": 32,
+          "recover": 1.4,
+          "enragedOnly": true
+        },
+        {
+          "type": "roar",
+          "name": "龍威咆哮",
+          "damage": 4,
+          "radius": 11,
+          "knock": 18,
+          "windup": 0.85,
+          "cooldown": 12,
+          "maxDist": 9,
+          "recover": 1.0,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "molten_core",
+          0.5
+        ],
+        [
+          "flame_scale",
+          0.7
+        ],
+        [
+          "fire_crystal",
+          0.5
+        ]
+      ],
+      "carveTimes": 4,
+      "desc": "熔岩荒地的霸主飛龍，胸口燃燒著高溫熔核。會飛天噴火，憤怒時會召來隕石雨。"
+    },
+    {
+      "id": "thunderbeast",
+      "name": "雷角岩獸",
+      "size": "giant",
+      "biome": "grass",
+      "time": "night",
+      "scale": 2.5,
+      "hp": 1850,
+      "speed": 3.4,
+      "aggroRange": 24,
+      "element": "thunder",
+      "rageColor": "#ffe600",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        160,
+        400
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.2,
+        "height": 2.8,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.5,
+              1.1,
+              2.2
+            ],
+            "pos": [
+              0,
+              1.4,
+              0
+            ],
+            "color": "#3c4352"
+          },
+          {
+            "id": "shell",
+            "shape": "box",
+            "size": [
+              1.3,
+              0.45,
+              1.8
+            ],
+            "pos": [
+              0,
+              2.1,
+              -0.1
+            ],
+            "color": "#556075",
+            "breakable": "shell"
+          },
+          {
+            "id": "orb1",
+            "shape": "sphere",
+            "size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "pos": [
+              0,
+              2.45,
+              0.3
+            ],
+            "color": "#ffe600",
+            "glow": true,
+            "breakable": "shell"
+          },
+          {
+            "id": "orb2",
+            "shape": "sphere",
+            "size": [
+              0.4,
+              0.4,
+              0.4
+            ],
+            "pos": [
+              0,
+              2.42,
+              -0.45
+            ],
+            "color": "#ffe600",
+            "glow": true,
+            "breakable": "shell"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.85,
+              0.72,
+              0.9
+            ],
+            "pos": [
+              0,
+              1.75,
+              1.45
+            ],
+            "color": "#4b5466",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.95,
+              0.24
+            ],
+            "pos": [
+              -0.28,
+              0.65,
+              0.15
+            ],
+            "color": "#ffea00",
+            "glow": true,
+            "rot": [
+              18,
+              0,
+              16
+            ],
+            "breakable": "horns",
+            "parent": "head"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.95,
+              0.24
+            ],
+            "pos": [
+              0.28,
+              0.65,
+              0.15
+            ],
+            "color": "#ffea00",
+            "glow": true,
+            "rot": [
+              18,
+              0,
+              -16
+            ],
+            "breakable": "horns",
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              -0.28,
+              0.1,
+              0.44
+            ],
+            "color": "#66f2ff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              0.28,
+              0.1,
+              0.44
+            ],
+            "color": "#66f2ff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "top": 0.55,
+            "size": [
+              0.45,
+              1.4,
+              0.45
+            ],
+            "pos": [
+              0,
+              1.35,
+              -1.6
+            ],
+            "color": "#3c4352",
+            "rot": [
+              -70,
+              0,
+              0
+            ],
+            "anim": "tailWag"
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "top": 0.8,
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              -0.58,
+              0.48,
+              0.72
+            ],
+            "color": "#2b303b",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "top": 0.8,
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              0.58,
+              0.48,
+              0.72
+            ],
+            "color": "#2b303b",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "top": 0.8,
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              -0.58,
+              0.48,
+              -0.72
+            ],
+            "color": "#2b303b",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "top": 0.8,
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              0.58,
+              0.48,
+              -0.72
+            ],
+            "color": "#2b303b",
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "breakable": {
+        "horns": {
+          "name": "雷角",
+          "hp": 220,
+          "drop": "thunder_horn"
+        },
+        "shell": {
+          "name": "背甲",
+          "hp": 250,
+          "drop": "thunder_crystal"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "雷爪猛拍",
+          "damage": 8,
+          "range": 3.4,
+          "angle": 55,
+          "windup": 0.65,
+          "cooldown": 2.6,
+          "maxDist": 4.2,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "stomp",
+          "name": "雷霆震地",
+          "element": "thunder",
+          "damage": 9,
+          "radius": 6.5,
+          "windup": 0.9,
+          "cooldown": 6,
+          "maxDist": 6,
+          "recover": 1.1
+        },
+        {
+          "type": "charge",
+          "name": "雷光衝鋒",
+          "element": "thunder",
+          "damage": 10,
+          "speed": 15,
+          "duration": 1.2,
+          "windup": 0.85,
+          "cooldown": 7,
+          "minDist": 6,
+          "maxDist": 25,
+          "recover": 1.2
+        },
+        {
+          "type": "projectile",
+          "name": "電球連射",
+          "element": "thunder",
+          "damage": 6,
+          "count": 3,
+          "spread": 4.5,
+          "radius": 2.0,
+          "size": 0.85,
+          "windup": 0.9,
+          "cooldown": 6.5,
+          "minDist": 6,
+          "maxDist": 24,
+          "recover": 0.9,
+          "needPart": "horns"
+        },
+        {
+          "type": "roar",
+          "name": "雷鳴咆哮",
+          "element": "thunder",
+          "damage": 4,
+          "radius": 10,
+          "knock": 16,
+          "windup": 0.8,
+          "cooldown": 11,
+          "maxDist": 8,
+          "recover": 1.0
+        },
+        {
+          "type": "rain",
+          "name": "天降落雷",
+          "element": "thunder",
+          "damage": 7,
+          "count": 7,
+          "spread": 9,
+          "radius": 2.4,
+          "windup": 1.2,
+          "delay": 0.8,
+          "cooldown": 10.5,
+          "maxDist": 30,
+          "recover": 1.3,
+          "enragedOnly": true
+        },
+        {
+          "type": "summon",
+          "name": "召喚電光蟲",
+          "creature": "sparkmite",
+          "count": 2,
+          "windup": 1.0,
+          "cooldown": 16,
+          "maxDist": 25,
+          "recover": 1.2,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "thunder_horn",
+          0.55
+        ],
+        [
+          "thunder_crystal",
+          0.65
+        ],
+        [
+          "beast_bone",
+          0.4
+        ]
+      ],
+      "carveTimes": 4,
+      "desc": "夜晚才會現身的雷電巨獸，背甲與雙角能蓄電。會放電震地與召喚落雷。"
+    },
+    {
+      "id": "galerex",
+      "name": "風冠龍王",
+      "size": "large",
+      "biome": "grass",
+      "time": "day",
+      "scale": 2.0,
+      "hp": 760,
+      "speed": 3.7,
+      "aggroRange": 22,
+      "element": "none",
+      "rageColor": "#ff8c33",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        130,
+        320
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.2,
+        "height": 3.0,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.2,
+              0.95,
+              2.0
+            ],
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#3c7a57"
+          },
+          {
+            "id": "chest",
+            "shape": "sphere",
+            "size": [
+              0.85,
+              0.75,
+              0.65
+            ],
+            "pos": [
+              0,
+              1.45,
+              0.85
+            ],
+            "color": "#e6534b",
+            "glow": true
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "size": [
+              0.5,
+              0.85,
+              0.5
+            ],
+            "pos": [
+              0,
+              2.05,
+              1.15
+            ],
+            "color": "#3c7a57",
+            "top": 0.8,
+            "rot": [
+              35,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.7,
+              0.6,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.45,
+              1.65
+            ],
+            "color": "#3c7a57",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              -0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#e6534b",
+            "rot": [
+              -30,
+              0,
+              16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#e6534b",
+            "rot": [
+              -30,
+              0,
+              -16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              -1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#e6534b",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#e6534b",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.48,
+              1.7,
+              0.48
+            ],
+            "pos": [
+              0,
+              1.35,
+              -1.6
+            ],
+            "color": "#3c7a57",
+            "top": 0.45,
+            "rot": [
+              -80,
+              0,
+              0
+            ],
+            "anim": "tailWag",
+            "breakable": "tail"
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              -0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#b8d9a3",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#b8d9a3",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "horns": {
+          "name": "紅冠",
+          "hp": 120,
+          "drop": "crest_plum"
+        },
+        "wings": {
+          "name": "龍翼",
+          "hp": 140,
+          "drop": "wyvern_scale"
+        },
+        "tail": {
+          "name": "龍尾",
+          "hp": 110,
+          "drop": "dino_fang"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "疾風啃咬",
+          "damage": 6,
+          "range": 3.2,
+          "angle": 50,
+          "windup": 0.6,
+          "cooldown": 2.4,
+          "maxDist": 4.0,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "tailSwipe",
+          "name": "旋風尾掃",
+          "damage": 6,
+          "radius": 6.0,
+          "windup": 0.8,
+          "cooldown": 5.5,
+          "maxDist": 4.5,
+          "recover": 1.0,
+          "needPart": "tail"
+        },
+        {
+          "type": "charge",
+          "name": "龍王突進",
+          "damage": 8,
+          "speed": 14,
+          "duration": 1.1,
+          "windup": 0.8,
+          "cooldown": 6.5,
+          "minDist": 5,
+          "maxDist": 22,
+          "recover": 1.1
+        },
+        {
+          "type": "leap",
+          "name": "重踏飛撲",
+          "damage": 8,
+          "radius": 4.5,
+          "windup": 0.85,
+          "cooldown": 6,
+          "minDist": 5,
+          "maxDist": 18,
+          "recover": 1.1
+        },
+        {
+          "type": "summon",
+          "name": "呼喚龍群",
+          "creature": "crestbird",
+          "count": 2,
+          "windup": 1.0,
+          "cooldown": 15,
+          "maxDist": 22,
+          "recover": 1.2,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "wyvern_scale",
+          0.6
+        ],
+        [
+          "dino_fang",
+          0.5
+        ],
+        [
+          "crest_plum",
+          0.5
+        ]
+      ],
+      "carveTimes": 3,
+      "desc": "草原鳥龍群的霸主，頭頂亮紅羽冠，會召來喙冠龍群助陣。"
+    },
+    {
+      "id": "oakwarden",
+      "name": "古樹守衛",
+      "size": "large",
+      "biome": "grass",
+      "time": "any",
+      "scale": 2.1,
+      "hp": 850,
+      "speed": 2.6,
+      "aggroRange": 20,
+      "element": "rock",
+      "rageColor": "#8ce055",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        140,
+        340
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.25,
+        "height": 3.3,
+        "parts": [
+          {
+            "id": "torso",
+            "shape": "box",
+            "size": [
+              1.6,
+              1.5,
+              1.1
+            ],
+            "pos": [
+              0,
+              1.85,
+              0
+            ],
+            "color": "#5e432b"
+          },
+          {
+            "id": "core",
+            "shape": "sphere",
+            "size": [
+              0.55,
+              0.55,
+              0.3
+            ],
+            "pos": [
+              0,
+              1.9,
+              0.55
+            ],
+            "color": "#70ba56",
+            "glow": true,
+            "breakable": "core"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.95,
+              0.85,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.95,
+              0.08
+            ],
+            "color": "#5e432b",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.65,
+              0.24
+            ],
+            "pos": [
+              -0.34,
+              0.52,
+              0
+            ],
+            "color": "#70ba56",
+            "rot": [
+              0,
+              0,
+              20
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.65,
+              0.24
+            ],
+            "pos": [
+              0.34,
+              0.52,
+              0
+            ],
+            "color": "#70ba56",
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.15,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              -0.24,
+              0.08,
+              0.45
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.15,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              0.24,
+              0.08,
+              0.45
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "armL",
+            "shape": "box",
+            "size": [
+              0.52,
+              1.45,
+              0.52
+            ],
+            "pos": [
+              -1.15,
+              1.65,
+              0.15
+            ],
+            "color": "#3b2919",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "armR",
+            "shape": "box",
+            "size": [
+              0.52,
+              1.45,
+              0.52
+            ],
+            "pos": [
+              1.15,
+              1.65,
+              0.15
+            ],
+            "color": "#3b2919",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "fistL",
+            "shape": "sphere",
+            "size": [
+              0.62,
+              0.55,
+              0.62
+            ],
+            "pos": [
+              0,
+              -0.78,
+              0.05
+            ],
+            "color": "#70ba56",
+            "parent": "armL"
+          },
+          {
+            "id": "fistR",
+            "shape": "sphere",
+            "size": [
+              0.62,
+              0.55,
+              0.62
+            ],
+            "pos": [
+              0,
+              -0.78,
+              0.05
+            ],
+            "color": "#70ba56",
+            "parent": "armR"
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.52,
+              1.1,
+              0.52
+            ],
+            "pos": [
+              -0.46,
+              0.55,
+              0
+            ],
+            "color": "#3b2919",
+            "top": 0.85,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.52,
+              1.1,
+              0.52
+            ],
+            "pos": [
+              0.46,
+              0.55,
+              0
+            ],
+            "color": "#3b2919",
+            "top": 0.85,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "core": {
+          "name": "樹心",
+          "hp": 140,
+          "drop": "oak_heart"
+        },
+        "horns": {
+          "name": "樹角",
+          "hp": 120,
+          "drop": "moss_core"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "巨木重拳",
+          "damage": 7,
+          "range": 3.4,
+          "angle": 55,
+          "windup": 0.7,
+          "cooldown": 2.8,
+          "maxDist": 4.2,
+          "recover": 0.9,
+          "announce": false
+        },
+        {
+          "type": "slam",
+          "name": "樹幹砸地",
+          "damage": 8,
+          "radius": 4.5,
+          "offset": 3.0,
+          "windup": 0.9,
+          "cooldown": 5.5,
+          "maxDist": 6,
+          "recover": 1.1
+        },
+        {
+          "type": "stomp",
+          "name": "古木震地",
+          "damage": 8,
+          "radius": 6.0,
+          "windup": 0.9,
+          "cooldown": 6.5,
+          "maxDist": 6,
+          "recover": 1.2
+        },
+        {
+          "type": "roar",
+          "name": "森林怒吼",
+          "damage": 4,
+          "radius": 9,
+          "knock": 15,
+          "windup": 0.8,
+          "cooldown": 11,
+          "maxDist": 8,
+          "recover": 1.0,
+          "enragedOnly": true
+        },
+        {
+          "type": "summon",
+          "name": "喚醒木靈",
+          "creature": "oak_imp",
+          "count": 2,
+          "windup": 1.0,
+          "cooldown": 16,
+          "maxDist": 20,
+          "recover": 1.2,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "oak_heart",
+          0.6
+        ],
+        [
+          "moss_core",
+          0.4
+        ],
+        [
+          "dino_plate",
+          0.3
+        ]
+      ],
+      "carveTimes": 3,
+      "desc": "守護古老草原森林的木石巨人，震地重擊可跳起來閃避。"
+    },
+    {
+      "id": "jadewyvern",
+      "name": "翠羽飛龍",
+      "size": "giant",
+      "biome": "grass",
+      "time": "any",
+      "scale": 2.4,
+      "hp": 1900,
+      "speed": 3.8,
+      "aggroRange": 26,
+      "element": "poison",
+      "rageColor": "#7eff66",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        180,
+        420
+      ],
+      "flying": true,
+      "flyHeight": 5,
+      "model": {
+        "radius": 1.2,
+        "height": 3.0,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.2,
+              0.95,
+              2.0
+            ],
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#3b7d4e"
+          },
+          {
+            "id": "chest",
+            "shape": "sphere",
+            "size": [
+              0.85,
+              0.75,
+              0.65
+            ],
+            "pos": [
+              0,
+              1.45,
+              0.85
+            ],
+            "color": "#a8ff66",
+            "glow": true
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "size": [
+              0.5,
+              0.85,
+              0.5
+            ],
+            "pos": [
+              0,
+              2.05,
+              1.15
+            ],
+            "color": "#3b7d4e",
+            "top": 0.8,
+            "rot": [
+              35,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.7,
+              0.6,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.45,
+              1.65
+            ],
+            "color": "#3b7d4e",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              -0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#a8ff66",
+            "rot": [
+              -30,
+              0,
+              16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#a8ff66",
+            "rot": [
+              -30,
+              0,
+              -16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              -1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#a8ff66",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#a8ff66",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.48,
+              1.7,
+              0.48
+            ],
+            "pos": [
+              0,
+              1.35,
+              -1.6
+            ],
+            "color": "#3b7d4e",
+            "top": 0.45,
+            "rot": [
+              -80,
+              0,
+              0
+            ],
+            "anim": "tailWag",
+            "breakable": "tail"
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              -0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#265232",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#265232",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "horns": {
+          "name": "翠角",
+          "hp": 190,
+          "drop": "wyvern_scale"
+        },
+        "wings": {
+          "name": "翠翼",
+          "hp": 240,
+          "drop": "dino_plate"
+        },
+        "tail": {
+          "name": "毒尾",
+          "hp": 180,
+          "drop": "dino_fang"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "飛龍利咬",
+          "damage": 8,
+          "range": 3.5,
+          "angle": 55,
+          "windup": 0.65,
+          "cooldown": 2.6,
+          "maxDist": 4.5,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "tailSwipe",
+          "name": "翠尾橫掃",
+          "damage": 7,
+          "radius": 6.8,
+          "windup": 0.85,
+          "cooldown": 6,
+          "maxDist": 5,
+          "recover": 1.0,
+          "needPart": "tail"
+        },
+        {
+          "type": "charge",
+          "name": "碧空俯衝",
+          "damage": 10,
+          "speed": 15,
+          "duration": 1.2,
+          "windup": 0.9,
+          "cooldown": 7,
+          "minDist": 6,
+          "maxDist": 26,
+          "recover": 1.2,
+          "needPart": "wings"
+        },
+        {
+          "type": "projectile",
+          "name": "翠風彈雨",
+          "element": "poison",
+          "damage": 6,
+          "count": 3,
+          "spread": 5,
+          "radius": 2.0,
+          "size": 0.85,
+          "windup": 0.9,
+          "cooldown": 6.5,
+          "minDist": 6,
+          "maxDist": 26,
+          "recover": 0.9
+        },
+        {
+          "type": "breath",
+          "name": "翠霧吐息",
+          "element": "poison",
+          "damage": 3,
+          "range": 11,
+          "angle": 30,
+          "duration": 2.2,
+          "windup": 1.0,
+          "cooldown": 8.5,
+          "maxDist": 11,
+          "recover": 1.2
+        },
+        {
+          "type": "rain",
+          "name": "翠羽風暴",
+          "element": "poison",
+          "damage": 6,
+          "count": 7,
+          "spread": 9,
+          "radius": 2.3,
+          "windup": 1.2,
+          "delay": 0.8,
+          "cooldown": 11,
+          "maxDist": 30,
+          "recover": 1.3,
+          "enragedOnly": true
+        },
+        {
+          "type": "roar",
+          "name": "天空龍嘯",
+          "damage": 4,
+          "radius": 11,
+          "knock": 17,
+          "windup": 0.85,
+          "cooldown": 12,
+          "maxDist": 9,
+          "recover": 1.0,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "wyvern_scale",
+          0.6
+        ],
+        [
+          "dino_plate",
+          0.5
+        ],
+        [
+          "dino_fang",
+          0.4
+        ]
+      ],
+      "carveTimes": 4,
+      "desc": "在草原高空翱翔的超大型飛龍，會俯衝與吐出翠綠風霧。"
+    },
+    {
+      "id": "frostbear",
+      "name": "冰牙巨熊",
+      "size": "large",
+      "biome": "snow",
+      "time": "any",
+      "scale": 2.0,
+      "hp": 820,
+      "speed": 3.1,
+      "aggroRange": 22,
+      "element": "ice",
+      "rageColor": "#66d9ff",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        140,
+        340
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.15,
+        "height": 2.6,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.45,
+              1.15,
+              2.1
+            ],
+            "pos": [
+              0,
+              1.35,
+              0
+            ],
+            "color": "#dcebf7"
+          },
+          {
+            "id": "crest",
+            "shape": "cone",
+            "size": [
+              0.35,
+              0.65,
+              0.35
+            ],
+            "pos": [
+              0,
+              2.1,
+              0.3
+            ],
+            "color": "#7ce4ff",
+            "glow": true,
+            "breakable": "crest"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.85,
+              0.75,
+              0.9
+            ],
+            "pos": [
+              0,
+              1.7,
+              1.35
+            ],
+            "color": "#dcebf7",
+            "anim": "headLook"
+          },
+          {
+            "id": "snout",
+            "shape": "sphere",
+            "size": [
+              0.48,
+              0.36,
+              0.45
+            ],
+            "pos": [
+              0,
+              -0.08,
+              0.5
+            ],
+            "color": "#9ec5e8",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.45,
+              0.2
+            ],
+            "pos": [
+              -0.28,
+              0.45,
+              -0.1
+            ],
+            "color": "#7ce4ff",
+            "rot": [
+              0,
+              0,
+              18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.45,
+              0.2
+            ],
+            "pos": [
+              0.28,
+              0.45,
+              -0.1
+            ],
+            "color": "#7ce4ff",
+            "rot": [
+              0,
+              0,
+              -18
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.26,
+              0.12,
+              0.44
+            ],
+            "color": "#ffeb3b",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.26,
+              0.12,
+              0.44
+            ],
+            "color": "#ffeb3b",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "tail",
+            "shape": "sphere",
+            "size": [
+              0.4,
+              0.4,
+              0.4
+            ],
+            "pos": [
+              0,
+              1.35,
+              -1.15
+            ],
+            "color": "#7ce4ff"
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              -0.55,
+              0.48,
+              0.7
+            ],
+            "color": "#9ec5e8",
+            "top": 0.8,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              0.55,
+              0.48,
+              0.7
+            ],
+            "color": "#9ec5e8",
+            "top": 0.8,
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              -0.55,
+              0.48,
+              -0.7
+            ],
+            "color": "#9ec5e8",
+            "top": 0.8,
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.42,
+              0.95,
+              0.42
+            ],
+            "pos": [
+              0.55,
+              0.48,
+              -0.7
+            ],
+            "color": "#9ec5e8",
+            "top": 0.8,
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "breakable": {
+        "crest": {
+          "name": "冰冠",
+          "hp": 140,
+          "drop": "ice_core"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "寒冰爪擊",
+          "damage": 7,
+          "range": 3.2,
+          "angle": 55,
+          "windup": 0.65,
+          "cooldown": 2.5,
+          "maxDist": 4.2,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "slam",
+          "name": "雪掌重拍",
+          "element": "ice",
+          "damage": 8,
+          "radius": 4.5,
+          "offset": 2.8,
+          "windup": 0.85,
+          "cooldown": 5.5,
+          "maxDist": 6,
+          "recover": 1.1
+        },
+        {
+          "type": "charge",
+          "name": "雪熊衝撞",
+          "damage": 9,
+          "speed": 13,
+          "duration": 1.1,
+          "windup": 0.85,
+          "cooldown": 6.5,
+          "minDist": 5,
+          "maxDist": 22,
+          "recover": 1.2
+        },
+        {
+          "type": "rain",
+          "name": "碎冰落雪",
+          "element": "ice",
+          "damage": 6,
+          "count": 5,
+          "spread": 7,
+          "radius": 2.0,
+          "windup": 1.0,
+          "delay": 0.7,
+          "cooldown": 9,
+          "maxDist": 25,
+          "recover": 1.1,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "ice_core",
+          0.5
+        ],
+        [
+          "frost_fur",
+          0.7
+        ],
+        [
+          "ice_crystal",
+          0.5
+        ]
+      ],
+      "carveTimes": 3,
+      "desc": "雪原裡力氣極大的白熊霸主，雙掌重拍地面會震出寒氣。"
+    },
+    {
+      "id": "glacierdragon",
+      "name": "霜翼冰龍",
+      "size": "giant",
+      "biome": "snow",
+      "time": "any",
+      "scale": 2.5,
+      "hp": 2100,
+      "speed": 3.7,
+      "aggroRange": 27,
+      "element": "ice",
+      "rageColor": "#4da6ff",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        180,
+        440
+      ],
+      "flying": true,
+      "flyHeight": 5,
+      "model": {
+        "radius": 1.2,
+        "height": 3.0,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.2,
+              0.95,
+              2.0
+            ],
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#5c8cb8"
+          },
+          {
+            "id": "chest",
+            "shape": "sphere",
+            "size": [
+              0.85,
+              0.75,
+              0.65
+            ],
+            "pos": [
+              0,
+              1.45,
+              0.85
+            ],
+            "color": "#9be2ff",
+            "glow": true
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "size": [
+              0.5,
+              0.85,
+              0.5
+            ],
+            "pos": [
+              0,
+              2.05,
+              1.15
+            ],
+            "color": "#5c8cb8",
+            "top": 0.8,
+            "rot": [
+              35,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.7,
+              0.6,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.45,
+              1.65
+            ],
+            "color": "#5c8cb8",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              -0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#9be2ff",
+            "rot": [
+              -30,
+              0,
+              16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#9be2ff",
+            "rot": [
+              -30,
+              0,
+              -16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#ffffff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#ffffff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              -1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#9be2ff",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#9be2ff",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.48,
+              1.7,
+              0.48
+            ],
+            "pos": [
+              0,
+              1.35,
+              -1.6
+            ],
+            "color": "#5c8cb8",
+            "top": 0.45,
+            "rot": [
+              -80,
+              0,
+              0
+            ],
+            "anim": "tailWag",
+            "breakable": "tail"
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              -0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#d6ecff",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#d6ecff",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "horns": {
+          "name": "冰角",
+          "hp": 210,
+          "drop": "ice_core"
+        },
+        "wings": {
+          "name": "霜翼",
+          "hp": 240,
+          "drop": "frost_wing"
+        },
+        "tail": {
+          "name": "冰尾",
+          "hp": 190,
+          "drop": "ice_crystal"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "冰牙啃咬",
+          "damage": 8,
+          "range": 3.5,
+          "angle": 55,
+          "windup": 0.65,
+          "cooldown": 2.6,
+          "maxDist": 4.5,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "tailSwipe",
+          "name": "霜尾橫掃",
+          "damage": 7,
+          "radius": 6.8,
+          "windup": 0.85,
+          "cooldown": 6,
+          "maxDist": 5,
+          "recover": 1.0,
+          "needPart": "tail"
+        },
+        {
+          "type": "charge",
+          "name": "極寒俯衝",
+          "damage": 10,
+          "speed": 15,
+          "duration": 1.2,
+          "windup": 0.9,
+          "cooldown": 7,
+          "minDist": 6,
+          "maxDist": 26,
+          "recover": 1.2,
+          "needPart": "wings"
+        },
+        {
+          "type": "projectile",
+          "name": "冰槍連射",
+          "element": "ice",
+          "damage": 6,
+          "count": 4,
+          "spread": 5,
+          "radius": 2.0,
+          "size": 0.85,
+          "windup": 0.9,
+          "cooldown": 6.5,
+          "minDist": 6,
+          "maxDist": 26,
+          "recover": 0.9
+        },
+        {
+          "type": "breath",
+          "name": "極凍吐息",
+          "element": "ice",
+          "damage": 3,
+          "range": 12,
+          "angle": 30,
+          "duration": 2.4,
+          "windup": 1.0,
+          "cooldown": 8.5,
+          "maxDist": 12,
+          "recover": 1.2
+        },
+        {
+          "type": "rain",
+          "name": "極地暴雪",
+          "element": "ice",
+          "damage": 7,
+          "count": 8,
+          "spread": 10,
+          "radius": 2.4,
+          "windup": 1.2,
+          "delay": 0.85,
+          "cooldown": 11,
+          "maxDist": 32,
+          "recover": 1.3,
+          "enragedOnly": true
+        },
+        {
+          "type": "roar",
+          "name": "冰龍咆哮",
+          "damage": 4,
+          "radius": 11,
+          "knock": 18,
+          "windup": 0.85,
+          "cooldown": 12,
+          "maxDist": 9,
+          "recover": 1.0,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "ice_core",
+          0.6
+        ],
+        [
+          "frost_wing",
+          0.6
+        ],
+        [
+          "ice_crystal",
+          0.5
+        ]
+      ],
+      "carveTimes": 4,
+      "desc": "盤旋雪原上空的超大型冰龍，會吐極凍龍息並降下暴雪冰雹。"
+    },
+    {
+      "id": "magmaturtle",
+      "name": "爆岩巨龜",
+      "size": "large",
+      "biome": "lava",
+      "time": "any",
+      "scale": 2.1,
+      "hp": 880,
+      "speed": 2.2,
+      "aggroRange": 20,
+      "element": "fire",
+      "rageColor": "#ff551a",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        140,
+        350
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.3,
+        "height": 2.2,
+        "parts": [
+          {
+            "id": "shell",
+            "shape": "box",
+            "size": [
+              2.1,
+              1.1,
+              2.3
+            ],
+            "pos": [
+              0,
+              1.05,
+              0
+            ],
+            "color": "#423338",
+            "breakable": "shell"
+          },
+          {
+            "id": "dome",
+            "shape": "sphere",
+            "size": [
+              1.5,
+              0.65,
+              1.6
+            ],
+            "pos": [
+              0,
+              1.55,
+              -0.05
+            ],
+            "color": "#ff6a2b",
+            "glow": true,
+            "breakable": "shell"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.8,
+              0.68,
+              0.9
+            ],
+            "pos": [
+              0,
+              0.95,
+              1.45
+            ],
+            "color": "#6b565c",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.5,
+              0.2
+            ],
+            "pos": [
+              -0.24,
+              0.42,
+              0.1
+            ],
+            "color": "#ff6a2b",
+            "rot": [
+              15,
+              0,
+              15
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.5,
+              0.2
+            ],
+            "pos": [
+              0.24,
+              0.42,
+              0.1
+            ],
+            "color": "#ff6a2b",
+            "rot": [
+              15,
+              0,
+              -15
+            ],
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.26,
+              0.1,
+              0.44
+            ],
+            "color": "#ffff55",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.26,
+              0.1,
+              0.44
+            ],
+            "color": "#ffff55",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "tail",
+            "shape": "cone",
+            "size": [
+              0.35,
+              1.0,
+              0.35
+            ],
+            "pos": [
+              0,
+              0.8,
+              -1.45
+            ],
+            "color": "#6b565c",
+            "rot": [
+              -80,
+              0,
+              0
+            ],
+            "anim": "tailWag"
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.46,
+              0.7,
+              0.46
+            ],
+            "pos": [
+              -0.75,
+              0.35,
+              0.75
+            ],
+            "color": "#6b565c",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.46,
+              0.7,
+              0.46
+            ],
+            "pos": [
+              0.75,
+              0.35,
+              0.75
+            ],
+            "color": "#6b565c",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.46,
+              0.7,
+              0.46
+            ],
+            "pos": [
+              -0.75,
+              0.35,
+              -0.75
+            ],
+            "color": "#6b565c",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.46,
+              0.7,
+              0.46
+            ],
+            "pos": [
+              0.75,
+              0.35,
+              -0.75
+            ],
+            "color": "#6b565c",
+            "anim": "legSwing",
+            "phase": 0
+          }
+        ]
+      },
+      "breakable": {
+        "shell": {
+          "name": "岩甲",
+          "hp": 180,
+          "drop": "obsidian_chip"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "灼熱重咬",
+          "damage": 7,
+          "range": 3.2,
+          "angle": 55,
+          "windup": 0.7,
+          "cooldown": 2.8,
+          "maxDist": 4.2,
+          "recover": 0.9,
+          "announce": false
+        },
+        {
+          "type": "stomp",
+          "name": "火山震地",
+          "element": "fire",
+          "damage": 8,
+          "radius": 6.0,
+          "windup": 0.95,
+          "cooldown": 6,
+          "maxDist": 6,
+          "recover": 1.2
+        },
+        {
+          "type": "projectile",
+          "name": "熔岩彈幕",
+          "element": "fire",
+          "damage": 6,
+          "count": 3,
+          "spread": 4.5,
+          "radius": 2.0,
+          "size": 0.85,
+          "windup": 0.9,
+          "cooldown": 6.5,
+          "minDist": 5,
+          "maxDist": 24,
+          "recover": 1.0
+        },
+        {
+          "type": "charge",
+          "name": "旋轉龜衝",
+          "damage": 9,
+          "speed": 13,
+          "duration": 1.2,
+          "windup": 0.9,
+          "cooldown": 7.5,
+          "minDist": 6,
+          "maxDist": 22,
+          "recover": 1.3,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "obsidian_chip",
+          0.6
+        ],
+        [
+          "ash_scale",
+          0.6
+        ],
+        [
+          "ember_core",
+          0.5
+        ]
+      ],
+      "carveTimes": 3,
+      "desc": "背負熔岩火山背甲的巨大烏龜，防禦驚人且會噴射熔岩彈。"
+    },
+    {
+      "id": "obsidiangolem",
+      "name": "黑曜魔像",
+      "size": "giant",
+      "biome": "lava",
+      "time": "any",
+      "scale": 2.6,
+      "hp": 2400,
+      "speed": 2.7,
+      "aggroRange": 24,
+      "element": "fire",
+      "rageColor": "#ff3d00",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        180,
+        440
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.25,
+        "height": 3.3,
+        "parts": [
+          {
+            "id": "torso",
+            "shape": "box",
+            "size": [
+              1.6,
+              1.5,
+              1.1
+            ],
+            "pos": [
+              0,
+              1.85,
+              0
+            ],
+            "color": "#2b2630"
+          },
+          {
+            "id": "core",
+            "shape": "sphere",
+            "size": [
+              0.55,
+              0.55,
+              0.3
+            ],
+            "pos": [
+              0,
+              1.9,
+              0.55
+            ],
+            "color": "#ff5722",
+            "glow": true,
+            "breakable": "core"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.95,
+              0.85,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.95,
+              0.08
+            ],
+            "color": "#2b2630",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.65,
+              0.24
+            ],
+            "pos": [
+              -0.34,
+              0.52,
+              0
+            ],
+            "color": "#ff5722",
+            "rot": [
+              0,
+              0,
+              20
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.65,
+              0.24
+            ],
+            "pos": [
+              0.34,
+              0.52,
+              0
+            ],
+            "color": "#ff5722",
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.15,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              -0.24,
+              0.08,
+              0.45
+            ],
+            "color": "#ffeb3b",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.15,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              0.24,
+              0.08,
+              0.45
+            ],
+            "color": "#ffeb3b",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "armL",
+            "shape": "box",
+            "size": [
+              0.52,
+              1.45,
+              0.52
+            ],
+            "pos": [
+              -1.15,
+              1.65,
+              0.15
+            ],
+            "color": "#1a171f",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "armR",
+            "shape": "box",
+            "size": [
+              0.52,
+              1.45,
+              0.52
+            ],
+            "pos": [
+              1.15,
+              1.65,
+              0.15
+            ],
+            "color": "#1a171f",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "fistL",
+            "shape": "sphere",
+            "size": [
+              0.62,
+              0.55,
+              0.62
+            ],
+            "pos": [
+              0,
+              -0.78,
+              0.05
+            ],
+            "color": "#ff5722",
+            "parent": "armL"
+          },
+          {
+            "id": "fistR",
+            "shape": "sphere",
+            "size": [
+              0.62,
+              0.55,
+              0.62
+            ],
+            "pos": [
+              0,
+              -0.78,
+              0.05
+            ],
+            "color": "#ff5722",
+            "parent": "armR"
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.52,
+              1.1,
+              0.52
+            ],
+            "pos": [
+              -0.46,
+              0.55,
+              0
+            ],
+            "color": "#1a171f",
+            "top": 0.85,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.52,
+              1.1,
+              0.52
+            ],
+            "pos": [
+              0.46,
+              0.55,
+              0
+            ],
+            "color": "#1a171f",
+            "top": 0.85,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "core": {
+          "name": "熔核",
+          "hp": 240,
+          "drop": "molten_core"
+        },
+        "horns": {
+          "name": "黑角",
+          "hp": 200,
+          "drop": "obsidian_chip"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "黑岩鐵拳",
+          "damage": 9,
+          "range": 3.6,
+          "angle": 55,
+          "windup": 0.75,
+          "cooldown": 2.8,
+          "maxDist": 4.5,
+          "recover": 1.0,
+          "announce": false
+        },
+        {
+          "type": "slam",
+          "name": "碎地重擊",
+          "element": "fire",
+          "damage": 11,
+          "radius": 5.5,
+          "offset": 3.2,
+          "windup": 1.0,
+          "cooldown": 6,
+          "maxDist": 7,
+          "recover": 1.3
+        },
+        {
+          "type": "stomp",
+          "name": "地火震波",
+          "element": "fire",
+          "damage": 10,
+          "radius": 7.5,
+          "windup": 1.0,
+          "cooldown": 7,
+          "maxDist": 7,
+          "recover": 1.3
+        },
+        {
+          "type": "projectile",
+          "name": "岩漿巨石",
+          "element": "fire",
+          "damage": 8,
+          "count": 3,
+          "spread": 5,
+          "radius": 2.4,
+          "size": 1.0,
+          "windup": 1.0,
+          "cooldown": 7,
+          "minDist": 6,
+          "maxDist": 26,
+          "recover": 1.1
+        },
+        {
+          "type": "rain",
+          "name": "煉獄火雨",
+          "element": "fire",
+          "damage": 7,
+          "count": 8,
+          "spread": 10,
+          "radius": 2.5,
+          "windup": 1.2,
+          "delay": 0.9,
+          "cooldown": 11,
+          "maxDist": 30,
+          "recover": 1.4,
+          "enragedOnly": true
+        },
+        {
+          "type": "summon",
+          "name": "召喚火苗靈",
+          "creature": "flame_imp",
+          "count": 2,
+          "windup": 1.0,
+          "cooldown": 16,
+          "maxDist": 24,
+          "recover": 1.2,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "molten_core",
+          0.6
+        ],
+        [
+          "obsidian_chip",
+          0.7
+        ],
+        [
+          "flame_scale",
+          0.5
+        ]
+      ],
+      "carveTimes": 4,
+      "desc": "黑曜石打造而成的超大型守護魔像，力大無窮且能喚來火雨。"
+    },
+    {
+      "id": "shadowwyvern",
+      "name": "暗影翼龍",
+      "size": "large",
+      "biome": "grass",
+      "time": "night",
+      "scale": 2.0,
+      "hp": 780,
+      "speed": 3.9,
+      "aggroRange": 24,
+      "element": "thunder",
+      "rageColor": "#b388ff",
+      "enrageAt": 0.5,
+      "fleeAt": 0.15,
+      "respawnDays": 2,
+      "nestDistance": [
+        150,
+        360
+      ],
+      "flying": true,
+      "flyHeight": 5,
+      "model": {
+        "radius": 1.2,
+        "height": 3.0,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              1.2,
+              0.95,
+              2.0
+            ],
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#322d47"
+          },
+          {
+            "id": "chest",
+            "shape": "sphere",
+            "size": [
+              0.85,
+              0.75,
+              0.65
+            ],
+            "pos": [
+              0,
+              1.45,
+              0.85
+            ],
+            "color": "#947aff",
+            "glow": true
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "size": [
+              0.5,
+              0.85,
+              0.5
+            ],
+            "pos": [
+              0,
+              2.05,
+              1.15
+            ],
+            "color": "#322d47",
+            "top": 0.8,
+            "rot": [
+              35,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.7,
+              0.6,
+              0.9
+            ],
+            "pos": [
+              0,
+              2.45,
+              1.65
+            ],
+            "color": "#322d47",
+            "anim": "headLook"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              -0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#947aff",
+            "rot": [
+              -30,
+              0,
+              16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.7,
+              0.2
+            ],
+            "pos": [
+              0.24,
+              0.45,
+              -0.1
+            ],
+            "color": "#947aff",
+            "rot": [
+              -30,
+              0,
+              -16
+            ],
+            "parent": "head",
+            "breakable": "horns"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              -0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#66f2ff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.13,
+              0.13,
+              0.08
+            ],
+            "pos": [
+              0.24,
+              0.08,
+              0.42
+            ],
+            "color": "#66f2ff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "wingL",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              -1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#947aff",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              2.1,
+              0.14,
+              1.1
+            ],
+            "pos": [
+              1.65,
+              1.95,
+              0.1
+            ],
+            "color": "#947aff",
+            "anim": "wingFlap",
+            "breakable": "wings"
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.48,
+              1.7,
+              0.48
+            ],
+            "pos": [
+              0,
+              1.35,
+              -1.6
+            ],
+            "color": "#322d47",
+            "top": 0.45,
+            "rot": [
+              -80,
+              0,
+              0
+            ],
+            "anim": "tailWag",
+            "breakable": "tail"
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              -0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#1f1c2e",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.4,
+              1.0,
+              0.4
+            ],
+            "pos": [
+              0.48,
+              0.5,
+              -0.2
+            ],
+            "color": "#1f1c2e",
+            "top": 0.75,
+            "anim": "legSwing",
+            "phase": 0.5
+          }
+        ]
+      },
+      "breakable": {
+        "horns": {
+          "name": "紫角",
+          "hp": 130,
+          "drop": "amethyst_bit"
+        },
+        "wings": {
+          "name": "暗翼",
+          "hp": 150,
+          "drop": "echo_wing"
+        },
+        "tail": {
+          "name": "龍尾",
+          "hp": 120,
+          "drop": "amethyst_bit"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "暗夜突咬",
+          "damage": 7,
+          "range": 3.2,
+          "angle": 50,
+          "windup": 0.6,
+          "cooldown": 2.5,
+          "maxDist": 4.2,
+          "recover": 0.8,
+          "announce": false
+        },
+        {
+          "type": "charge",
+          "name": "黑影俯衝",
+          "damage": 9,
+          "speed": 15,
+          "duration": 1.1,
+          "windup": 0.8,
+          "cooldown": 6.5,
+          "minDist": 5,
+          "maxDist": 24,
+          "recover": 1.1,
+          "needPart": "wings"
+        },
+        {
+          "type": "projectile",
+          "name": "紫晶飛彈",
+          "element": "thunder",
+          "damage": 6,
+          "count": 3,
+          "spread": 4.5,
+          "radius": 2.0,
+          "size": 0.8,
+          "windup": 0.85,
+          "cooldown": 6,
+          "minDist": 6,
+          "maxDist": 24,
+          "recover": 0.9
+        },
+        {
+          "type": "summon",
+          "name": "呼喚迴聲蝠",
+          "creature": "echo_bat",
+          "count": 3,
+          "windup": 1.0,
+          "cooldown": 15,
+          "maxDist": 22,
+          "recover": 1.2,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "amethyst_bit",
+          0.6
+        ],
+        [
+          "echo_wing",
+          0.6
+        ],
+        [
+          "thunder_crystal",
+          0.4
+        ]
+      ],
+      "carveTimes": 3,
+      "desc": "只在夜晚出沒的神秘紫翼飛龍，會從夜空俯衝並召喚蝙蝠群。"
     }
-   },
-   "attacks": [
-    {
-     "type": "bite",
-     "name": "冰牙撕咬",
-     "damage": 7,
-     "range": 3,
-     "angle": 50,
-     "windup": 0.6,
-     "cooldown": 2.5,
-     "maxDist": 4,
-     "announce": false
-    },
-    {
-     "type": "leap",
-     "name": "飛撲",
-     "damage": 8,
-     "radius": 4.5,
-     "windup": 0.8,
-     "cooldown": 6,
-     "minDist": 5,
-     "maxDist": 18
-    },
-    {
-     "type": "breath",
-     "name": "寒冰吐息",
-     "element": "ice",
-     "damage": 2,
-     "range": 10,
-     "angle": 28,
-     "duration": 2.2,
-     "windup": 1.0,
-     "cooldown": 8,
-     "maxDist": 10
-    },
-    {
-     "type": "tailSwipe",
-     "name": "冰尾橫掃",
-     "damage": 6,
-     "radius": 6.5,
-     "windup": 0.8,
-     "cooldown": 6,
-     "maxDist": 4,
-     "needPart": "tail"
-    },
-    {
-     "type": "projectile",
-     "name": "冰錐連射",
-     "element": "ice",
-     "damage": 4,
-     "count": 3,
-     "spread": 4,
-     "radius": 1.8,
-     "size": 0.8,
-     "windup": 0.9,
-     "cooldown": 7,
-     "minDist": 6,
-     "maxDist": 24
-    },
-    {
-     "type": "rain",
-     "name": "暴風雪冰雹",
-     "element": "ice",
-     "damage": 5,
-     "count": 7,
-     "spread": 9,
-     "radius": 2.2,
-     "windup": 1.2,
-     "delay": 0.8,
-     "cooldown": 11,
-     "maxDist": 30,
-     "enragedOnly": true
-    },
-    {
-     "type": "roar",
-     "name": "雪原狼嚎",
-     "damage": 2,
-     "radius": 10,
-     "knock": 16,
-     "windup": 0.8,
-     "cooldown": 12,
-     "maxDist": 8,
-     "enragedOnly": true
-    },
-    {
-     "type": "charge",
-     "name": "冰原疾奔",
-     "damage": 8,
-     "speed": 16,
-     "duration": 1.2,
-     "windup": 0.8,
-     "cooldown": 7,
-     "minDist": 8,
-     "maxDist": 28,
-     "enragedOnly": true
-    }
-   ],
-   "carve": [
-    [
-     "ice_crystal",
-     0.6
-    ],
-    [
-     "beast_bone",
-     0.4
-    ]
-   ],
-   "carveTimes": 3,
-   "desc": "雪原冰峰的王者，全身覆蓋冰霜毛皮。會吐寒冰吐息、召來冰雹，生氣時速度飛快。"
-  },
-  {
-   "id": "moltendragon",
-   "name": "熔核方龍",
-   "size": "giant",
-   "biome": "lava",
-   "time": "any",
-   "scale": 2.6,
-   "hp": 2200,
-   "speed": 3.8,
-   "aggroRange": 28,
-   "element": "fire",
-   "rageColor": "#ff3b1f",
-   "enrageAt": 0.5,
-   "fleeAt": 0.15,
-   "respawnDays": 2,
-   "nestDistance": [180, 440],
-   "flying": true,
-   "flyHeight": 5,
-   "model": {
-    "radius": 1.2,
-    "height": 3.2,
-    "parts": [
-     { "id": "body", "shape": "box", "size": [1.3, 1.0, 2.2], "pos": [0, 1.6, 0], "color": "#45221c" },
-     { "id": "core", "shape": "sphere", "size": [0.75, 0.75, 0.45], "pos": [0, 1.55, 1.05], "color": "#ff6d1a", "glow": true },
-     { "id": "neck", "shape": "cylinder", "top": 0.8, "size": [0.55, 0.9, 0.55], "pos": [0, 2.15, 1.25], "color": "#5e2d22", "rot": [35, 0, 0] },
-     { "id": "head", "shape": "box", "size": [0.75, 0.65, 0.95], "pos": [0, 2.55, 1.75], "color": "#6e3326", "anim": "headLook" },
-     { "id": "snout", "shape": "box", "size": [0.52, 0.35, 0.55], "pos": [0, -0.08, 0.62], "color": "#5e2d22", "parent": "head" },
-     { "id": "hornL", "shape": "cone", "size": [0.22, 0.75, 0.22], "pos": [-0.26, 0.48, -0.15], "color": "#ffaa33", "rot": [-35, 0, 18], "breakable": "horns", "parent": "head" },
-     { "id": "hornR", "shape": "cone", "size": [0.22, 0.75, 0.22], "pos": [0.26, 0.48, -0.15], "color": "#ffaa33", "rot": [-35, 0, -18], "breakable": "horns", "parent": "head" },
-     { "id": "eyeL", "shape": "sphere", "size": [0.14, 0.14, 0.08], "pos": [-0.26, 0.1, 0.44], "color": "#ffff55", "glow": true, "parent": "head" },
-     { "id": "eyeR", "shape": "sphere", "size": [0.14, 0.14, 0.08], "pos": [0.26, 0.1, 0.44], "color": "#ffff55", "glow": true, "parent": "head" },
-     { "id": "wingL", "shape": "box", "size": [2.2, 0.14, 1.2], "pos": [-1.75, 2.05, 0.1], "color": "#992e18", "anim": "wingFlap", "breakable": "wings" },
-     { "id": "wingTipL", "shape": "box", "size": [0.8, 0.1, 0.85], "pos": [-1.1, 0, -0.1], "color": "#ff6a2b", "glow": true, "parent": "wingL" },
-     { "id": "wingR", "shape": "box", "size": [2.2, 0.14, 1.2], "pos": [1.75, 2.05, 0.1], "color": "#992e18", "anim": "wingFlap", "breakable": "wings" },
-     { "id": "wingTipR", "shape": "box", "size": [0.8, 0.1, 0.85], "pos": [1.1, 0, -0.1], "color": "#ff6a2b", "glow": true, "parent": "wingR" },
-     { "id": "tail", "shape": "cylinder", "top": 0.45, "size": [0.55, 1.8, 0.55], "pos": [0, 1.4, -1.75], "color": "#45221c", "rot": [-80, 0, 0], "anim": "tailWag", "breakable": "tail" },
-     { "id": "tailClub", "shape": "cone", "size": [0.42, 0.7, 0.42], "pos": [0, -0.95, 0], "color": "#ff7033", "glow": true, "rot": [180, 0, 0], "parent": "tail" },
-     { "id": "spine1", "shape": "cone", "size": [0.22, 0.5, 0.22], "pos": [0, 2.25, 0.45], "color": "#ff8c2b", "glow": true },
-     { "id": "spine2", "shape": "cone", "size": [0.22, 0.55, 0.22], "pos": [0, 2.28, -0.15], "color": "#ff8c2b", "glow": true },
-     { "id": "spine3", "shape": "cone", "size": [0.2, 0.45, 0.2], "pos": [0, 2.22, -0.75], "color": "#ff8c2b", "glow": true },
-     { "id": "legL", "shape": "cylinder", "top": 0.75, "size": [0.45, 1.1, 0.45], "pos": [-0.52, 0.55, -0.25], "color": "#361912", "anim": "legSwing", "phase": 0 },
-     { "id": "legR", "shape": "cylinder", "top": 0.75, "size": [0.45, 1.1, 0.45], "pos": [0.52, 0.55, -0.25], "color": "#361912", "anim": "legSwing", "phase": 0.5 }
-    ]
-   },
-   "breakable": {
-    "horns": { "name": "龍角", "hp": 220, "drop": "fire_crystal" },
-    "wings": { "name": "龍翼", "hp": 260, "drop": "flame_scale" },
-    "tail": { "name": "龍尾", "hp": 200, "drop": "molten_core" }
-   },
-   "attacks": [
-    { "type": "bite", "name": "炎牙啃咬", "damage": 8, "range": 3.5, "angle": 55, "windup": 0.65, "cooldown": 2.6, "maxDist": 4.5, "recover": 0.8, "announce": false },
-    { "type": "tailSwipe", "name": "烈焰尾掃", "damage": 7, "radius": 7.0, "windup": 0.85, "cooldown": 6, "maxDist": 5, "recover": 1.0, "needPart": "tail" },
-    { "type": "charge", "name": "低空火衝", "damage": 10, "speed": 15, "duration": 1.3, "windup": 0.9, "cooldown": 7, "minDist": 6, "maxDist": 26, "recover": 1.3, "needPart": "wings" },
-    { "type": "projectile", "name": "熔岩火球", "element": "fire", "damage": 6, "count": 3, "spread": 5, "radius": 2.2, "size": 0.9, "windup": 0.9, "cooldown": 6.5, "minDist": 6, "maxDist": 28, "recover": 0.9 },
-    { "type": "breath", "name": "烈焰龍息", "element": "fire", "damage": 3, "range": 12, "angle": 32, "duration": 2.4, "windup": 1.0, "cooldown": 8.5, "maxDist": 12, "recover": 1.2 },
-    { "type": "rain", "name": "火山隕石雨", "element": "fire", "damage": 7, "count": 8, "spread": 10, "radius": 2.5, "windup": 1.2, "delay": 0.9, "cooldown": 11, "maxDist": 32, "recover": 1.4, "enragedOnly": true },
-    { "type": "roar", "name": "龍威咆哮", "damage": 4, "radius": 11, "knock": 18, "windup": 0.85, "cooldown": 12, "maxDist": 9, "recover": 1.0, "enragedOnly": true }
-   ],
-   "carve": [ ["molten_core", 0.5], ["flame_scale", 0.7], ["fire_crystal", 0.5] ],
-   "carveTimes": 4,
-   "desc": "熔岩荒地的霸主飛龍，胸口燃燒著高溫熔核。會飛天噴火，憤怒時會召來隕石雨。"
-  },
-  {
-   "id": "thunderbeast",
-   "name": "雷角岩獸",
-   "size": "giant",
-   "biome": "grass",
-   "time": "night",
-   "scale": 2.5,
-   "hp": 1850,
-   "speed": 3.4,
-   "aggroRange": 24,
-   "element": "thunder",
-   "rageColor": "#ffe600",
-   "enrageAt": 0.5,
-   "fleeAt": 0.15,
-   "respawnDays": 2,
-   "nestDistance": [160, 400],
-   "flying": false,
-   "model": {
-    "radius": 1.2,
-    "height": 2.8,
-    "parts": [
-     { "id": "body", "shape": "box", "size": [1.5, 1.1, 2.2], "pos": [0, 1.4, 0], "color": "#3c4352" },
-     { "id": "shell", "shape": "box", "size": [1.3, 0.45, 1.8], "pos": [0, 2.1, -0.1], "color": "#556075", "breakable": "shell" },
-     { "id": "orb1", "shape": "sphere", "size": [0.45, 0.45, 0.45], "pos": [0, 2.45, 0.3], "color": "#ffe600", "glow": true, "breakable": "shell" },
-     { "id": "orb2", "shape": "sphere", "size": [0.4, 0.4, 0.4], "pos": [0, 2.42, -0.45], "color": "#ffe600", "glow": true, "breakable": "shell" },
-     { "id": "head", "shape": "box", "size": [0.85, 0.72, 0.9], "pos": [0, 1.75, 1.45], "color": "#4b5466", "anim": "headLook" },
-     { "id": "hornL", "shape": "cone", "size": [0.24, 0.95, 0.24], "pos": [-0.28, 0.65, 0.15], "color": "#ffea00", "glow": true, "rot": [18, 0, 16], "breakable": "horns", "parent": "head" },
-     { "id": "hornR", "shape": "cone", "size": [0.24, 0.95, 0.24], "pos": [0.28, 0.65, 0.15], "color": "#ffea00", "glow": true, "rot": [18, 0, -16], "breakable": "horns", "parent": "head" },
-     { "id": "eyeL", "shape": "sphere", "size": [0.14, 0.14, 0.08], "pos": [-0.28, 0.1, 0.44], "color": "#66f2ff", "glow": true, "parent": "head" },
-     { "id": "eyeR", "shape": "sphere", "size": [0.14, 0.14, 0.08], "pos": [0.28, 0.1, 0.44], "color": "#66f2ff", "glow": true, "parent": "head" },
-     { "id": "tail", "shape": "cylinder", "top": 0.55, "size": [0.45, 1.4, 0.45], "pos": [0, 1.35, -1.6], "color": "#3c4352", "rot": [-70, 0, 0], "anim": "tailWag" },
-     { "id": "legFL", "shape": "cylinder", "top": 0.8, "size": [0.42, 0.95, 0.42], "pos": [-0.58, 0.48, 0.72], "color": "#2b303b", "anim": "legSwing", "phase": 0 },
-     { "id": "legFR", "shape": "cylinder", "top": 0.8, "size": [0.42, 0.95, 0.42], "pos": [0.58, 0.48, 0.72], "color": "#2b303b", "anim": "legSwing", "phase": 0.5 },
-     { "id": "legBL", "shape": "cylinder", "top": 0.8, "size": [0.42, 0.95, 0.42], "pos": [-0.58, 0.48, -0.72], "color": "#2b303b", "anim": "legSwing", "phase": 0.5 },
-     { "id": "legBR", "shape": "cylinder", "top": 0.8, "size": [0.42, 0.95, 0.42], "pos": [0.58, 0.48, -0.72], "color": "#2b303b", "anim": "legSwing", "phase": 0 }
-    ]
-   },
-   "breakable": {
-    "horns": { "name": "雷角", "hp": 220, "drop": "thunder_horn" },
-    "shell": { "name": "背甲", "hp": 250, "drop": "thunder_crystal" }
-   },
-   "attacks": [
-    { "type": "bite", "name": "雷爪猛拍", "damage": 8, "range": 3.4, "angle": 55, "windup": 0.65, "cooldown": 2.6, "maxDist": 4.2, "recover": 0.8, "announce": false },
-    { "type": "stomp", "name": "雷霆震地", "element": "thunder", "damage": 9, "radius": 6.5, "windup": 0.9, "cooldown": 6, "maxDist": 6, "recover": 1.1 },
-    { "type": "charge", "name": "雷光衝鋒", "element": "thunder", "damage": 10, "speed": 15, "duration": 1.2, "windup": 0.85, "cooldown": 7, "minDist": 6, "maxDist": 25, "recover": 1.2 },
-    { "type": "projectile", "name": "電球連射", "element": "thunder", "damage": 6, "count": 3, "spread": 4.5, "radius": 2.0, "size": 0.85, "windup": 0.9, "cooldown": 6.5, "minDist": 6, "maxDist": 24, "recover": 0.9, "needPart": "horns" },
-    { "type": "roar", "name": "雷鳴咆哮", "element": "thunder", "damage": 4, "radius": 10, "knock": 16, "windup": 0.8, "cooldown": 11, "maxDist": 8, "recover": 1.0 },
-    { "type": "rain", "name": "天降落雷", "element": "thunder", "damage": 7, "count": 7, "spread": 9, "radius": 2.4, "windup": 1.2, "delay": 0.8, "cooldown": 10.5, "maxDist": 30, "recover": 1.3, "enragedOnly": true },
-    { "type": "summon", "name": "召喚電光蟲", "creature": "sparkmite", "count": 2, "windup": 1.0, "cooldown": 16, "maxDist": 25, "recover": 1.2, "enragedOnly": true }
-   ],
-   "carve": [ ["thunder_horn", 0.55], ["thunder_crystal", 0.65], ["beast_bone", 0.4] ],
-   "carveTimes": 4,
-   "desc": "夜晚才會現身的雷電巨獸，背甲與雙角能蓄電。會放電震地與召喚落雷。"
-  }
- ]
+  ]
 }

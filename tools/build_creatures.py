@@ -345,16 +345,47 @@ EXTRA_SPECS = [
     ('amethyst_prowler', '暗晶獸', 'cave', 'hostile', 26, 4, 4.2, 'dark', False, 'quadruped', ('#24242e', '#c27dff', '#3d364f', '#ff80ab', True), 'amethyst_bit', '漆黑身軀帶著紫晶微光的地底異獸，在黑暗中會敏捷伏擊。'),
 ]
 
-# 新增 8 種中型魔物（size: "medium"，四區各 2 種，參考魔物獵人中型體型與出招節奏）
+# 新增 32 種中型魔物（size: "medium"，四區各 8 種，參考魔物獵人中型體型與出招節奏）
 MEDIUM_SPECS = [
+    # 草原（8 種）
     ('gale_wyvern', '蒼翼龍', 'grass', 'hostile', 85, 4, 3.4, 'any', False, 'bird', ('#3f7359', '#7ee081', '#d9e8b5', '#ffdd44', True), 'wyvern_scale', '草原上展開寬大雙翼的中型飛龍，出手前會先展翅蓄力。'),
     ('moss_tusker', '巨牙豬', 'grass', 'retaliate', 100, 5, 2.8, 'any', False, 'quadruped', ('#5c432d', '#88b85a', '#e6d8b8', '#ff9100', False), 'dino_fang', '長著一對巨型彎牙的中型野豬，平常吃草，被打會猛烈衝撞。'),
+    ('emerald_raptor', '翠冠龍', 'grass', 'hostile', 80, 4, 3.9, 'day', False, 'dino', ('#387a47', '#f0c43c', '#b5d99c', '#ff5252', False), 'wyvern_scale', '頭頂鮮豔羽冠的中型迅猛龍，擅長快速突進與跳撲。'),
+    ('oak_guardian', '古木兵', 'grass', 'retaliate', 125, 5, 2.2, 'any', False, 'golem', ('#5e432b', '#6bbf59', '#3b2919', '#ffe047', True), 'oak_heart', '守護草原林地的木石巨兵，雙拳沉重，被打才會反擊。'),
+    ('amber_crab', '琥珀蟹', 'grass', 'retaliate', 110, 4, 2.4, 'any', False, 'crab', ('#b86b2b', '#ffd257', '#734018', '#ffffff', True), 'crab_shell', '背殼像金色琥珀一樣厚實的巨蟹，受攻擊會用雙鉗夾擊。'),
+    ('thorn_wyrm', '荊棘龍', 'grass', 'hostile', 95, 5, 3.5, 'night', False, 'lizard', ('#486939', '#b58450', '#2b4022', '#ff7043', False), 'boar_spine', '夜晚出沒草原的帶刺巨蜥龍，尾巴擺動威力十足。'),
+    ('meadow_stag', '翠角鹿', 'grass', 'retaliate', 90, 4, 3.3, 'day', False, 'quadruped', ('#8c6642', '#70d669', '#e6dec8', '#ffe066', False), 'dew_horn', '身形高大的草原公鹿，平常悠閒散步，被打才會頂角反擊。'),
+    ('jade_hornet', '翡翠蜂', 'grass', 'hostile', 75, 4, 4.0, 'day', True, 'moth', ('#4ca649', '#ffe047', '#d8f5d5', '#ff5252', True), 'honey_comb', '在草原上空盤旋的中型巨蜂，看到獵人會俯衝刺擊。'),
+
+    # 雪原（8 種）
     ('frost_stag', '雪原鹿', 'snow', 'retaliate', 95, 4, 3.2, 'day', False, 'quadruped', ('#c7d9eb', '#6ee7ff', '#7590ab', '#ffffff', True), 'ice_core', '頭頂閃耀冰晶巨角的高大雪鹿，氣質優雅，受攻擊才會反擊。'),
     ('ice_goliath', '冰甲獸', 'snow', 'hostile', 120, 5, 2.6, 'any', False, 'golem', ('#5882a8', '#9be2ff', '#d6ecff', '#66f2ff', True), 'ice_core', '身披厚實冰甲的中型重裝獸，雙拳沉重，看見紅圈預兆要記得閃。'),
+    ('glacier_drake', '冰翼龍', 'snow', 'hostile', 110, 5, 3.6, 'any', True, 'bird', ('#6292bf', '#cceeff', '#eef7ff', '#66f2ff', True), 'frost_wing', '在雪原山峰滑翔的中型冰龍，俯衝氣勢驚人。'),
+    ('tundra_boar', '雪牙豬', 'snow', 'retaliate', 115, 5, 2.9, 'any', False, 'quadruped', ('#7a8a99', '#e6f5ff', '#4d5863', '#80e5ff', True), 'frost_tusk', '披著厚實白毛的雪地大野豬，被打時會發動連續衝撞。'),
+    ('crystal_rex_m', '霜晶龍', 'snow', 'hostile', 130, 6, 3.1, 'any', False, 'dino', ('#476f96', '#7ce8ff', '#cceeff', '#ffffff', True), 'dino_plate', '背脊長滿冰柱的雪原暴龍，是雪地裡強悍的中型掠食者。'),
+    ('snow_crab', '凍殼蟹', 'snow', 'retaliate', 120, 5, 2.2, 'any', False, 'crab', ('#5c8cb8', '#dcf2ff', '#3a5d7d', '#ffe066', True), 'ice_carapace', '甲殼結滿寒冰的巨大雪蟹，防禦極高，被打才會反擊。'),
+    ('rime_wyrm', '霜尾蜥', 'snow', 'hostile', 100, 5, 3.4, 'night', False, 'lizard', ('#5078a0', '#9be2ff', '#d9f0ff', '#66f2ff', True), 'chill_scale', '夜晚在雪原爬行的中型冰蜥蜴，尾尖帶著凍傷寒氣。'),
+    ('aurora_stag', '極光鹿', 'snow', 'retaliate', 105, 4, 3.4, 'night', False, 'quadruped', ('#dbe8f5', '#7ef2d4', '#a88cff', '#ffffff', True), 'aurora_dust', '角上流轉極光色彩的夢幻巨鹿，平常溫和，被打才會反擊。'),
+
+    # 熔岩（8 種）
     ('magma_wyvern', '炎翼龍', 'lava', 'hostile', 115, 6, 3.4, 'any', False, 'bird', ('#6e2318', '#ff6a2b', '#ffbb55', '#ffff66', True), 'ember_core', '翼膜流轉火光的中型火山飛龍，會以強風與利爪追擊獵人。'),
     ('basalt_rammer', '熔岩牛', 'lava', 'retaliate', 135, 6, 2.5, 'any', False, 'quadruped', ('#383336', '#ff5722', '#1f1c1e', '#ffea00', True), 'obsidian_chip', '頭頂黑曜石巨角的中型蠻牛，防禦極高，被打後會憤怒頂撞。'),
+    ('cinder_rex_m', '火棘龍', 'lava', 'hostile', 140, 7, 3.1, 'any', False, 'dino', ('#592319', '#ff7722', '#ffbb33', '#ffff66', True), 'flame_scale', '熔岩荒地的中型雙足火龍，背鰭熾熱發亮，攻擊力極高。'),
+    ('lava_golem', '熔岩兵', 'lava', 'retaliate', 145, 6, 2.1, 'any', False, 'golem', ('#3b2a29', '#ff551a', '#1f1616', '#ffea00', True), 'ember_core', '胸口閃著滾燙熔核的石巨人，平時靜立，被打會重拳砸地。'),
+    ('slag_crab', '火殼蟹', 'lava', 'retaliate', 130, 5, 2.3, 'any', False, 'crab', ('#4f2d27', '#ff8c33', '#2e1916', '#ffff55', True), 'ash_scale', '背負火山岩甲的巨型火蟹，雙鉗高溫驚人，被打才會夾人。'),
+    ('blaze_wyrm', '焰尾蜥', 'lava', 'hostile', 110, 6, 3.5, 'any', False, 'lizard', ('#7a2b1c', '#ffaa33', '#3b140d', '#ffffff', True), 'flame_scale', '噴吐火星的火山大蜥蜴，動作迅速且會主動追擊旅人。'),
+    ('ash_moth', '灰燼蛾', 'lava', 'hostile', 90, 5, 3.8, 'any', True, 'moth', ('#4a3230', '#ff6d00', '#ffab40', '#ffff88', True), 'ember_dust', '在火山口盤旋的中型巨蛾，翅膀拍動會灑下灼熱鱗粉。'),
+    ('pyro_hound', '爆炎犬', 'lava', 'hostile', 120, 6, 3.7, 'any', False, 'quadruped', ('#4d1c14', '#ff5222', '#290e0a', '#ffff00', True), 'magma_drop', '體型碩大的火山獵犬，速度極快，會主動撲咬入侵者。'),
+
+    # 洞窟（8 種）
     ('thunder_mantis', '雷鐮蟲', 'cave', 'hostile', 110, 5, 3.3, 'dark', False, 'crab', ('#2b3d4f', '#ffe600', '#1c2733', '#80e5ff', True), 'amethyst_bit', '舉著發光電光雙鐮的中型洞窟巨蟲，在暗處會主動揮鐮突襲。'),
     ('ruin_warden', '巨石兵', 'cave', 'retaliate', 140, 6, 2.2, 'dark', False, 'golem', ('#5e636b', '#5ce1e6', '#3e4247', '#ffe066', True), 'stone_core', '胸口鑲著發光晶核的高大遺跡守衛，出手緩慢但威力驚人。'),
+    ('prism_rex', '晶甲龍', 'cave', 'hostile', 135, 6, 3.0, 'dark', False, 'dino', ('#33465e', '#5ce1e6', '#88f2ff', '#ffe066', True), 'prism_gem', '地底深處的結晶暴龍，背上晶體在黑暗中閃閃發光。'),
+    ('volt_wyvern', '雷翼龍', 'cave', 'hostile', 115, 6, 3.6, 'dark', True, 'bird', ('#2b374d', '#ffe600', '#73c2ff', '#ffffff', True), 'thunder_dust', '在巨大地穴飛翔的帶電飛龍，雙翼拍動時會發出電弧聲。'),
+    ('amethyst_crab', '紫晶蟹', 'cave', 'retaliate', 125, 5, 2.2, 'dark', False, 'crab', ('#42355c', '#c27dff', '#261e36', '#ffe066', True), 'amethyst_bit', '背甲長滿紫水晶柱的洞窟巨蟹，被打才會舉起水晶大鉗。'),
+    ('gloom_drake', '暗窟蜥', 'cave', 'hostile', 110, 5, 3.4, 'dark', False, 'lizard', ('#2d3142', '#947aff', '#1b1e29', '#66f2ff', True), 'echo_wing', '擅長在洞穴岩壁間伏擊的中型暗色巨蜥，雙眼發著青光。'),
+    ('deep_boar', '岩牙豬', 'cave', 'retaliate', 120, 5, 2.9, 'dark', False, 'quadruped', ('#4a4e57', '#8c94a3', '#2d3036', '#ffab40', True), 'stone_hide', '皮膚如花崗岩般堅硬的地底大野豬，被打後會憤怒衝撞。'),
+    ('crystal_slime', '晶核怪', 'cave', 'retaliate', 130, 5, 2.4, 'dark', False, 'slime', ('#2b4a5e', '#64ffda', '#192c38', '#ffffff', True), 'quartz_chip', '體內包著發光礦石的巨大果凍怪，平時緩慢彈跳，被打才撞人。'),
 ]
 
 # 新增素材與衍生裝備（素材名稱一律 3 個字）
