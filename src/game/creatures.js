@@ -80,7 +80,7 @@ function unitGeo(p) {
   return GEO[k];
 }
 
-function buildModel(mob, def) {
+export function buildModel(mob, def, root = mob.group) {
   const parts = (def.model && def.model.parts) || [];
   const nodes = {};
   const anims = [];
@@ -94,8 +94,11 @@ function buildModel(mob, def) {
     mesh.scale.set(w, h, d);
     if (Array.isArray(p.rot)) mesh.rotation.set(p.rot[0] * DEG, (p.rot[1] || 0) * DEG, (p.rot[2] || 0) * DEG);
     mesh.userData.baseColor = color.clone();
+    mesh.userData.id = p.id;
     mesh.userData.emissive = emissive;
-    mesh.userData.part = p.id === 'head' || (p.parent && byId[p.parent] && byId[p.parent].id === 'head') ? 'head' : 'body';
+    // 部位：大型魔物可用 breakable 標記可破壞部位（子部位跟著父部位）
+    const brk = p.breakable || (p.parent && byId[p.parent] && byId[p.parent].breakable);
+    mesh.userData.part = brk || (p.id === 'head' || (p.parent && byId[p.parent] && byId[p.parent].id === 'head') ? 'head' : 'body');
     // 轉軸：腿在上緣、翅膀在靠身體那側、尾巴在靠身體那端
     const pivot = new THREE.Group();
     const [px, py, pz] = p.pos;
@@ -111,7 +114,7 @@ function buildModel(mob, def) {
     holder.rotation.copy(mesh.rotation); mesh.rotation.set(0, 0, 0);
     holder.add(mesh);
     pivot.add(holder);
-    const parent = p.parent && byId[p.parent] ? make(byId[p.parent]).holder : mob.group;
+    const parent = p.parent && byId[p.parent] ? make(byId[p.parent]).holder : root;
     parent.add(pivot);
     mob.hittables.push(mesh);
     if (anim !== 'none') anims.push({ anim, pivot, side: Math.sign(px || 1), phase: (p.phase || 0) * Math.PI * 2, baseY: pivot.position.y });
@@ -141,6 +144,7 @@ export class Creature extends Mob {
   get angry() { return this.def.temper === 'hostile' || this.angryT > 0; }
 
   onHurt() {
+    if (this.def.size === 'medium') this.game.lastBigHit = { mob: this, t: performance.now() };
     const t = this.def.temper;
     if (t === 'flee') this.fleeT = 4;
     else if (t === 'retaliate') this.angryT = this.def.calmAfter || 8;

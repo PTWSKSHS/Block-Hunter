@@ -8,6 +8,7 @@ import { QuizEngine } from '../quiz/quizEngine.js';
 import { askQuestion, showWrongBook } from '../quiz/quizUI.js';
 import { MobManager } from './mobs.js';
 import { MossBeast, Carcass, findNest } from './mossbeast.js';
+import { BigMonster, findBossNest, BIOME_NUM } from './bigmonster.js';
 import { Combat } from './combat.js';
 import { openForge } from '../ui/forgeUI.js';
 import { Stats, openDex } from './stats.js';
@@ -104,6 +105,15 @@ export async function setupModules(game) {
   // ---------- 魔物與戰鬥 ----------
   const monsters = await (await fetch('data/monsters.json')).json();
   game.monsterDefs = monsters;
+  // 規格十：Antigravity 設計的大型／超大型魔物（data/bosses.json，沒有就略過）
+  try {
+    const bj = await (await fetch('data/bosses.json')).json();
+    for (const b of bj.bosses || []) {
+      if (!b.id || monsters.large[b.id]) continue;
+      monsters.large[b.id] = { ...b, biomeKey: b.biome, biome: BIOME_NUM[b.biome] ?? 0, parts: b.breakable || {} };
+      if (!(b.carve || []).length) monsters.large[b.id].carve = [['beast_bone', 1]];
+    }
+  } catch (e) { /* 還沒有 bosses.json */ }
   game.bossState = { mossbeast: { defeatedDay: null } };
   game.carcasses = [];
   game.onWorldCreated = () => {
@@ -111,6 +121,11 @@ export async function setupModules(game) {
     game.mobs = new MobManager(game, monsters);
     game.combat = new Combat(game);
     game.nest = findNest(game.world.gen, game.seed);
+    game.nests = [];
+    for (const [key, def] of Object.entries(monsters.large)) {
+      const n = key === 'mossbeast' ? game.nest : findBossNest(game.world.gen, game.seed, { ...def, biome: def.biomeKey || 'grass', id: key });
+      if (n) game.nests.push({ key, name: def.name, x: n.x, z: n.z, respawnDays: def.respawnDays || 2, def });
+    }
     game.boss = null;
     game.bossHinted = false;
   };
@@ -146,19 +161,25 @@ export async function setupModules(game) {
   };
   // 指南針：提示巢穴方向
   game.extraInfo = () => {
-    if (!game.nest || !game.player) return '';
-    const st = game.bossState.mossbeast;
-    if (st.defeatedDay !== null && game.day - st.defeatedDay < 2) return '';
-    const dx = game.nest.x - game.player.pos.x, dz = game.nest.z - game.player.pos.z;
-    const d = Math.hypot(dx, dz);
-    if (d < 25) return '\n🧭 苔岩巨獸就在附近！';
-    // 以玩家面向為準：前方、右前方……
-    const y = game.player.yaw;
+    if (!game.nests || !game.player) return '';
+    const pp = game.player.pos;
+    let best = null;
+    for (const n of game.nests) {
+      const st = game.bossState[n.key];
+      if (st && st.defeatedDay !== null && st.defeatedDay !== undefined && game.day - st.defeatedDay < n.respawnDays) continue;
+      const d = Math.hypot(n.x - pp.x, n.z - pp.z);
+      if (d < 400 && (!best || d < best.d)) best = { n, d };
+    }
+    if (!best) return '';
+    const { n, d } = best;
+    if (d < 25) return `\n🧭 ${n.name}就在附近！`;
+    const dx = n.x - pp.x, dz = n.z - pp.z, y = game.player.yaw;
     const fw = dx * -Math.sin(y) + dz * -Math.cos(y), rt = dx * Math.cos(y) + dz * -Math.sin(y);
-    const a = (Math.atan2(rt, fw) + Math.PI * 2) % (Math.PI * 2);
+    const ang = (Math.atan2(rt, fw) + Math.PI * 2) % (Math.PI * 2);
     const dirs = ['前方', '右前方', '右方', '右後方', '後方', '左後方', '左方', '左前方'];
-    return `\n🧭 苔岩巨獸巢穴：${dirs[Math.round(a / (Math.PI / 4)) % 8]} ${Math.round(d)} 格`;
+    return `\n🧭 ${n.name}巢穴：${dirs[Math.round(ang / (Math.PI / 4)) % 8]} ${Math.round(d)} 格`;
   };
+
   game.onUseSpecial = (special) => { if (special === 'forge') openForge(game); };
   game.updateArmor = () => {
     const a = game.inv.armor;
@@ -228,32 +249,41 @@ export async function setupModules(game) {
 }
 
 function updateBoss(game, monsters, dt) {
-  const p = game.player.pos, nest = game.nest;
-  if (!nest) return;
-  const d = Math.hypot(p.x - nest.x, p.z - nest.z);
-  const st = game.bossState.mossbeast;
-  const ready = st.defeatedDay === null || game.day - st.defeatedDay >= 2;
-  if (!game.boss && ready && d < 70 && game.world.isReady(nest.x, nest.z)) {
-    const y = game.world.surfaceY(Math.floor(nest.x), Math.floor(nest.z));
-    if (y > 0) {
-      game.boss = game.mobs.add(new MossBeast(game, monsters.large.mossbeast, nest));
-      game.boss.pos.set(nest.x, y, nest.z);
-      game.stats && game.stats.seen && game.stats.seen('mossbeast');
+  const p = game.player.pos;
+  if (!game.nests) return;
+  if (!game.boss) {
+    for (const n of game.nests) {
+      const st = game.bossState[n.key] || (game.bossState[n.key] = { defeatedDay: null });
+      const ready = st.defeatedDay === null || game.day - st.defeatedDay >= n.respawnDays;
+      if (!ready || (n.def.time === 'night' && !game.isNight())) continue;
+      if (Math.hypot(p.x - n.x, p.z - n.z) > 70 + (n.def.scale || 1) * 4 || !game.world.isReady(n.x, n.z)) continue;
+      const y = game.world.surfaceY(Math.floor(n.x), Math.floor(n.z));
+      if (y <= 0) continue;
+      const b = n.key === 'mossbeast' ? new MossBeast(game, n.def, n) : new BigMonster(game, n.def, n.key, n);
+      game.boss = game.mobs.add(b);
+      b.pos.set(n.x, y, n.z);
+      game.bossHinted = false;
+      game.stats && game.stats.seen && game.stats.seen(n.key);
+      break;
     }
   }
-  if (game.boss && (!game.boss.alive || d > 110)) {
-    if (game.boss.alive) game.boss.remove();
+  const boss = game.boss;
+  if (boss && (!boss.alive || Math.hypot(p.x - boss.nest.x, p.z - boss.nest.z) > 120 + boss.S * 4)) {
+    if (boss.alive) boss.remove();
     game.boss = null;
   }
-  if (game.boss && !game.bossHinted && game.boss.pos.distanceTo(p) < 45) {
+  if (game.boss && !game.bossHinted && game.boss.pos.distanceTo(p) < 50) {
     game.bossHinted = true;
-    game.hud.toast('地面在震動……附近有大型魔物「苔岩巨獸」！', 'warn');
+    game.hud.toast(`地面在震動……附近有大型魔物「${game.boss.name}」！`, 'warn');
   }
   // 魔物血條
   const bar = document.getElementById('bossBar');
   if (bar) {
-    const b = game.boss;
-    const show = b && b.alive && b.pos.distanceTo(p) < 40 && b.state !== 'idle';
+    let b = game.boss;
+    let show = b && b.alive && b.pos.distanceTo(p) < 40 + (b.radius || 0) && b.state !== 'idle';
+    // 中型魔物：被打後 6 秒內顯示牠的血條
+    const lh = game.lastBigHit;
+    if (!show && lh && lh.mob.alive && performance.now() - lh.t < 6000) { b = lh.mob; show = true; }
     bar.style.display = show ? 'block' : 'none';
     if (show) {
       bar.querySelector('.name').textContent = `${b.name}${b.enraged ? '（憤怒）' : ''}${b.state === 'sleep' ? '（睡覺中）' : ''}`;

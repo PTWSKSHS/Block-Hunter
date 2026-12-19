@@ -4,7 +4,6 @@ import { SEA_LEVEL } from '../engine/blocks.js';
 import { BIOME } from '../engine/worldgen.js';
 
 const DAY_LENGTH = 600;          // 與 main.js 相同：一天 10 分鐘
-const RESPAWN_DAYS = 2;          // 大型魔物打倒後隔 2 天重生（與 modules.js updateBoss 相同）
 const ZOOMS = [0.5, 1, 2, 3];    // 每一格方塊佔幾個像素
 const TILE = 16;
 
@@ -73,10 +72,10 @@ export function setupMinimap(game) {
     if (game.nests) return game.nests;
     return game.nest ? [{ key: 'mossbeast', name: '苔岩巨獸', x: game.nest.x, z: game.nest.z }] : [];
   }
-  function respawnLeft(key) {
+  function respawnLeft(key, days = 2) {
     const st = game.bossState && game.bossState[key];
     if (!st || st.defeatedDay === null || st.defeatedDay === undefined) return 0;
-    const left = (st.defeatedDay + RESPAWN_DAYS - (game.day + game.time)) * DAY_LENGTH;
+    const left = (st.defeatedDay + days - (game.day + game.time)) * DAY_LENGTH;
     return Math.max(0, left);
   }
   const fmt = (s) => { s = Math.ceil(s); const m = Math.floor(s / 60); return m > 0 ? `${m} 分 ${s % 60} 秒` : `${s} 秒`; };
@@ -122,7 +121,7 @@ export function setupMinimap(game) {
     // 大型魔物巢穴與重生倒數
     const lines = [];
     for (const n of nests()) {
-      const left = respawnLeft(n.key);
+      const left = respawnLeft(n.key, n.respawnDays || 2);
       const alive = game.boss && game.boss.key === n.key;
       mark(n.x, n.z, left > 0 ? '💤' : '🐲', left > 0 ? `${n.name} ${fmt(left)}後重生` : n.name);
       lines.push(left > 0 ? `💤 ${n.name}：${fmt(left)}後重生` : alive ? `🐲 ${n.name}：戰鬥中` : `🐲 ${n.name}：在巢穴裡`);

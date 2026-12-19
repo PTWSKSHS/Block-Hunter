@@ -131,6 +131,7 @@
 | **A12 料理系統（M9）**（第四批） | 新增 `src/game/cooking.js`（匯出 `setupCooking(game)`）與 `src/ui/cookingUI.js`：依 `data/cooking.json` 做料理畫面、扣食材、得到料理、吃了套用加成、料理圖鑑；存讀檔 | smoke-test 通過；營火堆出現「🍳 料理」可以做菜和吃，加成有效、存檔後還在 |
 | **A13 劇情與任務（M7 前半）**（第四批） | 新增 `src/game/story.js`（匯出 `setupStory(game)`）與 `src/ui/storyUI.js`：依 `data/story/*.json` 做對話畫面、任務日誌、任務進度（用遊戲事件）、獎勵；存讀檔 | smoke-test 通過；營火堆出現「📜 劇情與任務」，序章任務能從頭做到完成 |
 | **A14 生物外型與群毆**（第五批，2026-12-19） | Claude Code 已在 `creatures.js` 支援規格八新增的 `shape`（sphere／cylinder／cone）、`top`、`rot` 與 `temper: "pack"`，parts 上限改 32。請更新 `tools/check_data.py`（允許 pack、parts ≤ 32、檢查 shape／top／rot 格式）與 `tools/creature-preview.html`（畫出新形狀與旋轉），再用新形狀把生物做得不那麼方，並把成群的生物（狼、野豬、鳥龍等）改成 pack | `check_data.py` 通過；預覽頁看得到圓形部位；smoke-test 通過 |
+| **A15 中型魔物與區域頭目**（第五批，2026-12-20） | 依規格八（新的 medium 體型與數值分級表）在 `data/creatures.json` 做中型魔物（每區至少 2 種，例如小恐龍、大野豬、雪原巨鹿）；依**規格十**在 `data/bosses.json` 做各區域超大型頭目：雪原（可改良範例霜牙雪狼）、熔岩荒地的熔核方龍（會飛、噴火）、雷角岩獸（晚上出現，放電、落雷），每隻 6 招以上；頭目素材與用途寫進 newItems／recipes；更新 check_data.py 與預覽頁 | `check_data.py` 通過；smoke-test 通過；預覽頁看得到頭目模型 |
 | **A10 原創生物與衍生素材**（第三批） | 依 3.4 規格八寫 `data/creatures.json`：新的小型生物（兇猛、被打會反擊、被打會逃跑三種個性）、方塊模型、掉落素材、素材的合成／鍛造／熔煉配方與雜貨攤收購價 | `check_data.py` 通過；至少 12 種生物、四個區域都有、三種個性都有；每種新素材至少有一個用途 |
 | **A9 料理食譜資料（M9）**（第二批） | 依 3.4 規格七寫 `data/cooking.json`：料理與新食材 | 至少 24 道料理、檢查程式通過、營養小知識都查證過 |
 
@@ -211,7 +212,13 @@
 
 **欄位說明：**
 - `id`：英文小寫加底線，不能和 `data/monsters.json`、`data/items.json` 已有的重複。`name`：小型生物一律**三個字**（例如現有的絨角兔、泥團怪、暗影蝠）。
-- `size`：這批都是 `small`（大型魔物由 Claude Code 另外做）。
+- `size`：`small`（小型）或 `medium`（中型，2026-12-20 開放）。大型／超大型寫在 `data/bosses.json`（規格十）。
+- **各體型數值範圍（強弱要明顯分級，不可重疊）：**
+
+| 體型 | hp | damage | 模型整隻大小（格） | parts 上限 | group | 其他 |
+|---|---|---|---|---|---|---|
+| `small` | 4～40 | 0～4（草原兇猛最多 2） | 0.3～2 | 32 | 1～4 | — |
+| `medium` | 60～150 | 3～7 | 1.5～4 | 48 | 1～2 | 必須有 `attack.windup` ≥ 0.5（給孩子閃避時間）；`spawnWeight` 1～3（比小型少見）；被打時畫面上方顯示血條；掉落至少一種 rarity ≥ 2 的素材 |
 - 數值範圍（玩家生命 20）：`hp` 4～40、`damage` 0～5、`speed` 1.5～5、`attack.range` 1～3、`attack.cooldown` 0.8～3、`attack.windup`（出手前的預兆時間，讓孩子來得及閃）0.3～1。兇猛的不要太強：草原的 `damage` 最多 2，其他區域最多 4。
 - `biomes`：`grass` 草原平野、`snow` 雪原冰峰、`lava` 熔岩荒地、`cave` 地底洞窟（可以多選）。`time`：`day`、`night`、`dark`（夜晚或地底）、`any`。`spawnWeight` 1～10（越大越常見）。`group`：一次出現幾隻 [最少, 最多]，最多 4。
 - `flying`：會飛的生物設 true（會在離地 2～4 格的高度飛）。
@@ -226,6 +233,62 @@
 - 原創規則：外型和名字都要自己設計，不能參考或改名自其他遊戲的生物。適合小六，可愛或帥氣，不血腥、不恐怖。
 - `tools/check_data.py` 要加檢查：格式、id 不重複、數值範圍、名稱字數、parts 數量、drops 和 recipes 用到的 id 都存在、每個新素材有用途、收購價範圍。
 - 另做 `tools/creature-preview.html`：用 Three.js（`vendor/three.module.js`）把每隻生物的模型畫出來、可以轉動、播放 anim，方便檢查外型（只讀 `data/creatures.json`，不改遊戲程式）。
+
+#### 規格十：大型／超大型魔物（`data/bosses.json`，A15，2026-12-20）
+
+每個區域的頭目都是**超大型**，難度高、**招式要多種**。遊戲程式（`src/game/bigmonster.js`，Claude Code）負責行為；你只寫資料。範例：`data/bosses.json` 裡的「霜牙雪狼」（Claude Code 示範，你可以改它、做得更好）。苔岩巨獸在 `data/monsters.json`（Claude Code 的檔案，不要改）。
+
+```json
+{ "bosses": [ {
+  "id": "frostfang", "name": "霜牙雪狼", "size": "giant",
+  "biome": "snow", "time": "any", "scale": 2.4,
+  "hp": 1500, "speed": 3.6, "aggroRange": 26, "element": "ice", "rageColor": "#5a8cff",
+  "enrageAt": 0.5, "fleeAt": 0.15, "respawnDays": 2, "nestDistance": [160, 420],
+  "flying": false, "flyHeight": 5,
+  "model": { "radius": 1.1, "height": 2.9, "parts": [ ...同規格八，可加 "breakable": "fangs"... ] },
+  "breakable": { "fangs": { "name": "冰牙", "hp": 180, "drop": "ice_crystal" } },
+  "attacks": [ { "type": "breath", "name": "寒冰吐息", "element": "ice", "damage": 2, "range": 10, "angle": 28, "duration": 2.2, "windup": 1.0, "cooldown": 8, "maxDist": 10 } ],
+  "carve": [["ice_crystal", 0.6], ["beast_bone", 0.4]], "carveTimes": 3,
+  "desc": "圖鑑說明（50 字內）"
+} ] }
+```
+
+**欄位：**
+- `name` 一律**四個字**（苔岩巨獸、霜牙雪狼、雷角岩獸、熔核方龍）。`size`：`large` 大型或 `giant` 超大型。`biome`：`grass`／`snow`／`lava`（地底洞窟的頭目先用地表區域加 `"time": "night"` 只在晚上出現）。`id` 不能和其他魔物、物品重複。
+- `scale`：整隻放大倍率。`model` 用「scale = 1 時」的大小設計（整隻 1.5～4 格），遊戲會再乘 `scale`。`radius`、`height` 也是 scale = 1 時的值。
+- `model.parts` 同規格八（可用 shape、top、rot、anim、parent、glow），上限 **80**；眼睛的 id 要以 `eye` 開頭（出招預兆時會變色）。可破壞的部位加 `"breakable": "部位代號"`，子部位會跟著一起壞掉消失。
+- `breakable`：每個部位代號的中文名（2～3 字）、要打多少傷害才壞 `hp`、壞掉掉落 `drop`（物品 id）。
+- `element`：`none`、`rock`、`ice`、`fire`、`thunder`、`poison`、`water`、`light`（決定預兆和特效顏色；招式也可以各自填）。
+- `flying: true` 會在離地 `flyHeight` 格的高度追玩家（適合飛龍）。
+- `carve`：剝取素材 [物品 id, 機率權重]；`carveTimes` 可剝幾次。新素材寫在 `data/creatures.json` 的 `newItems`（規格八），也要有用途。
+- **數值範圍：**
+
+| 體型 | hp | 單招 damage | scale | 招式數 |
+|---|---|---|---|---|
+| `large` | 400～900 | 4～9 | 1.5～2.2 | 至少 4 招，其中 1 招以上 `enragedOnly` |
+| `giant` | 1500～3000 | 5～12 | 2.2～3.5 | 至少 6 招，其中 2 招以上 `enragedOnly` |
+
+**招式 `attacks`（type 只能用下面這些；遊戲會在出招前讓整隻一閃一閃，並在地上畫紅圈）：**
+
+| type | 效果 | 常用欄位 |
+|---|---|---|
+| `bite` | 咬／拍前方 | `range` 距離、`angle` 扇形半角（度） |
+| `slam` | 前方地面重擊，跳起來可躲 | `radius`、`offset`（離身體多遠） |
+| `stomp` | 以自己為中心震地，跳起來可躲 | `radius` |
+| `tailSwipe` | 360 度橫掃（尾巴、翅膀），要拉開距離或翻滾 | `radius` |
+| `charge` | 朝玩家衝刺，撞牆會暈 | `speed`、`duration` |
+| `leap` | 跳起來砸向玩家位置 | `radius`、`duration` |
+| `projectile` | 丟出 1～多顆彈（石塊、冰錐、火球） | `count`、`spread`、`radius`、`size` |
+| `breath` | 前方扇形持續吐息（每 0.3 秒扣一次 `damage`） | `range`、`angle`、`duration` |
+| `rain` | 在玩家附近降下多個延遲落點（落石、冰雹、落雷、隕石） | `count`、`spread`、`radius`、`delay` |
+| `roar` | 怒吼把玩家震飛 | `radius`、`knock` |
+| `summon` | 叫出小型生物助陣 | `creature`（creatures.json 的 id）、`count`（最多 3） |
+
+每招共同欄位：`name` 招式中文名（出招時畫面會寫「準備使出『名字』！」；常用的普通攻擊可加 `"announce": false` 不顯示）、`damage`、`windup` 預兆秒數（0.5～1.5）、`cooldown` 冷卻秒數、`minDist`／`maxDist`（離魔物身體表面幾格內才會用）、`weight` 被選中的機率權重、`recover` 出招後的破綻秒數（0.6～2，給孩子反擊）、`enragedOnly: true` 生氣後才會用、`needPart` 這個部位被破壞後就不能用（例如尾巴斷了不能尾掃）、`element`、`knock` 擊退力道。
+
+**設計建議：** 每隻至少要有近距離、中距離、遠距離各一招；生氣後多 2 招大招；要有明顯破綻可以反擊；跳躍可躲的招和要翻滾的招混搭。原創外型與名稱，不能參考或改名自其他遊戲的魔物。
+
+`tools/check_data.py` 要加規格十的檢查（格式、數值範圍、type 合法、名稱字數、物品 id 存在）；`tools/creature-preview.html` 要能預覽 bosses.json 的模型。
 
 #### 規格九：給 Antigravity 模組用的遊戲介面（A11～A13，寫死不可改）
 
