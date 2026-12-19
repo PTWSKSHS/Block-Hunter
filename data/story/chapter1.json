@@ -80,6 +80,19 @@
     ],
     "c1_s5_done": [
       { "who": "elder", "text": "真棒！懂得為村子著想的人，才是最可靠的獵人。" }
+    ],
+    "c1_s6_start": [
+      { "who": "chef", "text": "冒險時也要注意營養均衡，試著煮一道料理帶在身上！" }
+    ],
+    "c1_s6_done": [
+      { "who": "chef", "text": "聞起來真香！自己動手做料理是不是很有成就感呢？" }
+    ],
+    "c1_s7_start": [
+      { "who": "smith", "text": "草原最近出現成群的喙冠龍，被圍攻可不好受。" },
+      { "who": "smith", "text": "幫我趕走 3 隻喙冠龍，順便練習閃避包圍！" }
+    ],
+    "c1_s7_done": [
+      { "who": "smith", "text": "幹得好！對付群毆魔物時，善用翻滾拉開距離就對了。" }
     ]
   },
   "quests": [
@@ -202,6 +215,30 @@
       "requires": ["c1-01"],
       "start": "c1_s5_start",
       "done": "c1_s5_done"
+    },
+    {
+      "id": "c1s-06",
+      "type": "side",
+      "title": "營火小廚師",
+      "giver": "chef",
+      "desc": "在營火堆親手製作 1 份「野菇濃湯」，學習料理與營養知識。",
+      "goal": { "type": "craft", "target": "cook_mushroom_soup", "count": 1 },
+      "reward": { "items": [ { "id": "apple", "count": 3 } ], "gold": 25, "xp": 35 },
+      "requires": ["c1-01"],
+      "start": "c1_s6_start",
+      "done": "c1_s6_done"
+    },
+    {
+      "id": "c1s-07",
+      "type": "side",
+      "title": "驅散喙冠龍群",
+      "giver": "smith",
+      "desc": "草原上的喙冠龍會成群包圍獵人，請打倒 3 隻喙冠龍。",
+      "goal": { "type": "kill", "target": "crestbird", "count": 3 },
+      "reward": { "items": [ { "id": "iron_ingot", "count": 2 } ], "gold": 35, "xp": 50 },
+      "requires": ["c1-02"],
+      "start": "c1_s7_start",
+      "done": "c1_s7_done"
     }
   ],
   "requests": []

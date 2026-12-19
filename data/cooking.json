@@ -952,6 +952,111 @@
       "unlock": "discover",
       "desc": "塗上蜂巢蜂蜜烘烤的香甜肉排，大幅提升戰力。",
       "dex": "肉類蛋白質搭配少量糖分，能幫助運動後體力恢復。"
+    },
+    {
+      "id": "cook_herb_fish",
+      "name": "香草蒸魚",
+      "ingredients": [
+        { "id": "river_fish", "count": 1 },
+        { "id": "wild_herb", "count": 2 },
+        { "id": "rock_salt", "count": 1 }
+      ],
+      "station": "pot",
+      "food": 7,
+      "heal": 4,
+      "effects": [ { "type": "xp", "value": 20, "duration": 150 } ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "清蒸保留鮮魚原味，搭配香草清香開胃。",
+      "dex": "清蒸能減少油脂攝取並保留魚肉的Omega-3脂肪酸。"
+    },
+    {
+      "id": "cook_egg_milk",
+      "name": "焦糖布蕾",
+      "ingredients": [
+        { "id": "fresh_egg", "count": 2 },
+        { "id": "fresh_milk", "count": 1 },
+        { "id": "honey_pot", "count": 1 }
+      ],
+      "station": "pot",
+      "food": 5,
+      "heal": 3,
+      "effects": [ { "type": "stamina", "value": 16, "duration": 120 } ],
+      "rarity": 2,
+      "unlock": "shop",
+      "desc": "滑嫩香甜的蜂蜜奶蛋點心，讓人心情愉快。",
+      "dex": "蛋奶搭配能提供優質蛋白與鈣質，幫助骨骼發育。"
+    },
+    {
+      "id": "cook_frost_tea",
+      "name": "冰莓花茶",
+      "ingredients": [
+        { "id": "frost_berry", "count": 2 },
+        { "id": "wild_herb", "count": 1 },
+        { "id": "dew_drop", "count": 1 }
+      ],
+      "station": "pot",
+      "food": 3,
+      "heal": 3,
+      "effects": [ { "type": "heat", "value": 30, "duration": 180 } ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "雪原冰莓與晨露調成的清涼茶飲，消暑降溫。",
+      "dex": "多喝無糖花果茶與白開水，比含糖飲料更解渴。"
+    },
+    {
+      "id": "cook_spore_bread",
+      "name": "野菇餐包",
+      "ingredients": [
+        { "id": "wheat_ear", "count": 2 },
+        { "id": "spore_cap", "count": 1 },
+        { "id": "fresh_milk", "count": 1 }
+      ],
+      "station": "campfire",
+      "food": 6,
+      "heal": 3,
+      "effects": [ { "type": "dig", "value": 15, "duration": 120 } ],
+      "rarity": 1,
+      "unlock": "discover",
+      "desc": "鬆軟的小麥餐包夾入菌菇餡，適合邊走邊吃。",
+      "dex": "全麥澱粉搭配菌菇膳食纖維，能讓飽足感更持久。"
+    },
+    {
+      "id": "cook_chili_stew",
+      "name": "香辣肉鍋",
+      "ingredients": [
+        { "id": "raw_meat", "count": 2 },
+        { "id": "chili_pod", "count": 2 },
+        { "id": "rock_salt", "count": 1 }
+      ],
+      "station": "pot",
+      "food": 8,
+      "heal": 5,
+      "effects": [
+        { "type": "cold", "value": 30, "duration": 200 },
+        { "type": "attack", "value": 10, "duration": 150 }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "濃郁辛香的熱騰騰肉鍋，雪原冒險最佳良伴。",
+      "dex": "天冷吃溫熱食物能維持體溫，但別吃太過刺激辛辣。"
+    },
+    {
+      "id": "cook_fruit_bowl",
+      "name": "蜂蜜果盤",
+      "ingredients": [
+        { "id": "apple", "count": 2 },
+        { "id": "berry_seed", "count": 2 },
+        { "id": "honey_comb", "count": 1 }
+      ],
+      "station": "campfire",
+      "food": 5,
+      "heal": 4,
+      "effects": [ { "type": "regen", "value": 2, "duration": 45 } ],
+      "rarity": 2,
+      "unlock": "start",
+      "desc": "新鮮果實淋上金黃蜂巢蜜，滿滿維生素。",
+      "dex": "水果中的維生素C能促進膠原蛋白合成，幫助傷口癒合。"
     }
   ],
   "newIngredients": [

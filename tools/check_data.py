@@ -32,6 +32,21 @@ def load_known_ids():
     return item_ids, monster_ids
 
 
+def load_extra_story_ids():
+    extra_items, extra_monsters = set(), set()
+    cpath = os.path.join(ROOT, 'data', 'creatures.json')
+    if os.path.exists(cpath):
+        cd = json.load(open(cpath, encoding='utf-8'))
+        extra_monsters.update(c['id'] for c in cd.get('creatures', []))
+        extra_items.update(it['id'] for it in cd.get('newItems', []))
+    cook_path = os.path.join(ROOT, 'data', 'cooking.json')
+    if os.path.exists(cook_path):
+        ck = json.load(open(cook_path, encoding='utf-8'))
+        extra_items.update(r['id'] for r in ck.get('recipes', []))
+        extra_items.update(ing['id'] for ing in ck.get('newIngredients', []))
+    return extra_items, extra_monsters
+
+
 def check_story(base_items, base_monsters):
     story_files = sorted(glob.glob(os.path.join(ROOT, 'data', 'story', '*.json')))
     assert story_files, '找不到 data/story/*.json'
@@ -323,7 +338,8 @@ def check_creatures(base_items, base_monsters):
 
 if __name__ == '__main__':
     items, monsters = load_known_ids()
-    check_story(items, monsters)
+    extra_items, extra_monsters = load_extra_story_ids()
+    check_story(items | extra_items, monsters | extra_monsters)
     creature_used, new_item_map = check_creatures(items, monsters)
     cook_used = check_cooking(items, set(new_item_map.keys()))
     all_used = creature_used | cook_used
