@@ -15,6 +15,8 @@ export class Player {
     this.inWater = false; this.inLava = false; this.headInWater = false;
     this.maxHp = 20; this.hp = 20;
     this.maxStamina = 100; this.stamina = 100; this.staminaWait = 0;
+    // 可由成長系統調整：翻滾時間（無敵）、翻滾體力、翻滾速度、體力回復速度
+    this.rollDur = 0.35; this.rollCost = 25; this.rollSpeed = 10; this.staminaRegen = 22;
     this.maxFood = 20; this.food = 20; this.foodTimer = 0;
     this.rollTime = 0; this.rollDir = new THREE.Vector3();
     this.invuln = 0;
@@ -90,6 +92,7 @@ export class Player {
     if (this.invuln > 0 || this.hp <= 0) return false;
     if (this.rollTime > 0) return false; // 翻滾無敵
     if (this.armorReduce) amount *= (1 - this.armorReduce);
+    if (this.damageMul !== undefined) amount *= this.damageMul;   // 守護劍陣
     this.hp = Math.max(0, this.hp - amount);
     this.invuln = 0.5;
     if (this.onDamage) this.onDamage(amount, source);
@@ -123,15 +126,15 @@ export class Player {
     if (wantSprint) { this.stamina -= 14 * dt; this.staminaWait = 0.8; }
 
     // 翻滾
-    if (input.roll && this.rollTime <= 0 && this.stamina >= 25 && this.onGround) {
-      this.stamina -= 25; this.staminaWait = 0.8;
-      this.rollTime = 0.35;
+    if (input.roll && this.rollTime <= 0 && this.stamina >= this.rollCost && this.onGround) {
+      this.stamina -= this.rollCost; this.staminaWait = 0.8;
+      this.rollTime = this.rollDur;
       if (len > 0.1) this.rollDir.set(wx, 0, wz).normalize();
       else this.rollDir.set(-sin, 0, -cos).multiplyScalar(-1); // 原地翻滾 = 後退
       if (this.onRoll) this.onRoll();
     }
     if (this.staminaWait > 0) this.staminaWait -= dt;
-    else this.stamina = Math.min(this.maxStamina, this.stamina + 22 * dt);
+    else this.stamina = Math.min(this.maxStamina, this.stamina + this.staminaRegen * dt);
     this.stamina = Math.max(0, this.stamina);
 
     let speed = this.sprinting ? 6.4 : 4.3;
@@ -139,7 +142,7 @@ export class Player {
     let tx = wx * speed, tz = wz * speed;
     if (this.rollTime > 0) {
       this.rollTime -= dt;
-      tx = this.rollDir.x * 10; tz = this.rollDir.z * 10;
+      tx = this.rollDir.x * this.rollSpeed; tz = this.rollDir.z * this.rollSpeed;
     }
     // 加速度（地面靈敏、空中較慢）
     const acc = this.onGround || this.rollTime > 0 ? 18 : 6;

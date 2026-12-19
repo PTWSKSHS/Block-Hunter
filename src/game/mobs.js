@@ -94,12 +94,15 @@ export class Mob {
     game.particles.colorBurst(this.pos.x, this.pos.y + this.height / 2, this.pos.z, c, 16 + (this.isBoss ? 40 : 0), this.isBoss ? 8 : 5, this.isBoss ? 2 : 1);
     game.audio.breakBlock(null);
     // 掉落物直接進背包
+    const luck = game.growth ? game.growth.extraDropChance() : 0;
     for (const [id, min, max, chance] of this.def.drops || []) {
       if (Math.random() > chance) continue;
-      const n = min + Math.floor(Math.random() * (max - min + 1));
+      let n = min + Math.floor(Math.random() * (max - min + 1));
+      if (!this.isBoss && Math.random() < luck) n++;   // 幸運：多掉一個
       if (n > 0 && ITEMS[id]) { game.inv.add(id, n); game.hud.pickup(id, n); }
     }
     game.stats && game.stats.killed && game.stats.killed(this);
+    if (!this.isBoss && game.growth) game.growth.onKill(this);
     this.remove();
   }
 

@@ -13,6 +13,7 @@ import { openForge } from '../ui/forgeUI.js';
 import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
 import { setupShop } from './shop.js';
+import { setupGrowth } from '../ui/growthUI.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -43,7 +44,9 @@ export async function setupModules(game) {
     if (!q) { game.hud.toast('目前沒有可以出的題目（請家長到管理介面勾選範圍）', 'warn'); return null; }
     game.currentQuizEntry = entry;
     game.input.mouseLeft = false; game.input.touch.attack = false;
-    return askQuestion(game, q, opts);
+    const r = await askQuestion(game, q, opts);
+    if (r && game.growth) game.growth.onAnswer(r.correct, r.isReview);
+    return r;
   };
   game.onPuzzleOre = async (hit) => {
     const now = performance.now();
@@ -73,6 +76,7 @@ export async function setupModules(game) {
     else if (special === 'chest') game.invUI.open('chest', pos);
     else if (special === 'bed') useBed(game, pos);
     else if (special === 'shop') game.openShop();
+    else if (special === 'camp') game.openCamp(pos);
     else if (game.onUseSpecial) game.onUseSpecial(special, hit);
   };
 
@@ -128,6 +132,7 @@ export async function setupModules(game) {
     game.carcasses.push(new Carcass(game, boss.def, boss.pos.clone()));
     game.hud.toast(`打倒了${boss.name}！靠近發光的素材堆按「使用」來剝取素材`, 'big');
     game.stats && game.stats.bossDefeated && game.stats.bossDefeated(boss.key);
+    if (game.growth) { game.growth.onBoss(); const c = game.carcasses[game.carcasses.length - 1]; c.left += game.growth.extraCarves(); }
     game.boss = null;
     game.autoSave();
   };
@@ -153,6 +158,7 @@ export async function setupModules(game) {
     for (const k of ['head', 'body', 'feet']) { const s = a[k]; if (s && ITEMS[s.id]) { sum += ITEMS[s.id].armor || 0; sets.push(ITEMS[s.id].set); } }
     game.armorSet = sets.length === 3 && sets.every((x) => x === sets[0]) ? sets[0] : null;
     if (game.armorSet === 'iron') sum += 0.05;
+    sum += game.extraArmor || 0;   // 堅毅之心
     game.player.armorReduce = Math.min(0.7, sum);
   };
   game.saveHandlers.push((d) => { d.bossState = game.bossState; d.ult = game.combat ? game.combat.ult : 0; });
@@ -165,11 +171,12 @@ export async function setupModules(game) {
 
   setupDeathBag(game);
   await setupShop(game);
+  setupGrowth(game);
   game.showDeath = () => {
     game.audio.hurt();
     const msg = game.dropOnDeath();
     const p = openPanel(`<div class="menu-col" style="text-align:center"><h2 style="font-size:34px">你倒下了！</h2>
-      <p style="font-size:18px">${msg}<br>${game.bedSpawn ? '會在你的床邊醒來。' : '會回到出生地重新出發。'}</p>
+      <p style="font-size:18px">${msg}<br>${game.bedSpawn ? (game.bedSpawn.camp ? `會在「${game.bedSpawn.camp}」的營火堆旁醒來。` : '會在你的床邊醒來。') : '會回到出生地重新出發。'}</p>
       <button class="btn green" id="dRes">重新出發</button></div>`, { closable: false });
     p.querySelector('#dRes').onclick = () => {
       p.close(); game.respawn(); game.input.requestLock();

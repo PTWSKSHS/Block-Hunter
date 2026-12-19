@@ -154,6 +154,17 @@ const painters = {
     for (let x = 0; x < 16; x++) t.set(x, 4, hex(0x8a2a2a));
     t.rect(5, 8, 10, 12, 0xf6d040, 10); t.rect(6, 9, 9, 11, 0xffe880, 6); t.set(7, 10, hex(0xb8902a));
   },
+  // 營火堆：上面是火焰，側面是交叉的木柴與火光
+  camp_top: (t) => {
+    t.noise(0x5a3a1e, 10);
+    t.rect(3, 3, 12, 12, 0xff7a20, 25); t.rect(5, 5, 10, 10, 0xffc040, 20); t.rect(7, 7, 8, 8, 0xfff0a0, 10);
+  },
+  camp_side: (t) => {
+    t.noise(0x2a1c10, 6);
+    t.rect(0, 11, 15, 15, 0x6b4a2a, 8);
+    for (let i = 0; i < 16; i++) { t.set(i, 10 + (i % 4 === 0 ? 1 : 0), hex(0x8a5a2b)); }
+    t.rect(4, 3, 11, 10, 0xff7a20, 25); t.rect(6, 5, 9, 10, 0xffc040, 15); t.rect(7, 7, 8, 10, 0xfff0a0, 8);
+  },
   forge_top: (t) => { t.noise(0x4a4a50, 8); t.rect(2, 2, 13, 13, 0x2a2a30, 4); t.rect(4, 5, 11, 10, 0x8a8a94, 10); },
   forge_side: (t) => { painters.cobble(t); t.rect(3, 3, 12, 6, 0x2a2a30); t.rect(5, 4, 10, 5, 0xff6a20, 20); },
   brick: (t) => {

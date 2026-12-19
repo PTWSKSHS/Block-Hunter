@@ -434,6 +434,20 @@
     "id": "shop",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    " C ",
+    "LLL"
+   ],
+   "key": {
+    "C": "coal",
+    "L": "log"
+   },
+   "result": {
+    "id": "camp",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -552,6 +566,45 @@
     "beast_claw": 1,
     "moss_core": 1,
     "iron_ingot": 2
+   }
+  },
+  {
+   "result": {
+    "id": "charm_heal",
+    "count": 1
+   },
+   "needs": {
+    "moss_ball": 2,
+    "gold_ingot": 1
+   }
+  },
+  {
+   "result": {
+    "id": "charm_mine",
+    "count": 1
+   },
+   "needs": {
+    "iron_ingot": 3,
+    "coal": 5
+   }
+  },
+  {
+   "result": {
+    "id": "charm_wise",
+    "count": 1
+   },
+   "needs": {
+    "wisdom_gem": 3
+   }
+  },
+  {
+   "result": {
+    "id": "charm_wind",
+    "count": 1
+   },
+   "needs": {
+    "bat_wing": 3,
+    "iron_ingot": 1
    }
   }
  ],

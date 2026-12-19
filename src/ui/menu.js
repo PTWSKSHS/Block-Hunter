@@ -216,6 +216,7 @@ export function showPause(game) {
       <button class="btn" id="pSave">存檔</button>
       <button class="btn gray" id="pLoad">讀取存檔</button>
       <button class="btn gray" id="pBook">錯題本</button>
+      <button class="btn gray" id="pChar">角色與技能</button>
       <button class="btn gray" id="pDex">冒險圖鑑</button>
       <button class="btn gray" id="pAcct">帳號與家長${cloud.user ? '（☁ 已登入）' : ''}</button>
       <button class="btn gray" id="pExport">匯出學習紀錄（給家長）</button>
@@ -228,6 +229,7 @@ export function showPause(game) {
   p.querySelector('#pLoad').onclick = () => showSaves(game, 'load');
   p.querySelector('#pBook').onclick = () => game.openWrongBook && game.openWrongBook();
   p.querySelector('#pDex').onclick = () => game.openDex && game.openDex();
+  p.querySelector('#pChar').onclick = () => game.openCharacter && game.openCharacter();
   p.querySelector('#pSettings').onclick = () => showSettings(game);
   p.querySelector('#pAcct').onclick = () => showAccount(game);
   p.querySelector('#pExport').onclick = () => {

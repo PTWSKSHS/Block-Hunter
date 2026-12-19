@@ -18,7 +18,7 @@ export class Input {
       if (!e.repeat) {
         // 連按兩下 W 衝刺
         if (e.code === 'KeyW') { const now = performance.now(); if (now - (this.lastW || 0) < 300) this.sprintLatch = true; this.lastW = now; }
-        const map = { ShiftLeft: 'roll', ShiftRight: 'roll', KeyQ: 'ult', KeyE: 'bag', KeyF: 'use', Escape: 'escape', KeyM: 'map', KeyT: 'eat', KeyG: 'fly' };
+        const map = { ShiftLeft: 'roll', ShiftRight: 'roll', KeyQ: 'ult', KeyE: 'bag', KeyF: 'use', Escape: 'escape', KeyM: 'map', KeyT: 'eat', KeyG: 'fly', KeyC: 'char', KeyK: 'skill' };
         if (map[e.code]) this.pressed.add(map[e.code]);
         if (/^Digit[1-9]$/.test(e.code)) this.pressed.add('slot' + (Number(e.code.slice(5)) - 1));
       }

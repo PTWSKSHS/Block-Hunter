@@ -19,6 +19,8 @@ export const ACHIEVEMENTS = [
   { id: 'combo3', name: '大絕連擊', desc: '大絕招連續答對 3 次' },
   { id: 'forge', name: '獵人的裝備', desc: '在鍛造台打造一件裝備' },
   { id: 'review', name: '錯題剋星', desc: '把一題錯題從錯題本移除' },
+  { id: 'lv5', name: '成長的獵人', desc: '升到 Lv 5' },
+  { id: 'skill', name: '學會新招', desc: '在技能樹學會第一個技能' },
   { id: 'math10', name: '數學連對 10 題', desc: '數學連續答對 10 題' },
   { id: 'chinese10', name: '國語連對 10 題', desc: '國語連續答對 10 題' },
   { id: 'science10', name: '自然連對 10 題', desc: '自然連續答對 10 題' },
@@ -78,6 +80,8 @@ export class Stats {
     if (f.backRock && f.claws) this.unlock('parts');
   }
   bossDefeated(key) { this.d.kills[key] = (this.d.kills[key] || 0) + 1; this.d.fightParts[key] = {}; this.unlock('boss'); }
+  leveled(lv) { if (lv >= 5) this.unlock('lv5'); }
+  learned() { this.unlock('skill'); }
   ultCast(combo) { if (combo >= 3) this.unlock('combo3'); }
   quiz(q, correct, entry, info) {
     if (correct && entry === 'ore') this.unlock('puzzle');

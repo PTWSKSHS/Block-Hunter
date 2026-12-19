@@ -64,6 +64,9 @@ export function setupDeathBag(game) {
   game.dropOnDeath = () => {
     const mode = (game.options && game.options.deathMode) || 'easy';
     const drops = takeDrops(game.inv, mode);
+    // 挑戰：還沒用掉的經驗值也掉一半
+    let xp = 0;
+    if (mode === 'hard' && game.growth && game.growth.d.xp >= 2) { xp = Math.floor(game.growth.d.xp / 2); game.growth.d.xp -= xp; drops.push({ id: '__xp', count: xp }); }
     if (!drops.length) return mode === 'easy' ? '別擔心，背包裡的東西都還在。' : '這次身上沒有東西掉落。';
     const p = game.player.pos;
     let lostOld = false;
@@ -76,7 +79,7 @@ export function setupDeathBag(game) {
       game.deathBag = { x: p.x, y: p.y, z: p.z, items: drops };
     }
     build();
-    const list = game.deathBag.items.map((d) => `${ITEMS[d.id] ? ITEMS[d.id].name : d.id} ×${d.count}`).join('、');
+    const list = game.deathBag.items.map((d) => d.id === '__xp' ? `經驗值 ${d.count}` : `${ITEMS[d.id] ? ITEMS[d.id].name : d.id} ×${d.count}`).join('、');
     return `${lostOld ? '上一個遺落包來不及撿，消失了……<br>' : ''}掉落的東西放在「遺落包」裡：${list}<br>回到倒下的地方（有光柱）就能撿回來。`;
   };
 
@@ -87,7 +90,10 @@ export function setupDeathBag(game) {
     const p = game.player.pos;
     if (Math.hypot(p.x - b.x, p.y - b.y, p.z - b.z) > 1.8) return;
     const left = [];
-    for (const d of b.items) { const r = game.inv.add(d.id, d.count); if (r > 0) left.push({ id: d.id, count: r }); }
+    for (const d of b.items) {
+      if (d.id === '__xp') { game.growth && game.growth.addXp(d.count, '撿回遺落包'); continue; }
+      const r = game.inv.add(d.id, d.count); if (r > 0) left.push({ id: d.id, count: r });
+    }
     if (left.length) { b.items = left; game.hud.toast('背包滿了，遺落包裡還有東西', 'warn'); return; }
     game.deathBag = null; clear();
     game.hud.toast('撿回遺落包了！', 'good');

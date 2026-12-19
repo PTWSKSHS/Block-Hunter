@@ -3,7 +3,7 @@ import { openPanel, esc } from '../ui/panel.js';
 import { SUBJECT_NAMES, answerText } from './quizEngine.js';
 
 // 回傳 Promise<{ correct }>
-export function askQuestion(game, q, { title = '答題挑戰', reward = '' } = {}) {
+export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint = false } = {}) {
   return new Promise((resolve) => {
     const eng = game.quiz;
     const typeHint = { choice: '選出正確答案', truefalse: '判斷對或錯', fill: '填入答案', order: '排出正確順序', match: '把左右兩邊配對' }[q.type];
@@ -13,6 +13,7 @@ export function askQuestion(game, q, { title = '答題挑戰', reward = '' } = {
         <div class="muted">${typeHint}${reward ? '．答對獎勵：' + esc(reward) : ''}</div>
         <div class="qtext">${esc(q.question)}</div>
         <div id="qBody"></div>
+        <div id="qHint"></div>
         <div id="qResult"></div>
       </div>`, { closable: false, cls: 'quiz-panel' });
     const body = p.querySelector('#qBody');
@@ -34,12 +35,25 @@ export function askQuestion(game, q, { title = '答題挑戰', reward = '' } = {
         <div class="explain"><b>解說：</b>${esc(q.explain || '')}</div>
         ${!correct ? '<div class="muted" style="margin-top:6px">這題已經放進錯題本，之後會再出現讓你複習。</div>' : ''}
         <div class="row" style="justify-content:center;margin-top:12px"><button class="btn green" id="qNext">繼續冒險</button></div>`;
-      p.querySelector('#qNext').onclick = () => { p.close(); game.input.requestLock(); resolve({ correct, streak: info.streak }); };
+      p.querySelector('#qNext').onclick = () => { p.close(); game.input.requestLock(); resolve({ correct, streak: info.streak, isReview: !!q.isReview }); };
       res.scrollIntoView && res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
     if (q.type === 'choice') {
       body.innerHTML = `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`;
+      // 提示之光（技能）：刪掉一個錯誤選項
+      const gr = game.growth;
+      if (hint && gr && gr.hintsLeft() > 0) {
+        const hb = p.querySelector('#qHint');
+        hb.innerHTML = `<div class="row" style="justify-content:center;margin-top:8px"><button class="btn small" id="qHintBtn">💡 提示之光：刪掉一個錯的（今天還有 ${gr.hintsLeft()} 次）</button></div>`;
+        hb.querySelector('#qHintBtn').onclick = () => {
+          if (answered || !gr.useHint()) return;
+          const wrong = [...body.querySelectorAll('.opt')].filter((b) => Number(b.dataset.i) !== q.answer && !b.disabled);
+          const pick = wrong[Math.floor(Math.random() * wrong.length)];
+          if (pick) { pick.disabled = true; pick.style.opacity = 0.3; pick.style.textDecoration = 'line-through'; }
+          hb.innerHTML = '';
+        };
+      }
       body.querySelectorAll('.opt').forEach((b) => b.onclick = () => finish(Number(b.dataset.i)));
     } else if (q.type === 'truefalse') {
       body.innerHTML = `<div class="opts"><button class="opt" data-v="1" style="text-align:center">⭕ 對</button><button class="opt" data-v="0" style="text-align:center">❌ 錯</button></div>`;

@@ -10,6 +10,7 @@ export class HUD {
       <div id="crosshair"></div>
       <div id="info"></div>
       <div id="bars">
+        <div id="lvBox"><b id="lvNum">Lv 1</b><div id="xpBar"><i id="xpFill"></i></div><span id="xpGain"></span></div>
         <div class="bar hp"><span class="lbl">❤</span><div class="fill" id="hpFill"></div><span class="num" id="hpNum"></span></div>
         <div class="bar food"><span class="lbl">🍖</span><div class="fill" id="foodFill"></div><span class="num" id="foodNum"></span></div>
         <div class="bar sta"><span class="lbl">⚡</span><div class="fill" id="staFill"></div></div>
@@ -102,10 +103,25 @@ export class HUD {
     set('#staFill', p.stamina / p.maxStamina);
     this.el.querySelector('#hpNum').textContent = Math.ceil(p.hp);
     this.el.querySelector('#foodNum').textContent = Math.ceil(p.food);
+    const gr = this.game.growth;
+    if (gr) {
+      this.el.querySelector('#lvNum').textContent = `Lv ${gr.d.level}${gr.canLevel ? ' ⬆' : ''}${gr.d.statPoints || gr.d.skillPoints ? ' ★' : ''}`;
+      this.el.querySelector('#xpFill').style.width = Math.min(100, gr.d.xp / gr.need * 100) + '%';
+      this.el.querySelector('#lvBox').classList.toggle('ready', gr.canLevel);
+    }
+    if (this.xpGainTimer > 0) { this.xpGainTimer -= dt; if (this.xpGainTimer <= 0) this.el.querySelector('#xpGain').style.opacity = 0; }
     if (this.heldNameTimer > 0) {
       this.heldNameTimer -= dt;
       if (this.heldNameTimer <= 0) this.heldName.style.opacity = 0;
     }
+  }
+
+  // 得到經驗值時在等級旁邊閃一下
+  xpGain(n, why) {
+    const el = this.el.querySelector('#xpGain');
+    el.textContent = `+${n} 經驗${why ? `（${why}）` : ''}`;
+    el.style.opacity = 1;
+    this.xpGainTimer = 2.2;
   }
 
   setInfo(text) { this.info.textContent = text; }

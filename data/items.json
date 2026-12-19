@@ -379,7 +379,10 @@
    "weapon": {
     "kind": "sword",
     "damage": 4,
-    "speed": 0.4
+    "speed": 0.4,
+    "scale": {
+     "dex": "C"
+    }
    },
    "durability": 80,
    "icon": {
@@ -394,7 +397,11 @@
    "weapon": {
     "kind": "sword",
     "damage": 5,
-    "speed": 0.4
+    "speed": 0.4,
+    "scale": {
+     "str": "D",
+     "dex": "C"
+    }
    },
    "durability": 160,
    "icon": {
@@ -409,7 +416,11 @@
    "weapon": {
     "kind": "sword",
     "damage": 7,
-    "speed": 0.4
+    "speed": 0.4,
+    "scale": {
+     "str": "C",
+     "dex": "B"
+    }
    },
    "durability": 300,
    "icon": {
@@ -504,7 +515,8 @@
    "icon": {
     "shape": "helmet",
     "color": "#d8d8e0"
-   }
+   },
+   "weight": 3
   },
   {
    "id": "iron_chest",
@@ -516,7 +528,8 @@
    "icon": {
     "shape": "chest_armor",
     "color": "#d8d8e0"
-   }
+   },
+   "weight": 6
   },
   {
    "id": "iron_boots",
@@ -528,7 +541,8 @@
    "icon": {
     "shape": "boots",
     "color": "#d8d8e0"
-   }
+   },
+   "weight": 2
   },
   {
    "id": "moss_helmet",
@@ -540,7 +554,8 @@
    "icon": {
     "shape": "helmet",
     "color": "#6f9f5a"
-   }
+   },
+   "weight": 4
   },
   {
    "id": "moss_chest",
@@ -552,7 +567,8 @@
    "icon": {
     "shape": "chest_armor",
     "color": "#6f9f5a"
-   }
+   },
+   "weight": 7
   },
   {
    "id": "moss_boots",
@@ -564,7 +580,8 @@
    "icon": {
     "shape": "boots",
     "color": "#6f9f5a"
-   }
+   },
+   "weight": 3
   },
   {
    "id": "moss_sword",
@@ -573,12 +590,56 @@
    "weapon": {
     "kind": "sword",
     "damage": 10,
-    "speed": 0.38
+    "speed": 0.38,
+    "scale": {
+     "str": "B",
+     "dex": "B"
+    },
+    "req": {
+     "str": 6,
+     "dex": 6
+    }
    },
    "durability": 500,
    "icon": {
     "shape": "sword",
     "color": "#5ad07a"
+   }
+  },
+  {
+   "id": "charm_heal",
+   "name": "回春護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#ff7aa8"
+   }
+  },
+  {
+   "id": "charm_mine",
+   "name": "礦工護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#c8a070"
+   }
+  },
+  {
+   "id": "charm_wise",
+   "name": "學者護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#b46cff"
+   }
+  },
+  {
+   "id": "charm_wind",
+   "name": "疾風護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#7ee0d0"
    }
   }
  ]

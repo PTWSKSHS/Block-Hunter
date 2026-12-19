@@ -57,13 +57,16 @@ export class InventoryUI {
         <div class="slot" data-ref="fout" style="width:64px;height:64px"></div></div>
         <p class="muted" style="text-align:center">可熔煉：鐵礦石→鐵錠、金礦石→金錠、生肉→熟肉、沙子→玻璃、圓石→石頭、原木→煤炭</p>`;
     }
-    const html = `<h2>${title}</h2>${top}
+    const html = `<h2>${title}${mode === 'bag' ? ' <button class="btn small gray" id="invChar">角色（C）</button> <button class="btn small gray" id="invSkill">技能（K）</button>' : ''}</h2>${top}
       <h3>背包</h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(27).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + 9}"></div>`).join('')}</div>
       <div class="grid" style="grid-template-columns:repeat(9,54px);margin-top:8px">${new Array(9).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i}"></div>`).join('')}</div>
       <div class="tip" id="tip">${this.game.input.isTouch ? '點一下拿起，再點一下放下。' : '左鍵拿起／放下，右鍵拿一半或放一個，Shift＋點擊快速移動。'}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn green" id="invClose">關閉</button></div>`;
     this.panel = openPanel(html, { onClose: () => this.onClose() });
     this.panel.querySelector('#invClose').onclick = () => this.panel.close();
+    const ic = this.panel.querySelector('#invChar'), is = this.panel.querySelector('#invSkill');
+    if (ic) ic.onclick = () => { this.panel.close(); this.game.openCharacter(); };
+    if (is) is.onclick = () => { this.panel.close(); this.game.openSkills(); };
     this.panel.addEventListener('contextmenu', (e) => e.preventDefault());
     this.panel.querySelectorAll('[data-ref]').forEach((el) => {
       el.addEventListener('mousedown', (e) => { e.preventDefault(); this.click(el.dataset.ref, e.button === 2, e.shiftKey); this.moveCursor(e); });
@@ -269,6 +272,10 @@ export class InventoryUI {
 
   hover(ref) {
     const s = this.get(ref);
+    if (s && this.game.itemInfoHTML) {
+      const t = this.panel && this.panel.querySelector('#tip');
+      if (t) { t.innerHTML = this.game.itemInfoHTML(s.id, s); return; }
+    }
     if (s) {
       const it = ITEMS[s.id];
       let extra = '';

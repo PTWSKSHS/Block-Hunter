@@ -216,3 +216,36 @@ body.touch #info { font-size: 12px; }
 .shop-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .shop-price { color: #ffd76a; font-weight: bold; margin-right: 4px; }
 @media (max-width: 600px) { .shop-row { grid-template-columns: 40px 1fr; } .shop-btns { grid-column: 1 / -1; } }
+
+/* 成長系統：等級、角色、技能樹 */
+#lvBox { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #fff; text-shadow: 0 1px 2px #000; margin-bottom: 2px; }
+#lvBox b { min-width: 46px; }
+#lvBox.ready b { color: #ffe27a; }
+#xpBar { flex: 1; height: 6px; background: rgba(0,0,0,.5); border-radius: 3px; overflow: hidden; min-width: 90px; }
+#xpFill { display: block; height: 100%; background: linear-gradient(90deg, #7ee08a, #c8ff7a); width: 0; }
+#xpGain { color: #c8ff7a; font-size: 13px; opacity: 0; transition: opacity .4s; white-space: nowrap; }
+.xp-line { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: 4px 0 10px; }
+.xp-bar { flex: 1; height: 12px; background: #000; border-radius: 6px; overflow: hidden; }
+.xp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7ee08a, #c8ff7a); }
+.stat-grid { display: flex; flex-direction: column; gap: 4px; }
+.stat-row { display: grid; grid-template-columns: 52px 34px 1fr 44px; gap: 8px; align-items: center; background: #1a1d24; border-radius: 8px; padding: 5px 10px; font-size: 17px; }
+.stat-v { font-size: 20px; font-weight: bold; color: #ffe27a; text-align: center; }
+.ch-info { background: #1a1d24; border-radius: 8px; padding: 8px 12px; margin: 10px 0; line-height: 1.8; font-size: 16px; }
+.charm-box { display: flex; gap: 8px; align-items: center; background: #1a1d24; border-radius: 8px; padding: 6px 10px; flex: 1; min-width: 220px; }
+.charm-box img { width: 36px; height: 36px; image-rendering: pixelated; }
+.charm-box.empty { color: #777; justify-content: center; min-height: 48px; border: 2px dashed #333; }
+.sk-pts { margin-left: auto; align-self: center; font-size: 17px; }
+.sk-tree { display: flex; gap: 14px; justify-content: center; }
+.sk-col { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 190px; }
+.sk-br { font-weight: bold; margin-bottom: 6px; color: #ccc; }
+.sk-link { width: 4px; height: 14px; background: #444; }
+.sk-node { width: 100%; min-height: 58px; border-radius: 10px; border: 2px solid #333; background: #1a1d24; color: #888; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-size: 16px; padding: 4px; }
+.sk-node span { font-size: 12px; }
+.sk-node.ult { border-radius: 16px; }
+.sk-node.ready { color: #fff; border-color: #7ab8ff; box-shadow: 0 0 8px #7ab8ff88; }
+.sk-node.learned { color: #fff; border-color: #ffc94a; background: #3a2f12; box-shadow: 0 0 12px #ffc94a88; }
+.sk-node.sel { outline: 3px solid #fff; }
+.sk-eq { font-size: 12px; background: #e0a020; color: #000; border-radius: 6px; padding: 0 6px; }
+.sk-info { background: #1a1d24; border-radius: 10px; padding: 10px 12px; margin: 10px 0; min-height: 60px; }
+.enh-row { background: #1a1d24; border-radius: 8px; padding: 8px; margin-bottom: 6px; }
+@media (max-width: 600px) { .stat-row { grid-template-columns: 44px 30px 1fr 40px; font-size: 15px; } .sk-tree { gap: 6px; } .sk-node { font-size: 14px; } }

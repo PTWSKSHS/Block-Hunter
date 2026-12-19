@@ -56,6 +56,7 @@ export class Interact {
     const harvest = def.minTier === 0 || (right && tool.tier >= def.minTier);
     let time = def.hardness * 1.5 / (right ? tool.speed : 1);
     if (!harvest) time *= 3.3;
+    if (this.game.digSpeedMul) time /= this.game.digSpeedMul;   // 礦工護符等加成
     return { time: Math.max(0.05, time), harvest };
   }
 
@@ -162,6 +163,7 @@ export class Interact {
     if (g.world.setBlock(x, y, z, it.block)) {
       g.inv.consumeHeld(1);
       g.stats && g.stats.placed();
+      if (it.block === B.CAMP && g.onCampPlaced) g.onCampPlaced(x, y, z);
       g.hud.swing();
       g.audio && g.audio.place();
     }

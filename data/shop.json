@@ -98,6 +98,10 @@
   "moss_helmet": 21,
   "moss_chest": 60,
   "moss_boots": 16,
-  "moss_sword": 70
+  "moss_sword": 70,
+  "charm_heal": 10,
+  "charm_mine": 12,
+  "charm_wise": 30,
+  "charm_wind": 8
  }
 }
