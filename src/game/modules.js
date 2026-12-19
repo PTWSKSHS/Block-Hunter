@@ -16,6 +16,7 @@ import { setupShop } from './shop.js';
 import { setupGrowth } from '../ui/growthUI.js';
 import { setupBgm } from './bgm.js';
 import { setupOnline } from '../net/online.js';
+import { loadCreatures, Creature, findCaveSpot } from './creatures.js';
 
 export async function setupModules(game) {
   const updaters = [];
@@ -173,6 +174,21 @@ export async function setupModules(game) {
 
   setupDeathBag(game);
   await setupShop(game);
+  // 原創生物（data/creatures.json）：併進小型魔物清單，依區域與時間出現
+  Object.assign(monsters.small, await loadCreatures(game));
+  game.CreatureClass = Creature;
+  game.findCaveSpot = findCaveSpot;
+  // 荊棘護符：被打到時反彈傷害
+  game.onPlayerHitBy = (mob) => {
+    if (game.growth && game.growth.charm('charm_thorn') && mob.alive) mob.damage(2, 'body', game);
+  };
+  // 抗寒護符：在雪原冰峰體力回復加快
+  game.addUpdater(() => {
+    const p = game.player;
+    if (!p.staminaRegenBase || !game.world) return;
+    const cold = game.growth && game.growth.charm('charm_cold') && game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z)) === 1;
+    p.staminaRegen = p.staminaRegenBase * (cold ? 1.3 : 1);
+  });
   setupGrowth(game);
   setupBgm(game);
   if (!game.testMode) setupOnline(game);

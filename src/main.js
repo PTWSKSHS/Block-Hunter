@@ -300,7 +300,8 @@ class Game {
 
     // 畫面
     const dl = this.daylight();
-    this.world.uniforms.daylight.value = dl;
+    // 明光護符：夜晚像有月光，看得比較清楚
+    this.world.uniforms.daylight.value = this.growth && this.growth.charm('charm_light') ? Math.max(dl, 0.45) : dl;
     this.sky.update(this.time, dl, p.headInWater);
     this.world.uniforms.fogColor.value.copy(this.sky.fogColor);
     if (p.headInWater) { this.world.uniforms.fogNear.value = 2; this.world.uniforms.fogFar.value = 14; }

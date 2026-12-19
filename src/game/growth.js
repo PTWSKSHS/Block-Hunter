@@ -101,9 +101,10 @@ export class Growth {
     let regen = 22;
     if (this.has('sw_g2')) regen *= 1.25;
     if (this.charm('charm_wind')) regen *= 1.3;
-    p.staminaRegen = regen;
+    p.staminaRegen = p.staminaRegenBase = regen;
+    p.lavaDamage = this.charm('charm_heat') ? 1 : 3;
     g.digSpeedMul = this.charm('charm_mine') ? 1.25 : 1;
-    g.extraArmor = this.has('sw_g1') ? 0.05 : 0;
+    g.extraArmor = (this.has('sw_g1') ? 0.05 : 0) + (this.charm('charm_guard') ? 0.08 : 0);
     g.updateArmor && g.updateArmor();
   }
 
@@ -149,7 +150,7 @@ export class Growth {
     if (this.charm('charm_heal') && g.player.hp > 0) g.player.hp = Math.min(g.player.maxHp, g.player.hp + 3);
   }
 
-  onKill(mob) { this.addXp(XP.small[mob.key] || 3, '打倒魔物'); }
+  onKill(mob) { this.addXp(XP.small[mob.key] || mob.def.xp || 3, '打倒魔物'); }
   onBoss() {
     this.addXp(XP.boss, '打倒大型魔物');
     this.d.skillPoints++;

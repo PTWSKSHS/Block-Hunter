@@ -195,7 +195,7 @@ export class Player {
     if (this.onGround || this.inWater) this.fallStart = null;
 
     // 岩漿灼傷
-    if (this.inLava) this.damage(3, 'lava');
+    if (this.inLava) this.damage(this.lavaDamage || 3, 'lava');
 
     // 掉出世界
     if (this.pos.y < -10) { this.damage(100, 'void'); }

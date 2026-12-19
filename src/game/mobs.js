@@ -283,7 +283,7 @@ export class MobManager {
   add(mob) { this.list.push(mob); return mob; }
 
   hostileNear(pos, r) {
-    return this.list.some((m) => m.alive && (m.def.hostile || m.isBoss) && m.pos.distanceTo(pos) < r && !(m.isBoss && m.state === 'sleep'));
+    return this.list.some((m) => m.alive && (m.def.hostile || m.isBoss || m.angryT > 0) && m.pos.distanceTo(pos) < r && !(m.isBoss && m.state === 'sleep'));
   }
 
   blockOverlapsMob(x, y, z) {
@@ -329,40 +329,58 @@ export class MobManager {
     const night = g.isNight();
     const hostileCount = small.filter((m) => m.def.hostile).length;
     const passiveCount = small.length - hostileCount;
-    const maxHostile = night ? 6 : 2;
-    const ang = Math.random() * Math.PI * 2, r = 18 + Math.random() * 22;
-    const x = p.x + Math.cos(ang) * r, z = p.z + Math.sin(ang) * r;
-    if (!w.isReady(x, z)) return;
-    const surface = w.surfaceY(Math.floor(x), Math.floor(z));
-    if (surface < 0) return;
-    const biome = w.gen.biomeAt(Math.floor(x), Math.floor(z));
-    const underground = p.y < surface - 8;
+    const px = Math.floor(p.x), pz = Math.floor(p.z);
+    if (!w.isReady(px, pz)) return;
+    const underground = p.y < w.surfaceY(px, pz) - 8;
+    const maxHostile = night || underground ? 6 : 2;
+    // 地表：在玩家周圍 18～40 格；地底：在玩家附近的洞穴空間
+    let x, z, y, biome;
+    if (underground) {
+      const spot = this.game.findCaveSpot ? this.game.findCaveSpot(w, p) : null;
+      if (!spot) return;
+      ({ x, y, z } = spot);
+      biome = w.gen.biomeAt(Math.floor(x), Math.floor(z));
+    } else {
+      const ang = Math.random() * Math.PI * 2, r = 18 + Math.random() * 22;
+      x = Math.floor(p.x + Math.cos(ang) * r) + 0.5; z = Math.floor(p.z + Math.sin(ang) * r) + 0.5;
+      if (!w.isReady(x, z)) return;
+      y = w.surfaceY(Math.floor(x), Math.floor(z));
+      if (y < 0) return;
+      const top = w.getBlock(Math.floor(x), y - 1, Math.floor(z));
+      if (top < 0 || BLOCKS[top].liquid) return;
+      biome = w.gen.biomeAt(Math.floor(x), Math.floor(z));
+    }
     const choices = [];
+    let total = 0;
     for (const [key, d] of Object.entries(this.defs.small)) {
-      if (!d.biomes.includes(biome)) continue;
-      if (d.time === 'day' && (night || underground) ) continue;
-      if (d.time === 'night' && (!night || underground)) continue;
-      if (d.time === 'dark' && !(night || underground)) continue;
+      // 地底只出「洞窟」生物（舊的暗影蝠也算）；地表只出該區域的生物
+      const cave = d.creature ? d.cave : key === 'shadebat';
+      if (underground ? !cave : !d.biomes.includes(biome)) continue;
+      if (!underground) {
+        if (d.time === 'day' && night) continue;
+        if (d.time === 'night' && !night) continue;
+        if (d.time === 'dark' && !night) continue;
+      } else if (d.time === 'day') continue;
       if (d.hostile && hostileCount >= maxHostile) continue;
-      if (!d.hostile && passiveCount >= 5) continue;
-      choices.push(key);
+      if (!d.hostile && passiveCount >= 6) continue;
+      const wgt = d.creature ? (d.weight || 3) : 6;
+      choices.push([key, wgt]); total += wgt;
     }
     if (!choices.length) return;
-    const key = choices[Math.floor(Math.random() * choices.length)];
+    let r = Math.random() * total, key = choices[0][0];
+    for (const [k, wgt] of choices) { r -= wgt; if (r <= 0) { key = k; break; } }
     const def = this.defs.small[key];
-    let y = surface;
-    if (key === 'shadebat' && underground) {
-      // 在玩家附近的洞穴空間生成
-      y = Math.floor(p.y) + 1;
-      const id = w.getBlock(Math.floor(x), y, Math.floor(z));
-      if (id !== 0) return;
-    } else {
-      const top = w.getBlock(Math.floor(x), surface - 1, Math.floor(z));
-      if (top < 0 || BLOCKS[top].liquid) return;
+    const [gmin, gmax] = def.group || [1, 1];
+    const n = Math.max(1, Math.min(4, gmin + Math.floor(Math.random() * (gmax - gmin + 1))));
+    for (let i = 0; i < n; i++) {
+      const m = def.creature && this.game.CreatureClass ? new this.game.CreatureClass(g, def, key) : new SmallMob(g, def, key);
+      const ox = i ? (Math.random() - 0.5) * 2 : 0, oz = i ? (Math.random() - 0.5) * 2 : 0;
+      let yy = y;
+      if (key === 'shadebat' || (def.flying && underground)) yy = y + 1;
+      if (i && !underground) yy = Math.max(y, w.surfaceY(Math.floor(x + ox), Math.floor(z + oz)));
+      m.pos.set(x + ox, yy, z + oz);
+      this.add(m);
     }
-    const m = new SmallMob(g, def, key);
-    m.pos.set(Math.floor(x) + 0.5, y, Math.floor(z) + 0.5);
-    this.add(m);
     g.stats && g.stats.seen && g.stats.seen(key);
   }
 

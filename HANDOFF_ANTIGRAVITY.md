@@ -151,7 +151,7 @@
 | C3 M6 成長系統 | ✅ 已完成第一版（2026-12-19） |
 | C4 M7 之後的里程碑 | 劇情、夥伴騎乘、料理村莊、其他三個區域與大型魔物 |
 | C5 修 bug、文件 | README、規劃書、CLAUDE.md、本文件 |
-| C7 接入生物 | 讀 `data/creatures.json` 產生生物：依模型資料組出方塊模型、依個性做行為（兇猛主動攻擊／被打反擊／被打逃跑）、依區域與時間出現；把 `newItems`、`recipes`、`shop` 合併進遊戲（`data/items.json`、`data/recipes.json`、`data/shop.json` 仍由 Claude Code 維護），圖鑑也會顯示 |
+| C7 接入生物（✅ 2026-12-19，`src/game/creatures.js`；資料在遊戲啟動時直接讀 `data/creatures.json` 合併，不另外複製到 items／recipes／shop.json） | 讀 `data/creatures.json` 產生生物：依模型資料組出方塊模型、依個性做行為（兇猛主動攻擊／被打反擊／被打逃跑）、依區域與時間出現；把 `newItems`、`recipes`、`shop` 合併進遊戲（`data/items.json`、`data/recipes.json`、`data/shop.json` 仍由 Claude Code 維護），圖鑑也會顯示 |
 | C6 接入第二批成果 | 遊戲改用 `src/audio/sfx.js` 的音效；依 `data/story/*.json` 做對話系統、任務日誌、村民（M7）；依 `data/cooking.json` 做料理系統與料理圖鑑（M9），並把 `requests`／`newIngredients` 列的新物品加進 `data/items.json` |
 | ✅ 自動測試介面 | 網址加 `?test` 進入測試模式（不存檔、不連雲端），提供 `window.__test`（規格五），2026-12-19 完成 |
 

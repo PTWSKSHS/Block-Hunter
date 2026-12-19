@@ -8,7 +8,21 @@ export async function loadRecipes() {
   RECIPES.shapeless = j.shapeless || [];
   RECIPES.smelting = j.smelting || [];
   RECIPES.forge = j.forge || [];
-  for (const r of RECIPES.shaped) {
+  prepShaped(RECIPES.shaped);
+}
+
+// 追加配方（原創生物的衍生配方）
+export function addRecipes(j) {
+  const sh = j.shaped || [];
+  prepShaped(sh);
+  RECIPES.shaped.push(...sh);
+  RECIPES.shapeless.push(...(j.shapeless || []));
+  RECIPES.smelting.push(...(j.smelting || []));
+  RECIPES.forge.push(...(j.forge || []));
+}
+
+function prepShaped(list) {
+  for (const r of list) {
     r.w = Math.max(...r.pattern.map((row) => row.length));
     r.h = r.pattern.length;
     r.cells = [];
