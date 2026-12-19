@@ -5,6 +5,7 @@ import { cloud, initCloud, signIn, signOut, listChildren, downloadRecord, ensure
 const PIN_KEY = 'bh_admin_pin';
 const TOKEN_KEY = 'bh_gh_token';
 const REPO_KEY = 'bh_gh_repo';
+const DEFAULT_REPO = 'PTWSKSHS/Block-Hunter';   // 找不到時用這個（公開儲存庫名稱）
 const LOCAL_SETTINGS_KEY = 'bh_admin_settings';
 const RECORD_KEY = 'bh_quiz_record';
 const app = document.getElementById('app');
@@ -13,6 +14,7 @@ let questions = [];
 let settings = null;
 let selected = new Set();   // 勾選的單元 key
 let importedRecord = null;
+let publishedSnap = '';   // 上次發布（或讀進來）的設定，用來判斷有沒有改過
 let importedLabel = '';   // 目前看的是誰的紀錄（匯入檔或雲端）
 initCloud();
 
@@ -63,15 +65,92 @@ async function start() {
   settings = await loadQuizSettings();
   const allKeys = [...new Set(questions.map(unitKey))];
   selected = new Set(settings.units && settings.units.length ? settings.units.filter((k) => allKeys.includes(k)) : allKeys);
+  publishedSnap = snap();
   render('range');
 }
 
 function render(tab) {
-  const tabs = { range: '題目範圍', quiz: '出題設定', publish: '發布設定', report: '學習報告', bank: '題庫總覽' };
-  app.innerHTML = `<div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button class="btn small ${k === tab ? 'on' : 'gray'}" data-tab="${k}">${v}</button>`).join('')}</div><div id="tabBody"></div>`;
+  const tabs = { range: '題目範圍', quiz: '出題設定', report: '學習報告', bank: '題庫總覽', publish: '進階（備案）' };
+  const withBar = tab === 'range' || tab === 'quiz';
+  app.innerHTML = `<div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button class="btn small ${k === tab ? 'on' : 'gray'}" data-tab="${k}">${v}</button>`).join('')}</div><div id="tabBody"></div>
+    ${withBar ? '<div class="save-bar"><span id="saveState"></span><button class="btn green" id="saveBtn">儲存並發布</button></div>' : ''}`;
   app.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => render(b.dataset.tab));
   const body = app.querySelector('#tabBody');
   ({ range: renderRange, quiz: renderQuiz, publish: renderPublish, report: renderReport, bank: renderBank })[tab](body);
+  if (withBar) {
+    app.querySelector('#saveBtn').onclick = () => saveAndPublish();
+    // 勾選、拉桿一改就更新「還沒發布」提示
+    body.addEventListener('input', () => setTimeout(updateSaveState));
+    body.addEventListener('click', () => setTimeout(updateSaveState));
+    updateSaveState();
+  }
+}
+
+// ---------- 一鍵儲存並發布 ----------
+function snap() { const j = currentSettingsJSON(); delete j.updatedAt; return JSON.stringify(j); }
+function updateSaveState(text, cls) {
+  const el = document.getElementById('saveState');
+  if (!el) return;
+  if (text) { el.className = cls || ''; el.textContent = text; return; }
+  const dirty = snap() !== publishedSnap;
+  el.className = dirty ? 'msg-warn' : 'msg-ok';
+  el.textContent = dirty ? '● 有改過，還沒發布' : '✓ 已是最新設定';
+}
+
+// 第一次使用時請家長貼上 Token，之後這台裝置記住，不用再輸入
+function askToken() {
+  return new Promise((resolve) => {
+    const d = document.createElement('div');
+    d.className = 'pin-mask';
+    d.innerHTML = `<div class="card" style="max-width:520px">
+      <h2>第一次發布：請貼上 GitHub Token</h2>
+      <p>只要在這台裝置輸入一次，之後按「儲存並發布」就會直接發布。</p>
+      <div class="field">Token<input type="password" id="tkIn" placeholder="github_pat_……" autocomplete="off"></div>
+      <div class="note">Token 只存在這台裝置的瀏覽器，不會寫進程式碼，也不會上傳到其他地方。<br>
+      建立方式：GitHub → Settings → Developer settings → Fine-grained tokens，只授權 <b>${esc(guessRepo())}</b> 的 <b>Contents：Read and write</b>（詳見 README）。</div>
+      <div class="row" style="justify-content:flex-end"><button class="btn gray" id="tkNo">取消</button><button class="btn green" id="tkOk">發布</button></div></div>`;
+    document.body.appendChild(d);
+    const inp = d.querySelector('#tkIn'); inp.focus();
+    const done = (v) => { d.remove(); resolve(v); };
+    d.querySelector('#tkNo').onclick = () => done(null);
+    d.querySelector('#tkOk').onclick = () => done(inp.value.trim() || null);
+    inp.onkeydown = (e) => { if (e.key === 'Enter') done(inp.value.trim() || null); };
+  });
+}
+
+async function saveAndPublish() {
+  const btn = document.getElementById('saveBtn');
+  const json = JSON.stringify(currentSettingsJSON(), null, 2);
+  // 先存在這台裝置（在孩子的裝置上按就立刻生效）
+  try { localStorage.setItem(LOCAL_SETTINGS_KEY, json); } catch (e) { /* 忽略 */ }
+  let token = localStorage.getItem(TOKEN_KEY), fresh = false;
+  if (!token) { token = await askToken(); fresh = true; }
+  if (!token) { updateSaveState('已存在這台裝置，但還沒發布到網路（需要 Token）', 'msg-warn'); return; }
+  if (btn) btn.disabled = true;
+  updateSaveState('發布中……', '');
+  try {
+    await publishToGitHub(guessRepo(), token, json);
+    if (fresh) localStorage.setItem(TOKEN_KEY, token);
+    publishedSnap = snap();
+    updateSaveState('✓ 發布成功！約 1～10 分鐘後，孩子重新整理遊戲就會套用', 'msg-ok');
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) localStorage.removeItem(TOKEN_KEY);
+    updateSaveState(e.message + (e.status === 401 || e.status === 403 ? '（Token 可能過期或權限不足，下次按會請你重新貼上）' : ''), 'msg-err');
+  } finally { if (btn) btn.disabled = false; }
+}
+
+async function publishToGitHub(repo, token, json) {
+  const url = `https://api.github.com/repos/${repo}/contents/settings.json`;
+  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+  let sha;
+  const cur = await fetch(url, { headers, cache: 'no-store' });
+  if (cur.ok) sha = (await cur.json()).sha;
+  else if (cur.status !== 404) { const e = new Error(`讀取失敗（${cur.status}）`); e.status = cur.status; throw e; }
+  const res = await fetch(url, {
+    method: 'PUT', headers,
+    body: JSON.stringify({ message: '更新題目範圍設定（管理介面）', content: utf8ToB64(json + '\n'), sha }),
+  });
+  if (!res.ok) { const t = await res.json().catch(() => ({})); const e = new Error(`發布失敗（${res.status}）${t.message ? '：' + t.message : ''}`); e.status = res.status; throw e; }
 }
 
 // 樹狀資料：科目 → 版本 → 冊次 → 單元
@@ -166,7 +245,7 @@ function guessRepo() {
   if (saved) return saved;
   const m = location.hostname.match(/^([^.]+)\.github\.io$/);
   if (m) { const repo = location.pathname.split('/').filter(Boolean)[0] || `${m[1]}.github.io`; return `${m[1]}/${repo}`; }
-  return '';
+  return DEFAULT_REPO;
 }
 
 function utf8ToB64(str) {
@@ -179,10 +258,11 @@ function utf8ToB64(str) {
 function renderPublish(body) {
   const json = JSON.stringify(currentSettingsJSON(), null, 2);
   const hasToken = !!localStorage.getItem(TOKEN_KEY);
-  body.innerHTML = `<div class="card"><h2>發布設定</h2>
+  body.innerHTML = `<div class="card"><h2>進階（備案）</h2>
+    <p class="muted">平常在「題目範圍」或「出題設定」改好，按下方的「儲存並發布」就好。這一頁是更換 Token、換儲存庫或手動備案用的。</p>
     <p>目前設定預覽（共勾選 ${selected.size} 個單元）：</p>
     <pre style="background:#1a1d24;padding:10px;border-radius:8px;max-height:220px;overflow:auto;font-size:13px">${esc(json)}</pre>
-    <h3>方法一：發布到 GitHub（建議）</h3>
+    <h3>手動發布到 GitHub</h3>
     <div class="field">儲存庫（帳號/儲存庫名稱）<input type="text" id="repo" value="${esc(guessRepo())}" placeholder="例如 myname/Block-Hunter"></div>
     <div class="field">Personal Access Token ${hasToken ? '<span class="msg-ok">（這台裝置已儲存，留空就用已儲存的）</span>' : ''}<input type="password" id="token" placeholder="${hasToken ? '已儲存' : 'github_pat_……'}" autocomplete="off"></div>
     <div class="row"><button class="btn green" id="pub">發布到 GitHub</button>${hasToken ? '<button class="btn small red" id="forget">刪除這台裝置儲存的 Token</button>' : ''}</div>
@@ -214,17 +294,8 @@ function renderPublish(body) {
     if (!token) { msg.innerHTML = '<span class="msg-err">請輸入 Token。</span>'; return; }
     msg.textContent = '發布中……';
     try {
-      const url = `https://api.github.com/repos/${repo}/contents/settings.json`;
-      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
-      let sha;
-      const cur = await fetch(url, { headers, cache: 'no-store' });
-      if (cur.ok) sha = (await cur.json()).sha;
-      else if (cur.status !== 404) throw new Error(`讀取失敗（${cur.status}）：請確認儲存庫名稱和 Token 權限`);
-      const res = await fetch(url, {
-        method: 'PUT', headers,
-        body: JSON.stringify({ message: '更新題目範圍設定（管理介面）', content: utf8ToB64(json + '\n'), sha }),
-      });
-      if (!res.ok) { const t = await res.json().catch(() => ({})); throw new Error(`發布失敗（${res.status}）：${t.message || ''}`); }
+      await publishToGitHub(repo, token, json);
+      publishedSnap = snap();
       if (tokenIn) localStorage.setItem(TOKEN_KEY, tokenIn);
       localStorage.setItem(REPO_KEY, repo);
       msg.innerHTML = '<span class="msg-ok">發布成功！大約 1～10 分鐘後，遊戲重新整理就會套用新設定。</span>';
