@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方塊獵人 — 背景音樂試聽頁</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #141a24;
+      color: #eef3f8;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .hint { color: #9fb0c7; font-size: 14px; margin-bottom: 18px; }
+    .panel {
+      background: #1e2736;
+      border: 1px solid #2f3e55;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    button {
+      padding: 12px 10px;
+      border: 1px solid #3c4f6b;
+      border-radius: 8px;
+      background: #273449;
+      color: #eef3f8;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #334561; }
+    button.active {
+      background: #2e7d5b;
+      border-color: #4bd196;
+      font-weight: bold;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    input[type="range"] { width: 200px; }
+    #status { color: #8de0b5; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>背景音樂試聽測試頁（MusicPlayer）</h1>
+  <p class="hint">點擊任一情境按鈕即可開始播放並測試 1.4 秒淡入淡出切換。所有旋律皆為 WebAudio 即時合成。</p>
+
+  <div class="panel">
+    <strong>1. 選擇情境（9 種）</strong>
+    <div class="grid" id="scenes" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="panel">
+    <strong>2. 音量與狀態控制</strong>
+    <div class="row">
+      <label>總音量：<input type="range" id="vol" min="0" max="1" step="0.05" value="0.5"> <span id="volVal">50%</span></label>
+    </div>
+    <div class="row">
+      <button id="btnDuck">模擬答題降音量（15%）</button>
+      <button id="btnPause">暫停音樂</button>
+      <button id="btnUnknown">測試未知情境（應維持原曲）</button>
+    </div>
+    <div id="status">尚未開始播放（請點選任一情境按鈕）</div>
+  </div>
+
+  <script type="module">
+    import { MusicPlayer } from '../src/audio/music.js';
+
+    const SCENE_LIST = [
+      ['title', '標題畫面 (title)'],
+      ['day', '草原白天 (day)'],
+      ['night', '夜晚 (night)'],
+      ['snow', '雪原冰峰 (snow)'],
+      ['lava', '熔岩荒地 (lava)'],
+      ['cave', '幽暗洞窟 (cave)'],
+      ['boss', '大型魔物戰 (boss)'],
+      ['boss_rage', '魔物憤怒 (boss_rage)'],
+      ['village', '村莊 (village)'],
+    ];
+
+    let player = null;
+    let ducked = false;
+    let paused = false;
+    let currentScene = null;
+
+    const statusEl = document.getElementById('status');
+    const scenesEl = document.getElementById('scenes');
+    const volInput = document.getElementById('vol');
+    const volVal = document.getElementById('volVal');
+
+    function ensurePlayer() {
+      if (!player) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        player = new MusicPlayer(ctx);
+        player.setVolume(Number(volInput.value));
+        player.start();
+      }
+    }
+
+    function updateStatus(msg) {
+      statusEl.textContent = msg;
+    }
+
+    for (const [id, label] of SCENE_LIST) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.dataset.scene = id;
+      btn.addEventListener('click', () => {
+        ensurePlayer();
+        if (paused) {
+          paused = false;
+          document.getElementById('btnPause').textContent = '暫停音樂';
+          player.resume();
+        }
+        currentScene = id;
+        player.setScene(id);
+        for (const b of scenesEl.querySelectorAll('button')) {
+          b.classList.toggle('active', b.dataset.scene === id);
+        }
+        updateStatus(`播放中：${label}${ducked ? '（答題降音量中 15%）' : ''}`);
+      });
+      scenesEl.appendChild(btn);
+    }
+
+    volInput.addEventListener('input', () => {
+      const v = Number(volInput.value);
+      volVal.textContent = `${Math.round(v * 100)}%`;
+      if (player) player.setVolume(v);
+    });
+
+    document.getElementById('btnDuck').addEventListener('click', (e) => {
+      ensurePlayer();
+      ducked = !ducked;
+      player.duck(ducked);
+      e.target.textContent = ducked ? '恢復正常音量（100%）' : '模擬答題降音量（15%）';
+      e.target.classList.toggle('active', ducked);
+      updateStatus(`情境：${currentScene || 'title'}${ducked ? '（答題降音量中 15%）' : '（正常音量）'}`);
+    });
+
+    document.getElementById('btnPause').addEventListener('click', (e) => {
+      if (!player) return;
+      paused = !paused;
+      if (paused) {
+        player.pause();
+        e.target.textContent = '繼續播放';
+        updateStatus('音樂已暫停');
+      } else {
+        player.resume();
+        e.target.textContent = '暫停音樂';
+        updateStatus(`繼續播放：${currentScene || 'title'}`);
+      }
+    });
+
+    document.getElementById('btnUnknown').addEventListener('click', () => {
+      if (!player) ensurePlayer();
+      player.setScene('not_exist_scene');
+      updateStatus(`已呼叫未知情境，維持原曲：${currentScene || 'title'}`);
+    });
+  </script>
+</body>
+</html>

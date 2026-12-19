@@ -204,8 +204,81 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---------- 翰林 6上 第1～4單元 ----------
+Object.assign(GENERATORS, {
+  // 最大公因數與最小公倍數
+  gcdLcmGen() {
+    let x, y;
+    do { x = rint(2, 7); y = rint(2, 7); } while (x === y || gcd(x, y) !== 1);
+    const g = pick([2, 3, 4, 5, 6]);
+    const a = x * g, b = y * g, l = x * y * g;
+    const kind = rint(0, 2);
+    if (kind === 0) {
+      return {
+        type: 'choice', difficulty: 1,
+        question: `${a} 和 ${b} 的最大公因數是多少？`,
+        options: buildOptions(String(g), [String(l), String(g * 2), String(Math.max(1, g - 1))], (k) => String(g + k)),
+        answer: 0,
+        explain: `${a} = ${g} × ${x}，${b} = ${g} × ${y}，且 ${x} 與 ${y} 互質，所以最大公因數是 ${g}。`,
+      };
+    }
+    if (kind === 1) {
+      return {
+        type: 'choice', difficulty: 2,
+        question: `${a} 和 ${b} 的最小公倍數是多少？`,
+        options: buildOptions(String(l), [String(g), String(a * b), String(l + g)], (k) => String(l + k * g)),
+        answer: 0,
+        explain: `${a} 和 ${b} 的最大公因數是 ${g}，最小公倍數 = ${g} × ${x} × ${y} = ${l}。`,
+      };
+    }
+    return {
+      type: 'choice', difficulty: 2,
+      question: `把 ${a} 顆糖果和 ${b} 塊餅乾平分給小朋友，每人分到的糖果和餅乾都一樣多，最多可以分給幾位小朋友？`,
+      options: buildOptions(`${g} 位`, [`${l} 位`, `${g * 2} 位`, `${Math.max(1, g - 1)} 位`], (k) => `${g + k} 位`),
+      answer: 0,
+      explain: `求最多分給幾位，就是求 ${a} 和 ${b} 的最大公因數：${g} 位。`,
+    };
+  },
+
+  // 小數除法（整除與小數除以小數）
+  decimalDivide() {
+    const div10 = pick([2, 3, 4, 5, 6, 8, 9, 12, 15]);
+    const q10 = rint(4, 35);
+    const dividend100 = div10 * q10; // (dividend100 / 100) / (div10 / 10) = q10 / 10
+    const dividend = dividend100 / 100;
+    const divisor = div10 / 10;
+    const ans = q10 / 10;
+    const kind = rint(0, 1);
+    if (kind === 0) {
+      return {
+        type: 'choice', difficulty: 1,
+        question: `${num(dividend)} ÷ ${num(divisor)} = ？`,
+        options: buildOptions(num(ans), [num(ans * 10), num(ans / 10), num(ans + 1)], (k) => num(ans + k * 0.5)),
+        answer: 0,
+        explain: `把除數 ${num(divisor)} 和被除數 ${num(dividend)} 同時乘以 10，變成 ${num(dividend * 10)} ÷ ${div10} = ${num(ans)}。`,
+      };
+    }
+    const items = [['公升的果汁', '公升', '瓶', '裝成一瓶'], ['公尺的緞帶', '公尺', '段', '剪成一段'], ['公斤的紅豆', '公斤', '袋', '裝成一袋']];
+    const [what, unit, cnt, act] = pick(items);
+    const intQ = rint(3, 15);
+    const d10 = pick([4, 5, 6, 8, 12, 15]);
+    const total10 = d10 * intQ;
+    return {
+      type: 'choice', difficulty: 2,
+      question: `有 ${num(total10 / 10)} ${what}，每 ${num(d10 / 10)} ${unit}${act}，一共可以分成幾${cnt}？`,
+      options: buildOptions(`${intQ} ${cnt}`, [`${intQ * 10} ${cnt}`, `${intQ + 2} ${cnt}`, `${Math.max(1, intQ - 1)} ${cnt}`], (k) => `${intQ + k} ${cnt}`),
+      answer: 0,
+      explain: `${num(total10 / 10)} ÷ ${num(d10 / 10)} = ${total10} ÷ ${d10} = ${intQ}（${cnt}）。`,
+    };
+  },
+});
+
 // 每個單元可用的產生器
 export const UNIT_GENERATORS = {
+  'math|翰林|6上|第1單元 最大公因數與最小公倍數': ['gcdLcmGen'],
+  'math|翰林|6上|第2單元 分數除法': ['fractionDivide', 'fractionWord'],
+  'math|翰林|6上|第3單元 小數除法': ['decimalDivide'],
+  'math|翰林|6上|第4單元 比與比值': ['ratioSimplify', 'ratioShare'],
   'math|翰林|6上|第5單元 兩量關係': ['baseCompare'],
   'math|翰林|6上|第6單元 圓周長與扇形周長': ['circleGen'],
   'math|翰林|6上|第7單元 放大、縮小與比例尺': ['scaleGen'],

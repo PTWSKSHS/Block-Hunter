@@ -1,0 +1,41 @@
+# Antigravity 工作紀錄
+
+## 2026-12-19（第一次交付：A1、A2、A3、A4）
+
+### 完成項目
+1. **A3 題庫產生程式支援六下**（`tools/make_questions.py`）
+   - 每個單元支援四元組 `(單元號, 單元名稱, 題目列表, 冊次)`，預設冊次為 `'6上'`。
+   - 冊次 `'6上'` 對應編號 `6a`，`'6下'` 對應編號 `6b`。
+   - 既有的 218 題編號完全未變動。
+2. **A1 六上前段原創題庫**（`tools/q_zh_kh.py`、`tools/q_math_hl.py`、`tools/q_sci_kh.py`、`tools/q_soc_hl.py`、`data/questions/*.json`）
+   - 依 C 槽電子書單元目錄與重點，改寫為小六適用的原創題（無抄錄課本原文），每題均附 `explain` 解說，且每個新單元皆包含 `choice`、`truefalse`、`fill`、`order`、`match` 五種題型：
+     - 國語（康軒 6上）第1單元 擷取品格的珍寶：16 題
+     - 國語（康軒 6上）第2單元 品嘗美食的滋味：16 題
+     - 數學（翰林 6上）第1單元 最大公因數與最小公倍數：16 題（Python `assert` 驗算）
+     - 數學（翰林 6上）第2單元 分數除法：16 題（Python `Fraction` 驗算）
+     - 數學（翰林 6上）第3單元 小數除法：16 題（Python `Fraction` 驗算）
+     - 數學（翰林 6上）第4單元 比與比值：16 題（Python `Fraction` 驗算）
+     - 自然（康軒 6上）第1單元 探索天氣的變化：16 題
+     - 自然（康軒 6上）第2單元 水溶液：16 題
+     - 社會（翰林 6上）第1單元 消費選擇與理財規劃：16 題
+     - 社會（翰林 6上）第2單元 戰後經濟轉型與生活轉變：16 題
+   - 題庫總數由 218 題擴充至 **378 題**（國語 66、數學 131、自然 72、社會 79、英語 30）。
+3. **A2 數學動態題產生器**（`src/quiz/generators.js`）
+   - 新增 `gcdLcmGen`（最大公因數與最小公倍數）與 `decimalDivide`（小數除法）。
+   - 於 `UNIT_GENERATORS` 登記第 1～4 單元（搭配既有的 `fractionDivide`、`fractionWord`、`ratioSimplify`、`ratioShare`）。
+4. **A4 背景音樂模組與試聽頁**（`src/audio/music.js`、`tools/music-test.html`）
+   - 實作 `MusicPlayer`（純 WebAudio 即時合成原創旋律，同時發聲數上限 8 個，不碰 DOM 與 `localStorage`，不載入外部音檔）。
+   - 支援 9 種情境（`title`、`day`、`night`、`snow`、`lava`、`cave`、`boss`、`boss_rage`、`village`）、1.4 秒淡入淡出、未知情境維持原曲、`duck(on)` 答題降音量 15%、`setVolume`、`pause`、`resume`、`dispose`。
+   - 建立 `tools/music-test.html` 試聽測試頁。
+
+### 測試與驗證結果
+- `python -I tools/make_questions.py data/questions`：通過全部格式檢查，總題數 378 題，舊有 218 題編號 0 遺失。
+- `node` 動態題測試：全部 10 個產生器各隨機執行 500 次皆通過（答案正確、4 個選項不重複），且 `UNIT_GENERATORS` 8 個單元鍵名與 `data/questions/math.json` 完全一致。
+- 本機伺服器 `http://localhost:8002` 瀏覽器實測：
+  - `tools/music-test.html`：9 個情境切換、答題降音量、暫停/繼續、未知情境測試皆正常，主控台 0 錯誤。
+  - `index.html`：標題畫面載入與進入 3D 遊戲畫面正常，主控台 0 錯誤。
+  - `admin.html`：正常載入且主控台 0 錯誤（首次開啟需由家長設定 PIN 碼後才顯示題庫勾選樹）。
+
+### 需轉告家長／Claude Code 的事項
+- 提醒家長：若先前已在 `admin.html` 勾選過出題範圍，新加入的 10 個「6上第1～2／第1～4單元」預設不會被自動勾選，需至管理介面勾選後發布。
+- A5（六下題庫與英語題庫）待家長提供六下電子書與學校英語教材照片後接續製作。

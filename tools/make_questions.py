@@ -69,14 +69,17 @@ BANK['english'] = [
 ABBR = {'chinese': 'zh', 'math': 'ma', 'science': 'sc', 'social': 'so', 'english': 'en'}
 # 各科版本（還沒做正式題庫的科目先用「通用」）
 VERSION = {'math': ('翰林', 'hl'), 'science': ('康軒', 'kh'), 'social': ('翰林', 'hl'), 'chinese': ('康軒', 'kh')}
+VOL_CODE = {'6上': '6a', '6下': '6b'}
 os.makedirs(OUT, exist_ok=True)
 total = 0
 for subj, units in BANK.items():
     ver, vcode = VERSION.get(subj, ('通用', 'ty'))
     out = []
     for ui, unit_def in enumerate(units, 1):
-        if len(unit_def) == 3: unum, unit, qs = unit_def
-        else: (unit, qs), unum = unit_def, ui
+        if len(unit_def) == 4: unum, unit, qs, vol = unit_def
+        elif len(unit_def) == 3: (unum, unit, qs), vol = unit_def, '6上'
+        else: (unit, qs), unum, vol = unit_def, ui, '6上'
+        assert vol in VOL_CODE, (subj, unit, vol)
         assert len(qs) >= 15, (subj, unit, len(qs))
         for qi, q in enumerate(qs, 1):
             assert q.get('explain'), (subj, unit, qi)
@@ -85,7 +88,7 @@ for subj, units in BANK.items():
             if q['type'] == 'fill': assert isinstance(q['answer'], list) and q['answer']
             if q['type'] == 'truefalse': assert isinstance(q['answer'], bool)
             if q['type'] == 'match': assert len(set(p[1] for p in q['pairs'])) == len(q['pairs'])
-            rec = {'id': f'{ABBR[subj]}-{vcode}-6a-u{unum}-{qi:03d}', 'subject': subj, 'version': ver, 'volume': '6上', 'unit': unit}
+            rec = {'id': f'{ABBR[subj]}-{vcode}-{VOL_CODE[vol]}-u{unum}-{qi:03d}', 'subject': subj, 'version': ver, 'volume': vol, 'unit': unit}
             rec.update(q)
             out.append(rec)
     with open(os.path.join(OUT, subj + '.json'), 'w', encoding='utf-8') as f:

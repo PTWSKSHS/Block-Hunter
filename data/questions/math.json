@@ -2,6 +2,1118 @@
  "subject": "math",
  "questions": [
   {
+   "id": "ma-hl-6a-u1-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "下列哪一個數是「質數」？",
+   "options": [
+    "29",
+    "27",
+    "39",
+    "51"
+   ],
+   "answer": 0,
+   "explain": "29 只有 1 和 29 兩個因數，所以是質數。27 = 3×9、39 = 3×13、51 = 3×17，都是合數。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u1-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "truefalse",
+   "question": "「1」是最小的質數。",
+   "answer": false,
+   "explain": "質數必須剛好有 1 和自己兩個因數；1 只有一個因數，所以 1 既不是質數也不是合數。最小的質數是 2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u1-003",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "truefalse",
+   "question": "2 是所有質數中唯一的偶數。",
+   "answer": true,
+   "explain": "大於 2 的偶數都能被 2 整除，至少有 1、2、自己三個因數，所以除了 2 以外，沒有其他偶數是質數。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "把 60 做質因數分解，下列哪一個寫法正確？",
+   "options": [
+    "2 × 2 × 3 × 5",
+    "4 × 3 × 5",
+    "2 × 3 × 10",
+    "1 × 2 × 2 × 3 × 5"
+   ],
+   "answer": 0,
+   "explain": "質因數分解的每一個因數都必須是質數，4、10 不是質數，1 也不是質數，所以 60 = 2 × 2 × 3 × 5。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "fill",
+   "question": "36 的所有質因數有哪些？（請由小到大用逗號隔開，例如 2,3）",
+   "answer": [
+    "2,3",
+    "2、3",
+    "2, 3"
+   ],
+   "explain": "36 = 2 × 2 × 3 × 3，所以 36 的質因數有 2 和 3。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "下列哪一組數「互質」？",
+   "options": [
+    "8 和 15",
+    "9 和 12",
+    "14 和 21",
+    "15 和 25"
+   ],
+   "answer": 0,
+   "explain": "兩數的最大公因數是 1 就叫做互質。8 和 15 的公因數只有 1；9 和 12 有 3；14 和 21 有 7；15 和 25 有 5。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "24 和 36 的最大公因數是多少？",
+   "options": [
+    "12",
+    "6",
+    "72",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "用短除法除以 2、2、3，2 × 2 × 3 = 12，所以最大公因數是 12。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u1-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "12 和 18 的最小公倍數是多少？",
+   "options": [
+    "36",
+    "6",
+    "72",
+    "216"
+   ],
+   "answer": 0,
+   "explain": "12 = 2×2×3，18 = 2×3×3，最小公倍數 = 2×3×2×3 = 36。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u1-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "fill",
+   "question": "老師要把 45 顆糖果和 75 塊餅乾平分給小朋友，每人分到的糖果一樣多、餅乾也一樣多，最多可以分給幾位小朋友？",
+   "answer": [
+    "15",
+    "15位",
+    "15 位"
+   ],
+   "explain": "求最多分給幾位就是求 45 和 75 的最大公因數：45 = 3×3×5，75 = 3×5×5，最大公因數 = 3×5 = 15（位）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "公車甲每 6 分鐘發一班，公車乙每 8 分鐘發一班。早上 7:00 兩車同時發車，下一次同時發車是幾點幾分？",
+   "options": [
+    "7:24",
+    "7:14",
+    "7:48",
+    "7:12"
+   ],
+   "answer": 0,
+   "explain": "6 和 8 的最小公倍數是 24，過了 24 分鐘後會再同時發車，也就是 7:24。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "一張長 24 公分、寬 18 公分的長方形紙，要剪成大小相同且邊長為整數的最大正方形，不能有剩餘，正方形的邊長是多少公分？",
+   "options": [
+    "6 公分",
+    "3 公分",
+    "12 公分",
+    "72 公分"
+   ],
+   "answer": 0,
+   "explain": "正方形邊長要能同時整除 24 和 18，最大邊長就是 24 和 18 的最大公因數 6 公分。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u1-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "用長 20 公分、寬 15 公分的長方形磁磚拼成一個最小的正方形，這個正方形的邊長是多少公分？",
+   "options": [
+    "60 公分",
+    "5 公分",
+    "300 公分",
+    "35 公分"
+   ],
+   "answer": 0,
+   "explain": "正方形邊長要同時是 20 和 15 的倍數，最小邊長是 20 和 15 的最小公倍數 60 公分。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u1-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "truefalse",
+   "question": "如果兩個數互質，它們的最小公倍數就是這兩個數的乘積。",
+   "answer": true,
+   "explain": "互質的兩數沒有大於 1 的公因數，所以最小公倍數 = 兩數相乘，例如 5 和 7 的最小公倍數是 35。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "match",
+   "question": "請把兩個數和它們的最大公因數配對。",
+   "pairs": [
+    [
+     "14 和 21",
+     "7"
+    ],
+    [
+     "16 和 24",
+     "8"
+    ],
+    [
+     "15 和 28",
+     "1"
+    ],
+    [
+     "30 和 45",
+     "15"
+    ]
+   ],
+   "explain": "可以利用短除法或質因數分解找出每組數的最大公因數。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "order",
+   "question": "請把 18、24、12、36 的因數個數，或下列各組數的最大公因數由小到大排列。",
+   "items": [
+    "8 和 9（最大公因數 1）",
+    "12 和 16（最大公因數 4）",
+    "18 和 27（最大公因數 9）",
+    "24 和 48（最大公因數 24）"
+   ],
+   "explain": "這四組數的最大公因數依序是 1 < 4 < 9 < 24。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u1-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第1單元 最大公因數與最小公倍數",
+   "type": "choice",
+   "question": "有一堆蘋果，4 個一數、6 個一數、9 個一數都剛好數完，這堆蘋果最少有幾顆？",
+   "options": [
+    "36 顆",
+    "18 顆",
+    "72 顆",
+    "108 顆"
+   ],
+   "answer": 0,
+   "explain": "蘋果數同時是 4、6、9 的倍數，最少就是 4、6、9 的最小公倍數：36 顆。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u2-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "把 12/18 化成最簡分數是多少？",
+   "options": [
+    "2/3",
+    "4/6",
+    "6/9",
+    "3/2"
+   ],
+   "answer": 0,
+   "explain": "12 和 18 的最大公因數是 6，分子和分母同時除以 6，得到 2/3。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u2-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "6/7 ÷ 3 = ？",
+   "options": [
+    "2/7",
+    "18/7",
+    "2/21",
+    "3/7"
+   ],
+   "answer": 0,
+   "explain": "6/7 平均分成 3 份，分子 6 ÷ 3 = 2，分母不變，答案是 2/7。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u2-003",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "fill",
+   "question": "3/5 ÷ 2 = ？（用最簡分數表示）",
+   "answer": [
+    "3/10"
+   ],
+   "explain": "除以 2 就是乘以 1/2：3/5 × 1/2 = 3/10。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u2-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "4/5 ÷ 2/5 = ？",
+   "options": [
+    "2",
+    "8/25",
+    "1/2",
+    "4/2"
+   ],
+   "answer": 0,
+   "explain": "同分母相除，分子直接相除：4 ÷ 2 = 2；也可以乘以倒數 4/5 × 5/2 = 2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u2-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "3/4 ÷ 1/2 = ？",
+   "options": [
+    "1又1/2",
+    "3/8",
+    "2/3",
+    "3/2又1/4"
+   ],
+   "answer": 0,
+   "explain": "除以一個分數等於乘以它的倒數：3/4 × 2/1 = 6/4 = 3/2 = 1又1/2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "2/3 ÷ 4/9 = ？",
+   "options": [
+    "1又1/2",
+    "8/27",
+    "2/3",
+    "3/4"
+   ],
+   "answer": 0,
+   "explain": "2/3 × 9/4 = 18/12 = 3/2 = 1又1/2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "2又1/3 ÷ 1又1/6 = ？",
+   "options": [
+    "2",
+    "1/2",
+    "3/2",
+    "7/2"
+   ],
+   "answer": 0,
+   "explain": "先換成假分數：7/3 ÷ 7/6 = 7/3 × 6/7 = 6/3 = 2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "truefalse",
+   "question": "一個不為 0 的數除以「比 1 小的正分數」，得到的商會比原來的數大。",
+   "answer": true,
+   "explain": "例如 4 ÷ 1/2 = 8，8 比 4 大。因為除數小於 1，商反而變大。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "truefalse",
+   "question": "分數除法中，把「÷」改成「×」時，要將被除數改成倒數。",
+   "answer": false,
+   "explain": "是把「除數」（除號後面的數）改成倒數，被除數不要倒過來喔！",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u2-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "有 6 公升的果汁，每 3/4 公升裝成一瓶，一共可以裝滿幾瓶？",
+   "options": [
+    "8 瓶",
+    "4又1/2 瓶",
+    "9 瓶",
+    "6 瓶"
+   ],
+   "answer": 0,
+   "explain": "6 ÷ 3/4 = 6 × 4/3 = 8（瓶）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "fill",
+   "question": "一條繩子長 2又1/2 公尺，每 1/4 公尺剪成一段，共可剪成幾段？",
+   "answer": [
+    "10",
+    "10段",
+    "10 段"
+   ],
+   "explain": "2又1/2 = 5/2。5/2 ÷ 1/4 = 5/2 × 4 = 10（段）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "一瓶鮮奶有 9/4 公升，如果每天喝 3/4 公升，幾天可以喝完？",
+   "options": [
+    "3 天",
+    "2 天",
+    "4 天",
+    "27/16 天"
+   ],
+   "answer": 0,
+   "explain": "9/4 ÷ 3/4 = 9 ÷ 3 = 3（天）。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u2-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "一塊長方形木板面積是 3又1/2 平方公尺，寬是 3/4 公尺，長是多少公尺？",
+   "options": [
+    "4又2/3 公尺",
+    "2又5/8 公尺",
+    "3又1/4 公尺",
+    "4又1/3 公尺"
+   ],
+   "answer": 0,
+   "explain": "長 = 面積 ÷ 寬 = 7/2 ÷ 3/4 = 7/2 × 4/3 = 14/3 = 4又2/3（公尺）。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u2-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "match",
+   "question": "請把算式和正確的結果配對。",
+   "pairs": [
+    [
+     "3/4 ÷ 3",
+     "1/4"
+    ],
+    [
+     "1 ÷ 2/5",
+     "2又1/2"
+    ],
+    [
+     "5/6 ÷ 5/6",
+     "1"
+    ],
+    [
+     "2/3 ÷ 1/3",
+     "2"
+    ]
+   ],
+   "explain": "記得先把除法換成「乘以除數的倒數」，再約分計算。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "order",
+   "question": "請將下列算式的商「由小到大」排列。",
+   "items": [
+    "4 ÷ 2",
+    "4 ÷ 1",
+    "4 ÷ 2/3",
+    "4 ÷ 1/2"
+   ],
+   "explain": "被除數都是 4 時，除數越小，商越大：2 < 4 < 6 < 8。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u2-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第2單元 分數除法",
+   "type": "choice",
+   "question": "有 2又3/4 公斤的紅豆，每 1/2 公斤裝一袋，最多可以裝滿幾袋？還剩下幾公斤？",
+   "options": [
+    "裝滿 5 袋，剩下 1/4 公斤",
+    "裝滿 5 袋，剩下 1/2 公斤",
+    "裝滿 4 袋，剩下 3/4 公斤",
+    "裝滿 6 袋，剩下 0 公斤"
+   ],
+   "answer": 0,
+   "explain": "2又3/4 ÷ 1/2 = 11/4 × 2 = 5又1/2（袋）。5 袋用掉 5 × 1/2 = 2又1/2 公斤，剩下 2又3/4 − 2又1/2 = 1/4 公斤。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u3-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "7.2 ÷ 4 = ？",
+   "options": [
+    "1.8",
+    "0.18",
+    "18",
+    "2.8"
+   ],
+   "answer": 0,
+   "explain": "7.2 ÷ 4，商的小數點要對齊被除數的小數點，得到 1.8。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u3-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "fill",
+   "question": "0.84 ÷ 7 = ？",
+   "answer": [
+    "0.12"
+   ],
+   "explain": "整數部分 0 不夠除寫 0，點上小數點後再除：84 ÷ 7 = 12，所以是 0.12。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u3-003",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "6 ÷ 0.5 = ？",
+   "options": [
+    "12",
+    "3",
+    "1.2",
+    "6.5"
+   ],
+   "answer": 0,
+   "explain": "把除數和被除數同時乘以 10：60 ÷ 5 = 12。除以 0.5 相當於乘以 2。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u3-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "3.6 ÷ 0.9 = ？",
+   "options": [
+    "4",
+    "0.4",
+    "40",
+    "3.24"
+   ],
+   "answer": 0,
+   "explain": "除數與被除數小數點同時向右移一位，變成 36 ÷ 9 = 4。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u3-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "1.44 ÷ 1.2 = ？",
+   "options": [
+    "1.2",
+    "0.12",
+    "12",
+    "1.02"
+   ],
+   "answer": 0,
+   "explain": "同時乘以 10 變成 14.4 ÷ 12 = 1.2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "truefalse",
+   "question": "計算小數除以小數時，通常會把「除數」變成整數再計算。",
+   "answer": true,
+   "explain": "把除數的小數點向右移成整數，被除數也要向右移相同的位數，商才不會改變。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u3-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "truefalse",
+   "question": "計算有餘數的小數除法時，餘數的小數點要對齊「移動後」的新小數點。",
+   "answer": false,
+   "explain": "商的小數點對齊新小數點，但「餘數」的小數點一定要對齊「原來」被除數的小數點！",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u3-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "一條緞帶長 5.3 公尺，每 1.5 公尺剪成一段，最多可以剪成幾段？還剩下幾公尺？",
+   "options": [
+    "3 段，剩下 0.8 公尺",
+    "3 段，剩下 8 公尺",
+    "3 段，剩下 0.08 公尺",
+    "4 段，剩下 0.7 公尺"
+   ],
+   "answer": 0,
+   "explain": "5.3 − 1.5 × 3 = 5.3 − 4.5 = 0.8（公尺）。注意餘數的小數點對齊原來的 5.3。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u3-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "10 ÷ 3 用四捨五入法求商到小數第二位，大約是多少？",
+   "options": [
+    "3.33",
+    "3.34",
+    "3.3",
+    "3.333"
+   ],
+   "answer": 0,
+   "explain": "10 ÷ 3 = 3.333…，看小數第三位是 3（小於 5），捨去後得到 3.33。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "fill",
+   "question": "7 ÷ 6 用四捨五入法求商到小數第一位，大約是多少？",
+   "answer": [
+    "1.2"
+   ],
+   "explain": "7 ÷ 6 = 1.166…，小數第二位是 6（大於等於 5），進位後得到 1.2。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "不用計算，判斷下列哪一個算式的商「比 8.5 大」？",
+   "options": [
+    "8.5 ÷ 0.8",
+    "8.5 ÷ 1",
+    "8.5 ÷ 1.2",
+    "8.5 ÷ 2.5"
+   ],
+   "answer": 0,
+   "explain": "被除數不為 0 時，除以「小於 1 的正數」商會變大；除以大於 1 的數商會變小。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "把 15.6 公升的豆漿，每 1.2 公升裝成一瓶，全部裝完需要幾個瓶子？",
+   "options": [
+    "13 個",
+    "12 個",
+    "14 個",
+    "1.3 個"
+   ],
+   "answer": 0,
+   "explain": "15.6 ÷ 1.2 = 156 ÷ 12 = 13（個）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "一塊長方形土地面積是 13.5 平方公尺，長是 4.5 公尺，寬是多少公尺？",
+   "options": [
+    "3 公尺",
+    "0.3 公尺",
+    "9 公尺",
+    "30 公尺"
+   ],
+   "answer": 0,
+   "explain": "寬 = 面積 ÷ 長 = 13.5 ÷ 4.5 = 135 ÷ 45 = 3（公尺）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "match",
+   "question": "請把算式和正確的商配對。",
+   "pairs": [
+    [
+     "4.8 ÷ 0.6",
+     "8"
+    ],
+    [
+     "4.8 ÷ 6",
+     "0.8"
+    ],
+    [
+     "0.48 ÷ 6",
+     "0.08"
+    ],
+    [
+     "48 ÷ 0.6",
+     "80"
+    ]
+   ],
+   "explain": "注意小數點移動的位數，就能很快算對。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "order",
+   "question": "請將下列算式的結果「由小到大」排列。",
+   "items": [
+    "12 ÷ 1.5",
+    "12 ÷ 1.2",
+    "12 ÷ 1",
+    "12 ÷ 0.8"
+   ],
+   "explain": "12 ÷ 1.5 = 8 < 12 ÷ 1.2 = 10 < 12 ÷ 1 = 12 < 12 ÷ 0.8 = 15。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u3-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第3單元 小數除法",
+   "type": "choice",
+   "question": "小美走了 18.5 公里，花了 2.5 小時，她平均每小時走幾公里？",
+   "options": [
+    "7.4 公里",
+    "7.2 公里",
+    "8.4 公里",
+    "46.25 公里"
+   ],
+   "answer": 0,
+   "explain": "速率 = 距離 ÷ 時間 = 18.5 ÷ 2.5 = 185 ÷ 25 = 7.4（公里）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-001",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "籃子裡有 5 顆紅球和 8 顆白球，紅球和白球數量的「比」怎麼記？",
+   "options": [
+    "5：8",
+    "8：5",
+    "5：13",
+    "8：13"
+   ],
+   "answer": 0,
+   "explain": "題目問「紅球和白球」，紅球寫在前面、白球寫在後面，記作 5：8。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u4-002",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "6：9 的「比值」是多少？",
+   "options": [
+    "2/3",
+    "3/2",
+    "6/15",
+    "9/15"
+   ],
+   "answer": 0,
+   "explain": "比值 = 前項 ÷ 後項 = 6 ÷ 9 = 6/9 = 2/3。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u4-003",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "fill",
+   "question": "4：5 的比值用分數表示是多少？",
+   "answer": [
+    "4/5"
+   ],
+   "explain": "前項 4 除以後項 5，比值是 4/5（也可以寫成小數 0.8）。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u4-004",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "truefalse",
+   "question": "3：4 和 6：8 的比值相同，所以它們是「相等的比」。",
+   "answer": true,
+   "explain": "3/4 = 6/8，比值相等的兩個比就是相等的比，記作 3：4 ＝ 6：8。",
+   "difficulty": 1
+  },
+  {
+   "id": "ma-hl-6a-u4-005",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "truefalse",
+   "question": "在「比」的前項和後項同時加上相同的數，比值不會改變。",
+   "answer": false,
+   "explain": "必須「同時乘以或除以」相同的非 0 數，比值才不變；同時加減會改變比值（例如 1：2 不等於 2：3）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-006",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "把 24：36 化成最簡單的整數比是多少？",
+   "options": [
+    "2：3",
+    "4：6",
+    "12：18",
+    "3：2"
+   ],
+   "answer": 0,
+   "explain": "24 和 36 的最大公因數是 12，同時除以 12 得到 2：3。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-007",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "把分數比 2/3：4/5 化成最簡單的整數比是多少？",
+   "options": [
+    "5：6",
+    "8：15",
+    "6：5",
+    "2：4"
+   ],
+   "answer": 0,
+   "explain": "前項和後項同時乘以分母 3 和 5 的最小公倍數 15：(2/3×15)：(4/5×15) = 10：12 = 5：6。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u4-008",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "把小數比 0.6：1.5 化成最簡單的整數比是多少？",
+   "options": [
+    "2：5",
+    "6：15",
+    "3：5",
+    "5：2"
+   ],
+   "answer": 0,
+   "explain": "先同乘 10 變成整數比 6：15，再同除以 3 得到 2：5。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-009",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "fill",
+   "question": "如果 3：4 ＝ 15：□，那麼 □ 裡應該填多少？",
+   "answer": [
+    "20"
+   ],
+   "explain": "前項 3 乘以 5 變成 15，後項 4 也要乘以 5：4 × 5 = 20。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-010",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "把 100 元依照 3：2 分給哥哥和弟弟，哥哥可以分到多少元？",
+   "options": [
+    "60 元",
+    "40 元",
+    "50 元",
+    "75 元"
+   ],
+   "answer": 0,
+   "explain": "總共 3 + 2 = 5 份，每份 100 ÷ 5 = 20 元，哥哥 3 份是 20 × 3 = 60 元。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-011",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "紅茶和牛奶以 5：3 的比例調成奶茶。如果用了 45 毫升的牛奶，需要幾毫升的紅茶？",
+   "options": [
+    "75 毫升",
+    "27 毫升",
+    "15 毫升",
+    "120 毫升"
+   ],
+   "answer": 0,
+   "explain": "5：3 ＝（　）：45。後項 3 乘以 15 變成 45，所以前項 5 × 15 = 75（毫升）。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-012",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "長方形的長不變時，它的「寬」和「面積」成什麼關係？",
+   "options": [
+    "成正比",
+    "成反比",
+    "不成比例",
+    "無法判斷"
+   ],
+   "answer": 0,
+   "explain": "長固定時，寬變成 2 倍、3 倍，面積也跟著變成 2 倍、3 倍，面積 ÷ 寬 = 長（定值），所以成正比。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-013",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "下列哪一組數量「成正比」？",
+   "options": [
+    "一顆蘋果 20 元，購買的顆數和總價錢",
+    "一個人的年齡和身高",
+    "長方形面積固定時的長和寬",
+    "一天 24 小時中的白天長度和夜晚長度"
+   ],
+   "answer": 0,
+   "explain": "單價固定時，總價 ÷ 顆數 = 20（固定比值），所以購買顆數和總價錢成正比。",
+   "difficulty": 3
+  },
+  {
+   "id": "ma-hl-6a-u4-014",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "match",
+   "question": "請把比和它的最簡整數比配對。",
+   "pairs": [
+    [
+     "10：15",
+     "2：3"
+    ],
+    [
+     "1.2：0.8",
+     "3：2"
+    ],
+    [
+     "1/2：1/5",
+     "5：2"
+    ],
+    [
+     "18：24",
+     "3：4"
+    ]
+   ],
+   "explain": "整數比找最大公因數約分；小數或分數比先化成整數比再約分。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-015",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "order",
+   "question": "請將下列各「比」依照比值「由小到大」排列。",
+   "items": [
+    "1：4",
+    "1：2",
+    "3：4",
+    "5：4"
+   ],
+   "explain": "比值分別是 1/4 (0.25) < 1/2 (0.5) < 3/4 (0.75) < 5/4 (1.25)。",
+   "difficulty": 2
+  },
+  {
+   "id": "ma-hl-6a-u4-016",
+   "subject": "math",
+   "version": "翰林",
+   "volume": "6上",
+   "unit": "第4單元 比與比值",
+   "type": "choice",
+   "question": "在 100 公克的水中加入 25 公克的糖，糖和「糖水」重量的比值是多少？",
+   "options": [
+    "1/5",
+    "1/4",
+    "4",
+    "4/5"
+   ],
+   "answer": 0,
+   "explain": "糖水總重 = 100 + 25 = 125 公克。糖和糖水的比 = 25：125 = 1：5，比值是 1/5。",
+   "difficulty": 3
+  },
+  {
    "id": "ma-hl-6a-u5-001",
    "subject": "math",
    "version": "翰林",
