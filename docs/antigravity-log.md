@@ -1,5 +1,23 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第四批：A13 劇情與任務系統）
+
+### 完成項目
+- **A13 劇情與任務系統**（`src/game/story.js`、`src/ui/storyUI.js`）
+  - 匯出 `setupStory(game)`，載入 `data/story/prologue.json` 與 `data/story/chapter1.json`，設定 `game.openStory` 供營火堆「📜 劇情與任務」按鈕呼叫。
+  - 介面包含「任務日誌」（進行中任務進度、接取委託、回報領獎與已完成紀錄）、「村莊夥伴」（與林長老、鐵匠阿岩等 NPC 對話）及「對話畫面」（一句一句點擊「下一句」閱讀，支援 `{name}` 替換與 `choice` 選項分支）。
+  - 透過 `game.on` 訂閱 `kill`、`craft`、`collect`、`answer`、`biome`、`level` 事件自動追蹤任務進度；完成主線自動推進章節，並以 `d.story` 支援存讀檔與新遊戲重置。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`ALL DATA CHECKS PASSED`）。
+- `node --check src/game/story.js` 與 `src/ui/storyUI.js`：語法檢查通過。
+- Node.js 單元測試 `setupStory`：自動開啟 `p-01`、存讀檔 `d.story` 與 `craft` 事件追蹤進度皆通過。
+
+### 需 Claude Code 配合的事
+- 目前皆依規格九介面完成；後續若要讓玩家在村莊世界直接點擊 NPC 實體，只需在 NPC 互動時呼叫 `game.openStory()` 即可。
+
+---
+
 ## 2026-12-19（第四批：A12 料理系統與介面）
 
 ### 完成項目
