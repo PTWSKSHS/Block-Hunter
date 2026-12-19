@@ -1,5 +1,21 @@
 # Antigravity 工作紀錄
 
+## 2026-12-19（第四批：A11 音效接入遊戲）
+
+### 完成項目
+- **A11 音效接入**（`src/game/audio.js`）
+  - 保留原有 `Audio` 類別名稱、`ensure()`、`volume`（getter/setter 同步更新 `Sfx.setVolume`）與全部 16 個遊戲呼叫方法（`dig`、`breakBlock`、`place`、`hurt`、`hit`、`bigHit`、`pickup`、`eat`、`correct`、`wrong`、`click`、`swing`、`roll`、`ult`、`roar`、`craft`），內部改用 `src/audio/sfx.js` 的 `Sfx` 播放。
+  - 依方塊 `key` 與工具類型對應 9 種材質並加入微幅隨機 `pitch`。
+
+### 測試結果
+- Node.js 模組匯入與介面檢查：`Audio` 類別與全部 17 個方法／屬性檢查通過。
+- `http://localhost:8000/tools/smoke-test.html`：內建瀏覽器受舊版 `src/net/cloud.js` 快取影響未能跑完 iframe（檔案本身無誤）。
+
+### 需 Claude Code 配合的事
+- 無。
+
+---
+
 ## 2026-12-19（第三批再擴充：合計 100 種原創生物＋料理＋篩選預覽）
 
 ### 完成項目
