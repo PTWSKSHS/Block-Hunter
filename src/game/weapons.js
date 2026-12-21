@@ -1,6 +1,8 @@
 // 武器系統：武器類別（攻擊手感、特效）、外型資料（手持 3D 模型與圖示）
 // 規格見 HANDOFF_ANTIGRAVITY.md 規格十一。類別由 Claude Code 維護；各把武器的數值與外型由 Antigravity 填資料。
 import * as THREE from 'three';
+import { ITEMS } from './items.js';
+const ITEMS_REF = { items: ITEMS };
 
 // 類別名稱一律三個字。family 決定大絕招與技能樹（sword／hammer／bow）
 // style：slash 橫斬、thrust 直刺、smash 劈砸、punch 出拳、shoot 射擊
@@ -162,6 +164,16 @@ export function buildWeaponModel(it) {
   return grp;
 }
 
+// 盾牌模型：shield.model 可自訂（格式同武器），省略就用圓盾／方盾模板（look.variant 0 圓、1 方）
+export function buildShieldModel(it) {
+  const L = weaponLook({ weapon: { look: it.shield && it.shield.look }, icon: it.icon });
+  const round = !(L.variant === 1);
+  const parts = (it.shield && it.shield.model) || (round
+    ? [['cyl', .7, .06, .7, 0, 0, 0, 'a', R / 2, 0, 0], ['cyl', .76, .05, .76, 0, 0, .01, 'd', R / 2, 0, 0], ['sphere', .18, .18, .1, 0, 0, -.05, L.g ? 'g' : 'c'], ['box', .06, .3, .06, 0, 0, .08, 'h']]
+    : [['box', .6, .78, .06, 0, 0, 0, 'a'], ['box', .66, .06, .08, 0, .39, 0, 'd'], ['box', .66, .06, .08, 0, -.39, 0, 'd'], ['box', .06, .8, .08, .32, 0, 0, 'd'], ['box', .06, .8, .08, -.32, 0, 0, 'd'], ['box', .16, .16, .05, 0, .05, -.05, L.g ? 'g' : 'c'], ['box', .06, .3, .06, 0, 0, .08, 'h']]);
+  return buildWeaponModel({ weapon: { kind: 'shield', look: it.shield && it.shield.look, model: parts }, icon: it.icon });
+}
+
 // ---------- 圖示（16×16 像素字元圖） ----------
 export const WEAPON_ICONS = {
   sword: ['............ca..', '...........cab..', '..........cab...', '.........cab....', '........cab.....', '.......cab......', '..d..cab........', '...dcab.........', '....dd..........', '...h.dd.........', '..h.............', '.h..............'],
@@ -244,9 +256,28 @@ export class HeldView {
 
   swing() { this.swingT = 0; this.side = -this.side; }
 
+  // 左手盾牌
+  setShield(it) {
+    const id = it && it.shield ? it.id : null;
+    if (id === this.shieldId) return;
+    this.shieldId = id;
+    if (this.shield) { this.scene.remove(this.shield); this.shield.traverse((o) => o.material && o.material.dispose()); }
+    this.shield = id ? buildShieldModel(it) : null;
+    if (this.shield) this.scene.add(this.shield);
+  }
+
   update(dt) {
     const g = this.game;
     this.setItem(g.inv && g.inv.heldItem);
+    const off = g.inv && g.inv.armor && g.inv.armor.offhand;
+    this.setShield(off && ITEMS_REF.items[off.id]);
+    if (this.shield) {
+      // 平常放在左下角，舉盾時移到畫面中間擋在前面
+      const k = (this.guardK = (this.guardK || 0) + ((this.guard ? 1 : 0) - (this.guardK || 0)) * Math.min(1, dt * 14));
+      this.shield.position.set(-.55 + .35 * k, -.55 + .3 * k, -1.0 + .25 * k);
+      this.shield.rotation.set(-.1 * (1 - k), .5 * (1 - k), 0);
+      this.shield.scale.setScalar(.75);
+    }
     if (!this.model) return;
     this.t += dt;
     const H = this.hold, sc = H.s;
@@ -289,7 +320,7 @@ export class HeldView {
   }
 
   render(renderer, mainCam) {
-    if (!this.model || this.game.heldHidden) return;
+    if ((!this.model && !this.shield) || this.game.heldHidden) return;
     this.cam.aspect = mainCam.aspect; this.cam.updateProjectionMatrix();
     const auto = renderer.autoClear;
     renderer.autoClear = false;

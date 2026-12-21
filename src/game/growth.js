@@ -76,7 +76,7 @@ export class Growth {
   weight() {
     let w = 0;
     const a = this.game.inv.armor;
-    for (const k of ['head', 'body', 'feet']) { const s = a[k]; if (s && ITEMS[s.id]) w += ITEMS[s.id].weight || 0; }
+    for (const k of Object.keys(a)) { const s = a[k]; if (s && ITEMS[s.id]) w += ITEMS[s.id].weight || 0; }
     return w;
   }
   capacity() { return 10 + 2 * this.over('str'); }
@@ -90,7 +90,7 @@ export class Growth {
     const g = this.game, p = g.player;
     if (!p) return;
     const ratio = p.maxHp ? p.hp / p.maxHp : 1;
-    p.maxHp = 20 + 2 * this.over('vit');
+    p.maxHp = p.maxHpBase = 20 + 2 * this.over('vit');
     // 讀檔時保留存檔裡的生命值；配點時依比例調整
     if (keepHp) p.hp = Math.min(p.maxHp, p.hp);
     else p.hp = Math.min(p.maxHp, Math.max(p.hp > 0 ? 1 : 0, Math.round(ratio * p.maxHp * 10) / 10));

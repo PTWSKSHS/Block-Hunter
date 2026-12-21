@@ -145,7 +145,7 @@ export class Combat {
     const g = this.game, C = w.cls;
     const gr = g.growth;
     const bonus = gr ? gr.onHit() : { mult: 1, crit: false };
-    let dmg = w.damage * mul * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0));   // 料理加成
+    let dmg = w.damage * mul * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0) + ((g.equipBonus && g.equipBonus.attack) || 0));   // 料理加成
     let cls = '';
     if (part === 'head') { dmg *= gr ? gr.weakMult() : 1.5; cls = 'weak'; }
     if (bonus.crit || Math.random() < 0.1 + ((C && C.crit) || 0)) { dmg *= 1.5; cls = 'crit'; }
@@ -270,6 +270,13 @@ export class Combat {
     const g = this.game;
     if (this.cd > 0) this.cd -= dt;
     this.updateShield(dt);
+    // 左手盾牌：按住右鍵（平板按住「放置」）舉盾
+    const sh = g.inv.armor.offhand && ITEMS[g.inv.armor.offhand.id];
+    const held = g.inv.heldItem;
+    const handFree = !held || held.weapon || held.tool;
+    g.player.guarding = !!(sh && sh.shield && st.guard && handFree && g.player.stamina > 0 && !this.chargeT0);
+    if (sh && sh.shield) { g.player.guardBlock = sh.shield.block ?? 0.6; g.player.guardCost = sh.shield.stamina ?? 15; }
+    if (g.heldView) g.heldView.guard = g.player.guarding;
     // 蓄力：放開按鍵時出手；換武器就取消
     const heldId = g.inv.heldItem && g.inv.heldItem.id;
     if (this.chargeT0 && heldId !== this.chargeItem) this.chargeT0 = 0;

@@ -2,6 +2,7 @@
 import { openPanel, esc } from './panel.js';
 import { iconURL } from './icons.js';
 import { ITEMS } from '../game/items.js';
+import { EQUIP_SLOTS, BASE_SLOTS } from '../game/inventory.js';
 import { RECIPES, matchRecipe, recipeNeeds, recipeSize, canCraftFromInv, smeltResult } from '../game/crafting.js';
 
 const SMELT_TIME = 2.5;
@@ -59,6 +60,7 @@ export class InventoryUI {
     }
     const html = `<h2>${title}${mode === 'bag' ? ' <button class="btn small gray" id="invChar">角色（C）</button> <button class="btn small gray" id="invSkill">技能（K）</button>' : ''}</h2>${top}
       <h3>背包</h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(27).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + 9}"></div>`).join('')}</div>
+      ${this.game.inv.slots.length > BASE_SLOTS ? `<h3>背包擴充格 <span class="muted">（${this.game.inv.armor.back ? esc(ITEMS[this.game.inv.armor.back.id].name) : '請把東西拿出來'}）</span></h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(this.game.inv.slots.length - BASE_SLOTS).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + BASE_SLOTS}"></div>`).join('')}</div>` : ''}
       <div class="grid" style="grid-template-columns:repeat(9,54px);margin-top:8px">${new Array(9).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i}"></div>`).join('')}</div>
       <div class="tip" id="tip">${this.game.input.isTouch ? '點一下拿起，再點一下放下。' : '左鍵拿起／放下，右鍵拿一半或放一個，Shift＋點擊快速移動。'}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn green" id="invClose">關閉</button></div>`;
@@ -77,7 +79,8 @@ export class InventoryUI {
   }
 
   armorHTML() {
-    return `<h3>防具</h3><div class="row">${['head', 'body', 'feet'].map((k) => `<div class="slot" data-ref="armor:${k}" title="${{ head: '頭盔', body: '鎧甲', feet: '靴子' }[k]}"></div>`).join('')}</div>`;
+    const cell = (ref, name) => `<div class="eq-cell"><div class="slot" data-ref="${ref}"></div><span>${name}</span></div>`;
+    return `<h3>裝備</h3><div class="eq-grid">${cell('hand', '右手')}${EQUIP_SLOTS.map((s) => cell('armor:' + s.id, s.name)).join('')}</div>`;
   }
 
   moveCursor(e) { if (e) { this.cursorEl.style.left = (e.clientX - 22) + 'px'; this.cursorEl.style.top = (e.clientY - 22) + 'px'; } }
@@ -112,6 +115,7 @@ export class InventoryUI {
     if (k === 'grid') return this.grid[+v];
     if (k === 'chest') return g.chests[this.posKey][+v];
     if (k === 'armor') return g.inv.armor[v];
+    if (k === 'hand') return g.inv.held;
     if (k === 'fin') return g.furnaces[this.posKey].in;
     if (k === 'ffuel') return g.furnaces[this.posKey].fuel;
     if (k === 'fout') return g.furnaces[this.posKey].out;
@@ -126,7 +130,11 @@ export class InventoryUI {
     if (k === 'inv') g.inv.slots[+v] = s;
     else if (k === 'grid') this.grid[+v] = s;
     else if (k === 'chest') g.chests[this.posKey][+v] = s;
-    else if (k === 'armor') { g.inv.armor[v] = s; g.updateArmor && g.updateArmor(); }
+    else if (k === 'armor') {
+      g.inv.armor[v] = s; g.updateArmor && g.updateArmor();
+      // 換背包：格子數量變了，重新排版
+      if (v === 'back') { g.inv.resizeBag(); this.relayout = true; }
+    }
     else if (k === 'fin') g.furnaces[this.posKey].in = s;
     else if (k === 'ffuel') g.furnaces[this.posKey].fuel = s;
     else if (k === 'fout') g.furnaces[this.posKey].out = s;
@@ -137,7 +145,8 @@ export class InventoryUI {
     const [k, v] = ref.split(':');
     if (!s) return true;
     if (k === 'res' || k === 'fout') return false;
-    if (k === 'armor') { const it = ITEMS[s.id]; return it && it.type === 'armor' && it.slot === v; }
+    if (k === 'hand') return false;
+    if (k === 'armor') { const it = ITEMS[s.id]; const def = EQUIP_SLOTS.find((x) => x.id === v); return !!(it && def && it.type === def.type && (def.type !== 'armor' && def.type !== 'accessory' || it.slot === v)); }
     if (k === 'ffuel') return !!ITEMS[s.id].fuel;
     return true;
   }
@@ -159,6 +168,8 @@ export class InventoryUI {
       else if (this.cursor.id === s.id && this.cursor.count + s.count <= this.max(s.id)) { this.cursor.count += s.count; this.set(ref, null); }
       return this.refresh();
     }
+    if (ref === 'hand') { this.tip('右手拿的是快捷欄選中的東西，用數字鍵或滾輪切換。'); return; }
+    if (ref === 'armor:back' && g.inv.extraUsed()) { this.tip('請先把「背包擴充格」裡的東西拿出來，才能換背包。'); return; }
     let s = this.get(ref);
     const c = this.cursor;
     if (shift && s && !c) return this.quickMove(ref, s);
@@ -183,8 +194,21 @@ export class InventoryUI {
         this.set(ref, c); this.cursor = s;
       }
     }
+    if (this.relayout) { this.relayout = false; this.reopen(); return; }
     this.refresh();
     this.hover(ref);
+  }
+
+  // 背包格數變了：拿著的東西先保留，重新打開畫面
+  reopen() {
+    const cur = this.cursor, grid = this.grid;
+    this.cursor = null; this.grid = [];
+    this.panel.close();
+    this.open(this.mode);
+    this.grid = grid.length === this.grid.length ? grid : this.grid;
+    this.cursor = cur;
+    if (cur) { this.cursorEl.style.display = ''; }
+    this.refresh();
   }
 
   quickMove(ref, s) {
@@ -194,9 +218,11 @@ export class InventoryUI {
     if (k === 'inv') {
       if (this.mode === 'chest') targets = new Array(27).fill(0).map((_, i) => 'chest:' + i);
       else if (this.mode === 'furnace') targets = [smeltResult(s.id) ? 'fin' : ITEMS[s.id].fuel ? 'ffuel' : null].filter(Boolean);
-      else if (ITEMS[s.id].type === 'armor') targets = ['armor:' + ITEMS[s.id].slot];
-      else targets = (+v < 9 ? range(9, 36) : range(0, 9)).map((i) => 'inv:' + i);
-    } else targets = range(0, 36).map((i) => 'inv:' + i);
+      else if (['armor', 'accessory'].includes(ITEMS[s.id].type)) targets = ['armor:' + ITEMS[s.id].slot];
+      else if (ITEMS[s.id].type === 'shield') targets = ['armor:offhand'];
+      else if (ITEMS[s.id].type === 'backpack' && !g.inv.extraUsed()) targets = ['armor:back'];
+      else targets = (+v < 9 ? range(9, g.inv.slots.length) : range(0, 9)).map((i) => 'inv:' + i);
+    } else targets = range(0, g.inv.slots.length).map((i) => 'inv:' + i);
     // 先疊到同物品，再找空格
     for (const pass of [0, 1]) {
       for (const t of targets) {

@@ -5,6 +5,7 @@ export class Input {
     this.keys = new Set();
     this.lookDX = 0; this.lookDY = 0;
     this.mouseLeft = false;
+    this.mouseRight = false;
     this.touch = { mx: 0, mz: 0, sprint: false, attack: false, jump: false };
     this.pressed = new Set();   // 單次觸發動作（place、roll、ult、bag、hotbar 等）
     this.wheel = 0;
@@ -26,15 +27,15 @@ export class Input {
       if (['Space', 'Tab'].includes(e.code)) e.preventDefault();
     });
     addEventListener('keyup', (e) => { this.keys.delete(e.code); if (e.code === 'KeyW') this.sprintLatch = false; });
-    addEventListener('blur', () => { this.keys.clear(); this.mouseLeft = false; });
+    addEventListener('blur', () => { this.keys.clear(); this.mouseLeft = false; this.mouseRight = false; });
 
     canvas.addEventListener('mousedown', (e) => {
       if (this.isTouchEvent) return;
       if (!this.locked) { if (this.enabled) this.requestLock(); return; }
       if (e.button === 0) this.mouseLeft = true;
-      if (e.button === 2) this.pressed.add('place');
+      if (e.button === 2) { this.pressed.add('place'); this.mouseRight = true; }
     });
-    addEventListener('mouseup', (e) => { if (e.button === 0) this.mouseLeft = false; });
+    addEventListener('mouseup', (e) => { if (e.button === 0) this.mouseLeft = false; if (e.button === 2) this.mouseRight = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     addEventListener('mousemove', (e) => {
       if (!this.locked) return;
@@ -71,6 +72,7 @@ export class Input {
       descend: this.enabled && k.has('KeyC'),
       sprint: this.enabled && (this.sprintLatch || k.has('KeyR') || this.touch.sprint),
       attack: this.enabled && (this.mouseLeft || this.touch.attack || this.touch.press),
+      guard: this.enabled && (this.mouseRight || this.touch.guard),   // 按住右鍵／放置鍵：舉盾
       lookDX: this.lookDX, lookDY: this.lookDY,
       pressed: this.pressed, wheel: this.wheel,
       // 觸控時以手指位置瞄準（長按挖掘、輕點放置）；沒有就用準心

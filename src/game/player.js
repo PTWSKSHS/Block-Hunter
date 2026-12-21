@@ -91,6 +91,13 @@ export class Player {
   damage(amount, source) {
     if (this.invuln > 0 || this.hp <= 0) return false;
     if (this.rollTime > 0) return false; // 翻滾無敵
+    // 舉盾：擋下大部分傷害，消耗體力
+    if (this.guarding && this.stamina > 0) {
+      amount *= 1 - this.guardBlock;
+      this.stamina = Math.max(0, this.stamina - this.guardCost);
+      this.staminaWait = 0.8;
+      if (this.onGuard) this.onGuard();
+    }
     if (this.armorReduce) amount *= (1 - this.armorReduce);
     if (this.damageMul !== undefined) amount *= this.damageMul;   // 守護劍陣
     this.hp = Math.max(0, this.hp - amount);

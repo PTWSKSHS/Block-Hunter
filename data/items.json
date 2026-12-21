@@ -971,6 +971,143 @@
     "shape": "lump",
     "color": "#d8d8e0"
    }
+  },
+  {
+   "id": "iron_legs",
+   "name": "鐵製褲甲",
+   "type": "armor",
+   "slot": "legs",
+   "armor": 0.1,
+   "set": "iron",
+   "weight": 3,
+   "durability": 300,
+   "icon": {
+    "shape": "leggings",
+    "color": "#d8d8e0"
+   },
+   "stack": 1
+  },
+  {
+   "id": "wood_shield",
+   "name": "木製圓盾",
+   "type": "shield",
+   "slot": "offhand",
+   "armor": 0.02,
+   "weight": 2,
+   "shield": {
+    "block": 0.5,
+    "stamina": 18,
+    "look": {
+     "blade": "#a0703a",
+     "guard": "#6a6a6a",
+     "handle": "#5a3a22",
+     "variant": 0
+    }
+   },
+   "icon": {
+    "shape": "shield",
+    "color": "#a0703a"
+   },
+   "desc": "按住右鍵（平板按住「放置」）舉盾，擋下一半傷害",
+   "stack": 1
+  },
+  {
+   "id": "iron_shield",
+   "name": "鐵製方盾",
+   "type": "shield",
+   "slot": "offhand",
+   "armor": 0.04,
+   "weight": 4,
+   "shield": {
+    "block": 0.7,
+    "stamina": 14,
+    "look": {
+     "blade": "#c8ccd4",
+     "guard": "#6a6f78",
+     "handle": "#5a3a22",
+     "gem": "#4ad0ff",
+     "variant": 1
+    }
+   },
+   "icon": {
+    "shape": "shield",
+    "color": "#c8ccd4"
+   },
+   "desc": "按住右鍵（平板按住「放置」）舉盾，擋下七成傷害",
+   "stack": 1
+  },
+  {
+   "id": "fur_pack",
+   "name": "毛皮背包",
+   "type": "backpack",
+   "slot": "back",
+   "bag": 9,
+   "weight": 1,
+   "icon": {
+    "shape": "backpack",
+    "color": "#c9a46a"
+   },
+   "desc": "背包多 9 格",
+   "stack": 1
+  },
+  {
+   "id": "travel_pack",
+   "name": "旅行背包",
+   "type": "backpack",
+   "slot": "back",
+   "bag": 18,
+   "weight": 2,
+   "icon": {
+    "shape": "backpack",
+    "color": "#5a7a9a"
+   },
+   "desc": "背包多 18 格",
+   "stack": 1
+  },
+  {
+   "id": "power_necklace",
+   "name": "力量項鍊",
+   "type": "accessory",
+   "slot": "neck",
+   "bonus": {
+    "attack": 0.08
+   },
+   "icon": {
+    "shape": "necklace",
+    "color": "#ff7060"
+   },
+   "desc": "攻擊力 +8%",
+   "stack": 1
+  },
+  {
+   "id": "guard_ring",
+   "name": "守護戒指",
+   "type": "accessory",
+   "slot": "ring",
+   "bonus": {
+    "defense": 0.05
+   },
+   "icon": {
+    "shape": "ring",
+    "color": "#f2cf3c"
+   },
+   "desc": "受到的傷害再減少 5%",
+   "stack": 1
+  },
+  {
+   "id": "life_ring",
+   "name": "生命戒指",
+   "type": "accessory",
+   "slot": "ring",
+   "bonus": {
+    "hp": 4
+   },
+   "icon": {
+    "shape": "ring",
+    "color": "#ff9ec0"
+   },
+   "desc": "生命上限 +4",
+   "stack": 1
   }
  ]
 }

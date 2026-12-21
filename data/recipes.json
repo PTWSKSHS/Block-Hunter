@@ -639,6 +639,125 @@
     "id": "wood_sling",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "III",
+    "I I",
+    "I I"
+   ],
+   "key": {
+    "I": "iron_ingot"
+   },
+   "result": {
+    "id": "iron_legs",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "PIP",
+    "PPP",
+    " P "
+   ],
+   "key": {
+    "P": "planks",
+    "I": "iron_ingot"
+   },
+   "result": {
+    "id": "wood_shield",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "IPI",
+    "III",
+    " I "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "P": "planks"
+   },
+   "result": {
+    "id": "iron_shield",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "FSF",
+    "F F",
+    "FFF"
+   ],
+   "key": {
+    "F": "bun_fur",
+    "S": "stick"
+   },
+   "result": {
+    "id": "fur_pack",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "FIF",
+    "F F",
+    "FIF"
+   ],
+   "key": {
+    "F": "bun_fur",
+    "I": "iron_ingot"
+   },
+   "result": {
+    "id": "travel_pack",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " G ",
+    "G G",
+    " D "
+   ],
+   "key": {
+    "G": "gold_ingot",
+    "D": "diamond"
+   },
+   "result": {
+    "id": "power_necklace",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " G ",
+    "GIG",
+    " G "
+   ],
+   "key": {
+    "G": "gold_ingot",
+    "I": "iron_ingot"
+   },
+   "result": {
+    "id": "guard_ring",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " G ",
+    "GAG",
+    " G "
+   ],
+   "key": {
+    "G": "gold_ingot",
+    "A": "apple"
+   },
+   "result": {
+    "id": "life_ring",
+    "count": 1
+   }
   }
  ],
  "shapeless": [

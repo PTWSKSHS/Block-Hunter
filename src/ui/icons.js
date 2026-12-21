@@ -24,6 +24,11 @@ const SHAPES = {
   meat: ['', '', '', '.....aaaa.......', '....acaaaab.....', '...acaaaaaab....', '...aaaaaaaab.cc.', '....aaaaaabbcc..', '.....abbbbb.....'],
   bread: ['', '', '', '', '....cccccc......', '...caaaaaaab....', '..caaaaaaaaab...', '..abbbbbbbbbb...'],
   coin: ['', '', '.....cccc.......', '....caaaab......', '...caabbaab.....', '...cabaabab.....', '...cabaabab.....', '...caabbaab.....', '....aaaabb......', '.....bbbb.......'],
+  shield: ['', '...dddddddd....', '..daaaaaaaad...', '..daaaccaaad...', '..daacggcaad...', '..daacggcaad...', '..daaaccaaad...', '...daaaaaad....', '....daaaad.....', '.....daad......', '......dd.......'],
+  backpack: ['', '.....hhhh......', '....h....h.....', '...aaaaaaaa....', '..aaaaaaaaab...', '..acaddddaab...', '..aaadggdaab...', '..aaaddddaab...', '..aaaaaaaaab...', '..aaaaaaaaab...', '...bbbbbbbb....'],
+  necklace: ['', '...d.......d....', '....d.....d.....', '.....d...d......', '......d.d.......', '.......c........', '......cac.......', '.....cagac......', '......cac.......', '.......c........'],
+  ring: ['', '', '......gg........', '.....gccg.......', '....aaaaaa......', '...a......a.....', '...a......a.....', '...a......a.....', '....aaaaaa......'],
+  leggings: ['', '...ccccccc......', '...aaaaaaab.....', '...aaa.aaab.....', '...aab.aaab.....', '...aab.aaab.....', '...aab.aaab.....', '...aab.aaab.....', '...bbb.bbbb.....'],
   pickaxe: ['...ccaaaaab.....', '..ca......ab....', '.c.....h...ab...', '.......h....b...', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............', '.h..............'],
   axe: ['......caa.......', '.....caaab......', '.....caaah......', '......abh.......', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............'],
   shovel: ['..........cab...', '.........caab...', '.........aab....', '........hbb.....', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............'],
@@ -43,7 +48,7 @@ function drawShape(ctx, shape, color) {
   const rows = SHAPES[shape];
   if (!rows) { ctx.fillStyle = color; ctx.fillRect(4, 4, 8, 8); return; }
   const off = Math.floor((16 - rows.length) / 2);
-  const pal = { a: color, b: shade(color, 0.65), c: shade(color, 1.35), h: '#7a5228', d: '#4a4a4a' };
+  const pal = { a: color, b: shade(color, 0.65), c: shade(color, 1.35), h: '#7a5228', d: '#4a4a4a', g: '#ffd84a' };
   rows.forEach((row, y) => {
     for (let x = 0; x < row.length; x++) {
       const ch = row[x];

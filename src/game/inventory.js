@@ -1,11 +1,25 @@
-// 背包：36 格（前 9 格為快捷欄）＋防具欄
+// 背包：36 格（前 9 格為快捷欄）＋背包裝備的擴充格＋裝備欄
 import { ITEMS } from './items.js';
+
+// 裝備欄：右手是快捷欄選中的東西（不在這裡）
+export const EQUIP_SLOTS = [
+  { id: 'head', name: '頭盔', type: 'armor' },
+  { id: 'body', name: '胸甲', type: 'armor' },
+  { id: 'legs', name: '褲甲', type: 'armor' },
+  { id: 'feet', name: '腿甲', type: 'armor' },
+  { id: 'offhand', name: '左手', type: 'shield' },
+  { id: 'back', name: '背包', type: 'backpack' },
+  { id: 'neck', name: '項鍊', type: 'accessory' },
+  { id: 'ring', name: '戒指', type: 'accessory' },
+];
+export const BASE_SLOTS = 36;
+const emptyEquip = () => Object.fromEntries(EQUIP_SLOTS.map((s) => [s.id, null]));
 
 export class Inventory {
   constructor(size = 36) {
     this.slots = new Array(size).fill(null);
     this.selected = 0;
-    this.armor = { head: null, body: null, feet: null };
+    this.armor = emptyEquip();
     this.onChange = null;
   }
 
@@ -86,13 +100,25 @@ export class Inventory {
     return false;
   }
 
+  // 背包裝備多給的格子
+  bagExtra() { const s = this.armor.back; return (s && ITEMS[s.id] && ITEMS[s.id].bag) || 0; }
+  extraUsed() { return this.slots.slice(BASE_SLOTS).some(Boolean); }
+  resizeBag() {
+    const want = BASE_SLOTS + this.bagExtra();
+    while (this.slots.length < want) this.slots.push(null);
+    while (this.slots.length > want && !this.slots[this.slots.length - 1]) this.slots.pop();
+  }
+
   toJSON() { return { slots: this.slots, selected: this.selected, armor: this.armor }; }
   fromJSON(o) {
     if (!o) return;
     this.slots = (o.slots || []).map((s) => (s && ITEMS[s.id] ? s : null));
-    while (this.slots.length < 36) this.slots.push(null);
+    while (this.slots.length < BASE_SLOTS) this.slots.push(null);
     this.selected = o.selected || 0;
-    this.armor = o.armor || { head: null, body: null, feet: null };
+    // 舊存檔只有頭盔、鎧甲、靴子三格，其他格補空
+    this.armor = { ...emptyEquip(), ...(o.armor || {}) };
+    for (const k in this.armor) if (this.armor[k] && !ITEMS[this.armor[k].id]) this.armor[k] = null;
+    this.resizeBag();
     this.changed();
   }
 }

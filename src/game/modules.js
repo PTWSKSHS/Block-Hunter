@@ -183,11 +183,33 @@ export async function setupModules(game) {
   };
 
   game.onUseSpecial = (special) => { if (special === 'forge') openForge(game); };
+  game.player && (game.player.onGuard = null);
+  game.onGuardHit = () => {
+    const p = game.player.pos;
+    game.particles.colorBurst(p.x, p.y + 1.2, p.z, 0xcfe8ff, 8, 3, 0.5);
+    game.audio.hit && game.audio.hit();
+    game.shake = Math.max(game.shake || 0, 0.04);
+  };
   game.updateArmor = () => {
+    if (game.player && !game.player.onGuard) game.player.onGuard = game.onGuardHit;
     const a = game.inv.armor;
-    let sum = 0; const sets = [];
-    for (const k of ['head', 'body', 'feet']) { const s = a[k]; if (s && ITEMS[s.id]) { sum += ITEMS[s.id].armor || 0; sets.push(ITEMS[s.id].set); } }
-    game.armorSet = sets.length === 3 && sets.every((x) => x === sets[0]) ? sets[0] : null;
+    let sum = 0; const sets = {};
+    const eq = {};   // 飾品、盾牌加成：attack 攻擊、defense 防禦、hp 生命上限（比例或點數）
+    for (const k of Object.keys(a)) {
+      const s = a[k], it = s && ITEMS[s.id];
+      if (!it) continue;
+      sum += it.armor || 0;
+      if (it.set) sets[it.set] = (sets[it.set] || 0) + 1;
+      for (const [bk, bv] of Object.entries(it.bonus || {})) eq[bk] = (eq[bk] || 0) + bv;
+    }
+    // 套裝：同一套穿滿 3 件（頭、胸、褲、腿任選）就發動
+    game.armorSet = Object.keys(sets).find((k) => sets[k] >= 3) || null;
+    game.equipBonus = eq;
+    sum += eq.defense || 0;
+    const p = game.player;
+    if (p.maxHpBase === undefined) p.maxHpBase = p.maxHp;
+    p.maxHp = p.maxHpBase + (eq.hp || 0);
+    if (p.hp > p.maxHp) p.hp = p.maxHp;
     if (game.armorSet === 'iron') sum += 0.05;
     sum += game.extraArmor || 0;   // 堅毅之心
     sum += (game.buff && game.buff.defense) || 0;   // 料理加成

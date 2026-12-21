@@ -14,7 +14,7 @@ export class TouchControls {
         <button data-act="roll" class="tb">翻滾</button>
         <button data-hold="jump" class="tb tb-big">跳躍</button>
         <button data-hold="attack" class="tb tb-big tb-atk">攻擊</button>
-        <button data-act="place" class="tb">放置</button>
+        <button data-act="place" data-hold="guard" class="tb">放置</button>
         <button data-act="use" class="tb">使用</button>
       </div>
       <div class="ttop">
