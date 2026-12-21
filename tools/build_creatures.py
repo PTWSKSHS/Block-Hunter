@@ -1,6 +1,10 @@
 # 產生 100 種原創小型生物（保留既有 20 種，每區各再新增 20 種）與衍生素材／裝備／配方／料理
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_weapons import build_weapons_bundle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -662,13 +666,6 @@ NEW_GEARS = [
         'icon': {'shape': 'crystal', 'color': '#5ce1e6'}, 'edible': False,
     },
     {
-        'id': 'frost_sword', 'name': '冰牙短劍', 'type': 'weapon',
-        'weapon': {'kind': 'sword', 'damage': 8, 'speed': 0.39, 'scale': {'str': 'C', 'dex': 'B'}, 'req': {'dex': 4}},
-        'durability': 340, 'rarity': 2,
-        'desc': '冰牙尖鍛造的鋒利單手劍，揮擊輕快。',
-        'icon': {'shape': 'horn', 'color': '#cceeff'}, 'edible': False,
-    },
-    {
         'id': 'stone_helm', 'name': '石像頭盔', 'type': 'armor', 'slot': 'head',
         'armor': 0.09, 'set': 'stone_guard', 'weight': 4, 'rarity': 3,
         'desc': '石像核與硬岩打造的堅實頭盔，提供穩定防護。',
@@ -681,24 +678,10 @@ NEW_GEARS = [
         'icon': {'shape': 'scale', 'color': '#2d2933'}, 'edible': False,
     },
     {
-        'id': 'obsidian_sword', 'name': '黑岩戰劍', 'type': 'weapon',
-        'weapon': {'kind': 'sword', 'damage': 9, 'speed': 0.4, 'scale': {'str': 'B', 'dex': 'C'}, 'req': {'str': 5}},
-        'durability': 420, 'rarity': 3,
-        'desc': '黑岩片與餘燼石鍛造的厚重單手劍，威力強勁。',
-        'icon': {'shape': 'scale', 'color': '#ff5722'}, 'edible': False,
-    },
-    {
         'id': 'amethyst_helm', 'name': '紫晶頭盔', 'type': 'armor', 'slot': 'head',
         'armor': 0.09, 'set': 'crystal', 'weight': 3, 'rarity': 3,
         'desc': '紫晶碎鑲嵌的輕巧頭盔，閃耀著洞窟礦石微光。',
         'icon': {'shape': 'crystal', 'color': '#c27dff'}, 'edible': False,
-    },
-    {
-        'id': 'dino_sword', 'name': '龍牙戰劍', 'type': 'weapon',
-        'weapon': {'kind': 'sword', 'damage': 9, 'speed': 0.38, 'scale': {'str': 'B', 'dex': 'B'}, 'req': {'str': 5, 'dex': 5}},
-        'durability': 450, 'rarity': 3,
-        'desc': '恐龍牙鍛造的精良單手劍，出手俐落且耐久度高。',
-        'icon': {'shape': 'horn', 'color': '#f5ecd7'}, 'edible': False,
     },
     {
         'id': 'dino_chest', 'name': '龍甲戰鎧', 'type': 'armor', 'slot': 'body',
@@ -713,13 +696,6 @@ NEW_GEARS = [
         'icon': {'shape': 'scale', 'color': '#628544'}, 'edible': False,
     },
     {
-        'id': 'wyvern_sword', 'name': '飛龍戰劍', 'type': 'weapon',
-        'weapon': {'kind': 'sword', 'damage': 9, 'speed': 0.38, 'scale': {'str': 'C', 'dex': 'B'}, 'req': {'dex': 5}},
-        'durability': 420, 'rarity': 3,
-        'desc': '飛龍鱗鍛造的輕快戰劍，揮舞時像疾風一樣俐落。',
-        'icon': {'shape': 'scale', 'color': '#7ee081'}, 'edible': False,
-    },
-    {
         'id': 'flame_helm', 'name': '炎龍頭盔', 'type': 'armor', 'slot': 'head',
         'armor': 0.1, 'set': 'molten', 'weight': 4, 'rarity': 4,
         'desc': '炎龍鱗與熔核晶鍛造的戰盔，散發威嚴的火光。',
@@ -730,13 +706,6 @@ NEW_GEARS = [
         'armor': 0.18, 'set': 'molten', 'weight': 7, 'rarity': 4,
         'desc': '熔核晶打造的頂級重鎧，防禦力與苔岩鎧甲並駕齊驅。',
         'icon': {'shape': 'gem', 'color': '#ff8c2b'}, 'edible': False,
-    },
-    {
-        'id': 'thunder_sword', 'name': '雷角戰劍', 'type': 'weapon',
-        'weapon': {'kind': 'sword', 'damage': 10, 'speed': 0.38, 'scale': {'str': 'B', 'dex': 'B'}, 'req': {'str': 6, 'dex': 6}},
-        'durability': 500, 'rarity': 4,
-        'desc': '雷獸角鍛造的精良戰劍，威力與苔岩單手劍不相上下。',
-        'icon': {'shape': 'horn', 'color': '#ffe600'}, 'edible': False,
     },
 ]
 
@@ -915,6 +884,20 @@ def main():
             if k not in seen:
                 seen.add(k)
                 lst.append(x)
+
+    w_items, w_forge, w_sell = build_weapons_bundle()
+    w_map = {w['id']: w for w in w_items}
+    for idx, it in enumerate(base_new_items):
+        if it['id'] in w_map:
+            base_new_items[idx] = w_map[it['id']]
+    for w in w_items:
+        if w['id'] not in base_item_ids:
+            base_item_ids.add(w['id'])
+            base_new_items.append(w)
+    recipes['forge'] = [r for r in recipes.get('forge', []) if r.get('result', {}).get('id') not in w_map]
+    extra_forge = [r for r in extra_forge if r.get('result', {}).get('id') not in w_map]
+    extra_forge.extend(w_forge)
+    sell.update(w_sell)
 
     add_unique(recipes['shaped'], extra_shaped)
     add_unique(recipes['shapeless'], extra_shapeless)

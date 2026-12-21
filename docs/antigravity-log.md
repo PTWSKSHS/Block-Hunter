@@ -1,5 +1,25 @@
 # Antigravity 工作紀錄
 
+## 2026-12-21（A18 武器大擴充：14 類共 45 把武器與預覽）
+
+### 完成項目
+- **14 類共 45 把原創武器**（`tools/build_weapons.py`、`tools/build_creatures.py`、`data/creatures.json`）：
+  - 14 個類別（單手劍 6 把、其餘 13 類各 3 把）合計 45 把，名稱皆為五個字（素材兩字＋類別三字）。
+  - 每把皆含獨立 `look` 配色、`icon.color`、`forge` 鍛造配方與 `shop.sell` 收購價。
+  - 14 把頭目／高階武器（`雷角單手劍`、`熔核雙刃刀`、`紫晶突刺劍`、`炎龍長刃刀`、`熔核雙手劍`、`黑曜重戰斧`、`熔岩重戰錘`、`雷角騎士槍`、`炎鱗長柄戟`、`雷電流星錘`、`炎核鐵拳套`、`翠羽獵人弓`、`暗影十字弩`、`餘燼大彈弓`）具自訂 `weapon.model` 3D 造型與 `req` 素質需求。
+- **強化檢查程式與預覽頁**（`tools/check_data.py`、`tools/creature-preview.html`）：
+  - `check_data.py` 驗證 14 類數量、五字命名、傷害／攻速範圍、`look` 色碼、`model` 部位數 ≤ 40、配方與收購價。
+  - `creature-preview.html` 新增「⚔️ 武器」分頁，套用 `src/game/weapons.js` 的 `buildWeaponModel` 即時預覽 45 把武器 3D 模型。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`creatures=156`、`newItems=129 (weapons=45)`、`bosses=11`、`cooking=36`、`ALL DATA CHECKS PASSED`）。
+- `http://localhost:8000/tools/smoke-test.html`（由 Claude Code 實測）：**16 / 16 項全部通過**，武器模型檢查通過。
+
+### 後續微調筆記
+- 下次調整：`翠羽獵人弓` 弓身增加彎度；`餘燼大彈弓` 模型整體縮小至約 0.6 倍。
+
+---
+
 ## 2026-12-20（A17 頭目外型區分、雙翼水平展開與亮色花紋調整）
 
 ### 完成項目

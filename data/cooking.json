@@ -957,14 +957,29 @@
       "id": "cook_herb_fish",
       "name": "香草蒸魚",
       "ingredients": [
-        { "id": "river_fish", "count": 1 },
-        { "id": "wild_herb", "count": 2 },
-        { "id": "rock_salt", "count": 1 }
+        {
+          "id": "river_fish",
+          "count": 1
+        },
+        {
+          "id": "wild_herb",
+          "count": 2
+        },
+        {
+          "id": "rock_salt",
+          "count": 1
+        }
       ],
       "station": "pot",
       "food": 7,
       "heal": 4,
-      "effects": [ { "type": "xp", "value": 20, "duration": 150 } ],
+      "effects": [
+        {
+          "type": "xp",
+          "value": 20,
+          "duration": 150
+        }
+      ],
       "rarity": 2,
       "unlock": "discover",
       "desc": "清蒸保留鮮魚原味，搭配香草清香開胃。",
@@ -974,14 +989,29 @@
       "id": "cook_egg_milk",
       "name": "焦糖布蕾",
       "ingredients": [
-        { "id": "fresh_egg", "count": 2 },
-        { "id": "fresh_milk", "count": 1 },
-        { "id": "honey_pot", "count": 1 }
+        {
+          "id": "fresh_egg",
+          "count": 2
+        },
+        {
+          "id": "fresh_milk",
+          "count": 1
+        },
+        {
+          "id": "honey_pot",
+          "count": 1
+        }
       ],
       "station": "pot",
       "food": 5,
       "heal": 3,
-      "effects": [ { "type": "stamina", "value": 16, "duration": 120 } ],
+      "effects": [
+        {
+          "type": "stamina",
+          "value": 16,
+          "duration": 120
+        }
+      ],
       "rarity": 2,
       "unlock": "shop",
       "desc": "滑嫩香甜的蜂蜜奶蛋點心，讓人心情愉快。",
@@ -991,14 +1021,29 @@
       "id": "cook_frost_tea",
       "name": "冰莓花茶",
       "ingredients": [
-        { "id": "frost_berry", "count": 2 },
-        { "id": "wild_herb", "count": 1 },
-        { "id": "dew_drop", "count": 1 }
+        {
+          "id": "frost_berry",
+          "count": 2
+        },
+        {
+          "id": "wild_herb",
+          "count": 1
+        },
+        {
+          "id": "dew_drop",
+          "count": 1
+        }
       ],
       "station": "pot",
       "food": 3,
       "heal": 3,
-      "effects": [ { "type": "heat", "value": 30, "duration": 180 } ],
+      "effects": [
+        {
+          "type": "heat",
+          "value": 30,
+          "duration": 180
+        }
+      ],
       "rarity": 2,
       "unlock": "discover",
       "desc": "雪原冰莓與晨露調成的清涼茶飲，消暑降溫。",
@@ -1008,14 +1053,29 @@
       "id": "cook_spore_bread",
       "name": "野菇餐包",
       "ingredients": [
-        { "id": "wheat_ear", "count": 2 },
-        { "id": "spore_cap", "count": 1 },
-        { "id": "fresh_milk", "count": 1 }
+        {
+          "id": "wheat_ear",
+          "count": 2
+        },
+        {
+          "id": "spore_cap",
+          "count": 1
+        },
+        {
+          "id": "fresh_milk",
+          "count": 1
+        }
       ],
       "station": "campfire",
       "food": 6,
       "heal": 3,
-      "effects": [ { "type": "dig", "value": 15, "duration": 120 } ],
+      "effects": [
+        {
+          "type": "dig",
+          "value": 15,
+          "duration": 120
+        }
+      ],
       "rarity": 1,
       "unlock": "discover",
       "desc": "鬆軟的小麥餐包夾入菌菇餡，適合邊走邊吃。",
@@ -1025,16 +1085,33 @@
       "id": "cook_chili_stew",
       "name": "香辣肉鍋",
       "ingredients": [
-        { "id": "raw_meat", "count": 2 },
-        { "id": "chili_pod", "count": 2 },
-        { "id": "rock_salt", "count": 1 }
+        {
+          "id": "raw_meat",
+          "count": 2
+        },
+        {
+          "id": "chili_pod",
+          "count": 2
+        },
+        {
+          "id": "rock_salt",
+          "count": 1
+        }
       ],
       "station": "pot",
       "food": 8,
       "heal": 5,
       "effects": [
-        { "type": "cold", "value": 30, "duration": 200 },
-        { "type": "attack", "value": 10, "duration": 150 }
+        {
+          "type": "cold",
+          "value": 30,
+          "duration": 200
+        },
+        {
+          "type": "attack",
+          "value": 10,
+          "duration": 150
+        }
       ],
       "rarity": 2,
       "unlock": "discover",
@@ -1045,14 +1122,29 @@
       "id": "cook_fruit_bowl",
       "name": "蜂蜜果盤",
       "ingredients": [
-        { "id": "apple", "count": 2 },
-        { "id": "berry_seed", "count": 2 },
-        { "id": "honey_comb", "count": 1 }
+        {
+          "id": "apple",
+          "count": 2
+        },
+        {
+          "id": "berry_seed",
+          "count": 2
+        },
+        {
+          "id": "honey_comb",
+          "count": 1
+        }
       ],
       "station": "campfire",
       "food": 5,
       "heal": 4,
-      "effects": [ { "type": "regen", "value": 2, "duration": 45 } ],
+      "effects": [
+        {
+          "type": "regen",
+          "value": 2,
+          "duration": 45
+        }
+      ],
       "rarity": 2,
       "unlock": "start",
       "desc": "新鮮果實淋上金黃蜂巢蜜，滿滿維生素。",

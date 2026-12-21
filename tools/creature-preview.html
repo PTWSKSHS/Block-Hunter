@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>方塊獵人 — 原創生物模型預覽頁</title>
+  <title>方塊獵人 — 原創生物與武器模型預覽頁</title>
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
   <style>
     body {
       font-family: "Microsoft JhengHei", sans-serif;
@@ -109,6 +110,7 @@
 
   <script type="module">
     import * as THREE from '../vendor/three.module.js';
+    import { buildWeaponModel, WEAPON_CLASSES } from '../src/game/weapons.js';
 
     const BIOME_ZH = { grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟' };
     const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑', pack: '群毆' };
@@ -269,7 +271,32 @@
       for (const it of cRes.newItems) itemNameMap[it.id] = it.name;
 
       const bossList = (bRes.bosses || []).map((b) => ({ ...b, _isBoss: true, biomes: [b.biome], temper: 'hostile' }));
+      const weaponList = cRes.newItems.filter((it) => it.type === 'weapon');
       const allEntries = [...cRes.creatures, ...bossList];
+
+      function buildWeapon(it) {
+        while (root.children.length) root.remove(root.children[0]);
+        animParts = [];
+        const grp = buildWeaponModel(it);
+        root.add(grp);
+        const w = it.weapon || {};
+        const cls = WEAPON_CLASSES[w.kind] || WEAPON_CLASSES.sword;
+        const box3 = new THREE.Box3().setFromObject(grp);
+        const sz = box3.getSize(new THREE.Vector3());
+        const ctr = box3.getCenter(new THREE.Vector3());
+        grp.position.set(-ctr.x, 0.25 - box3.min.y, -ctr.z);
+        camDist = Math.max(1.8, Math.max(sz.x, sz.y, sz.z) * 1.65);
+        camTargetY = 0.25 + sz.y * 0.5;
+        const L = w.look || {};
+        const reqStr = w.req ? Object.entries(w.req).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' / ') : '無';
+        const sw = (c, label) => c ? `<span style="display:inline-block;padding:1px 6px;border-radius:4px;background:${c};color:#111;font-weight:bold;margin-right:4px;">${label}</span>` : '';
+        document.getElementById('info').innerHTML = `
+          <div><strong>${it.name}</strong>（類別：${cls.name} ${w.kind}｜${w.model ? '✨ 自訂頭目造型 ' + w.model.length + ' 部位' : '類別模板'}）</div>
+          <div>傷害：<strong>${w.damage}</strong>｜攻速：${w.speed ?? cls.speed}s｜需求：${reqStr}｜耐久：${it.durability || 300}</div>
+          <div style="margin:4px 0;">配色：${sw(L.blade, '刃')}${sw(L.handle, '柄')}${sw(L.guard, '護手')}${sw(L.gem, '寶石')}</div>
+          <div>說明：${it.desc}</div>
+        `;
+      }
 
       const listEl = document.getElementById('list');
       const filtersEl = document.getElementById('filters');
@@ -278,6 +305,27 @@
       let activeBiome = 'all';
       function renderList() {
         listEl.innerHTML = '';
+        if (activeBiome === 'weapon') {
+          document.getElementById('count').textContent = weaponList.length;
+          weaponList.forEach((w, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
+            const cls = WEAPON_CLASSES[w.weapon.kind] || {};
+            btn.innerHTML = `
+              <span>${w.name} <small style="color:#9fb0c7;">(傷害 ${w.weapon.damage})</small></span>
+              <span class="tag ${w.weapon.model ? 'pack' : ''}">${w.weapon.model ? '頭目造型' : (cls.name || w.weapon.kind)}</span>
+            `;
+            btn.addEventListener('click', () => {
+              for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
+              btn.classList.add('active');
+              buildWeapon(w);
+            });
+            listEl.appendChild(btn);
+          });
+          if (weaponList.length) buildWeapon(weaponList[0]);
+          return;
+        }
+        document.getElementById('count').textContent = allEntries.length;
         const shown = activeBiome === 'all'
           ? allEntries
           : activeBiome === 'medium'
@@ -303,7 +351,7 @@
         if (shown.length) buildCreature(shown[0]);
       }
 
-      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目']]) {
+      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器']]) {
         const fb = document.createElement('button');
         fb.className = 'ctrl-btn' + (key === 'all' ? ' on' : '');
         fb.textContent = label;

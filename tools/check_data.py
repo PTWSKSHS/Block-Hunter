@@ -222,7 +222,10 @@ def check_creatures(base_items, base_monsters):
         if it.get('type') == 'food':
             assert 1 <= it.get('food', 0) <= 8, f'食物 {iid} food 超出 1~8'
         assert 1 <= it.get('rarity', 0) <= 4, f'{iid} rarity 超出 1~4'
-        assert it.get('icon', {}).get('shape') in valid_shapes, f'{iid} icon.shape 不合法'
+        if it.get('type') != 'weapon':
+            assert it.get('icon', {}).get('shape') in valid_shapes, f'{iid} icon.shape 不合法'
+        else:
+            assert re.match(r'^#[0-9a-fA-F]{6}$', it.get('icon', {}).get('color', '')), f'{iid} icon.color 須為 #xxxxxx'
         assert it.get('desc'), f'{iid} 缺少 desc'
 
     known_items = base_items | set(new_item_map.keys())
@@ -354,7 +357,63 @@ def check_creatures(base_items, base_monsters):
             lo, hi = rarity_ranges[new_item_map[iid]['rarity']]
             assert lo <= price <= hi, f'{iid} 收購價 {price} 不在稀有度範圍 {lo}~{hi}'
 
-    print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems, biomes={biome_counts}, tempers={temper_counts}')
+    # 規格十一：武器檢查（kind 合法、14 類每類 >= 3、總數 >= 42、五字名、look 色碼、model <= 40 部位、damage/speed 範圍、forge 配方與收購價）
+    weapon_spec = {
+        'sword':      ('單手劍', (4, 14),  (0.38, 0.42)),
+        'dual':       ('雙刃刀', (3, 10),  (0.28, 0.32)),
+        'rapier':     ('突刺劍', (4, 12),  (0.32, 0.36)),
+        'katana':     ('長刃刀', (5, 14),  (0.43, 0.47)),
+        'greatsword': ('雙手劍', (10, 24), (0.75, 0.85)),
+        'waraxe':     ('重戰斧', (9, 20),  (0.60, 0.70)),
+        'hammer':     ('重戰錘', (10, 22), (0.75, 0.85)),
+        'spear':      ('騎士槍', (7, 17),  (0.50, 0.60)),
+        'halberd':    ('長柄戟', (9, 20),  (0.65, 0.75)),
+        'flail':      ('流星錘', (8, 18),  (0.65, 0.75)),
+        'fist':       ('鐵拳套', (3, 8),   (0.20, 0.24)),
+        'bow':        ('獵人弓', (5, 14),  (0.33, 0.37)),
+        'crossbow':   ('十字弩', (7, 18),  (0.85, 0.95)),
+        'sling':      ('大彈弓', (3, 9),   (0.26, 0.30)),
+    }
+    forge_results = {r['result']['id'] for r in recipes.get('forge', [])}
+    weapon_counts = {k: 0 for k in weapon_spec}
+    valid_w_shapes = {'box', 'cyl', 'cone', 'sphere'}
+    valid_w_colors = {'a', 'b', 'c', 'h', 'd', 'g'}
+    for it in new_items:
+        if it.get('type') != 'weapon':
+            continue
+        wid = it['id']
+        w = it.get('weapon', {})
+        kind = w.get('kind')
+        assert kind in weapon_spec, f'{wid} weapon.kind 不合法：{kind}'
+        cname, (dmin, dmax), (smin, smax) = weapon_spec[kind]
+        assert len(it.get('name', '')) == 5 and it['name'].endswith(cname), f'{wid} 名稱({it.get("name")})須五字且結尾為 {cname}'
+        dmg = w.get('damage', 0)
+        assert dmin <= dmg <= dmax, f'{wid} damage({dmg}) 超出 {kind} 範圍 {dmin}~{dmax}'
+        if 'speed' in w:
+            spd = w['speed']
+            assert smin <= spd <= smax, f'{wid} speed({spd}) 超出 {kind} 範圍 {smin}~{smax}'
+        look = w.get('look', {})
+        for ck in ('blade', 'handle', 'guard'):
+            assert re.match(r'^#[0-9a-fA-F]{6}$', look.get(ck, '')), f'{wid} look.{ck} 須為 #xxxxxx'
+        if 'gem' in look and look['gem'] is not None:
+            assert re.match(r'^#[0-9a-fA-F]{6}$', look['gem']), f'{wid} look.gem 須為 #xxxxxx'
+        if 'model' in w:
+            wm = w['model']
+            assert 1 <= len(wm) <= 40, f'{wid} weapon.model 部位數({len(wm)})須在 1~40 內'
+            for mp in wm:
+                assert mp[0] in valid_w_shapes, f'{wid} weapon.model 形狀錯誤：{mp[0]}'
+                mc = mp[7]
+                assert mc in valid_w_colors or re.match(r'^#[0-9a-fA-F]{6}$', str(mc)), f'{wid} weapon.model 顏色錯誤：{mc}'
+        assert wid in forge_results, f'{wid} 缺少 forge 鍛造配方'
+        assert wid in sell and sell[wid] > 0, f'{wid} 缺少 shop.sell 收購價'
+        weapon_counts[kind] += 1
+
+    total_weapons = sum(weapon_counts.values())
+    assert total_weapons >= 42, f'武器總數({total_weapons})須至少 42 把'
+    for k, cnt in weapon_counts.items():
+        assert cnt >= 3, f'武器類別 {k} 數量({cnt})少於 3 把'
+
+    print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems (weapons={total_weapons}), biomes={biome_counts}, tempers={temper_counts}')
     return craft_targets, set(sell.keys()), new_item_map, c_ids
 
 

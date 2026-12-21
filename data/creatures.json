@@ -54729,7 +54729,7 @@
     },
     {
       "id": "prism_sword",
-      "name": "晶鱗短劍",
+      "name": "晶鱗單手劍",
       "type": "weapon",
       "weapon": {
         "kind": "sword",
@@ -54739,15 +54739,21 @@
           "str": "C",
           "dex": "B"
         },
+        "look": {
+          "blade": "#5ce1e6",
+          "handle": "#2f3d57",
+          "guard": "#a3f0f5",
+          "gem": "#c27dff",
+          "variant": 2
+        },
         "req": {
           "dex": 5
         }
       },
       "durability": 360,
       "rarity": 3,
-      "desc": "晶鱗石鍛造的輕快單手劍，威力介於鐵劍與苔岩劍之間。",
+      "desc": "晶鱗石鍛造的輕快單手劍，刀刃閃耀藍光。",
       "icon": {
-        "shape": "crystal",
         "color": "#5ce1e6"
       },
       "edible": false
@@ -55469,31 +55475,6 @@
       "edible": false
     },
     {
-      "id": "frost_sword",
-      "name": "冰牙短劍",
-      "type": "weapon",
-      "weapon": {
-        "kind": "sword",
-        "damage": 8,
-        "speed": 0.39,
-        "scale": {
-          "str": "C",
-          "dex": "B"
-        },
-        "req": {
-          "dex": 4
-        }
-      },
-      "durability": 340,
-      "rarity": 2,
-      "desc": "冰牙尖鍛造的鋒利單手劍，揮擊輕快。",
-      "icon": {
-        "shape": "horn",
-        "color": "#cceeff"
-      },
-      "edible": false
-    },
-    {
       "id": "stone_helm",
       "name": "石像頭盔",
       "type": "armor",
@@ -55526,31 +55507,6 @@
       "edible": false
     },
     {
-      "id": "obsidian_sword",
-      "name": "黑岩戰劍",
-      "type": "weapon",
-      "weapon": {
-        "kind": "sword",
-        "damage": 9,
-        "speed": 0.4,
-        "scale": {
-          "str": "B",
-          "dex": "C"
-        },
-        "req": {
-          "str": 5
-        }
-      },
-      "durability": 420,
-      "rarity": 3,
-      "desc": "黑岩片與餘燼石鍛造的厚重單手劍，威力強勁。",
-      "icon": {
-        "shape": "scale",
-        "color": "#ff5722"
-      },
-      "edible": false
-    },
-    {
       "id": "amethyst_helm",
       "name": "紫晶頭盔",
       "type": "armor",
@@ -55563,32 +55519,6 @@
       "icon": {
         "shape": "crystal",
         "color": "#c27dff"
-      },
-      "edible": false
-    },
-    {
-      "id": "dino_sword",
-      "name": "龍牙戰劍",
-      "type": "weapon",
-      "weapon": {
-        "kind": "sword",
-        "damage": 9,
-        "speed": 0.38,
-        "scale": {
-          "str": "B",
-          "dex": "B"
-        },
-        "req": {
-          "str": 5,
-          "dex": 5
-        }
-      },
-      "durability": 450,
-      "rarity": 3,
-      "desc": "恐龍牙鍛造的精良單手劍，出手俐落且耐久度高。",
-      "icon": {
-        "shape": "horn",
-        "color": "#f5ecd7"
       },
       "edible": false
     },
@@ -55625,31 +55555,6 @@
       "edible": false
     },
     {
-      "id": "wyvern_sword",
-      "name": "飛龍戰劍",
-      "type": "weapon",
-      "weapon": {
-        "kind": "sword",
-        "damage": 9,
-        "speed": 0.38,
-        "scale": {
-          "str": "C",
-          "dex": "B"
-        },
-        "req": {
-          "dex": 5
-        }
-      },
-      "durability": 420,
-      "rarity": 3,
-      "desc": "飛龍鱗鍛造的輕快戰劍，揮舞時像疾風一樣俐落。",
-      "icon": {
-        "shape": "scale",
-        "color": "#7ee081"
-      },
-      "edible": false
-    },
-    {
       "id": "flame_helm",
       "name": "炎龍頭盔",
       "type": "armor",
@@ -55682,28 +55587,2701 @@
       "edible": false
     },
     {
-      "id": "thunder_sword",
-      "name": "雷角戰劍",
+      "id": "frost_sword",
+      "name": "冰牙單手劍",
       "type": "weapon",
       "weapon": {
         "kind": "sword",
-        "damage": 10,
+        "damage": 8,
+        "speed": 0.39,
+        "scale": {
+          "str": "C",
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#bfe8ff",
+          "handle": "#3a4a66",
+          "guard": "#8cb7d9",
+          "gem": "#5ce1e6",
+          "variant": 0
+        },
+        "req": {
+          "dex": 4
+        }
+      },
+      "durability": 340,
+      "rarity": 2,
+      "desc": "冰牙尖鍛造的鋒利單手劍，揮擊輕快。",
+      "icon": {
+        "color": "#bfe8ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "obsidian_sword",
+      "name": "黑岩單手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 9,
+        "speed": 0.4,
+        "scale": {
+          "str": "B",
+          "dex": "C"
+        },
+        "look": {
+          "blade": "#4e4259",
+          "handle": "#2b1e24",
+          "guard": "#ff6a2b",
+          "gem": "#ff9e3d",
+          "variant": 1
+        },
+        "req": {
+          "str": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "黑岩片與餘燼石鍛造的厚重單手劍，威力強勁。",
+      "icon": {
+        "color": "#4e4259"
+      },
+      "edible": false
+    },
+    {
+      "id": "dino_sword",
+      "name": "龍牙單手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 9,
         "speed": 0.38,
         "scale": {
           "str": "B",
           "dex": "B"
         },
+        "look": {
+          "blade": "#f0e2c2",
+          "handle": "#5e4028",
+          "guard": "#87a860",
+          "gem": "#ffe047",
+          "variant": 1
+        },
+        "req": {
+          "str": 5,
+          "dex": 5
+        }
+      },
+      "durability": 450,
+      "rarity": 3,
+      "desc": "恐龍牙鍛造的精良單手劍，出手俐落且耐久度高。",
+      "icon": {
+        "color": "#f0e2c2"
+      },
+      "edible": false
+    },
+    {
+      "id": "wyvern_sword",
+      "name": "飛龍單手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 9,
+        "speed": 0.38,
+        "scale": {
+          "str": "C",
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#7ee081",
+          "handle": "#304f36",
+          "guard": "#c8e884",
+          "gem": "#ffe600",
+          "variant": 2
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "飛龍鱗鍛造的輕快單手劍，揮舞時如疾風般俐落。",
+      "icon": {
+        "color": "#7ee081"
+      },
+      "edible": false
+    },
+    {
+      "id": "thunder_sword",
+      "name": "雷角單手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sword",
+        "damage": 12,
+        "speed": 0.38,
+        "scale": {
+          "str": "B",
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#ffe047",
+          "handle": "#38304d",
+          "guard": "#8e83b0",
+          "gem": "#66f2ff",
+          "variant": 2
+        },
         "req": {
           "str": 6,
           "dex": 6
+        },
+        "model": [
+          [
+            "cyl",
+            0.06,
+            0.32,
+            0.06,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.1,
+            0.1,
+            0.1,
+            0,
+            -0.18,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.44,
+            0.07,
+            0.09,
+            0,
+            0.18,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.07,
+            0.22,
+            0.07,
+            -0.22,
+            0.28,
+            0,
+            "g",
+            0,
+            0,
+            0.55
+          ],
+          [
+            "cone",
+            0.07,
+            0.22,
+            0.07,
+            0.22,
+            0.28,
+            0,
+            "g",
+            0,
+            0,
+            -0.55
+          ],
+          [
+            "sphere",
+            0.1,
+            0.1,
+            0.06,
+            0,
+            0.19,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.12,
+            0.78,
+            0.035,
+            0,
+            0.6,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.04,
+            0.74,
+            0.045,
+            0,
+            0.6,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.12,
+            0.24,
+            0.035,
+            0,
+            1.11,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 520,
+      "rarity": 4,
+      "desc": "雷角岩獸頭目角打造的高級單手劍，劍身帶有雷紋。",
+      "icon": {
+        "color": "#ffe047"
+      },
+      "edible": false
+    },
+    {
+      "id": "petal_dual",
+      "name": "草葉雙刃刀",
+      "type": "weapon",
+      "weapon": {
+        "kind": "dual",
+        "damage": 5,
+        "speed": 0.3,
+        "scale": {
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#6fd474",
+          "handle": "#5c4028",
+          "guard": "#a3d977",
+          "gem": "#fff066"
         }
       },
-      "durability": 500,
-      "rarity": 4,
-      "desc": "雷獸角鍛造的精良戰劍，威力與苔岩單手劍不相上下。",
+      "durability": 280,
+      "rarity": 1,
+      "desc": "草原龍鱗與葉尾毛纏柄製成的輕盈雙刀。",
       "icon": {
-        "shape": "horn",
-        "color": "#ffe600"
+        "color": "#6fd474"
+      },
+      "edible": false
+    },
+    {
+      "id": "frost_dual",
+      "name": "霜毛雙刃刀",
+      "type": "weapon",
+      "weapon": {
+        "kind": "dual",
+        "damage": 7,
+        "speed": 0.29,
+        "scale": {
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#a6e1ff",
+          "handle": "#42556b",
+          "guard": "#d6ecff",
+          "gem": "#4dc4ff"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 380,
+      "rarity": 3,
+      "desc": "雪原寒冰雙刃，連斬速度快得幾乎看不見。",
+      "icon": {
+        "color": "#a6e1ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "molten_dual",
+      "name": "熔核雙刃刀",
+      "type": "weapon",
+      "weapon": {
+        "kind": "dual",
+        "damage": 10,
+        "speed": 0.28,
+        "scale": {
+          "str": "C",
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#ff6a2b",
+          "handle": "#3d2226",
+          "guard": "#8a4f54",
+          "gem": "#ffea47"
+        },
+        "req": {
+          "dex": 7
+        },
+        "model": [
+          [
+            "cyl",
+            0.055,
+            0.24,
+            0.055,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.28,
+            0.06,
+            0.08,
+            0,
+            0.14,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.09,
+            0.09,
+            0.05,
+            0,
+            0.15,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.09,
+            0.52,
+            0.03,
+            0,
+            0.43,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.03,
+            0.48,
+            0.035,
+            0.03,
+            0.43,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.08,
+            0.18,
+            0.03,
+            0,
+            0.76,
+            0,
+            "c"
+          ],
+          [
+            "cone",
+            0.06,
+            0.14,
+            0.03,
+            -0.07,
+            0.46,
+            0,
+            "g",
+            0,
+            0,
+            0.7
+          ]
+        ]
+      },
+      "durability": 520,
+      "rarity": 4,
+      "desc": "熔核晶鍛造的頂級雙刀，揮動時拖曳熾熱火光。",
+      "icon": {
+        "color": "#ff6a2b"
+      },
+      "edible": false
+    },
+    {
+      "id": "bee_rapier",
+      "name": "蜂針突刺劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "rapier",
+        "damage": 6,
+        "speed": 0.34,
+        "scale": {
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#f2d45c",
+          "handle": "#523b21",
+          "guard": "#b58d3d",
+          "gem": "#7ae85c"
+        }
+      },
+      "durability": 300,
+      "rarity": 2,
+      "desc": "刺背針與蜂蠟打磨出的細長刺劍，專攻弱點。",
+      "icon": {
+        "color": "#f2d45c"
+      },
+      "edible": false
+    },
+    {
+      "id": "ice_rapier",
+      "name": "冰晶突刺劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "rapier",
+        "damage": 8,
+        "speed": 0.33,
+        "scale": {
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#9be2ff",
+          "handle": "#354861",
+          "guard": "#cceeff",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 390,
+      "rarity": 3,
+      "desc": "碎冰晶凝聚而成的細劍，出劍筆直且容易爆擊。",
+      "icon": {
+        "color": "#9be2ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "amethyst_rapier",
+      "name": "紫晶突刺劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "rapier",
+        "damage": 11,
+        "speed": 0.32,
+        "scale": {
+          "dex": "S"
+        },
+        "look": {
+          "blade": "#c27dff",
+          "handle": "#2e2445",
+          "guard": "#947aff",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "dex": 7
+        },
+        "model": [
+          [
+            "cyl",
+            0.05,
+            0.26,
+            0.05,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.08,
+            0.08,
+            0.08,
+            0,
+            -0.15,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.26,
+            0.16,
+            0.26,
+            0,
+            0.16,
+            0,
+            "d",
+            3.141592653589793,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.36,
+            0.035,
+            0.035,
+            0,
+            0.19,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.09,
+            0.09,
+            0.09,
+            0,
+            0.2,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.04,
+            0.96,
+            0.04,
+            0,
+            0.7,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.025,
+            0.92,
+            0.048,
+            0,
+            0.7,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.05,
+            0.18,
+            0.05,
+            0,
+            1.26,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 520,
+      "rarity": 4,
+      "desc": "暗影翼龍紫晶打造的細劍，閃電般刺穿目標。",
+      "icon": {
+        "color": "#c27dff"
+      },
+      "edible": false
+    },
+    {
+      "id": "wind_katana",
+      "name": "風紋長刃刀",
+      "type": "weapon",
+      "weapon": {
+        "kind": "katana",
+        "damage": 7,
+        "speed": 0.45,
+        "scale": {
+          "dex": "B",
+          "str": "C"
+        },
+        "look": {
+          "blade": "#b8e8b0",
+          "handle": "#3c543e",
+          "guard": "#7cb874",
+          "gem": "#ffe047"
+        }
+      },
+      "durability": 320,
+      "rarity": 2,
+      "desc": "風紋粉焠火的彎刀，橫掃前方扇形十分流暢。",
+      "icon": {
+        "color": "#b8e8b0"
+      },
+      "edible": false
+    },
+    {
+      "id": "frostw_katana",
+      "name": "霜翼長刃刀",
+      "type": "weapon",
+      "weapon": {
+        "kind": "katana",
+        "damage": 10,
+        "speed": 0.44,
+        "scale": {
+          "dex": "A",
+          "str": "C"
+        },
+        "look": {
+          "blade": "#c7ecff",
+          "handle": "#30435c",
+          "guard": "#7aa6d6",
+          "gem": "#4da6ff"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "霜翼羽翼打造的彎刀，刀身輕薄鋒利。",
+      "icon": {
+        "color": "#c7ecff"
+      },
+      "edible": false
+    },
+    {
+      "id": "flame_katana",
+      "name": "炎龍長刃刀",
+      "type": "weapon",
+      "weapon": {
+        "kind": "katana",
+        "damage": 14,
+        "speed": 0.43,
+        "scale": {
+          "dex": "A",
+          "str": "B"
+        },
+        "look": {
+          "blade": "#ff7733",
+          "handle": "#381e22",
+          "guard": "#c94c24",
+          "gem": "#ffee44"
+        },
+        "req": {
+          "str": 5,
+          "dex": 7
+        },
+        "model": [
+          [
+            "cyl",
+            0.055,
+            0.38,
+            0.055,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.28,
+            0.04,
+            0.16,
+            0,
+            0.21,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.06,
+            0.16,
+            0.06,
+            -0.16,
+            0.26,
+            0,
+            "g",
+            0,
+            0,
+            0.6
+          ],
+          [
+            "cone",
+            0.06,
+            0.16,
+            0.06,
+            0.16,
+            0.26,
+            0,
+            "g",
+            0,
+            0,
+            -0.6
+          ],
+          [
+            "box",
+            0.075,
+            0.29,
+            0.025,
+            -0.012,
+            0.36,
+            0,
+            "a",
+            0,
+            0,
+            0.03
+          ],
+          [
+            "box",
+            0.025,
+            0.29,
+            0.032,
+            0.02,
+            0.36,
+            0,
+            "g",
+            0,
+            0,
+            0.03
+          ],
+          [
+            "box",
+            0.075,
+            0.29,
+            0.025,
+            -0.024,
+            0.63,
+            0,
+            "a",
+            0,
+            0,
+            0.08
+          ],
+          [
+            "box",
+            0.025,
+            0.29,
+            0.032,
+            0.008,
+            0.63,
+            0,
+            "g",
+            0,
+            0,
+            0.08
+          ],
+          [
+            "box",
+            0.075,
+            0.29,
+            0.025,
+            -0.06,
+            0.9,
+            0,
+            "a",
+            0,
+            0,
+            0.13
+          ],
+          [
+            "box",
+            0.025,
+            0.29,
+            0.032,
+            -0.027999999999999997,
+            0.9,
+            0,
+            "g",
+            0,
+            0,
+            0.13
+          ],
+          [
+            "box",
+            0.075,
+            0.29,
+            0.025,
+            -0.12,
+            1.17,
+            0,
+            "a",
+            0,
+            0,
+            0.18000000000000002
+          ],
+          [
+            "box",
+            0.025,
+            0.29,
+            0.032,
+            -0.088,
+            1.17,
+            0,
+            "g",
+            0,
+            0,
+            0.18000000000000002
+          ],
+          [
+            "cone",
+            0.06,
+            0.16,
+            0.03,
+            -0.14,
+            1.38,
+            0,
+            "c",
+            0,
+            0,
+            0.22
+          ]
+        ]
+      },
+      "durability": 560,
+      "rarity": 4,
+      "desc": "炎龍鱗鍛造的頂級長刃刀，一刀橫掃燃起烈焰。",
+      "icon": {
+        "color": "#ff7733"
+      },
+      "edible": false
+    },
+    {
+      "id": "oak_greatsword",
+      "name": "橡木雙手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "greatsword",
+        "damage": 13,
+        "speed": 0.82,
+        "scale": {
+          "str": "B"
+        },
+        "look": {
+          "blade": "#8ec96b",
+          "handle": "#4f3520",
+          "guard": "#6e4e32",
+          "gem": "#a8ff66"
+        },
+        "req": {
+          "str": 4
+        }
+      },
+      "durability": 380,
+      "rarity": 2,
+      "desc": "橡木心打造的厚重巨劍，蓄力揮砍威力驚人。",
+      "icon": {
+        "color": "#8ec96b"
+      },
+      "edible": false
+    },
+    {
+      "id": "aurora_gsword",
+      "name": "極光雙手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "greatsword",
+        "damage": 18,
+        "speed": 0.78,
+        "scale": {
+          "str": "A"
+        },
+        "look": {
+          "blade": "#8ce8ff",
+          "handle": "#354966",
+          "guard": "#c4f2ff",
+          "gem": "#ff88ff"
+        },
+        "req": {
+          "str": 6
+        }
+      },
+      "durability": 480,
+      "rarity": 3,
+      "desc": "極光粉染出七彩光澤的巨劍，破甲力極強。",
+      "icon": {
+        "color": "#8ce8ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "molten_gsword",
+      "name": "熔核雙手劍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "greatsword",
+        "damage": 23,
+        "speed": 0.76,
+        "scale": {
+          "str": "S"
+        },
+        "look": {
+          "blade": "#ff5722",
+          "handle": "#3b2024",
+          "guard": "#7a3f44",
+          "gem": "#ffe047"
+        },
+        "req": {
+          "str": 8
+        },
+        "model": [
+          [
+            "cyl",
+            0.065,
+            0.44,
+            0.065,
+            0,
+            -0.05,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.12,
+            0.12,
+            0.12,
+            0,
+            -0.3,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.68,
+            0.1,
+            0.12,
+            0,
+            0.2,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.12,
+            0.36,
+            0.08,
+            -0.36,
+            0.34,
+            0,
+            "g",
+            0,
+            0,
+            0.45
+          ],
+          [
+            "cone",
+            0.12,
+            0.36,
+            0.08,
+            0.36,
+            0.34,
+            0,
+            "g",
+            0,
+            0,
+            -0.45
+          ],
+          [
+            "sphere",
+            0.15,
+            0.15,
+            0.1,
+            0,
+            0.22,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.28,
+            1.18,
+            0.055,
+            0,
+            0.84,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.07,
+            1.12,
+            0.07,
+            0,
+            0.84,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.16,
+            0.28,
+            0.04,
+            -0.16,
+            0.72,
+            0,
+            "c",
+            0,
+            0,
+            0.25
+          ],
+          [
+            "box",
+            0.16,
+            0.28,
+            0.04,
+            0.16,
+            0.72,
+            0,
+            "c",
+            0,
+            0,
+            -0.25
+          ],
+          [
+            "cone",
+            0.26,
+            0.34,
+            0.055,
+            0,
+            1.58,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 600,
+      "rarity": 4,
+      "desc": "熔核方龍雙翼造型的超大型雙手劍，蓄力必殺！",
+      "icon": {
+        "color": "#ff5722"
+      },
+      "edible": false
+    },
+    {
+      "id": "shell_waraxe",
+      "name": "硬殼重戰斧",
+      "type": "weapon",
+      "weapon": {
+        "kind": "waraxe",
+        "damage": 11,
+        "speed": 0.68,
+        "scale": {
+          "str": "B"
+        },
+        "look": {
+          "blade": "#b38b6d",
+          "handle": "#573d27",
+          "guard": "#7a593d",
+          "gem": "#70ba56"
+        },
+        "req": {
+          "str": 4
+        }
+      },
+      "durability": 360,
+      "rarity": 2,
+      "desc": "硬蟹殼打磨成的厚斧，劈砍容易震暈對手。",
+      "icon": {
+        "color": "#b38b6d"
+      },
+      "edible": false
+    },
+    {
+      "id": "basalt_waraxe",
+      "name": "玄岩重戰斧",
+      "type": "weapon",
+      "weapon": {
+        "kind": "waraxe",
+        "damage": 15,
+        "speed": 0.64,
+        "scale": {
+          "str": "A"
+        },
+        "look": {
+          "blade": "#8c7d85",
+          "handle": "#423338",
+          "guard": "#d96b38",
+          "gem": "#ff8c2b"
+        },
+        "req": {
+          "str": 6
+        }
+      },
+      "durability": 450,
+      "rarity": 3,
+      "desc": "玄岩角打造的火山重斧，劈擊力道十足。",
+      "icon": {
+        "color": "#8c7d85"
+      },
+      "edible": false
+    },
+    {
+      "id": "obsidian_waraxe",
+      "name": "黑曜重戰斧",
+      "type": "weapon",
+      "weapon": {
+        "kind": "waraxe",
+        "damage": 19,
+        "speed": 0.62,
+        "scale": {
+          "str": "S"
+        },
+        "look": {
+          "blade": "#7a6b8f",
+          "handle": "#3d334a",
+          "guard": "#b89ed9",
+          "gem": "#ff6a2b"
+        },
+        "req": {
+          "str": 8
+        },
+        "model": [
+          [
+            "cyl",
+            0.06,
+            1.18,
+            0.06,
+            0,
+            0.38,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.14,
+            0.18,
+            0.14,
+            0,
+            0.84,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.14,
+            0.14,
+            0.14,
+            0,
+            0.84,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.34,
+            0.44,
+            0.055,
+            0.2,
+            0.84,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.06,
+            0.52,
+            0.065,
+            0.38,
+            0.84,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.28,
+            0.38,
+            0.05,
+            -0.18,
+            0.84,
+            0,
+            "b"
+          ],
+          [
+            "box",
+            0.05,
+            0.44,
+            0.06,
+            -0.33,
+            0.84,
+            0,
+            "c"
+          ],
+          [
+            "cone",
+            0.1,
+            0.28,
+            0.1,
+            0,
+            1.14,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 580,
+      "rarity": 4,
+      "desc": "黑曜魔像雙刃重斧，附帶灼熱熔岩晶核。",
+      "icon": {
+        "color": "#7a6b8f"
+      },
+      "edible": false
+    },
+    {
+      "id": "stone_hammer",
+      "name": "石像重戰錘",
+      "type": "weapon",
+      "weapon": {
+        "kind": "hammer",
+        "damage": 13,
+        "speed": 0.82,
+        "scale": {
+          "str": "B"
+        },
+        "look": {
+          "blade": "#8a929e",
+          "handle": "#4a3828",
+          "guard": "#b0b8c4",
+          "gem": "#5ce1e6"
+        },
+        "req": {
+          "str": 4
+        }
+      },
+      "durability": 400,
+      "rarity": 2,
+      "desc": "石像核打造的重戰錘，最容易把魔物敲暈。",
+      "icon": {
+        "color": "#8a929e"
+      },
+      "edible": false
+    },
+    {
+      "id": "icecore_hammer",
+      "name": "冰核重戰錘",
+      "type": "weapon",
+      "weapon": {
+        "kind": "hammer",
+        "damage": 17,
+        "speed": 0.79,
+        "scale": {
+          "str": "A"
+        },
+        "look": {
+          "blade": "#7ce4ff",
+          "handle": "#394f66",
+          "guard": "#d6ecff",
+          "gem": "#ffffff"
+        },
+        "req": {
+          "str": 6
+        }
+      },
+      "durability": 490,
+      "rarity": 3,
+      "desc": "冰岩核重錘，砸地時迸出冰霜衝擊。",
+      "icon": {
+        "color": "#7ce4ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "lava_hammer",
+      "name": "熔岩重戰錘",
+      "type": "weapon",
+      "weapon": {
+        "kind": "hammer",
+        "damage": 21,
+        "speed": 0.76,
+        "scale": {
+          "str": "S"
+        },
+        "look": {
+          "blade": "#6e4e54",
+          "handle": "#362124",
+          "guard": "#a36b5e",
+          "gem": "#ff6a2b"
+        },
+        "req": {
+          "str": 8
+        },
+        "model": [
+          [
+            "cyl",
+            0.065,
+            1.06,
+            0.065,
+            0,
+            0.32,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.1,
+            0.1,
+            0.1,
+            0,
+            -0.2,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.56,
+            0.32,
+            0.32,
+            0,
+            0.88,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.08,
+            0.38,
+            0.38,
+            0.3,
+            0.88,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.08,
+            0.38,
+            0.38,
+            -0.3,
+            0.88,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.12,
+            0.26,
+            0.12,
+            0,
+            1.12,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.1,
+            0.22,
+            0.1,
+            0.36,
+            0.88,
+            0,
+            "c",
+            0,
+            0,
+            -1.5707963267948966
+          ],
+          [
+            "cone",
+            0.1,
+            0.22,
+            0.1,
+            -0.36,
+            0.88,
+            0,
+            "c",
+            0,
+            0,
+            1.5707963267948966
+          ]
+        ]
+      },
+      "durability": 600,
+      "rarity": 4,
+      "desc": "黑曜與熔核晶融合的火山巨錘，暈眩能力頂尖。",
+      "icon": {
+        "color": "#6e4e54"
+      },
+      "edible": false
+    },
+    {
+      "id": "spine_spear",
+      "name": "刺針騎士槍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "spear",
+        "damage": 9,
+        "speed": 0.56,
+        "scale": {
+          "str": "C",
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#d6c89c",
+          "handle": "#573d27",
+          "guard": "#859c5b",
+          "gem": "#ff8c33"
+        }
+      },
+      "durability": 320,
+      "rarity": 2,
+      "desc": "刺背針接成的長槍，直刺距離遠且能穿透。",
+      "icon": {
+        "color": "#d6c89c"
+      },
+      "edible": false
+    },
+    {
+      "id": "frost_spear",
+      "name": "霜牙騎士槍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "spear",
+        "damage": 13,
+        "speed": 0.54,
+        "scale": {
+          "str": "B",
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#bfe8ff",
+          "handle": "#3a4a66",
+          "guard": "#e0f4ff",
+          "gem": "#4ad0ff"
+        },
+        "req": {
+          "dex": 6
+        }
+      },
+      "durability": 440,
+      "rarity": 3,
+      "desc": "霜牙雪狼長牙打磨成的冰槍，穿刺極為犀利。",
+      "icon": {
+        "color": "#bfe8ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "thunder_spear",
+      "name": "雷角騎士槍",
+      "type": "weapon",
+      "weapon": {
+        "kind": "spear",
+        "damage": 17,
+        "speed": 0.51,
+        "scale": {
+          "str": "A",
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#ffe047",
+          "handle": "#423a5c",
+          "guard": "#8e83b0",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "str": 6,
+          "dex": 7
+        },
+        "model": [
+          [
+            "cyl",
+            0.055,
+            1.82,
+            0.055,
+            0,
+            0.42,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.14,
+            0.14,
+            0.14,
+            0,
+            1.32,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.08,
+            0.32,
+            0.08,
+            -0.14,
+            1.44,
+            0,
+            "g",
+            0,
+            0,
+            0.38
+          ],
+          [
+            "cone",
+            0.08,
+            0.32,
+            0.08,
+            0.14,
+            1.44,
+            0,
+            "g",
+            0,
+            0,
+            -0.38
+          ],
+          [
+            "box",
+            0.12,
+            0.34,
+            0.04,
+            0,
+            1.56,
+            0,
+            "a"
+          ],
+          [
+            "cone",
+            0.12,
+            0.36,
+            0.045,
+            0,
+            1.9,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 560,
+      "rarity": 4,
+      "desc": "雷角岩獸巨角製成的騎士槍，閃耀電青光環。",
+      "icon": {
+        "color": "#ffe047"
+      },
+      "edible": false
+    },
+    {
+      "id": "dino_halberd",
+      "name": "龍背長柄戟",
+      "type": "weapon",
+      "weapon": {
+        "kind": "halberd",
+        "damage": 12,
+        "speed": 0.72,
+        "scale": {
+          "str": "B",
+          "dex": "C"
+        },
+        "look": {
+          "blade": "#8bb567",
+          "handle": "#543c26",
+          "guard": "#c9b885",
+          "gem": "#ff8c33"
+        },
+        "req": {
+          "str": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "龍背甲打造的大戟，110 度橫掃範圍極廣。",
+      "icon": {
+        "color": "#8bb567"
+      },
+      "edible": false
+    },
+    {
+      "id": "chill_halberd",
+      "name": "寒風長柄戟",
+      "type": "weapon",
+      "weapon": {
+        "kind": "halberd",
+        "damage": 15,
+        "speed": 0.69,
+        "scale": {
+          "str": "A",
+          "dex": "C"
+        },
+        "look": {
+          "blade": "#80d8ff",
+          "handle": "#364d66",
+          "guard": "#cceeff",
+          "gem": "#5ce1e6"
+        },
+        "req": {
+          "str": 6
+        }
+      },
+      "durability": 480,
+      "rarity": 3,
+      "desc": "寒風鱗鍛造的長戟，橫掃時帶出冰寒氣流。",
+      "icon": {
+        "color": "#80d8ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "flame_halberd",
+      "name": "炎鱗長柄戟",
+      "type": "weapon",
+      "weapon": {
+        "kind": "halberd",
+        "damage": 19,
+        "speed": 0.66,
+        "scale": {
+          "str": "S",
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#ff6a2b",
+          "handle": "#422226",
+          "guard": "#b86e42",
+          "gem": "#ffe047"
+        },
+        "req": {
+          "str": 7,
+          "dex": 5
+        },
+        "model": [
+          [
+            "cyl",
+            0.055,
+            1.84,
+            0.055,
+            0,
+            0.42,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.12,
+            0.16,
+            0.12,
+            0,
+            1.32,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.12,
+            0.12,
+            0.12,
+            0,
+            1.32,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.34,
+            0.36,
+            0.045,
+            0.2,
+            1.34,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.055,
+            0.46,
+            0.055,
+            0.38,
+            1.34,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.09,
+            0.28,
+            0.05,
+            -0.18,
+            1.34,
+            0,
+            "c",
+            0,
+            0,
+            1.5707963267948966
+          ],
+          [
+            "cone",
+            0.09,
+            0.46,
+            0.06,
+            0,
+            1.72,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 580,
+      "rarity": 4,
+      "desc": "炎龍鱗鍛造的頂級長柄戟，橫掃千軍威力無雙。",
+      "icon": {
+        "color": "#ff6a2b"
+      },
+      "edible": false
+    },
+    {
+      "id": "moss_flail",
+      "name": "苔磚流星錘",
+      "type": "weapon",
+      "weapon": {
+        "kind": "flail",
+        "damage": 10,
+        "speed": 0.72,
+        "scale": {
+          "str": "B"
+        },
+        "look": {
+          "blade": "#79a85d",
+          "handle": "#523b21",
+          "guard": "#9499a1",
+          "gem": "#a8ff66"
+        },
+        "req": {
+          "str": 4
+        }
+      },
+      "durability": 340,
+      "rarity": 2,
+      "desc": "青藤繩綁著苔磚重球的流星錘，砸中容易暈眩。",
+      "icon": {
+        "color": "#79a85d"
+      },
+      "edible": false
+    },
+    {
+      "id": "snow_flail",
+      "name": "雪晶流星錘",
+      "type": "weapon",
+      "weapon": {
+        "kind": "flail",
+        "damage": 14,
+        "speed": 0.69,
+        "scale": {
+          "str": "A"
+        },
+        "look": {
+          "blade": "#b3ebff",
+          "handle": "#3f566e",
+          "guard": "#e6f7ff",
+          "gem": "#66d9ff"
+        },
+        "req": {
+          "str": 6
+        }
+      },
+      "durability": 440,
+      "rarity": 3,
+      "desc": "雪晶珠鍛造的多刺流星錘，甩擊距離長。",
+      "icon": {
+        "color": "#b3ebff"
+      },
+      "edible": false
+    },
+    {
+      "id": "thunder_flail",
+      "name": "雷電流星錘",
+      "type": "weapon",
+      "weapon": {
+        "kind": "flail",
+        "damage": 18,
+        "speed": 0.66,
+        "scale": {
+          "str": "S"
+        },
+        "look": {
+          "blade": "#ffd84d",
+          "handle": "#3c3454",
+          "guard": "#8e83b0",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "str": 7
+        },
+        "model": [
+          [
+            "cyl",
+            0.06,
+            0.44,
+            0.06,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.11,
+            0.07,
+            0.11,
+            0,
+            0.23,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.055,
+            0.055,
+            0.055,
+            0.0,
+            0.3,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.055,
+            0.055,
+            0.055,
+            0.03,
+            0.38,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.055,
+            0.055,
+            0.055,
+            0.06,
+            0.45999999999999996,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.055,
+            0.055,
+            0.055,
+            0.09,
+            0.54,
+            0,
+            "d"
+          ],
+          [
+            "sphere",
+            0.3,
+            0.3,
+            0.3,
+            0.2,
+            0.68,
+            0,
+            "a"
+          ],
+          [
+            "sphere",
+            0.22,
+            0.22,
+            0.32,
+            0.2,
+            0.68,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.07,
+            0.15,
+            0.07,
+            0.37,
+            0.68,
+            0,
+            "g",
+            0,
+            0,
+            -1.5707963267948966
+          ],
+          [
+            "cone",
+            0.07,
+            0.15,
+            0.07,
+            0.03,
+            0.68,
+            0,
+            "g",
+            0,
+            0,
+            1.5707963267948966
+          ],
+          [
+            "cone",
+            0.07,
+            0.15,
+            0.07,
+            0.2,
+            0.85,
+            0,
+            "g",
+            0,
+            0,
+            0
+          ],
+          [
+            "cone",
+            0.07,
+            0.15,
+            0.07,
+            0.2,
+            0.51,
+            0,
+            "g",
+            3.141592653589793,
+            0,
+            0
+          ],
+          [
+            "cone",
+            0.07,
+            0.15,
+            0.07,
+            0.2,
+            0.68,
+            0.17,
+            "g",
+            1.5707963267948966,
+            0,
+            0
+          ],
+          [
+            "cone",
+            0.07,
+            0.15,
+            0.07,
+            0.2,
+            0.68,
+            -0.17,
+            "g",
+            -1.5707963267948966,
+            0,
+            0
+          ]
+        ]
+      },
+      "durability": 560,
+      "rarity": 4,
+      "desc": "匯聚雷電粉與雷獸角的高階流星錘，電光四射。",
+      "icon": {
+        "color": "#ffd84d"
+      },
+      "edible": false
+    },
+    {
+      "id": "crab_fist",
+      "name": "蟹殼鐵拳套",
+      "type": "weapon",
+      "weapon": {
+        "kind": "fist",
+        "damage": 4,
+        "speed": 0.23,
+        "scale": {
+          "str": "C",
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#d99058",
+          "handle": "#5c3c24",
+          "guard": "#8c5d3c",
+          "gem": "#70ba56"
+        }
+      },
+      "durability": 300,
+      "rarity": 1,
+      "desc": "泥岩殼與硬蟹殼拼成的拳套，出拳超快。",
+      "icon": {
+        "color": "#d99058"
+      },
+      "edible": false
+    },
+    {
+      "id": "quartz_fist",
+      "name": "白晶鐵拳套",
+      "type": "weapon",
+      "weapon": {
+        "kind": "fist",
+        "damage": 6,
+        "speed": 0.22,
+        "scale": {
+          "str": "B",
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#e6f0ff",
+          "handle": "#4a5568",
+          "guard": "#b8c4d9",
+          "gem": "#5ce1e6"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 400,
+      "rarity": 3,
+      "desc": "白晶碎鑲嵌的輕巧拳套，連打手極快。",
+      "icon": {
+        "color": "#e6f0ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "flame_fist",
+      "name": "炎核鐵拳套",
+      "type": "weapon",
+      "weapon": {
+        "kind": "fist",
+        "damage": 8,
+        "speed": 0.2,
+        "scale": {
+          "str": "A",
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#ff6a2b",
+          "handle": "#3b2024",
+          "guard": "#8a4a3f",
+          "gem": "#ffee44"
+        },
+        "req": {
+          "str": 6,
+          "dex": 6
+        },
+        "model": [
+          [
+            "box",
+            0.28,
+            0.24,
+            0.32,
+            0,
+            0,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.3,
+            0.08,
+            0.1,
+            0,
+            0.11,
+            -0.14,
+            "d"
+          ],
+          [
+            "cone",
+            0.06,
+            0.13,
+            0.06,
+            -0.09,
+            0.2,
+            -0.14,
+            "g"
+          ],
+          [
+            "cone",
+            0.06,
+            0.15,
+            0.06,
+            0,
+            0.21,
+            -0.14,
+            "g"
+          ],
+          [
+            "cone",
+            0.06,
+            0.13,
+            0.06,
+            0.09,
+            0.2,
+            -0.14,
+            "g"
+          ],
+          [
+            "box",
+            0.26,
+            0.22,
+            0.15,
+            0,
+            -0.01,
+            0.21,
+            "d"
+          ],
+          [
+            "sphere",
+            0.12,
+            0.12,
+            0.06,
+            0,
+            0.02,
+            -0.16,
+            "g"
+          ]
+        ]
+      },
+      "durability": 520,
+      "rarity": 4,
+      "desc": "熔核晶驅動的炎拳套，近距離連打爆發力驚人。",
+      "icon": {
+        "color": "#ff6a2b"
+      },
+      "edible": false
+    },
+    {
+      "id": "vine_bow",
+      "name": "青藤獵人弓",
+      "type": "weapon",
+      "weapon": {
+        "kind": "bow",
+        "damage": 7,
+        "speed": 0.36,
+        "scale": {
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#6ab557",
+          "handle": "#573d27",
+          "guard": "#a3d977",
+          "gem": "#ffe047"
+        }
+      },
+      "durability": 320,
+      "rarity": 1,
+      "desc": "青藤繩與嫩枝角製成的彈力長弓，拉滿射極遠。",
+      "icon": {
+        "color": "#6ab557"
+      },
+      "edible": false
+    },
+    {
+      "id": "owl_bow",
+      "name": "雪羽獵人弓",
+      "type": "weapon",
+      "weapon": {
+        "kind": "bow",
+        "damage": 10,
+        "speed": 0.35,
+        "scale": {
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#d6ecff",
+          "handle": "#3d526b",
+          "guard": "#9be2ff",
+          "gem": "#4da6ff"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "雪白羽飾邊的寒冰長弓，穩定度極佳。",
+      "icon": {
+        "color": "#d6ecff"
+      },
+      "edible": false
+    },
+    {
+      "id": "jade_bow",
+      "name": "翠羽獵人弓",
+      "type": "weapon",
+      "weapon": {
+        "kind": "bow",
+        "damage": 14,
+        "speed": 0.33,
+        "scale": {
+          "dex": "S"
+        },
+        "look": {
+          "blade": "#4ca662",
+          "handle": "#265232",
+          "guard": "#a8ff66",
+          "gem": "#ffe047"
+        },
+        "req": {
+          "dex": 7
+        },
+        "model": [
+          [
+            "box",
+            0.08,
+            0.22,
+            0.08,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.11,
+            0.11,
+            0.11,
+            0,
+            0,
+            -0.03,
+            "g"
+          ],
+          [
+            "box",
+            0.06,
+            0.34,
+            0.06,
+            0,
+            0.25,
+            -0.03,
+            "a",
+            0.24,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.05,
+            0.34,
+            0.05,
+            0,
+            0.54,
+            0.07,
+            "c",
+            0.62,
+            0,
+            0
+          ],
+          [
+            "cone",
+            0.06,
+            0.18,
+            0.06,
+            0,
+            0.72,
+            0.16,
+            "g",
+            0.7,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.06,
+            0.34,
+            0.06,
+            0,
+            -0.25,
+            -0.03,
+            "a",
+            -0.24,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.05,
+            0.34,
+            0.05,
+            0,
+            -0.54,
+            0.07,
+            "c",
+            -0.62,
+            0,
+            0
+          ],
+          [
+            "cone",
+            0.06,
+            0.18,
+            0.06,
+            0,
+            -0.72,
+            0.16,
+            "g",
+            2.441592653589793,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.014,
+            1.24,
+            0.014,
+            0,
+            0,
+            0.16,
+            "g",
+            0,
+            0,
+            0,
+            "string"
+          ]
+        ]
+      },
+      "durability": 540,
+      "rarity": 4,
+      "desc": "翠羽飛龍素材打造的頂級獵弓，箭矢疾如狂風。",
+      "icon": {
+        "color": "#4ca662"
+      },
+      "edible": false
+    },
+    {
+      "id": "bark_crossbow",
+      "name": "硬木十字弩",
+      "type": "weapon",
+      "weapon": {
+        "kind": "crossbow",
+        "damage": 9,
+        "speed": 0.92,
+        "scale": {
+          "dex": "B",
+          "str": "C"
+        },
+        "look": {
+          "blade": "#8c6642",
+          "handle": "#4f3520",
+          "guard": "#b8966e",
+          "gem": "#7de05a"
+        }
+      },
+      "durability": 340,
+      "rarity": 2,
+      "desc": "硬樹皮強化弩臂，不用蓄力就能射出穿透箭。",
+      "icon": {
+        "color": "#8c6642"
+      },
+      "edible": false
+    },
+    {
+      "id": "ice_crossbow",
+      "name": "冰甲十字弩",
+      "type": "weapon",
+      "weapon": {
+        "kind": "crossbow",
+        "damage": 13,
+        "speed": 0.89,
+        "scale": {
+          "dex": "A",
+          "str": "C"
+        },
+        "look": {
+          "blade": "#7bb8e0",
+          "handle": "#33465c",
+          "guard": "#cceeff",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "dex": 5
+        }
+      },
+      "durability": 440,
+      "rarity": 3,
+      "desc": "冰甲殼製成的重型連弩，彈道平直穿透強。",
+      "icon": {
+        "color": "#7bb8e0"
+      },
+      "edible": false
+    },
+    {
+      "id": "shadow_crossbow",
+      "name": "暗影十字弩",
+      "type": "weapon",
+      "weapon": {
+        "kind": "crossbow",
+        "damage": 17,
+        "speed": 0.86,
+        "scale": {
+          "dex": "S"
+        },
+        "look": {
+          "blade": "#7862b5",
+          "handle": "#2b2442",
+          "guard": "#a88eff",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "dex": 7
+        },
+        "model": [
+          [
+            "box",
+            0.1,
+            0.1,
+            0.78,
+            0,
+            0,
+            0.05,
+            "h"
+          ],
+          [
+            "box",
+            0.075,
+            0.24,
+            0.1,
+            0,
+            -0.14,
+            0.28,
+            "h"
+          ],
+          [
+            "box",
+            0.92,
+            0.06,
+            0.07,
+            0,
+            0.02,
+            -0.28,
+            "a"
+          ],
+          [
+            "cone",
+            0.08,
+            0.22,
+            0.08,
+            0.48,
+            0.04,
+            -0.24,
+            "g",
+            0,
+            0,
+            -0.6
+          ],
+          [
+            "cone",
+            0.08,
+            0.22,
+            0.08,
+            -0.48,
+            0.04,
+            -0.24,
+            "g",
+            0,
+            0,
+            0.6
+          ],
+          [
+            "sphere",
+            0.1,
+            0.1,
+            0.1,
+            0,
+            0.05,
+            -0.26,
+            "g"
+          ],
+          [
+            "box",
+            0.88,
+            0.014,
+            0.014,
+            0,
+            0.05,
+            -0.18,
+            "g",
+            0,
+            0,
+            0,
+            "string"
+          ],
+          [
+            "box",
+            0.03,
+            0.03,
+            0.54,
+            0,
+            0.07,
+            -0.1,
+            "c",
+            0,
+            0,
+            0,
+            "ammo"
+          ]
+        ]
+      },
+      "durability": 560,
+      "rarity": 4,
+      "desc": "暗影翼龍蝠翼打造的紫晶弩，射速極快且帶微光。",
+      "icon": {
+        "color": "#7862b5"
+      },
+      "edible": false
+    },
+    {
+      "id": "dew_sling",
+      "name": "嫩枝大彈弓",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sling",
+        "damage": 5,
+        "speed": 0.29,
+        "scale": {
+          "dex": "B"
+        },
+        "look": {
+          "blade": "#87cc66",
+          "handle": "#5c4028",
+          "guard": "#b8e094",
+          "gem": "#ffe047"
+        }
+      },
+      "durability": 280,
+      "rarity": 1,
+      "desc": "嫩枝角製成的輕巧彈弓，射得快又容易擊暈。",
+      "icon": {
+        "color": "#87cc66"
+      },
+      "edible": false
+    },
+    {
+      "id": "glow_sling",
+      "name": "螢光大彈弓",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sling",
+        "damage": 7,
+        "speed": 0.28,
+        "scale": {
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#66f2d8",
+          "handle": "#384b5e",
+          "guard": "#a3fff0",
+          "gem": "#c27dff"
+        },
+        "req": {
+          "dex": 4
+        }
+      },
+      "durability": 380,
+      "rarity": 2,
+      "desc": "螢光粉塗裝的洞窟彈弓，在暗處也能精準瞄準。",
+      "icon": {
+        "color": "#66f2d8"
+      },
+      "edible": false
+    },
+    {
+      "id": "ember_sling",
+      "name": "餘燼大彈弓",
+      "type": "weapon",
+      "weapon": {
+        "kind": "sling",
+        "damage": 9,
+        "speed": 0.26,
+        "scale": {
+          "dex": "S"
+        },
+        "look": {
+          "blade": "#ff7733",
+          "handle": "#422629",
+          "guard": "#b86342",
+          "gem": "#ffee44"
+        },
+        "req": {
+          "dex": 6
+        },
+        "model": [
+          [
+            "cyl",
+            0.065,
+            0.36,
+            0.065,
+            0,
+            0,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.065,
+            0.32,
+            0.065,
+            -0.11,
+            0.29,
+            0,
+            "a",
+            0,
+            0,
+            0.42
+          ],
+          [
+            "box",
+            0.065,
+            0.32,
+            0.065,
+            0.11,
+            0.29,
+            0,
+            "a",
+            0,
+            0,
+            -0.42
+          ],
+          [
+            "cone",
+            0.07,
+            0.14,
+            0.07,
+            -0.18,
+            0.46,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.07,
+            0.14,
+            0.07,
+            0.18,
+            0.46,
+            0,
+            "g"
+          ],
+          [
+            "box",
+            0.014,
+            0.22,
+            0.014,
+            -0.17,
+            0.46,
+            0.06,
+            "g",
+            -0.6,
+            0,
+            0,
+            "string"
+          ],
+          [
+            "box",
+            0.014,
+            0.22,
+            0.014,
+            0.17,
+            0.46,
+            0.06,
+            "g",
+            -0.6,
+            0,
+            0,
+            "string"
+          ],
+          [
+            "box",
+            0.1,
+            0.05,
+            0.03,
+            0,
+            0.41,
+            0.14,
+            "d",
+            0,
+            0,
+            0,
+            "string"
+          ],
+          [
+            "sphere",
+            0.07,
+            0.07,
+            0.07,
+            0,
+            0.41,
+            0.16,
+            "g",
+            0,
+            0,
+            0,
+            "ammo"
+          ]
+        ]
+      },
+      "durability": 480,
+      "rarity": 3,
+      "desc": "餘燼石與耐火毛製成的高彈力彈弓，連射火力強。",
+      "icon": {
+        "color": "#ff7733"
       },
       "edible": false
     }
@@ -56183,16 +58761,6 @@
       },
       {
         "result": {
-          "id": "prism_sword",
-          "count": 1
-        },
-        "needs": {
-          "prism_gem": 3,
-          "iron_ingot": 2
-        }
-      },
-      {
-        "result": {
           "id": "charm_wise",
           "count": 1
         },
@@ -56293,16 +58861,6 @@
       },
       {
         "result": {
-          "id": "frost_sword",
-          "count": 1
-        },
-        "needs": {
-          "frost_tusk": 3,
-          "iron_ingot": 2
-        }
-      },
-      {
-        "result": {
           "id": "charm_cold",
           "count": 1
         },
@@ -56353,16 +58911,6 @@
       },
       {
         "result": {
-          "id": "prism_sword",
-          "count": 1
-        },
-        "needs": {
-          "amethyst_bit": 3,
-          "iron_ingot": 2
-        }
-      },
-      {
-        "result": {
           "id": "charm_guard",
           "count": 1
         },
@@ -56393,17 +58941,6 @@
       },
       {
         "result": {
-          "id": "frost_sword",
-          "count": 1
-        },
-        "needs": {
-          "ice_core": 2,
-          "frost_tusk": 2,
-          "iron_ingot": 1
-        }
-      },
-      {
-        "result": {
           "id": "ice_helm",
           "count": 1
         },
@@ -56424,34 +58961,12 @@
       },
       {
         "result": {
-          "id": "prism_sword",
-          "count": 1
-        },
-        "needs": {
-          "aurora_dust": 2,
-          "prism_gem": 1,
-          "iron_ingot": 2
-        }
-      },
-      {
-        "result": {
           "id": "obsidian_helm",
           "count": 1
         },
         "needs": {
           "obsidian_chip": 3,
           "iron_ingot": 1
-        }
-      },
-      {
-        "result": {
-          "id": "obsidian_sword",
-          "count": 1
-        },
-        "needs": {
-          "obsidian_chip": 3,
-          "ember_core": 1,
-          "iron_ingot": 2
         }
       },
       {
@@ -56472,16 +58987,6 @@
         "needs": {
           "amethyst_bit": 3,
           "iron_ingot": 1
-        }
-      },
-      {
-        "result": {
-          "id": "dino_sword",
-          "count": 1
-        },
-        "needs": {
-          "dino_fang": 3,
-          "iron_ingot": 2
         }
       },
       {
@@ -56512,16 +59017,6 @@
         "needs": {
           "dino_plate": 2,
           "iron_ingot": 1
-        }
-      },
-      {
-        "result": {
-          "id": "wyvern_sword",
-          "count": 1
-        },
-        "needs": {
-          "wyvern_scale": 3,
-          "iron_ingot": 2
         }
       },
       {
@@ -56558,6 +59053,68 @@
       },
       {
         "result": {
+          "id": "charm_light",
+          "count": 1
+        },
+        "needs": {
+          "thunder_horn": 1,
+          "spark_gland": 2,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "frost_sword",
+          "count": 1
+        },
+        "needs": {
+          "frost_tusk": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "prism_sword",
+          "count": 1
+        },
+        "needs": {
+          "prism_gem": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "obsidian_sword",
+          "count": 1
+        },
+        "needs": {
+          "obsidian_chip": 3,
+          "ember_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dino_sword",
+          "count": 1
+        },
+        "needs": {
+          "dino_fang": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "wyvern_sword",
+          "count": 1
+        },
+        "needs": {
+          "wyvern_scale": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
           "id": "thunder_sword",
           "count": 1
         },
@@ -56569,13 +59126,430 @@
       },
       {
         "result": {
-          "id": "charm_light",
+          "id": "petal_dual",
+          "count": 1
+        },
+        "needs": {
+          "fox_tail": 2,
+          "scale_chip": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "frost_dual",
+          "count": 1
+        },
+        "needs": {
+          "frost_fur": 3,
+          "frost_tusk": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "molten_dual",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 1,
+          "flame_scale": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "bee_rapier",
+          "count": 1
+        },
+        "needs": {
+          "bee_wax": 3,
+          "boar_spine": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "ice_rapier",
+          "count": 1
+        },
+        "needs": {
+          "ice_shard": 3,
+          "chill_scale": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "amethyst_rapier",
+          "count": 1
+        },
+        "needs": {
+          "amethyst_bit": 3,
+          "echo_wing": 2,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "wind_katana",
+          "count": 1
+        },
+        "needs": {
+          "moth_dust": 3,
+          "crest_plum": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "frostw_katana",
+          "count": 1
+        },
+        "needs": {
+          "frost_wing": 3,
+          "ice_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "flame_katana",
+          "count": 1
+        },
+        "needs": {
+          "flame_scale": 4,
+          "molten_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "oak_greatsword",
+          "count": 1
+        },
+        "needs": {
+          "oak_heart": 2,
+          "hard_bark": 4,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "aurora_gsword",
+          "count": 1
+        },
+        "needs": {
+          "aurora_dust": 3,
+          "ice_core": 2,
+          "iron_ingot": 3
+        }
+      },
+      {
+        "result": {
+          "id": "molten_gsword",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "flame_scale": 4,
+          "iron_ingot": 3
+        }
+      },
+      {
+        "result": {
+          "id": "shell_waraxe",
+          "count": 1
+        },
+        "needs": {
+          "crab_shell": 4,
+          "stone_hide": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "basalt_waraxe",
+          "count": 1
+        },
+        "needs": {
+          "basalt_horn": 3,
+          "magma_drop": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "obsidian_waraxe",
+          "count": 1
+        },
+        "needs": {
+          "obsidian_chip": 4,
+          "molten_core": 1,
+          "iron_ingot": 3
+        }
+      },
+      {
+        "result": {
+          "id": "stone_hammer",
+          "count": 1
+        },
+        "needs": {
+          "stone_core": 2,
+          "ore_scrap": 4,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "icecore_hammer",
+          "count": 1
+        },
+        "needs": {
+          "ice_core": 3,
+          "ice_carapace": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "lava_hammer",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "obsidian_chip": 3,
+          "ember_core": 2
+        }
+      },
+      {
+        "result": {
+          "id": "spine_spear",
+          "count": 1
+        },
+        "needs": {
+          "boar_spine": 4,
+          "hard_bark": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "frost_spear",
+          "count": 1
+        },
+        "needs": {
+          "frost_tusk": 3,
+          "ice_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "thunder_spear",
+          "count": 1
+        },
+        "needs": {
+          "thunder_horn": 2,
+          "thunder_dust": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dino_halberd",
+          "count": 1
+        },
+        "needs": {
+          "dino_plate": 3,
+          "dino_fang": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "chill_halberd",
+          "count": 1
+        },
+        "needs": {
+          "chill_scale": 3,
+          "frost_horn": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "flame_halberd",
+          "count": 1
+        },
+        "needs": {
+          "flame_scale": 4,
+          "ember_plume": 2,
+          "iron_ingot": 3
+        }
+      },
+      {
+        "result": {
+          "id": "moss_flail",
+          "count": 1
+        },
+        "needs": {
+          "moss_brick": 4,
+          "vine_rope": 3,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "snow_flail",
+          "count": 1
+        },
+        "needs": {
+          "snow_pearl": 3,
+          "ice_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "thunder_flail",
           "count": 1
         },
         "needs": {
           "thunder_horn": 1,
-          "spark_gland": 2,
+          "thunder_dust": 4,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "crab_fist",
+          "count": 1
+        },
+        "needs": {
+          "mud_shell": 3,
+          "crab_shell": 2
+        }
+      },
+      {
+        "result": {
+          "id": "quartz_fist",
+          "count": 1
+        },
+        "needs": {
+          "quartz_chip": 4,
+          "stone_core": 1,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "flame_fist",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 1,
+          "ember_core": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "vine_bow",
+          "count": 1
+        },
+        "needs": {
+          "vine_rope": 3,
+          "dew_horn": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "owl_bow",
+          "count": 1
+        },
+        "needs": {
+          "owl_feather": 3,
+          "frost_horn": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "jade_bow",
+          "count": 1
+        },
+        "needs": {
+          "wyvern_scale": 3,
+          "oak_heart": 1,
           "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "bark_crossbow",
+          "count": 1
+        },
+        "needs": {
+          "hard_bark": 4,
+          "vine_rope": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "ice_crossbow",
+          "count": 1
+        },
+        "needs": {
+          "ice_carapace": 4,
+          "ice_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "shadow_crossbow",
+          "count": 1
+        },
+        "needs": {
+          "echo_wing": 3,
+          "amethyst_bit": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dew_sling",
+          "count": 1
+        },
+        "needs": {
+          "dew_horn": 2,
+          "vine_rope": 2,
+          "soft_wool": 2
+        }
+      },
+      {
+        "result": {
+          "id": "glow_sling",
+          "count": 1
+        },
+        "needs": {
+          "glow_powder": 3,
+          "spark_gland": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "ember_sling",
+          "count": 1
+        },
+        "needs": {
+          "ember_core": 3,
+          "ash_fur": 2,
+          "iron_ingot": 1
         }
       }
     ]
@@ -56654,24 +59628,63 @@
       "grass_chest": 24,
       "ice_helm": 24,
       "frost_chest": 34,
-      "frost_sword": 24,
+      "frost_sword": 36,
       "dino_fang": 10,
       "dino_plate": 10,
       "stone_helm": 34,
       "obsidian_helm": 34,
-      "obsidian_sword": 34,
+      "obsidian_sword": 40,
       "amethyst_helm": 34,
-      "dino_sword": 34,
+      "dino_sword": 40,
       "dino_chest": 34,
       "dino_boots": 34,
       "wyvern_scale": 4,
       "flame_scale": 10,
       "molten_core": 24,
       "thunder_horn": 24,
-      "wyvern_sword": 34,
+      "wyvern_sword": 40,
       "flame_helm": 34,
       "molten_chest": 34,
-      "thunder_sword": 34
+      "thunder_sword": 49,
+      "petal_dual": 33,
+      "frost_dual": 42,
+      "molten_dual": 55,
+      "bee_rapier": 34,
+      "ice_rapier": 43,
+      "amethyst_rapier": 56,
+      "wind_katana": 36,
+      "frostw_katana": 49,
+      "flame_katana": 65,
+      "oak_greatsword": 50,
+      "aurora_gsword": 71,
+      "molten_gsword": 91,
+      "shell_waraxe": 43,
+      "basalt_waraxe": 62,
+      "obsidian_waraxe": 80,
+      "stone_hammer": 50,
+      "icecore_hammer": 68,
+      "lava_hammer": 86,
+      "spine_spear": 39,
+      "frost_spear": 57,
+      "thunder_spear": 75,
+      "dino_halberd": 48,
+      "chill_halberd": 62,
+      "flame_halberd": 80,
+      "moss_flail": 42,
+      "snow_flail": 61,
+      "thunder_flail": 80,
+      "crab_fist": 28,
+      "quartz_fist": 39,
+      "flame_fist": 50,
+      "vine_bow": 37,
+      "owl_bow": 50,
+      "jade_bow": 68,
+      "bark_crossbow": 41,
+      "ice_crossbow": 59,
+      "shadow_crossbow": 77,
+      "dew_sling": 32,
+      "glow_sling": 42,
+      "ember_sling": 52
     }
   }
 }
