@@ -251,7 +251,7 @@ function openSkills(game, atCamp = false, after = null) {
         const learned = gr.has(n.id), c = gr.canLearn(n.id);
         const st = learned ? 'learned' : c.ok ? 'ready' : 'locked';
         const eq = gr.d.ult === n.id ? '<span class="sk-eq">裝備中</span>' : '';
-        return `<button class="sk-node ${st} ${n.type} ${sel === n.id ? 'sel' : ''}" data-n="${n.id}"><b>${n.name}</b><span>${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '強化' : '被動'}${n.free ? '．初始' : `．${n.cost} 點`}</span>${eq}</button>`;
+        return `<button class="sk-node ${st} ${n.type} ${sel === n.id ? 'sel' : ''}" data-n="${n.id}"><b>${n.name}</b><span>${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '強化' : n.type === 'skill' ? '主動' : '被動'}${n.free ? '．初始' : `．${n.cost} 點`}</span>${eq}</button>`;
       }).join('<div class="sk-link"></div>')}</div>`).join('')}</div>
       <p class="muted">每條分支由下往上學。學大絕招要通過「技能試煉」（3 題答對 2 題）。${atCamp ? '' : '到營火堆可以免費重置技能點數。'}</p>`;
     bodyEl.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { sel = b.dataset.n; render(); });
@@ -261,7 +261,7 @@ function openSkills(game, atCamp = false, after = null) {
     const box = p.querySelector('#skInfo');
     if (!sel) { box.innerHTML = '<span class="muted">點一下技能看說明。</span>'; return; }
     const n = NODES[sel], learned = gr.has(sel), c = gr.canLearn(sel);
-    box.innerHTML = `<b style="font-size:19px">${n.name}</b> <span class="muted">${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '大絕招強化' : '被動技能'}</span>
+    box.innerHTML = `<b style="font-size:19px">${n.name}</b> <span class="muted">${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '大絕招強化' : n.type === 'skill' ? '主動技能' : '被動技能'}</span>
       <div style="margin:6px 0">${esc(n.desc)}</div>
       <div class="row">
         ${learned ? '<span style="color:#8f8">✔ 已經學會</span>' : `<button class="btn small ${c.ok ? 'green' : 'gray'}" id="skLearn" ${c.ok ? '' : 'disabled'}>${n.type === 'ult' ? '挑戰技能試煉並學習' : '學習'}（${n.cost} 點）</button>${c.ok ? '' : `<span class="muted">${esc(c.why)}</span>`}`}

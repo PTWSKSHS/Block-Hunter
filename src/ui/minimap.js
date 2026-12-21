@@ -29,7 +29,16 @@ export function setupMinimap(game) {
     e.stopPropagation(); zoomI = Math.max(0, Math.min(ZOOMS.length - 1, zoomI + Number(b.dataset.z))); draw();
   }));
   wrap.querySelector('[data-big]').addEventListener('click', (e) => { e.stopPropagation(); toggleBig(); });
-  cv.addEventListener('click', () => { if (!big) toggleBig(); });
+  cv.addEventListener('click', (e) => {
+    if (!big) return toggleBig();
+    // 大地圖：點地圖位置 → 魔法傳送
+    if (!game.teleport || !game.player) return;
+    const r = cv.getBoundingClientRect();
+    const W = cv.width, z = ZOOMS[zoomI] * 1.5;
+    const sx = (e.clientX - r.left) * (W / r.width), sy = (e.clientY - r.top) * (W / r.height);
+    const x = game.player.pos.x + (sx - W / 2) / z, wz = game.player.pos.z + (sy - W / 2) / z;
+    game.teleport.magic(x, wz, explored.has(Math.floor(x / TILE) + ',' + Math.floor(wz / TILE)));
+  });
 
   function toggleBig() {
     big = !big;
@@ -117,6 +126,7 @@ export function setupMinimap(game) {
     // 營火堆、商店
     const camps = (game.growth && game.growth.d && game.growth.d.camps) || [];
     for (const c of camps) mark(c.x + 0.5, c.z + 0.5, '🔥', big ? c.name : '');
+    if (game.teleport) for (const t of game.teleport.points) mark(t.x, t.z, game.teleport.active.has(t.id) ? '🌀' : '⚪', big ? t.name : '');
     if (game.shopPos) mark(game.shopPos.x + 0.5, game.shopPos.z + 0.5, '🏪', big ? '雜貨攤' : '');
     // 大型魔物巢穴與重生倒數
     const lines = [];

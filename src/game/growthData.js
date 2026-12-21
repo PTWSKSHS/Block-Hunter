@@ -75,6 +75,14 @@ export const TREES = {
   },
   hammer: { name: '重戰錘', locked: '拿到重戰錘之後開放（之後的版本加入）', branches: [] },
   bow: { name: '獵人弓', locked: '拿到獵人弓之後開放（之後的版本加入）', branches: [] },
+  common: {
+    name: '共同技能',
+    branches: [
+      { id: 'travel', name: '旅行', nodes: [
+        { id: 'co_tp', name: '魔法傳送', type: 'skill', cost: 10, desc: '打開大地圖（M），點任何去過的地方就能直接傳送過去。冷卻 90 秒，和頭目戰鬥時不能用。（站在傳送點上互相傳送不用學這招）' },
+      ] },
+    ],
+  },
   wisdom: {
     name: '智慧之道',
     branches: [
