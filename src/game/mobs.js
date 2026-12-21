@@ -305,7 +305,12 @@ export class MobManager {
     const dl = g.daylight();
     this.hemi.intensity = 0.5 + dl * 1.2;
     this.sun.intensity = dl * 1.2;
-    for (const m of this.list) if (m.alive) m.update(dt);
+    for (const m of this.list) {
+      if (!m.alive) continue;
+      // 被武器打暈：只受重力影響、原地搖晃
+      if (m.stunT > 0) { m.stunT -= dt; m.baseUpdate(dt); if (m.group) m.group.rotation.z = Math.sin(m.stunT * 25) * 0.12; if (m.stunT <= 0 && m.group) m.group.rotation.z = 0; continue; }
+      m.update(dt);
+    }
     // 移除死亡或太遠的
     const p = g.player.pos;
     for (let i = this.list.length - 1; i >= 0; i--) {

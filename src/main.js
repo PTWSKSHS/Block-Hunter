@@ -320,6 +320,7 @@ class Game {
     if (this.extraInfo) this.hud.info.textContent += this.extraInfo();
 
     this.renderer.render(this.scene, this.camera);
+    if (this.heldView) { this.heldView.update(dt); this.heldView.render(this.renderer, this.camera); }
   }
 
   clockText() {

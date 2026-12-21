@@ -118,6 +118,78 @@ export class Effects {
     }, this.camera);
   }
 
+  // ---------- 各類武器的出手特效 ----------
+  weaponFx(fx, color, big = false) {
+    const col = color ? new THREE.Color(color).getHex() : 0x9fe8ff;
+    const cam = this.camera;
+    const arc = (r0, r1, rotZ, life, sweep = 2.8, flip = false, y = -0.25, z = -0.95, rx = -0.85, c = col) => {
+      const m = this.arcMesh(r0, r1, c);
+      const grp = new THREE.Group();
+      grp.position.set(0, y, z); grp.rotation.z = rotZ; m.rotation.x = rx;
+      if (flip) m.scale.x = -1;
+      grp.add(m);
+      this.add(grp, life, (e, k) => {
+        const u = m.material.uniforms;
+        u.uHead.value = ((-0.3 + sweep * Math.min(1, k * 1.6)) % 6.2831853 + 6.2831853) % 6.2831853;
+        u.uLen.value = 1.2 + k * 0.8;
+        u.uFade.value = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4;
+      }, cam);
+    };
+    const side = (this.slashSide = -(this.slashSide || 1));
+    const streak = (len, w, x, y, c = col, life = 0.16) => {
+      // 往前刺的直線光
+      const mat = new THREE.MeshBasicMaterial({ color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, w, len), mat);
+      m.position.set(x, y, -0.6 - len / 2); m.renderOrder = 999;
+      this.add(m, life, (e, k) => { m.scale.set(1 - k * 0.6, 1 - k * 0.6, 0.4 + k * 1.2); mat.opacity = 1 - k; }, cam);
+    };
+    const ring = (r, c, life = 0.22, z = -1.1) => {
+      const m = this.arcMesh(r * 0.6, r, c);
+      m.position.set(0, -0.1, z);
+      this.add(m, life, (e, k) => { const u = m.material.uniforms; u.uHead.value = 6.28; u.uLen.value = 6.28; u.uFade.value = 1 - k; m.scale.setScalar(0.5 + k); }, cam);
+    };
+    switch (fx) {
+      case 'twin': arc(0.4, 0.85, 0.5, 0.16); arc(0.4, 0.85, -0.5, 0.16, 2.8, true); break;
+      case 'thrust': streak(1.6, 0.05, 0.05, -0.18); streak(1.2, 0.02, 0.05, -0.18, 0xffffff); break;
+      case 'lance': streak(2.6, 0.09, 0.08, -0.22); streak(2.2, 0.03, 0.08, -0.22, 0xffffff); ring(0.25, col, 0.18, -1.4); break;
+      case 'wide': arc(0.6, 1.35, side > 0 ? 0.15 : -0.15, 0.24, 3.4, side < 0, -0.3, -1.1); break;
+      case 'heavy': arc(0.5, 1.4, side > 0 ? 0.6 : -0.6, 0.32, 3.2, side < 0, -0.3, -1.1); if (big) { this.screenFlash('rgba(255,220,140,0.5)', 200); } break;
+      case 'chop': arc(0.4, 1.1, 1.45, 0.24, 2.6); break;
+      case 'quake': arc(0.45, 1.2, 1.3, 0.28); this.after(0.12, () => { const p = this.game && this.game.player; if (p) this.shockwave(p.pos.clone().add(new THREE.Vector3(0, 0, 0)), big ? 5 : 3, col, 0.4); }); break;
+      case 'orbit': arc(0.7, 1.05, 0.2, 0.34, 6.2, side < 0, -0.2, -1.0, -1.2); break;
+      case 'burst': ring(0.22, col, 0.15, -0.9 - Math.random() * 0.1); break;
+      case 'arc': this.slash('sword', col); break;
+      default: this.slash(fx === 'none' ? 'none' : 'sword', fx === 'none' ? undefined : col);
+    }
+  }
+
+  // 飛行中的箭、弩箭、彈丸
+  projectile(fx, color, ammoColor) {
+    const grp = new THREE.Group();
+    if (fx === 'pellet') {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshLambertMaterial({ color: ammoColor || 0x888888 }));
+      grp.add(m);
+    } else {
+      const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, fx === 'bolt' ? 0.55 : 0.75), new THREE.MeshLambertMaterial({ color: 0x9a6b3a }));
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.14, 6), new THREE.MeshLambertMaterial({ color: 0xd8dde6 }));
+      tip.rotation.x = Math.PI / 2; tip.position.z = fx === 'bolt' ? 0.33 : 0.43;
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.01, 0.14), new THREE.MeshBasicMaterial({ color: color ? new THREE.Color(color) : 0xffffff }));
+      fin.position.z = fx === 'bolt' ? -0.24 : -0.33;
+      grp.add(shaft, tip, fin);
+    }
+    // 光尾巴：讓孩子看得清楚飛到哪
+    const trail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.2), new THREE.MeshBasicMaterial({ color: color ? new THREE.Color(color) : 0xffffff, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+    trail.position.z = -0.7;
+    grp.add(trail);
+    this.scene.add(grp);
+    return grp;
+  }
+
+  removeProjectile(grp) {
+    this.scene.remove(grp);
+    grp.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  }
+
   // 命中火花：閃光＋放射光條
   hitSpark(pt, color = 0xffffff, big = false) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));

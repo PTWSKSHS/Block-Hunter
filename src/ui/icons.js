@@ -3,6 +3,7 @@ import { BLOCKS } from '../engine/blocks.js';
 import { buildAtlasCanvas } from '../engine/textures.js';
 import { ATLAS_COLS } from '../engine/blocks.js';
 import { ITEMS } from '../game/items.js';
+import { drawWeaponIcon } from '../game/weapons.js';
 
 const cache = {};
 
@@ -94,6 +95,7 @@ export function iconURL(itemId) {
       const atlas = buildAtlasCanvas();
       ctx.drawImage(atlas, (b.tex.side % ATLAS_COLS) * 16, Math.floor(b.tex.side / ATLAS_COLS) * 16, 16, 16, 0, 0, 16, 16);
     } else drawBlock(ctx, it.icon.block);
-  } else if (it.icon) drawShape(ctx, it.icon.shape, it.icon.color || '#ccc');
+  } else if (it.weapon && !(it.icon && it.icon.custom)) drawWeaponIcon(ctx, it);
+  else if (it.icon) drawShape(ctx, it.icon.shape, it.icon.color || '#ccc');
   return (cache[itemId] = c.toDataURL());
 }

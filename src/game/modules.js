@@ -10,6 +10,7 @@ import { MobManager } from './mobs.js';
 import { MossBeast, Carcass, findNest } from './mossbeast.js';
 import { BigMonster, findBossNest, BIOME_NUM } from './bigmonster.js';
 import { Combat } from './combat.js';
+import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
 import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
@@ -120,6 +121,7 @@ export async function setupModules(game) {
     if (game.mobs) game.mobs.clear();
     game.mobs = new MobManager(game, monsters);
     game.combat = new Combat(game);
+    if (!game.heldView) game.heldView = new HeldView(game);
     game.nest = findNest(game.world.gen, game.seed);
     game.nests = [];
     for (const [key, def] of Object.entries(monsters.large)) {

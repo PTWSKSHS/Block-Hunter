@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { ITEMS } from './items.js';
 import { NODES } from './growthData.js';
+import { weaponClass, weaponLook } from './weapons.js';
 
 const REACH = 3.6;
 const COMBO_MULT = [1.0, 1.5, 2.0, 2.5];   // 第 4 段要學會「連擊專注」
@@ -21,52 +22,221 @@ export class Combat {
     if (it && it.weapon) {
       const stack = this.game.inv.slots[this.game.inv.selected];
       const wd = gr ? gr.weaponDamage(stack, it) : { damage: it.weapon.damage, short: '' };
-      return { damage: wd.damage, speed: it.weapon.speed, kind: it.weapon.kind, weapon: true, short: wd.short };
+      const cls = weaponClass(it);
+      return { damage: wd.damage, speed: it.weapon.speed ?? cls.speed, kind: it.weapon.kind || 'sword', family: cls.family, cls, weapon: true, short: wd.short, color: weaponLook(it).g || weaponLook(it).a, it };
     }
-    if (it && it.tool) return { damage: it.tool.damage, speed: 0.55, kind: 'none' };
-    return { damage: 1, speed: 0.45, kind: 'none' };
+    if (it && it.tool) return { damage: it.tool.damage, speed: 0.55, kind: 'none', family: 'none' };
+    return { damage: 1, speed: 0.45, kind: 'none', family: 'none' };
   }
 
-  // 每幀按住攻擊時呼叫；瞄準到魔物回傳 true（就不會挖方塊）
+  // 彈藥：遠程武器依序找背包裡的彈藥
+  ammoSlot(cls) {
+    const inv = this.game.inv;
+    for (const id of (cls && cls.ammo) || []) {
+      const i = inv.slots.findIndex((s) => s && s.id === id && s.count > 0);
+      if (i >= 0) return i;
+    }
+    return -1;
+  }
+  ammoLeft() {
+    const w = this.weaponInfo();
+    if (!w.cls || !w.cls.ammo) return 1;
+    let n = 0;
+    for (const s of this.game.inv.slots) if (s && w.cls.ammo.includes(s.id)) n += s.count;
+    return n;
+  }
+
+  // 每幀按住攻擊時呼叫；瞄準到魔物（或正在蓄力、射擊）回傳 true（就不會挖方塊）
   tryAttack(origin, dir, blockDist) {
     const g = this.game;
     if (!g.mobs) return false;
-    const hit = g.mobs.raycast(origin, dir, Math.min(REACH, blockDist + 0.01));
-    if (!hit) return false;
-    if (this.cd > 0) return true;
     const w = this.weaponInfo();
-    this.cd = w.speed;
-    const gr = g.growth;
-    const bonus = gr ? gr.onHit() : { mult: 1, crit: false };
-    let dmg = w.damage * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0));   // 料理加成
-    let cls = '';
-    if (hit.part === 'head') { dmg *= gr ? gr.weakMult() : 1.5; cls = 'weak'; }
-    if (bonus.crit || Math.random() < 0.1) { dmg *= 1.5; cls = 'crit'; }
-    if (w.short && !this.shortWarned) { this.shortWarned = true; g.hud.toast(`素質不夠（${w.short}），傷害打七折`, 'warn'); }
-    if (hit.mob.isBoss && hit.mob.state === 'sleep') dmg *= 2;
-    if (hit.mob.isBoss && hit.mob.state === 'recover') dmg *= 1.2;
-    dmg = Math.round(dmg);
-    const pt = origin.clone().addScaledVector(dir, hit.dist);
-    hit.mob.damage(dmg, hit.part, g);
-    this.feedback(pt, dmg, cls, hit.mob.isBoss);
-    if (g.effects) {
-      g.effects.slash(w.kind);
-      g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : 0xffffff, hit.mob.isBoss || !!cls);
+    const C = w.cls;
+    this.aimO = origin.clone(); this.aimD = dir.clone();
+    if (C && C.ranged) {
+      // 遠程：瞄著近距離方塊時照常挖；其他情況拉弓／射擊
+      if (blockDist < 3.6 && !this.chargeT0) return false;
+      if (this.cd > 0) return true;
+      if (this.ammoSlot(C) < 0) {
+        if (!this.ammoWarned) { this.ammoWarned = true; g.hud.toast(`沒有${C.ammo.includes('arrow') ? '箭矢' : '彈丸'}了！到工作台做（1 個材料就能做 100 個）`, 'warn'); }
+        return true;
+      }
+      if (!C.charge) { this.fire(w, 1); return true; }
+      if (!this.chargeT0) { this.chargeT0 = performance.now(); this.chargeItem = w.it && w.it.id; }
+      return true;
     }
-    this.addUlt(dmg * (hit.mob.isBoss ? 1.3 : 0.8) * (gr ? gr.ultGainMult() : 1));
-    if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
-    g.hud.swing();
+    const reach = C ? C.reach : REACH;
+    const hit = g.mobs.raycast(origin, dir, Math.min(reach, blockDist + 0.01));
+    if (!hit && !this.chargeT0 && !(C && (C.sweep || C.pierce) && blockDist > reach && this.areaTargets(C, origin, dir, reach).length)) return false;
+    if (this.cd > 0) return true;
+    if (C && C.charge) { if (!this.chargeT0) { this.chargeT0 = performance.now(); this.chargeItem = w.it && w.it.id; } return true; }
+    this.strike(w, origin, dir, 1);
     return true;
   }
 
-  // 沒打到東西時揮空：一樣有刀光
-  swingAir() {
+  chargeRatio() {
+    const C = this.weaponInfo().cls;
+    if (!this.chargeT0 || !C || !C.charge) return 0;
+    return Math.min(1, (performance.now() - this.chargeT0) / 1000 / C.charge);
+  }
+
+  // 放開攻擊鍵：蓄力武器在這時出手
+  release() {
+    const w = this.weaponInfo();
+    const r = this.chargeRatio();
+    this.chargeT0 = 0;
+    if (!w.cls || !this.aimO) return;
+    const mul = 1 + ((w.cls.chargeMul || 1) - 1) * r;
+    if (w.cls.ranged) this.fire(w, r);
+    else this.strike(w, this.aimO, this.aimD, mul, r >= 1);
+  }
+
+  // 扇形或直線範圍內的魔物
+  areaTargets(C, origin, dir, reach) {
+    const out = [];
+    const fl = Math.hypot(dir.x, dir.z) || 1;
+    for (const m of this.game.mobs.list) {
+      if (!m.alive) continue;
+      const tx = m.pos.x - origin.x, ty = m.pos.y + m.height * 0.5 - origin.y, tz = m.pos.z - origin.z;
+      if (C.pierce) {
+        const along = tx * dir.x + ty * dir.y + tz * dir.z;
+        if (along < 0 || along > reach + m.radius) continue;
+        const px = tx - dir.x * along, py = ty - dir.y * along, pz = tz - dir.z * along;
+        if (Math.hypot(px, py, pz) > m.radius + 0.5) continue;
+      } else {
+        const fd = Math.hypot(tx, tz);
+        if (fd > reach + m.radius || Math.abs(ty) > m.height * 0.5 + 1.6) continue;
+        const cos = (tx * dir.x + tz * dir.z) / ((fd || 1) * fl);
+        if (fd > m.radius + 0.5 && cos < Math.cos((C.sweep / 2) * Math.PI / 180)) continue;
+      }
+      out.push(m);
+    }
+    return out;
+  }
+
+  // 近戰出手：依類別決定打幾隻、打幾下
+  strike(w, origin, dir, mul = 1, full = false) {
+    const g = this.game, C = w.cls;
+    this.cd = w.speed;
+    const reach = C ? C.reach : REACH;
+    const main = g.mobs.raycast(origin, dir, reach);
+    const targets = new Map();
+    if (main) targets.set(main.mob, main);
+    if (C && (C.sweep || C.pierce)) for (const m of this.areaTargets(C, origin, dir, reach)) if (!targets.has(m)) targets.set(m, { mob: m, part: 'body', dist: m.pos.distanceTo(origin) });
+    const fx = g.effects;
+    if (fx) fx.weaponFx(C ? C.fx : 'none', w.color, mul > 1.3);
+    g.hud.swing();
+    g.heldView && g.heldView.swing();
+    if (!targets.size) { g.audio.swing && g.audio.swing(); return false; }
+    const hits = (C && C.hits) || 1;
+    for (let i = 0; i < hits; i++) {
+      const go = () => {
+        for (const h of targets.values()) if (h.mob.alive) this.applyHit(w, h.mob, h.part, origin.clone().addScaledVector(dir, Math.min(h.dist, reach)), mul * ((C && C.hitMul) || 1), full);
+        if (i > 0) { g.heldView && g.heldView.swing(); fx && fx.weaponFx(C.fx, w.color, false); }
+      };
+      if (i && fx) fx.after(0.1 * i, go); else go();
+    }
+    if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
+    return true;
+  }
+
+  // 一次命中：傷害、爆擊、暈眩、回饋、大絕量表
+  applyHit(w, mob, part, pt, mul = 1, big = false) {
+    const g = this.game, C = w.cls;
+    const gr = g.growth;
+    const bonus = gr ? gr.onHit() : { mult: 1, crit: false };
+    let dmg = w.damage * mul * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0));   // 料理加成
+    let cls = '';
+    if (part === 'head') { dmg *= gr ? gr.weakMult() : 1.5; cls = 'weak'; }
+    if (bonus.crit || Math.random() < 0.1 + ((C && C.crit) || 0)) { dmg *= 1.5; cls = 'crit'; }
+    if (w.short && !this.shortWarned) { this.shortWarned = true; g.hud.toast(`素質不夠（${w.short}），傷害打七折`, 'warn'); }
+    if (mob.isBoss && mob.state === 'sleep') dmg *= 2;
+    if (mob.isBoss && mob.state === 'recover') dmg *= 1.2;
+    dmg = Math.round(dmg);
+    mob.damage(dmg, part, g);
+    this.feedback(pt, dmg, cls, mob.isBoss || big);
+    if (g.effects) g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : (w.color ? new THREE.Color(w.color).getHex() : 0xffffff), mob.isBoss || !!cls || big);
+    if (C && C.stun && mob.alive && Math.random() < C.stun * mul) this.stun(mob, pt);
+    this.addUlt(dmg * (mob.isBoss ? 1.3 : 0.8) * (gr ? gr.ultGainMult() : 1));
+  }
+
+  // 暈眩：小魔物停住 1.2 秒；大型魔物累積 3 次才會暈倒
+  stun(mob, pt) {
+    const g = this.game;
+    if (mob.isBoss) {
+      mob.stunBuild = (mob.stunBuild || 0) + 1;
+      if (mob.stunBuild < 3 || ['sleep', 'recover', 'limp'].includes(mob.state)) return;
+      mob.stunBuild = 0;
+      mob.setState && mob.setState('recover', 2.8);
+      g.hud.toast(`${mob.def.name}被打暈了！快攻擊！`, 'big');
+    } else mob.stunT = 1.2;
+    this.damageNumber(pt.clone().setY(pt.y + 0.6), '暈', 'weak');
+    g.particles.colorBurst(pt.x, pt.y + 0.5, pt.z, 0xffe14a, 8, 2, 0.8);
+  }
+
+  // 遠程：射出箭或彈丸
+  fire(w, r) {
+    const g = this.game, C = w.cls;
+    const slot = this.ammoSlot(C);
+    if (slot < 0) return;
+    const s = g.inv.slots[slot];
+    const ammoId = s.id;
+    s.count--; if (s.count <= 0) g.inv.slots[slot] = null;
+    g.inv.changed && g.inv.changed();
+    this.cd = w.speed;
+    const mul = C.charge ? 0.6 + ((C.chargeMul || 1) - 0.6) * r : 1;
+    const bonus = (ITEMS[ammoId] && ITEMS[ammoId].ammo && ITEMS[ammoId].ammo.damage) || 0;
+    const speed = C.ranged.speed * (C.charge ? 0.55 + 0.45 * r : 1);
+    const pos = this.aimO.clone().addScaledVector(this.aimD, 0.5);
+    const vel = this.aimD.clone().multiplyScalar(speed);
+    const mesh = g.effects ? g.effects.projectile(C.fx, w.color, ITEMS[ammoId] && ITEMS[ammoId].icon && ITEMS[ammoId].icon.color) : null;
+    if (mesh) mesh.position.copy(pos);
+    (this.shots = this.shots || []).push({ pos, vel, mesh, life: 3, w, mul, bonus, C, hitSet: new Set(), full: r >= 1 });
+    g.audio.swing && g.audio.swing();
+    g.heldView && g.heldView.swing();
+    if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
+  }
+
+  updateShots(dt) {
+    const g = this.game;
+    if (!this.shots || !this.shots.length) return;
+    const d = new THREE.Vector3();
+    for (let i = this.shots.length - 1; i >= 0; i--) {
+      const s = this.shots[i];
+      s.life -= dt;
+      let dead = s.life <= 0;
+      if (!s.stuck && !dead) {
+        s.vel.y -= s.C.ranged.gravity * dt;
+        const len = s.vel.length() * dt;
+        d.copy(s.vel).normalize();
+        const hit = g.mobs.raycast(s.pos, d, len);
+        if (hit && !s.hitSet.has(hit.mob)) {
+          s.hitSet.add(hit.mob);
+          const pt = s.pos.clone().addScaledVector(d, hit.dist);
+          const ww = { ...s.w, damage: s.w.damage + s.bonus };
+          this.applyHit(ww, hit.mob, hit.part, pt, s.mul, s.full);
+          if (!s.C.ranged.pierce) dead = true;
+        }
+        const wb = !dead && g.world.raycast(s.pos, d, len);
+        if (wb) { s.pos.addScaledVector(d, Math.max(0, wb.dist - 0.1)); s.stuck = true; s.life = Math.min(s.life, 1.5); }
+        else if (!dead) s.pos.addScaledVector(s.vel, dt);
+        if (s.mesh) { s.mesh.position.copy(s.pos); s.mesh.lookAt(s.pos.clone().add(d)); }
+      }
+      if (dead) { if (s.mesh) g.effects.removeProjectile(s.mesh); this.shots.splice(i, 1); }
+    }
+  }
+
+  // 沒打到東西時揮空：一樣有刀光（蓄力型武器改成開始蓄力）
+  swingAir(origin, dir) {
     if (this.cd > 0) return;
     const w = this.weaponInfo();
+    if (origin) { this.aimO = origin.clone(); this.aimD = dir.clone(); }
+    if (w.cls && (w.cls.charge || w.cls.ranged)) { if (this.aimO) this.tryAttack(this.aimO, this.aimD, Infinity); return; }
     this.cd = w.speed;
     this.game.hud.swing();
+    this.game.heldView && this.game.heldView.swing();
     this.game.audio.swing && this.game.audio.swing();
-    this.game.effects && this.game.effects.slash(w.kind);
+    this.game.effects && this.game.effects.weaponFx(w.cls ? w.cls.fx : 'none', w.color, false);
   }
 
   feedback(pt, dmg, cls, big) {
@@ -100,6 +270,14 @@ export class Combat {
     const g = this.game;
     if (this.cd > 0) this.cd -= dt;
     this.updateShield(dt);
+    // 蓄力：放開按鍵時出手；換武器就取消
+    const heldId = g.inv.heldItem && g.inv.heldItem.id;
+    if (this.chargeT0 && heldId !== this.chargeItem) this.chargeT0 = 0;
+    this.chargeItem = heldId;
+    if (this.chargeT0 && !st.attack) this.release();
+    if (!st.attack) this.ammoWarned = false;
+    if (g.heldView) g.heldView.charge = this.chargeRatio();
+    this.updateShots(dt);
     if (st.pressed.has('ult') && !this.casting) {
       if (this.ult < 100) g.hud.toast(`大絕量表還沒滿（${Math.floor(this.ult)}%），先攻擊魔物累積！`);
       else this.castUlt();
@@ -129,7 +307,7 @@ export class Combat {
       this.combo = Math.min(this.combo + 1, this.cap());
       const mult = COMBO_MULT[this.combo - 1];
       this.ult = 0;
-      this.unleash(w.kind, Math.round((40 + w.damage * 3) * mult), name, mult, ultId);
+      this.unleash(w.family === 'none' ? 'sword' : w.family, Math.round((40 + w.damage * 3) * mult), name, mult, ultId);
     } else {
       this.combo = 0;
       this.ult = 50;

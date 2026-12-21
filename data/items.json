@@ -641,6 +641,336 @@
     "shape": "charm",
     "color": "#7ee0d0"
    }
+  },
+  {
+   "id": "iron_dual",
+   "name": "鐵製雙刃刀",
+   "type": "weapon",
+   "weapon": {
+    "kind": "dual",
+    "damage": 5,
+    "scale": {
+     "dex": "A"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#5a3a22",
+     "guard": "#3d4a66"
+    }
+   },
+   "durability": 320,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_rapier",
+   "name": "鐵製突刺劍",
+   "type": "weapon",
+   "weapon": {
+    "kind": "rapier",
+    "damage": 6,
+    "scale": {
+     "dex": "A"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#5a3a22",
+     "guard": "#c9a646"
+    }
+   },
+   "durability": 280,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_katana",
+   "name": "鐵製長刃刀",
+   "type": "weapon",
+   "weapon": {
+    "kind": "katana",
+    "damage": 7,
+    "scale": {
+     "str": "C",
+     "dex": "B"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#2b2b3a",
+     "guard": "#b08a3e"
+    }
+   },
+   "durability": 300,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_greatsword",
+   "name": "鐵製雙手劍",
+   "type": "weapon",
+   "weapon": {
+    "kind": "greatsword",
+    "damage": 13,
+    "scale": {
+     "str": "A"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#5a3a22",
+     "guard": "#6b6f78"
+    },
+    "req": {
+     "str": 5
+    }
+   },
+   "durability": 360,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_waraxe",
+   "name": "鐵製重戰斧",
+   "type": "weapon",
+   "weapon": {
+    "kind": "waraxe",
+    "damage": 11,
+    "scale": {
+     "str": "A"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#4a2f1b",
+     "guard": "#8a8f99"
+    },
+    "req": {
+     "str": 4
+    }
+   },
+   "durability": 340,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_hammer",
+   "name": "鐵製重戰錘",
+   "type": "weapon",
+   "weapon": {
+    "kind": "hammer",
+    "damage": 12,
+    "scale": {
+     "str": "A"
+    },
+    "look": {
+     "blade": "#b8bec8",
+     "handle": "#5a3a22",
+     "guard": "#3a3a3a"
+    },
+    "req": {
+     "str": 5
+    }
+   },
+   "durability": 380,
+   "icon": {
+    "color": "#b8bec8"
+   }
+  },
+  {
+   "id": "iron_spear",
+   "name": "鐵製騎士槍",
+   "type": "weapon",
+   "weapon": {
+    "kind": "spear",
+    "damage": 9,
+    "scale": {
+     "str": "C",
+     "dex": "B"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#5a3a22",
+     "guard": "#8a8f99",
+     "gem": "#d04040"
+    }
+   },
+   "durability": 320,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_halberd",
+   "name": "鐵製長柄戟",
+   "type": "weapon",
+   "weapon": {
+    "kind": "halberd",
+    "damage": 11,
+    "scale": {
+     "str": "B",
+     "dex": "C"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#5a3a22",
+     "guard": "#8a8f99"
+    },
+    "req": {
+     "str": 4
+    }
+   },
+   "durability": 340,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "iron_flail",
+   "name": "鐵製流星錘",
+   "type": "weapon",
+   "weapon": {
+    "kind": "flail",
+    "damage": 10,
+    "scale": {
+     "str": "B"
+    },
+    "look": {
+     "blade": "#9aa0aa",
+     "handle": "#5a3a22",
+     "guard": "#6a6a6a"
+    }
+   },
+   "durability": 320,
+   "icon": {
+    "color": "#9aa0aa"
+   }
+  },
+  {
+   "id": "iron_fist",
+   "name": "鐵製鐵拳套",
+   "type": "weapon",
+   "weapon": {
+    "kind": "fist",
+    "damage": 3.5,
+    "scale": {
+     "str": "B",
+     "dex": "B"
+    },
+    "look": {
+     "blade": "#dfe3ea",
+     "handle": "#7a4a2a",
+     "guard": "#4a4f5a",
+     "gem": "#4ad0ff"
+    }
+   },
+   "durability": 300,
+   "icon": {
+    "color": "#dfe3ea"
+   }
+  },
+  {
+   "id": "wood_bow",
+   "name": "木製獵人弓",
+   "type": "weapon",
+   "weapon": {
+    "kind": "bow",
+    "damage": 6,
+    "scale": {
+     "dex": "B"
+    },
+    "look": {
+     "blade": "#a0703a",
+     "handle": "#5a3a22",
+     "guard": "#8a8f99"
+    }
+   },
+   "durability": 260,
+   "icon": {
+    "color": "#a0703a"
+   }
+  },
+  {
+   "id": "iron_crossbow",
+   "name": "鐵製十字弩",
+   "type": "weapon",
+   "weapon": {
+    "kind": "crossbow",
+    "damage": 9,
+    "scale": {
+     "dex": "C"
+    },
+    "look": {
+     "blade": "#9aa0aa",
+     "handle": "#7a5228",
+     "guard": "#8a8f99"
+    }
+   },
+   "durability": 320,
+   "icon": {
+    "color": "#9aa0aa"
+   }
+  },
+  {
+   "id": "wood_sling",
+   "name": "木製大彈弓",
+   "type": "weapon",
+   "weapon": {
+    "kind": "sling",
+    "damage": 3,
+    "scale": {
+     "dex": "C"
+    },
+    "look": {
+     "blade": "#c9a46a",
+     "handle": "#8a5a2b",
+     "guard": "#6a4a32"
+    }
+   },
+   "durability": 240,
+   "icon": {
+    "color": "#c9a46a"
+   }
+  },
+  {
+   "id": "arrow",
+   "name": "箭矢",
+   "type": "material",
+   "stack": 999,
+   "ammo": {
+    "damage": 0
+   },
+   "icon": {
+    "shape": "stick",
+    "color": "#d8dde6"
+   }
+  },
+  {
+   "id": "stone_shot",
+   "name": "石彈丸",
+   "type": "material",
+   "stack": 999,
+   "ammo": {
+    "damage": 0
+   },
+   "icon": {
+    "shape": "lump",
+    "color": "#8a8a8a"
+   }
+  },
+  {
+   "id": "iron_shot",
+   "name": "鐵彈丸",
+   "type": "material",
+   "stack": 999,
+   "ammo": {
+    "damage": 3
+   },
+   "icon": {
+    "shape": "lump",
+    "color": "#d8d8e0"
+   }
   }
  ]
 }

@@ -448,6 +448,197 @@
     "id": "camp",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "I I",
+    "S S"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_dual",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "  I",
+    " I ",
+    "S  "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_rapier",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " II",
+    " I ",
+    "S  "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_katana",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " I ",
+    "III",
+    " S "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_greatsword",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "III",
+    "ISI",
+    " S "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_waraxe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "III",
+    "III",
+    " S "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_hammer",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "  I",
+    " S ",
+    "S  "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_spear",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " II",
+    " SI",
+    "S  "
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_halberd",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "II",
+    "IS"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_flail",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "I I",
+    "III"
+   ],
+   "key": {
+    "I": "iron_ingot"
+   },
+   "result": {
+    "id": "iron_fist",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    " SP",
+    "S P",
+    " SP"
+   ],
+   "key": {
+    "S": "stick",
+    "P": "planks"
+   },
+   "result": {
+    "id": "wood_bow",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "SIS",
+    "PPP",
+    " P "
+   ],
+   "key": {
+    "S": "stick",
+    "I": "iron_ingot",
+    "P": "planks"
+   },
+   "result": {
+    "id": "iron_crossbow",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "S S",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_sling",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -470,6 +661,34 @@
    "result": {
     "id": "bread",
     "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "stick",
+    "cobble"
+   ],
+   "result": {
+    "id": "arrow",
+    "count": 100
+   }
+  },
+  {
+   "ingredients": [
+    "cobble"
+   ],
+   "result": {
+    "id": "stone_shot",
+    "count": 100
+   }
+  },
+  {
+   "ingredients": [
+    "iron_ingot"
+   ],
+   "result": {
+    "id": "iron_shot",
+    "count": 100
    }
   }
  ],

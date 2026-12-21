@@ -58,7 +58,8 @@ export class HUD {
       } else { img.style.visibility = 'hidden'; cnt.textContent = ''; dur.style.display = 'none'; }
     });
     const held = inv.held;
-    if (held) { this.handImg.src = iconURL(held.id); this.handImg.style.display = ''; }
+    if (held && ITEMS[held.id] && ITEMS[held.id].weapon) this.handImg.style.display = 'none';
+    else if (held) { this.handImg.src = iconURL(held.id); this.handImg.style.display = ''; }
     else this.handImg.style.display = 'none';
     if (inv.selected !== this.lastSel) {
       this.lastSel = inv.selected;

@@ -82,10 +82,10 @@ export class Interact {
     } else this.outline.visible = false;
 
     // 攻擊優先打魔物
-    if (st.attack && g.combat && g.combat.tryAttack(cam.position, dir, hit ? hit.dist : REACH)) {
+    if (st.attack && g.combat && g.combat.tryAttack(cam.position, dir, hit ? hit.dist : Infinity)) {
       this.resetBreak();
     } else if (st.attack && !hit && g.combat) {
-      g.combat.swingAir();
+      g.combat.swingAir(cam.position, dir);
       this.resetBreak();
     } else if (st.attack && hit) {
       const k = hit.x + ',' + hit.y + ',' + hit.z;
