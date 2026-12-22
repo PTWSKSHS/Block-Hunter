@@ -1,5 +1,26 @@
 # Antigravity 工作紀錄
 
+## 2026-12-22（A29 九種屬性資料與水屬性大型魔物／裝備）
+
+### 完成項目
+- **九種屬性資料全面補齊**（`tools/build_weapons.py`、`tools/build_gear.py`、`tools/build_creatures.py`、`data/creatures.json`）：
+  - 為所有 156 隻小型／中型魔物加上 `element`（`fire`、`water`、`wood`、`earth`、`wind`、`thunder`、`ice`、`light`、`dark`）。
+  - 為 `newItems` 內全部 57 把武器、10 面盾牌與全部防具補齊 `element`（包含恐龍牙、飛龍鱗、龍背甲等共用素材武器與同一套裝 4 件防具屬性一致）。
+- **`data/bosses.json` 更新與新增水屬性大型魔物「潮汐海龍（`tidalserpent`）」**（`tools/build_bosses.py`、`data/bosses.json`）：
+  - 既有 12 隻頭目與招式全面改用新九種屬性代號（`風冠龍王` wind、`古樹守衛` wood、`翠羽飛龍` wood、`黑曜魔像` earth、`暗影翼龍` dark、`晶核守衛` light 等）。
+  - 新增第 13 隻大型頭目「**潮汐海龍**」（`tidalserpent`，50 部位原創水龍造型、`element: "water"`、5 種招式含水柱吐息與暴雨水彈、2 個可破壞部位 `潮汐角`/`海龍尾`），掉落新素材 `潮汐鰭`（`tidal_fin`）與 `海龍珠`（`tidal_pearl`）。
+  - 新增一套水屬性裝備（`element: "water"`）：2 把武器（`潮汐騎士槍`、`潮汐魔法杖`）與 4 件防具（`潮汐頭盔`、`潮汐鎧甲`、`潮汐褲甲`、`潮汐護靴`，`set: "tidal"`），含 `forge` 配方與收購價。
+- **強化檢查程式**（`tools/check_data.py`）：強制驗證 `creatures.json` 與 `bosses.json` 的屬性代號只能屬於九種屬性，且同套防具屬性須一致。
+
+### 測試結果
+- `python -I tools/build_bosses.py`、`python -I tools/build_creatures.py`、`python -I tools/check_data.py`：全部通過（`bosses=13`、`newItems=186`、`weapons=57`、`ALL DATA CHECKS PASSED`）。
+- 瀏覽器與遊戲實測（由 Claude Code 驗收）：圖鑑屬性與弱點、鍛造台屬性標記、潮汐海龍皆正常、`smoke-test.html` **16 / 16 項全部通過**。
+
+### 需轉告 Claude Code 的事項
+- A29 已提交並推送至 `main`。
+
+---
+
 ## 2026-12-22（A28 晶核守衛與終章收尾）
 
 ### 完成項目

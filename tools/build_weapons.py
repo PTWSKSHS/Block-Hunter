@@ -358,6 +358,10 @@ WEAPONS_DEF = [
     ('ember_sling',    '餘燼大彈弓', 'sling',   9, 0.26, {'dex': 'S'}, {'dex': 6}, 480, 3,
      {'blade': '#ff7733', 'handle': '#422629', 'guard': '#b86342', 'gem': '#ffee44'},
      {'ember_core': 3, 'ash_fur': 2, 'iron_ingot': 1}, True, '餘燼石與耐火毛製成的高彈力彈弓，連射火力強。'),
+    # --- 水屬性頭目武器 ---
+    ('tidal_spear',    '潮汐騎士槍', 'spear',  15, 0.52, {'str': 'B', 'dex': 'A'}, {'level': 8, 'dex': 6}, 500, 4,
+     {'blade': '#5ce1ff', 'handle': '#1e4a73', 'guard': '#b8ecff', 'gem': '#ffe84d'},
+     {'tidal_fin': 3, 'tidal_pearl': 1, 'iron_ingot': 2}, True, '潮汐海龍長角與海龍珠鍛造的水屬性長槍，能刺穿火系魔物。'),
 ]
 
 
@@ -484,11 +488,29 @@ STAFFS_DEF = [
     ('molten_staff',   '熔核魔法杖', 16, 0.41, 'fire',    {'int': 'S'}, {'level': 18, 'int': 10}, 620, 4,
      {'blade': '#ff6a2b', 'handle': '#2d2228', 'guard': '#7a6b8f', 'gem': '#ffffff'},
      {'molten_core': 2, 'obsidian_chip': 3, 'wisdom_gem': 1}, 'molten', '黑曜與熔核晶鍛造的傳說法杖，智慧越高威力越驚人。'),
+    ('tidal_staff',    '潮汐魔法杖', 11, 0.43, 'water',   {'int': 'A'}, {'level': 8, 'int': 6}, 460, 4,
+     {'blade': '#5ce1ff', 'handle': '#1e4a73', 'guard': '#9eeaff', 'gem': '#ffe84d'},
+     {'tidal_pearl': 1, 'tidal_fin': 2, 'wisdom_gem': 1}, 'glacier', '潮汐海龍珠打造的藍色水屬性法杖，對火屬性魔物效果拔群。'),
 ]
+
+WEAPON_ELEMENT_MAP = {
+    'frost_sword': 'ice', 'prism_sword': 'ice', 'obsidian_sword': 'fire', 'dino_sword': 'wood',
+    'wyvern_sword': 'wind', 'thunder_sword': 'thunder', 'petal_dual': 'wood', 'frost_dual': 'ice',
+    'molten_dual': 'fire', 'bee_rapier': 'wood', 'ice_rapier': 'ice', 'amethyst_rapier': 'dark',
+    'wind_katana': 'wind', 'frostw_katana': 'ice', 'flame_katana': 'fire', 'oak_greatsword': 'wood',
+    'aurora_gsword': 'ice', 'molten_gsword': 'fire', 'shell_waraxe': 'earth', 'basalt_waraxe': 'fire',
+    'obsidian_waraxe': 'earth', 'stone_hammer': 'earth', 'icecore_hammer': 'ice', 'lava_hammer': 'fire',
+    'spine_spear': 'wood', 'frost_spear': 'ice', 'thunder_spear': 'thunder', 'dino_halberd': 'wood',
+    'chill_halberd': 'ice', 'flame_halberd': 'fire', 'moss_flail': 'earth', 'snow_flail': 'ice',
+    'thunder_flail': 'thunder', 'crab_fist': 'water', 'quartz_fist': 'light', 'flame_fist': 'fire',
+    'vine_bow': 'wood', 'owl_bow': 'ice', 'jade_bow': 'wood', 'bark_crossbow': 'wood',
+    'ice_crossbow': 'ice', 'shadow_crossbow': 'dark', 'dew_sling': 'water', 'glow_sling': 'light',
+    'ember_sling': 'fire', 'tidal_spear': 'water',
+}
 
 
 def build_weapons_bundle():
-    """產生 45 把武器 + 10 把魔法杖（共 55 把）的 newItems、forge 配方與 shop.sell 收購價。"""
+    """產生 46 把武器 + 11 把魔法杖（共 57 把）的 newItems、forge 配方與 shop.sell 收購價。"""
     items = []
     forge = []
     sell = {}
@@ -501,6 +523,7 @@ def build_weapons_bundle():
             'speed': spd,
             'scale': scale,
             'look': look,
+            'element': WEAPON_ELEMENT_MAP[wid],
         }
         req = WEAPON_REQ_MAP.get(wid)
         if req:
@@ -511,6 +534,7 @@ def build_weapons_bundle():
             'id': wid,
             'name': name,
             'type': 'weapon',
+            'element': WEAPON_ELEMENT_MAP[wid],
             'weapon': wobj,
             'durability': dur,
             'rarity': rarity,
@@ -546,6 +570,7 @@ def build_weapons_bundle():
             'id': wid,
             'name': name,
             'type': 'weapon',
+            'element': elem,
             'weapon': wobj,
             'durability': dur,
             'rarity': rarity,

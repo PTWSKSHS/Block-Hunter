@@ -632,6 +632,52 @@ def build_crystalguardian():
     return {'radius': 1.35, 'height': 3.6, 'parts': parts}
 
 
+def build_tidalserpent():
+    """潮汐海龍：水屬性大型海龍（深藍水鱗＋透明感水藍背鰭＋水翼鰭＋三叉水冠＋魚尾鰭，50 部位）。"""
+    c1, c2, c3, eye = '#2e6b9e', '#5ce1ff', '#1e4a73', '#ffe84d'
+    parts = [
+        # 修長海龍軀幹與水藍發光背鰭（10 部位）
+        part('chest', 'box', [1.18, 0.92, 1.38], [0, 1.42, 0.36], c1),
+        part('pelvis', 'box', [1.02, 0.8, 0.98], [0, 1.3, -0.68], c1),
+        part('belly', 'sphere', [0.95, 0.72, 1.48], [0, 1.15, -0.05], c2),
+        part('aquaCore', 'sphere', [0.48, 0.44, 0.32], [0, 1.4, 0.96], c2, glow=True),
+        part('finSpine1', 'box', [0.12, 0.52, 0.48], [0, 2.08, 0.48], c2, glow=True, rot=[-15, 0, 0]),
+        part('finSpine2', 'box', [0.12, 0.58, 0.52], [0, 2.05, -0.02], c2, glow=True, rot=[-18, 0, 0]),
+        part('finSpine3', 'box', [0.1, 0.48, 0.46], [0, 1.92, -0.54], c2, glow=True, rot=[-22, 0, 0]),
+        part('shoulderL', 'sphere', [0.48, 0.46, 0.48], [-0.62, 1.56, 0.48], c3),
+        part('shoulderR', 'sphere', [0.48, 0.46, 0.48], [0.62, 1.56, 0.48], c3),
+        part('cheekOrb', 'sphere', [0.28, 0.28, 0.28], [0, 1.72, 0.88], c2, glow=True),
+        # 雙水翼鰭（展開於身體兩側，6 部位）
+        part('wingFinL1', 'box', [0.98, 0.08, 0.72], [-0.98, 1.62, 0.22], c2, glow=True, rot=[0, 12, 10]),
+        part('wingFinL2', 'box', [0.76, 0.07, 0.56], [-1.52, 1.68, 0.05], c1, rot=[0, 24, 16]),
+        part('wingFinR1', 'box', [0.98, 0.08, 0.72], [0.98, 1.62, 0.22], c2, glow=True, rot=[0, -12, -10]),
+        part('wingFinR2', 'box', [0.76, 0.07, 0.56], [1.52, 1.68, 0.05], c1, rot=[0, -24, -16]),
+        part('wingBoneL', 'box', [1.15, 0.14, 0.18], [-1.05, 1.66, 0.42], c3, rot=[0, 8, 12]),
+        part('wingBoneR', 'box', [1.15, 0.14, 0.18], [1.05, 1.66, 0.42], c3, rot=[0, -8, -12]),
+        # 頸部與三叉水冠頭（10 部位，brk='horns'）
+        part('neck', 'cylinder', [0.5, 0.68, 0.5], [0, 1.78, 1.02], c3, top=0.84, rot=[38, 0, 0]),
+        part('head', 'box', [0.78, 0.62, 0.92], [0, 2.12, 1.54], c1, anim='headLook'),
+        part('snout', 'box', [0.52, 0.32, 0.52], [0, -0.05, 0.58], c3, parent='head'),
+        part('jaw', 'box', [0.46, 0.18, 0.5], [0, -0.28, 0.46], c1, parent='head'),
+        part('eyeL', 'sphere', [0.14, 0.13, 0.08], [-0.26, 0.08, 0.44], eye, glow=True, parent='head'),
+        part('eyeR', 'sphere', [0.14, 0.13, 0.08], [0.26, 0.08, 0.44], eye, glow=True, parent='head'),
+        part('crestMid', 'cone', [0.18, 0.68, 0.18], [0, 0.52, -0.06], c2, glow=True, rot=[-20, 0, 0], parent='head', brk='horns'),
+        part('hornL', 'cone', [0.16, 0.62, 0.16], [-0.28, 0.44, -0.14], c2, glow=True, rot=[-32, 0, 22], parent='head', brk='horns'),
+        part('hornR', 'cone', [0.16, 0.62, 0.16], [0.28, 0.44, -0.14], c2, glow=True, rot=[-32, 0, -22], parent='head', brk='horns'),
+        part('gillL', 'box', [0.12, 0.28, 0.44], [-0.44, 0.02, -0.05], c2, glow=True, rot=[0, -18, 0], parent='head'),
+        part('gillR', 'box', [0.12, 0.28, 0.44], [0.44, 0.02, -0.05], c2, glow=True, rot=[0, 18, 0], parent='head'),
+        # 多段魚尾鰭（6 部位，brk='tail'）
+        part('tail1', 'box', [0.48, 0.4, 0.72], [0, 1.24, -1.28], c1, anim='tailWag', brk='tail'),
+        part('tail2', 'box', [0.36, 0.3, 0.68], [0, 0.02, -0.62], c3, parent='tail1', brk='tail'),
+        part('tail3', 'box', [0.24, 0.22, 0.62], [0, 0.04, -1.16], c1, parent='tail1', brk='tail'),
+        part('tailFinL', 'box', [0.44, 0.07, 0.64], [-0.24, 0.06, -1.68], c2, glow=True, rot=[0, -26, 0], parent='tail1', brk='tail'),
+        part('tailFinR', 'box', [0.44, 0.07, 0.64], [0.24, 0.06, -1.68], c2, glow=True, rot=[0, 26, 0], parent='tail1', brk='tail'),
+        part('tailOrb', 'sphere', [0.26, 0.26, 0.26], [0, 0.08, -1.52], c2, glow=True, parent='tail1', brk='tail'),
+    ]
+    _quad_legs(parts, c1, c3, c2, x=0.58, zf=0.68, zb=-0.7, y_hip=0.92, glow_claw=True)
+    return {'radius': 1.25, 'height': 2.6, 'parts': parts}
+
+
 BUILDERS = {
     'frostfang': build_frostfang,
     'moltendragon': build_moltendragon,
@@ -650,7 +696,7 @@ BUILDERS = {
 EXTRA_BOSSES = [
     {
         'id': 'galerex', 'name': '風冠龍王', 'size': 'large', 'biome': 'grass', 'time': 'day',
-        'scale': 2.0, 'hp': 760, 'speed': 3.7, 'aggroRange': 22, 'element': 'none', 'rageColor': '#ff8c33',
+        'scale': 2.0, 'hp': 760, 'speed': 3.7, 'aggroRange': 22, 'element': 'wind', 'rageColor': '#ff8c33',
         'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [130, 320], 'flying': False,
         'model': build_galerex(),
         'breakable': {'horns': {'name': '紅冠', 'hp': 120, 'drop': 'crest_plum'}, 'wings': {'name': '龍翼', 'hp': 140, 'drop': 'wyvern_scale'}, 'tail': {'name': '龍尾', 'hp': 110, 'drop': 'dino_fang'}},
@@ -666,7 +712,7 @@ EXTRA_BOSSES = [
     },
     {
         'id': 'oakwarden', 'name': '古樹守衛', 'size': 'large', 'biome': 'grass', 'time': 'any',
-        'scale': 2.1, 'hp': 850, 'speed': 2.6, 'aggroRange': 20, 'element': 'rock', 'rageColor': '#8ce055',
+        'scale': 2.1, 'hp': 850, 'speed': 2.6, 'aggroRange': 20, 'element': 'wood', 'rageColor': '#8ce055',
         'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [140, 340], 'flying': False,
         'model': build_oakwarden(),
         'breakable': {'core': {'name': '樹心', 'hp': 140, 'drop': 'oak_heart'}, 'horns': {'name': '樹角', 'hp': 120, 'drop': 'moss_core'}},
@@ -682,7 +728,7 @@ EXTRA_BOSSES = [
     },
     {
         'id': 'jadewyvern', 'name': '翠羽飛龍', 'size': 'giant', 'biome': 'grass', 'time': 'any',
-        'scale': 2.4, 'hp': 1900, 'speed': 3.8, 'aggroRange': 26, 'element': 'poison', 'rageColor': '#7eff66',
+        'scale': 2.4, 'hp': 1900, 'speed': 3.8, 'aggroRange': 26, 'element': 'wood', 'rageColor': '#7eff66',
         'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [180, 420], 'flying': True, 'flyHeight': 5,
         'model': build_jadewyvern(),
         'breakable': {'horns': {'name': '翠角', 'hp': 190, 'drop': 'wyvern_scale'}, 'wings': {'name': '翠翼', 'hp': 240, 'drop': 'dino_plate'}, 'tail': {'name': '毒尾', 'hp': 180, 'drop': 'dino_fang'}},
@@ -690,9 +736,9 @@ EXTRA_BOSSES = [
             {'type': 'bite', 'name': '飛龍利咬', 'damage': 8, 'range': 3.5, 'angle': 55, 'windup': 0.65, 'cooldown': 2.6, 'maxDist': 4.5, 'recover': 0.8, 'announce': False},
             {'type': 'tailSwipe', 'name': '翠尾橫掃', 'damage': 7, 'radius': 6.8, 'windup': 0.85, 'cooldown': 6, 'maxDist': 5, 'recover': 1.0, 'needPart': 'tail'},
             {'type': 'charge', 'name': '碧空俯衝', 'damage': 10, 'speed': 15, 'duration': 1.2, 'windup': 0.9, 'cooldown': 7, 'minDist': 6, 'maxDist': 26, 'recover': 1.2, 'needPart': 'wings'},
-            {'type': 'projectile', 'name': '翠風彈雨', 'element': 'poison', 'damage': 6, 'count': 3, 'spread': 5, 'radius': 2.0, 'size': 0.85, 'windup': 0.9, 'cooldown': 6.5, 'minDist': 6, 'maxDist': 26, 'recover': 0.9},
-            {'type': 'breath', 'name': '翠霧吐息', 'element': 'poison', 'damage': 3, 'range': 11, 'angle': 30, 'duration': 2.2, 'windup': 1.0, 'cooldown': 8.5, 'maxDist': 11, 'recover': 1.2},
-            {'type': 'rain', 'name': '翠羽風暴', 'element': 'poison', 'damage': 6, 'count': 7, 'spread': 9, 'radius': 2.3, 'windup': 1.2, 'delay': 0.8, 'cooldown': 11, 'maxDist': 30, 'recover': 1.3, 'enragedOnly': True},
+            {'type': 'projectile', 'name': '翠風彈雨', 'element': 'wood', 'damage': 6, 'count': 3, 'spread': 5, 'radius': 2.0, 'size': 0.85, 'windup': 0.9, 'cooldown': 6.5, 'minDist': 6, 'maxDist': 26, 'recover': 0.9},
+            {'type': 'breath', 'name': '翠霧吐息', 'element': 'wood', 'damage': 3, 'range': 11, 'angle': 30, 'duration': 2.2, 'windup': 1.0, 'cooldown': 8.5, 'maxDist': 11, 'recover': 1.2},
+            {'type': 'rain', 'name': '翠羽風暴', 'element': 'wood', 'damage': 6, 'count': 7, 'spread': 9, 'radius': 2.3, 'windup': 1.2, 'delay': 0.8, 'cooldown': 11, 'maxDist': 30, 'recover': 1.3, 'enragedOnly': True},
             {'type': 'roar', 'name': '天空龍嘯', 'damage': 4, 'radius': 11, 'knock': 17, 'windup': 0.85, 'cooldown': 12, 'maxDist': 9, 'recover': 1.0, 'enragedOnly': True},
         ],
         'carve': [['wyvern_scale', 0.6], ['dino_plate', 0.5], ['dino_fang', 0.4]], 'carveTimes': 4,
@@ -748,14 +794,14 @@ EXTRA_BOSSES = [
     },
     {
         'id': 'obsidiangolem', 'name': '黑曜魔像', 'size': 'giant', 'biome': 'lava', 'time': 'any',
-        'scale': 2.6, 'hp': 2400, 'speed': 2.7, 'aggroRange': 24, 'element': 'fire', 'rageColor': '#ff3d00',
+        'scale': 2.6, 'hp': 2400, 'speed': 2.7, 'aggroRange': 24, 'element': 'earth', 'rageColor': '#ff3d00',
         'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [180, 440], 'flying': False,
         'model': build_obsidiangolem(),
         'breakable': {'core': {'name': '熔核', 'hp': 240, 'drop': 'molten_core'}, 'horns': {'name': '黑角', 'hp': 200, 'drop': 'obsidian_chip'}},
         'attacks': [
             {'type': 'bite', 'name': '黑岩鐵拳', 'damage': 9, 'range': 3.6, 'angle': 55, 'windup': 0.75, 'cooldown': 2.8, 'maxDist': 4.5, 'recover': 1.0, 'announce': False},
-            {'type': 'slam', 'name': '碎地重擊', 'element': 'fire', 'damage': 11, 'radius': 5.5, 'offset': 3.2, 'windup': 1.0, 'cooldown': 6, 'maxDist': 7, 'recover': 1.3},
-            {'type': 'stomp', 'name': '地火震波', 'element': 'fire', 'damage': 10, 'radius': 7.5, 'windup': 1.0, 'cooldown': 7, 'maxDist': 7, 'recover': 1.3},
+            {'type': 'slam', 'name': '碎地重擊', 'element': 'earth', 'damage': 11, 'radius': 5.5, 'offset': 3.2, 'windup': 1.0, 'cooldown': 6, 'maxDist': 7, 'recover': 1.3},
+            {'type': 'stomp', 'name': '地火震波', 'element': 'earth', 'damage': 10, 'radius': 7.5, 'windup': 1.0, 'cooldown': 7, 'maxDist': 7, 'recover': 1.3},
             {'type': 'projectile', 'name': '岩漿巨石', 'element': 'fire', 'damage': 8, 'count': 3, 'spread': 5, 'radius': 2.4, 'size': 1.0, 'windup': 1.0, 'cooldown': 7, 'minDist': 6, 'maxDist': 26, 'recover': 1.1},
             {'type': 'rain', 'name': '煉獄火雨', 'element': 'fire', 'damage': 7, 'count': 8, 'spread': 10, 'radius': 2.5, 'windup': 1.2, 'delay': 0.9, 'cooldown': 11, 'maxDist': 30, 'recover': 1.4, 'enragedOnly': True},
             {'type': 'summon', 'name': '召喚火苗靈', 'creature': 'flame_imp', 'count': 2, 'windup': 1.0, 'cooldown': 16, 'maxDist': 24, 'recover': 1.2, 'enragedOnly': True},
@@ -765,22 +811,41 @@ EXTRA_BOSSES = [
     },
     {
         'id': 'shadowwyvern', 'name': '暗影翼龍', 'size': 'large', 'biome': 'grass', 'time': 'night',
-        'scale': 2.0, 'hp': 780, 'speed': 3.9, 'aggroRange': 24, 'element': 'thunder', 'rageColor': '#b388ff',
+        'scale': 2.0, 'hp': 780, 'speed': 3.9, 'aggroRange': 24, 'element': 'dark', 'rageColor': '#b388ff',
         'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [150, 360], 'flying': True, 'flyHeight': 5,
         'model': build_shadowwyvern(),
         'breakable': {'horns': {'name': '紫角', 'hp': 130, 'drop': 'amethyst_bit'}, 'wings': {'name': '暗翼', 'hp': 150, 'drop': 'echo_wing'}, 'tail': {'name': '龍尾', 'hp': 120, 'drop': 'amethyst_bit'}},
         'attacks': [
             {'type': 'bite', 'name': '暗夜突咬', 'damage': 7, 'range': 3.2, 'angle': 50, 'windup': 0.6, 'cooldown': 2.5, 'maxDist': 4.2, 'recover': 0.8, 'announce': False},
             {'type': 'charge', 'name': '黑影俯衝', 'damage': 9, 'speed': 15, 'duration': 1.1, 'windup': 0.8, 'cooldown': 6.5, 'minDist': 5, 'maxDist': 24, 'recover': 1.1, 'needPart': 'wings'},
-            {'type': 'projectile', 'name': '紫晶飛彈', 'element': 'thunder', 'damage': 6, 'count': 3, 'spread': 4.5, 'radius': 2.0, 'size': 0.8, 'windup': 0.85, 'cooldown': 6, 'minDist': 6, 'maxDist': 24, 'recover': 0.9},
+            {'type': 'projectile', 'name': '紫晶飛彈', 'element': 'dark', 'damage': 6, 'count': 3, 'spread': 4.5, 'radius': 2.0, 'size': 0.8, 'windup': 0.85, 'cooldown': 6, 'minDist': 6, 'maxDist': 24, 'recover': 0.9},
             {'type': 'summon', 'name': '呼喚迴聲蝠', 'creature': 'echo_bat', 'count': 3, 'windup': 1.0, 'cooldown': 15, 'maxDist': 22, 'recover': 1.2, 'enragedOnly': True},
         ],
         'carve': [['amethyst_bit', 0.6], ['echo_wing', 0.6], ['thunder_crystal', 0.4]], 'carveTimes': 3,
         'desc': '只在夜晚出沒的神秘紫翼飛龍，會從夜空俯衝並召喚蝙蝠群。',
     },
     {
+        'id': 'tidalserpent', 'name': '潮汐海龍', 'size': 'large', 'biome': 'grass', 'time': 'any',
+        'scale': 2.1, 'hp': 860, 'speed': 3.5, 'aggroRange': 22, 'element': 'water', 'rageColor': '#33b5ff',
+        'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [130, 320], 'flying': False,
+        'model': build_tidalserpent(),
+        'breakable': {
+            'horns': {'name': '潮汐角', 'hp': 130, 'drop': 'tidal_fin'},
+            'tail': {'name': '海龍尾', 'hp': 120, 'drop': 'tidal_pearl'},
+        },
+        'attacks': [
+            {'type': 'bite', 'name': '水牙啃咬', 'damage': 7, 'range': 3.2, 'angle': 55, 'windup': 0.65, 'cooldown': 2.5, 'maxDist': 4.2, 'recover': 0.8, 'announce': False},
+            {'type': 'tailSwipe', 'name': '浪濤尾掃', 'element': 'water', 'damage': 7, 'radius': 6.0, 'windup': 0.8, 'cooldown': 5.5, 'maxDist': 4.5, 'recover': 1.0, 'needPart': 'tail'},
+            {'type': 'charge', 'name': '海龍衝浪', 'element': 'water', 'damage': 9, 'speed': 14, 'duration': 1.1, 'windup': 0.85, 'cooldown': 6.5, 'minDist': 5, 'maxDist': 22, 'recover': 1.1},
+            {'type': 'breath', 'name': '水柱吐息', 'element': 'water', 'damage': 3, 'range': 10, 'angle': 30, 'duration': 2.0, 'windup': 0.95, 'cooldown': 8, 'maxDist': 10, 'recover': 1.2},
+            {'type': 'rain', 'name': '暴雨水彈', 'element': 'water', 'damage': 6, 'count': 6, 'spread': 8, 'radius': 2.2, 'windup': 1.1, 'delay': 0.75, 'cooldown': 10, 'maxDist': 26, 'recover': 1.2, 'enragedOnly': True},
+        ],
+        'carve': [['tidal_fin', 0.6], ['tidal_pearl', 0.5], ['dew_drop', 0.5]], 'carveTimes': 3,
+        'desc': '棲息在草原湖泊與海邊的藍色水龍，能噴吐高壓水柱與喚來水彈雨。',
+    },
+    {
         'id': 'crystalguardian', 'name': '晶核守衛', 'size': 'large', 'biome': 'grass', 'time': 'any', 'special': 'temple',
-        'scale': 2.3, 'hp': 3200, 'speed': 3.2, 'aggroRange': 26, 'element': 'thunder', 'rageColor': '#ff66e6',
+        'scale': 2.3, 'hp': 3200, 'speed': 3.2, 'aggroRange': 26, 'element': 'light', 'rageColor': '#ff66e6',
         'enrageAt': 0.5, 'fleeAt': 0, 'respawnDays': 1, 'nestDistance': [140, 320], 'flying': False,
         'model': build_crystalguardian(),
         'breakable': {
@@ -790,10 +855,10 @@ EXTRA_BOSSES = [
         },
         'attacks': [
             {'type': 'bite', 'name': '晶刃重拳', 'damage': 10, 'range': 3.6, 'angle': 60, 'windup': 0.7, 'cooldown': 2.6, 'maxDist': 4.5, 'recover': 0.9, 'announce': False},
-            {'type': 'slam', 'name': '五色晶震', 'element': 'thunder', 'damage': 12, 'radius': 5.8, 'offset': 3.2, 'windup': 0.95, 'cooldown': 5.5, 'maxDist': 7, 'recover': 1.2},
+            {'type': 'slam', 'name': '五色晶震', 'element': 'light', 'damage': 12, 'radius': 5.8, 'offset': 3.2, 'windup': 0.95, 'cooldown': 5.5, 'maxDist': 7, 'recover': 1.2},
             {'type': 'charge', 'name': '晶核突進', 'damage': 11, 'speed': 15, 'duration': 1.15, 'windup': 0.85, 'cooldown': 6.5, 'minDist': 5, 'maxDist': 24, 'recover': 1.1},
-            {'type': 'breath', 'name': '光輝吐息', 'element': 'thunder', 'damage': 4, 'range': 11, 'angle': 32, 'duration': 2.2, 'windup': 1.0, 'cooldown': 8.5, 'maxDist': 11, 'recover': 1.2},
-            {'type': 'rain', 'name': '五色晶雨', 'element': 'thunder', 'damage': 8, 'count': 8, 'spread': 10, 'radius': 2.5, 'windup': 1.15, 'delay': 0.85, 'cooldown': 10, 'maxDist': 28, 'recover': 1.3, 'enragedOnly': True},
+            {'type': 'breath', 'name': '光輝吐息', 'element': 'light', 'damage': 4, 'range': 11, 'angle': 32, 'duration': 2.2, 'windup': 1.0, 'cooldown': 8.5, 'maxDist': 11, 'recover': 1.2},
+            {'type': 'rain', 'name': '五色晶雨', 'element': 'light', 'damage': 8, 'count': 8, 'spread': 10, 'radius': 2.5, 'windup': 1.15, 'delay': 0.85, 'cooldown': 10, 'maxDist': 28, 'recover': 1.3, 'enragedOnly': True},
             {'type': 'roar', 'name': '神殿怒吼', 'damage': 5, 'radius': 11, 'knock': 18, 'windup': 0.85, 'cooldown': 11, 'maxDist': 10, 'recover': 1.0, 'enragedOnly': True},
         ],
         'carve': [['wisdom_gem', 0.8], ['diamond', 0.7], ['gold_coin', 0.9]], 'carveTimes': 4,

@@ -448,7 +448,7 @@ def check_creatures(base_items, base_monsters):
             spd = w['speed']
             assert smin <= spd <= smax, f'{wid} speed({spd}) 超出 {kind} 範圍 {smin}~{smax}'
         if 'element' in w:
-            assert w['element'] in {'fire', 'ice', 'thunder'}, f'{wid} weapon.element 不合法：{w["element"]}'
+            assert w['element'] in {'fire', 'water', 'wood', 'earth', 'wind', 'thunder', 'ice', 'light', 'dark'}, f'{wid} weapon.element 不合法：{w["element"]}'
         look = w.get('look', {})
         for ck in ('blade', 'handle', 'guard'):
             assert re.match(r'^#[0-9a-fA-F]{6}$', look.get(ck, '')), f'{wid} look.{ck} 須為 #xxxxxx'
@@ -531,6 +531,24 @@ def check_creatures(base_items, base_monsters):
     assert backpack_cnt >= 4, f'背包數量({backpack_cnt})少於 4 個'
     assert acc_cnt >= 10, f'飾品數量({acc_cnt})少於 10 個'
 
+    # A29：檢查九種屬性代號與套裝屬性一致性
+    valid_el9 = {'fire', 'water', 'wood', 'earth', 'wind', 'thunder', 'ice', 'light', 'dark'}
+    for c in creatures:
+        if 'element' in c:
+            assert c['element'] in valid_el9, f'{c["id"]} element 不合法：{c["element"]}'
+    set_elems = {}
+    for it in new_items:
+        iid = it['id']
+        tp = it.get('type')
+        if tp in ('weapon', 'armor', 'shield'):
+            el = it.get('element') or (it.get('weapon') or {}).get('element')
+            assert el in valid_el9, f'{iid} 缺少或使用不合法的 element：{el}'
+            if tp == 'armor' and it.get('set'):
+                sname = it['set']
+                if sname in set_elems:
+                    assert set_elems[sname] == el, f'套裝 {sname} 屬性不一致：{set_elems[sname]} vs {el}'
+                set_elems[sname] = el
+
     print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems (weapons={total_weapons}, shields={shield_cnt}, packs={backpack_cnt}, acc={acc_cnt}), biomes={biome_counts}, tempers={temper_counts}')
     return craft_targets, set(sell.keys()), new_item_map, c_ids
 
@@ -545,7 +563,7 @@ def check_bosses(known_items, known_monsters):
     assert bosses, 'bosses 不可為空'
 
     valid_biomes = {'grass', 'snow', 'lava'}
-    valid_elements = {'none', 'rock', 'ice', 'fire', 'thunder', 'poison', 'water', 'light'}
+    valid_elements = {'fire', 'water', 'wood', 'earth', 'wind', 'thunder', 'ice', 'light', 'dark'}
     valid_attacks = {'bite', 'slam', 'stomp', 'tailSwipe', 'charge', 'leap', 'projectile', 'breath', 'rain', 'roar', 'summon'}
     valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
     valid_shapes_3d = {'box', 'sphere', 'cylinder', 'cone'}

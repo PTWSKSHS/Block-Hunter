@@ -635,6 +635,8 @@ NEW_MATERIALS = [
     ('thunder_horn', '雷獸角', 'material', 4, 'horn', '#ffe600', '雷角岩獸頭頂的蓄電巨角，可鍛造雷角戰劍與光亮護符。', False, None),
     ('fresh_milk', '鮮牛奶', 'food', 1, 'apple', '#fff9eb', '溫和牧場動物產出的新鮮牛奶，可直接飲用或做料理。', True, 2),
     ('bird_egg', '鮮鳥蛋', 'food', 1, 'lump', '#f7e6c4', '溫馴動物生下的新鮮蛋，能用來製作各種營養料理。', True, 2),
+    ('tidal_fin', '潮汐鰭', 'material', 3, 'scale', '#5ce1ff', '潮汐海龍身上的水藍背鰭，可鍛造水屬性裝備。', False, None),
+    ('tidal_pearl', '海龍珠', 'material', 4, 'gem', '#33b5ff', '潮汐海龍體內凝聚的海洋寶珠，可鍛造頂級水屬性武防。', False, None),
 ]
 
 # 新增衍生裝備（數值皆嚴格低於或等於苔岩，遠弱於未來鑽石裝備）
@@ -977,6 +979,42 @@ def main():
             it['req'] = armor_reqs[it['id']]
         elif it['id'] in ('frost_boots', 'ash_chest'):
             it['req'] = {'level': 6} if it['id'] == 'frost_boots' else {'level': 14, 'vit': 8}
+
+    # A29：替所有小型／中型生物與舊防具補齊九種屬性代號
+    set_elem = {
+        'bark': 'wood', 'crab': 'water', 'grass': 'wood', 'stone_guard': 'earth',
+        'crystal': 'dark', 'frost': 'ice', 'ash': 'fire', 'dino': 'wood',
+        'moss': 'earth', 'molten': 'fire', 'tidal': 'water',
+    }
+    for it in base_new_items:
+        if it.get('type') == 'armor' and it.get('set') in set_elem:
+            it['element'] = set_elem[it['set']]
+
+    def guess_creature_elem(c):
+        cid = c['id']
+        bm = (c.get('biomes') or ['grass'])[0]
+        if any(k in cid for k in ('crab', 'toad', 'dew', 'penguin', 'turtle')):
+            return 'water'
+        if any(k in cid for k in ('wind', 'moth', 'crest', 'wing', 'wyvern', 'breeze', 'owl')):
+            return 'wind'
+        if any(k in cid for k in ('thunder', 'spark', 'bolt')):
+            return 'thunder'
+        if any(k in cid for k in ('glow', 'quartz', 'lumi', 'prism')):
+            return 'light'
+        if any(k in cid for k in ('shadow', 'bat', 'echo', 'amethyst', 'dark', 'night')):
+            return 'dark'
+        if any(k in cid for k in ('stone', 'golem', 'rock', 'ore', 'mud', 'clay', 'sand')):
+            return 'earth'
+        if bm == 'snow':
+            return 'ice'
+        if bm == 'lava':
+            return 'fire'
+        if bm == 'cave':
+            return 'dark'
+        return 'wood'
+
+    for c in base_creatures:
+        c['element'] = guess_creature_elem(c)
 
     data['creatures'] = base_creatures
     data['newItems'] = base_new_items

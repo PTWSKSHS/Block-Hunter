@@ -130,7 +130,31 @@ GEAR_REQ_MAP = {
     'obsidian_ring':     {'level': 15, 'vit': 8},
     'dino_ring':         {'level': 7, 'str': 6},
     'molten_ring':       {'level': 18, 'vit': 10},
+    'tidal_helm':        {'level': 7},
+    'tidal_chest':       {'level': 8, 'vit': 6},
+    'tidal_legs':        {'level': 7},
+    'tidal_boots':       {'level': 6},
 }
+
+SET_ELEMENT_MAP = {
+    'bark': 'wood', 'crab': 'water', 'grass': 'wood', 'stone_guard': 'earth',
+    'crystal': 'dark', 'frost': 'ice', 'ash': 'fire', 'dino': 'wood',
+    'moss': 'earth', 'molten': 'fire', 'tidal': 'water',
+}
+
+SHIELD_ELEMENT_MAP = {
+    'grass_shield': 'wood', 'crab_shield': 'water', 'frost_shield': 'ice',
+    'stone_shield': 'earth', 'dino_shield': 'wood', 'basalt_shield': 'fire',
+    'jade_shield': 'wood', 'ice_shield': 'ice', 'molten_shield': 'fire',
+    'thunder_shield': 'thunder',
+}
+
+TIDAL_ARMOR_DEF = [
+    ('tidal_helm',  '潮汐頭盔', 'head', 0.10, 4, 4, '#5ce1ff', {'tidal_fin': 2, 'tidal_pearl': 1, 'iron_ingot': 1}, 48),
+    ('tidal_chest', '潮汐鎧甲', 'body', 0.17, 6, 4, '#2e6b9e', {'tidal_fin': 4, 'tidal_pearl': 1, 'iron_ingot': 2}, 68),
+    ('tidal_legs',  '潮汐褲甲', 'legs', 0.12, 5, 4, '#3d82bd', {'tidal_fin': 3, 'iron_ingot': 2}, 52),
+    ('tidal_boots', '潮汐護靴', 'feet', 0.08, 3, 4, '#5ce1ff', {'tidal_fin': 2, 'dew_drop': 2, 'iron_ingot': 1}, 42),
+]
 
 
 def build_gear_bundle():
@@ -148,6 +172,7 @@ def build_gear_bundle():
             'slot': 'legs',
             'armor': armor,
             'set': sname,
+            'element': SET_ELEMENT_MAP[sname],
             'weight': weight,
             'rarity': rarity,
             'desc': f'{name[:2]}鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。',
@@ -160,6 +185,21 @@ def build_gear_bundle():
         forge.append({'result': {'id': lid, 'count': 1}, 'needs': needs})
         sell[lid] = price
 
+    for tid, name, slot, armor, weight, rarity, col, needs, price in TIDAL_ARMOR_DEF:
+        it = {
+            'id': tid, 'name': name, 'type': 'armor', 'slot': slot,
+            'armor': armor, 'set': 'tidal', 'element': 'water',
+            'weight': weight, 'rarity': rarity,
+            'desc': f'潮汐海龍素材鍛造的水屬性{name[2:]}，能有效減輕火屬性傷害。',
+            'icon': {'shape': {'head': 'scale', 'body': 'scale', 'legs': 'leggings', 'feet': 'scale'}[slot], 'color': col},
+            'edible': False,
+        }
+        if tid in GEAR_REQ_MAP:
+            it['req'] = GEAR_REQ_MAP[tid]
+        items.append(it)
+        forge.append({'result': {'id': tid, 'count': 1}, 'needs': needs})
+        sell[tid] = price
+
     for sid, name, blk, stam, armor, weight, rarity, look, mkind, needs, price, desc in SHIELDS_DEF:
         assert len(name) == 4, f'{sid} 名稱 {name} 須為四個字'
         sobj = {'block': blk, 'stamina': stam, 'look': look}
@@ -170,6 +210,7 @@ def build_gear_bundle():
             'name': name,
             'type': 'shield',
             'slot': 'offhand',
+            'element': SHIELD_ELEMENT_MAP[sid],
             'armor': armor,
             'weight': weight,
             'shield': sobj,

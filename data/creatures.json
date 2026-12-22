@@ -214,7 +214,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "草原上脾氣急躁的小豬，背上有硬刺，看到獵人會低頭衝撞。"
+      "desc": "草原上脾氣急躁的小豬，背上有硬刺，看到獵人會低頭衝撞。",
+      "element": "wood"
     },
     {
       "id": "clawcrab",
@@ -423,7 +424,8 @@
         "id": "crab_shell",
         "count": 1,
         "every": 240
-      }
+      },
+      "element": "water"
     },
     {
       "id": "dewdeer",
@@ -658,7 +660,8 @@
         "id": "fresh_milk",
         "count": 1,
         "every": 180
-      }
+      },
+      "element": "water"
     },
     {
       "id": "frostlynx",
@@ -876,7 +879,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "敏捷的雪原山貓，雙眼泛著冰藍微光，看到旅人會主動撲上來。"
+      "desc": "敏捷的雪原山貓，雙眼泛著冰藍微光，看到旅人會主動撲上來。",
+      "element": "ice"
     },
     {
       "id": "snowpuff",
@@ -1083,7 +1087,8 @@
         "id": "frost_fur",
         "count": 1,
         "every": 160
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "icehare",
@@ -1275,7 +1280,8 @@
         "id": "ice_shard",
         "count": 1,
         "every": 180
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "emberhound",
@@ -1509,7 +1515,8 @@
           "chance": 0.35
         }
       ],
-      "desc": "熔岩荒地的小型火犬，背脊發著紅熱火光，見到外來者會衝過來。"
+      "desc": "熔岩荒地的小型火犬，背脊發著紅熱火光，見到外來者會衝過來。",
+      "element": "fire"
     },
     {
       "id": "ashshell",
@@ -1702,7 +1709,8 @@
         "id": "bird_egg",
         "count": 1,
         "every": 200
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "magmamoth",
@@ -1840,7 +1848,8 @@
           "chance": 1
         }
       ],
-      "desc": "拍動橘紅亮翅在熔岩上飛舞的小蛾，受到攻擊會立刻振翅逃開。"
+      "desc": "拍動橘紅亮翅在熔岩上飛舞的小蛾，受到攻擊會立刻振翅逃開。",
+      "element": "wind"
     },
     {
       "id": "sparkmite",
@@ -2028,7 +2037,8 @@
           "chance": 0.3
         }
       ],
-      "desc": "洞窟裡尾巴會發光的甲蟲，喜歡在暗處活動，看到亮光會主動衝撞。"
+      "desc": "洞窟裡尾巴會發光的甲蟲，喜歡在暗處活動，看到亮光會主動衝撞。",
+      "element": "thunder"
     },
     {
       "id": "rockmole",
@@ -2228,7 +2238,8 @@
           "chance": 0.45
         }
       ],
-      "desc": "頭頂戴著石甲的洞窟小鼴鼠，平時埋頭挖石，被打才會揮爪反擊。"
+      "desc": "頭頂戴著石甲的洞窟小鼴鼠，平時埋頭挖石，被打才會揮爪反擊。",
+      "element": "earth"
     },
     {
       "id": "prismgecko",
@@ -2446,7 +2457,8 @@
           "chance": 0.35
         }
       ],
-      "desc": "背上長滿發光晶體的稀有小蜥蜴，十分膽小，一被打就會飛快逃走。"
+      "desc": "背上長滿發光晶體的稀有小蜥蜴，十分膽小，一被打就會飛快逃走。",
+      "element": "light"
     },
     {
       "id": "crestbird",
@@ -2646,7 +2658,8 @@
           "chance": 0.65
         }
       ],
-      "desc": "成群在草原奔跑的羽冠小龍，速度很快，看到獵人會一起撲上來。"
+      "desc": "成群在草原奔跑的羽冠小龍，速度很快，看到獵人會一起撲上來。",
+      "element": "wind"
     },
     {
       "id": "jarspirit",
@@ -2828,7 +2841,8 @@
         }
       ],
       "desc": "長著小手小腳的古樸陶罐精靈，平常晃來晃去很友善，被打才會揮拳。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "frostwing",
@@ -3000,7 +3014,8 @@
           "chance": 0.5
         }
       ],
-      "desc": "在雪原空中盤旋的藍羽飛鳥，看到獵人會從高處俯衝下來啄擊。"
+      "desc": "在雪原空中盤旋的藍羽飛鳥，看到獵人會從高處俯衝下來啄擊。",
+      "element": "wind"
     },
     {
       "id": "glintwolf",
@@ -3233,7 +3248,8 @@
         }
       ],
       "desc": "結伴在雪原巡邏的銀灰野狼，平常不主動惹事，被打才會追擊反抗。",
-      "farm": false
+      "farm": false,
+      "element": "ice"
     },
     {
       "id": "cinderlizard",
@@ -3436,7 +3452,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背鰭發著紅熱火光的耐高溫蜥蜴，動作迅速，會主動衝出岩石攻擊。"
+      "desc": "背鰭發著紅熱火光的耐高溫蜥蜴，動作迅速，會主動衝出岩石攻擊。",
+      "element": "fire"
     },
     {
       "id": "slagsnail",
@@ -3571,7 +3588,8 @@
         }
       ],
       "desc": "背著發光熔岩螺殼的小蝸牛，平時慢吞吞爬行，被打時會急速滑走逃生。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "stoneling",
@@ -3759,7 +3777,8 @@
           "chance": 1
         }
       ],
-      "desc": "古代遺跡留下的石頭小衛兵，平時只管巡邏，被打後才會舉拳反擊。"
+      "desc": "古代遺跡留下的石頭小衛兵，平時只管巡邏，被打後才會舉拳反擊。",
+      "element": "earth"
     },
     {
       "id": "gloomfrog",
@@ -3912,7 +3931,8 @@
           "chance": 1
         }
       ],
-      "desc": "臉頰鼓鼓會發微光的洞窟小青蛙，受到驚嚇就會連跳逃進暗處。"
+      "desc": "臉頰鼓鼓會發微光的洞窟小青蛙，受到驚嚇就會連跳逃進暗處。",
+      "element": "dark"
     },
     {
       "id": "moss_shroom",
@@ -4184,7 +4204,8 @@
         }
       ],
       "desc": "頭頂青翠傘蓋的慢吞吞菇怪，被打時會撞人反擊。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "petal_bud",
@@ -4455,7 +4476,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "偽裝成草叢花朵的小妖，靠近時會彈跳衝撞獵人。"
+      "desc": "偽裝成草叢花朵的小妖，靠近時會彈跳衝撞獵人。",
+      "element": "wood"
     },
     {
       "id": "meadow_bee",
@@ -4723,7 +4745,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "在草原花叢採蜜的圓滾大蜜蜂，被打時會群起圍攻。"
+      "desc": "在草原花叢採蜜的圓滾大蜜蜂，被打時會群起圍攻。",
+      "element": "wood"
     },
     {
       "id": "reed_bird",
@@ -5022,7 +5045,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "靈巧穿梭在草叢間的小雀鳥，受驚嚇會立刻飛走。"
+      "desc": "靈巧穿梭在草叢間的小雀鳥，受驚嚇會立刻飛走。",
+      "element": "wood"
     },
     {
       "id": "bark_beetle",
@@ -5372,7 +5396,8 @@
         }
       ],
       "desc": "外殼像樹皮的草原大甲蟲，被打才會舉起大顎反擊。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "leaf_fox",
@@ -5730,7 +5755,8 @@
         "id": "fox_tail",
         "count": 1,
         "every": 220
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "hay_ram",
@@ -6088,7 +6114,8 @@
         "id": "soft_wool",
         "count": 1,
         "every": 160
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "dew_toad",
@@ -6372,7 +6399,8 @@
         "id": "dew_drop",
         "count": 1,
         "every": 180
-      }
+      },
+      "element": "water"
     },
     {
       "id": "thorn_hound",
@@ -6726,7 +6754,8 @@
         }
       ],
       "desc": "夜晚成群巡邏的野犬，打一隻附近同伴都會一起撲咬。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "mud_turtle",
@@ -7080,7 +7109,8 @@
         "id": "bird_egg",
         "count": 1,
         "every": 210
-      }
+      },
+      "element": "water"
     },
     {
       "id": "seed_finch",
@@ -7379,7 +7409,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "愛吃樹果的鮮紅小鳥，被打時會拍翅急飛逃離。"
+      "desc": "愛吃樹果的鮮紅小鳥，被打時會拍翅急飛逃離。",
+      "element": "wood"
     },
     {
       "id": "clover_hare",
@@ -7663,7 +7694,8 @@
         "id": "clover_leaf",
         "count": 1,
         "every": 170
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "oak_imp",
@@ -7974,7 +8006,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "夜間出沒的木頭小精靈，會揮舞樹枝手臂追擊旅人。"
+      "desc": "夜間出沒的木頭小精靈，會揮舞樹枝手臂追擊旅人。",
+      "element": "wood"
     },
     {
       "id": "wind_moth",
@@ -8246,7 +8279,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "翅膀帶有風紋的夜行小蛾，受到攻擊會立刻飛高逃開。"
+      "desc": "翅膀帶有風紋的夜行小蛾，受到攻擊會立刻飛高逃開。",
+      "element": "wind"
     },
     {
       "id": "grass_drake",
@@ -8575,7 +8609,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂翠綠小冠的迷你草龍，性格好鬥會主動追擊。"
+      "desc": "頭頂翠綠小冠的迷你草龍，性格好鬥會主動追擊。",
+      "element": "wood"
     },
     {
       "id": "honey_bear",
@@ -8933,7 +8968,8 @@
         "id": "honey_comb",
         "count": 1,
         "every": 240
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "sun_sprite",
@@ -9205,7 +9241,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "在陽光下閃閃發光的小精靈，被打會化成光點飛逃。"
+      "desc": "在陽光下閃閃發光的小精靈，被打會化成光點飛逃。",
+      "element": "wood"
     },
     {
       "id": "brier_crab",
@@ -9554,7 +9591,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背殼纏著硬刺藤蔓的暴躁螃蟹，會主動夾擊獵人。"
+      "desc": "背殼纏著硬刺藤蔓的暴躁螃蟹，會主動夾擊獵人。",
+      "element": "water"
     },
     {
       "id": "vine_gecko",
@@ -9884,7 +9922,8 @@
         }
       ],
       "desc": "細長靈活的綠色小蜥蜴，受驚嚇會迅速鑽進草叢。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "meadow_guard",
@@ -10194,7 +10233,8 @@
         }
       ],
       "desc": "長滿青草的古代小石兵，平時站崗，被打才會反擊。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "ice_crab",
@@ -10549,7 +10589,8 @@
         "id": "ice_carapace",
         "count": 1,
         "every": 240
-      }
+      },
+      "element": "water"
     },
     {
       "id": "snow_owl",
@@ -10849,7 +10890,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "夜間無聲飛行的白貓頭鷹，受到驚嚇會拍翅遠飛。"
+      "desc": "夜間無聲飛行的白貓頭鷹，受到驚嚇會拍翅遠飛。",
+      "element": "wind"
     },
     {
       "id": "frost_boar",
@@ -11209,7 +11251,8 @@
         "id": "frost_tusk",
         "count": 1,
         "every": 260
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "glacier_bug",
@@ -11560,7 +11603,8 @@
         }
       ],
       "desc": "全身半透明像冰塊的甲蟲，一被打就飛快滑走。",
-      "farm": false
+      "farm": false,
+      "element": "ice"
     },
     {
       "id": "hail_slime",
@@ -11833,7 +11877,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "像大冰塊一樣彈跳前進的小怪，會主動撞擊旅人。"
+      "desc": "像大冰塊一樣彈跳前進的小怪，會主動撞擊旅人。",
+      "element": "ice"
     },
     {
       "id": "polar_cub",
@@ -12191,7 +12236,8 @@
         "id": "frost_fur",
         "count": 1,
         "every": 210
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "frost_moth",
@@ -12463,7 +12509,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "翅膀像雪花結晶的小蛾，受到攻擊會飄然飛高逃離。"
+      "desc": "翅膀像雪花結晶的小蛾，受到攻擊會飄然飛高逃離。",
+      "element": "wind"
     },
     {
       "id": "sleet_lizard",
@@ -12796,7 +12843,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "在暴風雪中依然敏捷的冰蜥蜴，會主動追咬獵人。"
+      "desc": "在暴風雪中依然敏捷的冰蜥蜴，會主動追咬獵人。",
+      "element": "ice"
     },
     {
       "id": "ice_golem",
@@ -13108,7 +13156,8 @@
         }
       ],
       "desc": "由凍石和冰晶組成的雪原小兵，被打才會揮拳反擊。",
-      "farm": false
+      "farm": false,
+      "element": "earth"
     },
     {
       "id": "snow_fox",
@@ -13466,7 +13515,8 @@
         "id": "snow_tail",
         "count": 1,
         "every": 220
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "tundra_ram",
@@ -13824,7 +13874,8 @@
         "id": "soft_wool",
         "count": 1,
         "every": 170
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "aurora_wisp",
@@ -14096,7 +14147,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "夜晚飄浮在雪原的極光小精靈，被打會閃光逃開。"
+      "desc": "夜晚飄浮在雪原的極光小精靈，被打會閃光逃開。",
+      "element": "ice"
     },
     {
       "id": "rime_drake",
@@ -14397,7 +14449,8 @@
         }
       ],
       "desc": "冰原成群活動的小飛龍，打中一隻整群都會俯衝圍攻。",
-      "farm": false
+      "farm": false,
+      "element": "ice"
     },
     {
       "id": "snow_toad",
@@ -14681,7 +14734,8 @@
         "id": "snow_pearl",
         "count": 1,
         "every": 220
-      }
+      },
+      "element": "water"
     },
     {
       "id": "frost_sprite",
@@ -14992,7 +15046,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "夜晚聚集冷氣的小精靈，會主動衝撞靠近的冒險者。"
+      "desc": "夜晚聚集冷氣的小精靈，會主動衝撞靠近的冒險者。",
+      "element": "ice"
     },
     {
       "id": "drift_crab",
@@ -15346,7 +15401,8 @@
         "id": "ice_carapace",
         "count": 1,
         "every": 240
-      }
+      },
+      "element": "water"
     },
     {
       "id": "chill_bird",
@@ -15645,7 +15701,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "圓胖可愛的雪地小雀，只要受到攻擊就會飛快逃走。"
+      "desc": "圓胖可愛的雪地小雀，只要受到攻擊就會飛快逃走。",
+      "element": "ice"
     },
     {
       "id": "ice_urchin",
@@ -15919,7 +15976,8 @@
         }
       ],
       "desc": "身上長滿尖冰的圓球小怪，被打會滾動撞擊反擊。",
-      "farm": false
+      "farm": false,
+      "element": "ice"
     },
     {
       "id": "glacier_elk",
@@ -16279,7 +16337,8 @@
         "id": "fresh_milk",
         "count": 1,
         "every": 190
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "blizzard_bat",
@@ -16579,7 +16638,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "暴雪夜裡飛翔的冰藍蝙蝠，會主動俯衝騷擾旅人。"
+      "desc": "暴雪夜裡飛翔的冰藍蝙蝠，會主動俯衝騷擾旅人。",
+      "element": "dark"
     },
     {
       "id": "lava_slime",
@@ -16852,7 +16912,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "滾燙橘紅色的跳躍泥團，會主動朝著獵人彈跳過來。"
+      "desc": "滾燙橘紅色的跳躍泥團，會主動朝著獵人彈跳過來。",
+      "element": "fire"
     },
     {
       "id": "coal_crab",
@@ -17207,7 +17268,8 @@
         "id": "ash_scale",
         "count": 1,
         "every": 240
-      }
+      },
+      "element": "water"
     },
     {
       "id": "spark_bird",
@@ -17507,7 +17569,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "帶著火星尾巴的迷你小雀，一被打就飛向高空逃走。"
+      "desc": "帶著火星尾巴的迷你小雀，一被打就飛向高空逃走。",
+      "element": "thunder"
     },
     {
       "id": "basalt_ram",
@@ -17867,7 +17930,8 @@
         "id": "fresh_milk",
         "count": 1,
         "every": 190
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "flame_imp",
@@ -18178,7 +18242,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂燃著火苗的調皮小精靈，看到人會衝上來撞擊。"
+      "desc": "頭頂燃著火苗的調皮小精靈，看到人會衝上來撞擊。",
+      "element": "fire"
     },
     {
       "id": "ash_fox",
@@ -18538,7 +18603,8 @@
         "id": "ash_fur",
         "count": 1,
         "every": 220
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "cinder_bug",
@@ -18889,7 +18955,8 @@
         }
       ],
       "desc": "背殼像燒紅木炭的甲蟲，被打時會衝撞反擊。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "pyro_toad",
@@ -19174,7 +19241,8 @@
         "id": "magma_drop",
         "count": 1,
         "every": 240
-      }
+      },
+      "element": "water"
     },
     {
       "id": "smoke_bat",
@@ -19474,7 +19542,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "在火山煙霧中盤旋的小蝙蝠，看到人會主動俯衝。"
+      "desc": "在火山煙霧中盤旋的小蝙蝠，看到人會主動俯衝。",
+      "element": "dark"
     },
     {
       "id": "sulfur_beetle",
@@ -19824,7 +19893,8 @@
         }
       ],
       "desc": "亮黃色外殼的火山甲蟲，被打才會用大顎反擊。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "magma_boar",
@@ -20179,7 +20249,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "渾身炙熱的火山野豬，性格暴躁，看到獵人會直衝。"
+      "desc": "渾身炙熱的火山野豬，性格暴躁，看到獵人會直衝。",
+      "element": "fire"
     },
     {
       "id": "obsidian_golem",
@@ -20491,7 +20562,8 @@
         }
       ],
       "desc": "黑色火山岩組成的小衛兵，平常靜止，被打才反擊。",
-      "farm": false
+      "farm": false,
+      "element": "earth"
     },
     {
       "id": "blaze_moth",
@@ -20763,7 +20835,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "比火羽蛾更鮮紅的小蛾，一被打就朝天空振翅飛逃。"
+      "desc": "比火羽蛾更鮮紅的小蛾，一被打就朝天空振翅飛逃。",
+      "element": "wind"
     },
     {
       "id": "lava_hare",
@@ -21048,7 +21121,8 @@
         "id": "ash_fur",
         "count": 1,
         "every": 180
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "ember_drake",
@@ -21349,7 +21423,8 @@
         }
       ],
       "desc": "火山地帶成群活動的小型飛龍，打一隻同伴會一起俯衝。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "ash_ram",
@@ -21709,7 +21784,8 @@
         "id": "ash_scale",
         "count": 1,
         "every": 190
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "scorch_gecko",
@@ -22043,7 +22119,8 @@
         }
       ],
       "desc": "背上發著紅光的細小火蜥蜴，受到攻擊立刻鑽岩縫。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "flare_wisp",
@@ -22315,7 +22392,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "飄在岩漿池上方的火球精靈，會主動衝撞靠近的人。"
+      "desc": "飄在岩漿池上方的火球精靈，會主動衝撞靠近的人。",
+      "element": "fire"
     },
     {
       "id": "crag_turtle",
@@ -22670,7 +22748,8 @@
         "id": "bird_egg",
         "count": 1,
         "every": 210
-      }
+      },
+      "element": "water"
     },
     {
       "id": "spark_hound",
@@ -23026,7 +23105,8 @@
         }
       ],
       "desc": "身上冒著金色火星的群居獵犬，被打同伴都會衝來圍攻。",
-      "farm": false
+      "farm": false,
+      "element": "thunder"
     },
     {
       "id": "cave_slime",
@@ -23299,7 +23379,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "地底水窪裡發微光的史萊姆，會主動彈跳撞擊冒險者。"
+      "desc": "地底水窪裡發微光的史萊姆，會主動彈跳撞擊冒險者。",
+      "element": "dark"
     },
     {
       "id": "ore_crab",
@@ -23649,7 +23730,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背殼嵌著金礦碎片的洞窟螃蟹，被打才舉鉗反擊。"
+      "desc": "背殼嵌著金礦碎片的洞窟螃蟹，被打才舉鉗反擊。",
+      "element": "water"
     },
     {
       "id": "echo_bat",
@@ -23949,7 +24031,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "靠聲音辨位的小紫蝙蝠，受到攻擊會立刻振翅飛逃。"
+      "desc": "靠聲音辨位的小紫蝙蝠，受到攻擊會立刻振翅飛逃。",
+      "element": "dark"
     },
     {
       "id": "crystal_bug",
@@ -24299,7 +24382,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背上長著天藍結晶的小甲蟲，膽小怕生，被打就快跑。"
+      "desc": "背上長著天藍結晶的小甲蟲，膽小怕生，被打就快跑。",
+      "element": "dark"
     },
     {
       "id": "thunder_mite",
@@ -24649,7 +24733,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "觸角閃著電火花的洞窟甲蟲，看到火把光會衝撞。"
+      "desc": "觸角閃著電火花的洞窟甲蟲，看到火把光會衝撞。",
+      "element": "thunder"
     },
     {
       "id": "glow_moth",
@@ -24921,7 +25006,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "在地底發著藍綠螢光的小蛾，受到驚嚇就飛向洞頂。"
+      "desc": "在地底發著藍綠螢光的小蛾，受到驚嚇就飛向洞頂。",
+      "element": "wind"
     },
     {
       "id": "iron_rat",
@@ -25274,7 +25360,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "門牙像鐵塊一樣堅硬的群居小鼠，被打會召喚鼠群反咬。"
+      "desc": "門牙像鐵塊一樣堅硬的群居小鼠，被打會召喚鼠群反咬。",
+      "element": "dark"
     },
     {
       "id": "amethyst_lizard",
@@ -25607,7 +25694,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背脊嵌著亮紫晶體的稀有小蜥蜴，一被打就飛奔逃走。"
+      "desc": "背脊嵌著亮紫晶體的稀有小蜥蜴，一被打就飛奔逃走。",
+      "element": "dark"
     },
     {
       "id": "cobble_imp",
@@ -25918,7 +26006,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "由碎石聚成的小地精，在黑暗中會主動丟身撞擊。"
+      "desc": "由碎石聚成的小地精，在黑暗中會主動丟身撞擊。",
+      "element": "dark"
     },
     {
       "id": "deep_toad",
@@ -26198,7 +26287,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "眼睛大大的洞窟大蛙，平常安靜蹲著，被打才跳撞。"
+      "desc": "眼睛大大的洞窟大蛙，平常安靜蹲著，被打才跳撞。",
+      "element": "water"
     },
     {
       "id": "quartz_hare",
@@ -26478,7 +26568,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "耳朵像透明白水晶的洞窟小兔，受驚嚇會急速逃跑。"
+      "desc": "耳朵像透明白水晶的洞窟小兔，受驚嚇會急速逃跑。",
+      "element": "light"
     },
     {
       "id": "slate_boar",
@@ -26833,7 +26924,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "皮膚像硬岩石的洞窟野豬，被打時附近同伴會一起衝撞。"
+      "desc": "皮膚像硬岩石的洞窟野豬，被打時附近同伴會一起衝撞。",
+      "element": "dark"
     },
     {
       "id": "spark_wisp",
@@ -27105,7 +27197,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "飄在洞窟半空的電光小精靈，會主動靠近電人。"
+      "desc": "飄在洞窟半空的電光小精靈，會主動靠近電人。",
+      "element": "thunder"
     },
     {
       "id": "moss_mole",
@@ -27458,7 +27551,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背上長著洞窟苔蘚的小鼴鼠，被打才會揮爪反擊。"
+      "desc": "背上長著洞窟苔蘚的小鼴鼠，被打才會揮爪反擊。",
+      "element": "dark"
     },
     {
       "id": "prism_crab",
@@ -27808,7 +27902,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "甲殼上長出晶柱的洞窟螃蟹，平常不動，被打才夾人。"
+      "desc": "甲殼上長出晶柱的洞窟螃蟹，平常不動，被打才夾人。",
+      "element": "water"
     },
     {
       "id": "shadow_fox",
@@ -28163,7 +28258,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "尾巴尖端發著微紫光的地底小狐，被打就會迅速消失。"
+      "desc": "尾巴尖端發著微紫光的地底小狐，被打就會迅速消失。",
+      "element": "dark"
     },
     {
       "id": "basalt_imp",
@@ -28474,7 +28570,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "深層礦脈旁巡邏的小石兵，被打時會踏步揮拳反擊。"
+      "desc": "深層礦脈旁巡邏的小石兵，被打時會踏步揮拳反擊。",
+      "element": "dark"
     },
     {
       "id": "fungus_blob",
@@ -28747,7 +28844,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "像小燈籠般發亮的洞窟蘑菇怪，被打就彈跳逃走。"
+      "desc": "像小燈籠般發亮的洞窟蘑菇怪，被打就彈跳逃走。",
+      "element": "dark"
     },
     {
       "id": "volt_bird",
@@ -29047,7 +29145,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "翅膀帶靜電的洞窟暗鴉，打中一隻整群都會俯衝電擊。"
+      "desc": "翅膀帶靜電的洞窟暗鴉，打中一隻整群都會俯衝電擊。",
+      "element": "dark"
     },
     {
       "id": "gem_drake",
@@ -29380,7 +29479,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂閃耀礦石結晶的洞窟小龍，被打才會撲咬反擊。"
+      "desc": "頭頂閃耀礦石結晶的洞窟小龍，被打才會撲咬反擊。",
+      "element": "dark"
     },
     {
       "id": "leaf_rex",
@@ -29818,7 +29918,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "草原雙足行走的霸氣小暴龍，背上長滿鮮綠葉片狀背鰭。"
+      "desc": "草原雙足行走的霸氣小暴龍，背上長滿鮮綠葉片狀背鰭。",
+      "element": "wood"
     },
     {
       "id": "horn_dino",
@@ -30261,7 +30362,8 @@
         "id": "dino_plate",
         "count": 1,
         "every": 360
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "moss_raptor",
@@ -30700,7 +30802,8 @@
         }
       ],
       "desc": "成群出沒的敏捷草原迅猛龍，打一隻同伴會一起衝過來。",
-      "farm": false
+      "farm": false,
+      "element": "wood"
     },
     {
       "id": "snow_penguin",
@@ -31004,7 +31107,8 @@
         "id": "bird_egg",
         "count": 1,
         "every": 150
-      }
+      },
+      "element": "water"
     },
     {
       "id": "glacier_rex",
@@ -31446,7 +31550,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背脊閃耀冰藍背鰭的雪原恐龍，氣勢威猛且會主動追擊。"
+      "desc": "背脊閃耀冰藍背鰭的雪原恐龍，氣勢威猛且會主動追擊。",
+      "element": "ice"
     },
     {
       "id": "frost_raptor",
@@ -31889,7 +31994,8 @@
         }
       ],
       "desc": "成群狩獵的冰原迅猛龍，同伴受傷時整群都會包抄圍攻。",
-      "farm": false
+      "farm": false,
+      "element": "ice"
     },
     {
       "id": "magma_godz",
@@ -32331,7 +32437,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "宛如迷你哥吉拉的熔岩巨蜥龍，背鰭散發熾熱橘紅強光。"
+      "desc": "宛如迷你哥吉拉的熔岩巨蜥龍，背鰭散發熾熱橘紅強光。",
+      "element": "fire"
     },
     {
       "id": "pyro_raptor",
@@ -32774,7 +32881,8 @@
         }
       ],
       "desc": "火山地帶成群獵食的火紅小恐龍，被打會召喚同伴圍毆。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "cinder_rex",
@@ -33217,7 +33325,8 @@
         }
       ],
       "desc": "身披黑曜岩甲的強壯熔岩恐龍，平時沉穩，被打才反擊。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "crystal_rex",
@@ -33659,7 +33768,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背上長滿發光紫晶背鰭的地底恐龍，在黑暗洞穴裡巡邏。"
+      "desc": "背上長滿發光紫晶背鰭的地底恐龍，在黑暗洞穴裡巡邏。",
+      "element": "dark"
     },
     {
       "id": "echo_raptor",
@@ -34101,7 +34211,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "地底成群活動的藍紫小恐龍，打一隻附近同伴都會衝來。"
+      "desc": "地底成群活動的藍紫小恐龍，打一隻附近同伴都會衝來。",
+      "element": "dark"
     },
     {
       "id": "ore_ankylo",
@@ -34543,7 +34654,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背甲鑲滿閃亮金礦的洞窟恐龍，防高血厚，被打才反擊。"
+      "desc": "背甲鑲滿閃亮金礦的洞窟恐龍，防高血厚，被打才反擊。",
+      "element": "earth"
     },
     {
       "id": "thorn_lynx",
@@ -34896,7 +35008,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "身形像大貓卻長滿翠綠背刺的原創獵手，動作十分敏捷。"
+      "desc": "身形像大貓卻長滿翠綠背刺的原創獵手，動作十分敏捷。",
+      "element": "wood"
     },
     {
       "id": "breeze_fang",
@@ -35252,7 +35365,8 @@
         }
       ],
       "desc": "灰綠毛皮搭配發光風葉尾的群居獸，被打時整群會一起圍攻。",
-      "farm": false
+      "farm": false,
+      "element": "wind"
     },
     {
       "id": "gilded_horn",
@@ -35610,7 +35724,8 @@
         "id": "fresh_milk",
         "count": 1,
         "every": 200
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "frost_stalker",
@@ -35965,7 +36080,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "雪白身軀帶著冰藍發光紋路的雪原異獸，氣勢十足且主動出擊。"
+      "desc": "雪白身軀帶著冰藍發光紋路的雪原異獸，氣勢十足且主動出擊。",
+      "element": "ice"
     },
     {
       "id": "rime_pelt",
@@ -36321,7 +36437,8 @@
         }
       ],
       "desc": "銀白身軀鑲著冰晶微光的雪原異獸，身手極快，被打才會反擊。",
-      "farm": false
+      "farm": false,
+      "element": "ice"
     },
     {
       "id": "glacier_roc",
@@ -36621,7 +36738,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂冰藍羽冠的雪原大鵬鳥，會在高空盤旋並俯衝追擊獵人。"
+      "desc": "頭頂冰藍羽冠的雪原大鵬鳥，會在高空盤旋並俯衝追擊獵人。",
+      "element": "ice"
     },
     {
       "id": "ember_claw",
@@ -36976,7 +37094,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "暗紅身軀帶著熾熱橘金紋路的火山異獸，看到人會主動撲擊。"
+      "desc": "暗紅身軀帶著熾熱橘金紋路的火山異獸，看到人會主動撲擊。",
+      "element": "fire"
     },
     {
       "id": "cinder_howl",
@@ -37332,7 +37451,8 @@
         }
       ],
       "desc": "灰黑毛皮與火紅發光鬃毛的群居獸，被打會呼叫同伴圍攻。",
-      "farm": false
+      "farm": false,
+      "element": "wind"
     },
     {
       "id": "magma_bruiser",
@@ -37688,7 +37808,8 @@
         }
       ],
       "desc": "黑曜厚實身軀搭配熾熱橘爪的火山巨獸，平時緩步，被打才揮掌。",
-      "farm": false
+      "farm": false,
+      "element": "fire"
     },
     {
       "id": "crystal_brute",
@@ -38043,7 +38164,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "深灰厚實身軀背上長出藍晶礦柱的洞窟巨獸，被打才會猛撞反擊。"
+      "desc": "深灰厚實身軀背上長出藍晶礦柱的洞窟巨獸，被打才會猛撞反擊。",
+      "element": "dark"
     },
     {
       "id": "umbra_howl",
@@ -38398,7 +38520,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "暗紫毛皮與雙眼發青光的地底群居獸，成群出沒，被打全群圍毆。"
+      "desc": "暗紫毛皮與雙眼發青光的地底群居獸，成群出沒，被打全群圍毆。",
+      "element": "wind"
     },
     {
       "id": "amethyst_prowler",
@@ -38753,7 +38876,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "漆黑身軀帶著紫晶微光的地底異獸，在黑暗中會敏捷伏擊。"
+      "desc": "漆黑身軀帶著紫晶微光的地底異獸，在黑暗中會敏捷伏擊。",
+      "element": "wind"
     },
     {
       "id": "gale_wyvern",
@@ -39272,7 +39396,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "草原上展開寬大雙翼的中型飛龍，出手前會先展翅蓄力。"
+      "desc": "草原上展開寬大雙翼的中型飛龍，出手前會先展翅蓄力。",
+      "element": "wind"
     },
     {
       "id": "moss_tusker",
@@ -39797,7 +39922,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "長著一對巨型彎牙的中型野豬，平常吃草，被打會猛烈衝撞。"
+      "desc": "長著一對巨型彎牙的中型野豬，平常吃草，被打會猛烈衝撞。",
+      "element": "wood"
     },
     {
       "id": "emerald_raptor",
@@ -40309,7 +40435,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "頭頂鮮豔羽冠的中型迅猛龍，擅長快速突進與跳撲。"
+      "desc": "頭頂鮮豔羽冠的中型迅猛龍，擅長快速突進與跳撲。",
+      "element": "wood"
     },
     {
       "id": "oak_guardian",
@@ -40768,7 +40895,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "守護草原林地的木石巨兵，雙拳沉重，被打才會反擊。"
+      "desc": "守護草原林地的木石巨兵，雙拳沉重，被打才會反擊。",
+      "element": "wood"
     },
     {
       "id": "amber_crab",
@@ -41201,7 +41329,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "背殼像金色琥珀一樣厚實的巨蟹，受攻擊會用雙鉗夾擊。"
+      "desc": "背殼像金色琥珀一樣厚實的巨蟹，受攻擊會用雙鉗夾擊。",
+      "element": "water"
     },
     {
       "id": "thorn_wyrm",
@@ -41726,7 +41855,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "夜晚出沒草原的帶刺巨蜥龍，尾巴擺動威力十足。"
+      "desc": "夜晚出沒草原的帶刺巨蜥龍，尾巴擺動威力十足。",
+      "element": "wood"
     },
     {
       "id": "meadow_stag",
@@ -42251,7 +42381,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "身形高大的草原公鹿，平常悠閒散步，被打才會頂角反擊。"
+      "desc": "身形高大的草原公鹿，平常悠閒散步，被打才會頂角反擊。",
+      "element": "wood"
     },
     {
       "id": "jade_hornet",
@@ -42770,7 +42901,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "在草原上空盤旋的中型巨蜂，看到獵人會俯衝刺擊。"
+      "desc": "在草原上空盤旋的中型巨蜂，看到獵人會俯衝刺擊。",
+      "element": "wood"
     },
     {
       "id": "frost_stag",
@@ -43301,7 +43433,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "頭頂閃耀冰晶巨角的高大雪鹿，氣質優雅，受攻擊才會反擊。"
+      "desc": "頭頂閃耀冰晶巨角的高大雪鹿，氣質優雅，受攻擊才會反擊。",
+      "element": "ice"
     },
     {
       "id": "ice_goliath",
@@ -43760,7 +43893,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "身披厚實冰甲的中型重裝獸，雙拳沉重，看見紅圈預兆要記得閃。"
+      "desc": "身披厚實冰甲的中型重裝獸，雙拳沉重，看見紅圈預兆要記得閃。",
+      "element": "ice"
     },
     {
       "id": "glacier_drake",
@@ -44279,7 +44413,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "在雪原山峰滑翔的中型冰龍，俯衝氣勢驚人。"
+      "desc": "在雪原山峰滑翔的中型冰龍，俯衝氣勢驚人。",
+      "element": "ice"
     },
     {
       "id": "tundra_boar",
@@ -44810,7 +44945,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "披著厚實白毛的雪地大野豬，被打時會發動連續衝撞。"
+      "desc": "披著厚實白毛的雪地大野豬，被打時會發動連續衝撞。",
+      "element": "ice"
     },
     {
       "id": "crystal_rex_m",
@@ -45326,7 +45462,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "背脊長滿冰柱的雪原暴龍，是雪地裡強悍的中型掠食者。"
+      "desc": "背脊長滿冰柱的雪原暴龍，是雪地裡強悍的中型掠食者。",
+      "element": "ice"
     },
     {
       "id": "snow_crab",
@@ -45759,7 +45896,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "甲殼結滿寒冰的巨大雪蟹，防禦極高，被打才會反擊。"
+      "desc": "甲殼結滿寒冰的巨大雪蟹，防禦極高，被打才會反擊。",
+      "element": "water"
     },
     {
       "id": "rime_wyrm",
@@ -46290,7 +46428,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "夜晚在雪原爬行的中型冰蜥蜴，尾尖帶著凍傷寒氣。"
+      "desc": "夜晚在雪原爬行的中型冰蜥蜴，尾尖帶著凍傷寒氣。",
+      "element": "ice"
     },
     {
       "id": "aurora_stag",
@@ -46821,7 +46960,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "角上流轉極光色彩的夢幻巨鹿，平常溫和，被打才會反擊。"
+      "desc": "角上流轉極光色彩的夢幻巨鹿，平常溫和，被打才會反擊。",
+      "element": "ice"
     },
     {
       "id": "magma_wyvern",
@@ -47340,7 +47480,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "翼膜流轉火光的中型火山飛龍，會以強風與利爪追擊獵人。"
+      "desc": "翼膜流轉火光的中型火山飛龍，會以強風與利爪追擊獵人。",
+      "element": "wind"
     },
     {
       "id": "basalt_rammer",
@@ -47871,7 +48012,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "頭頂黑曜石巨角的中型蠻牛，防禦極高，被打後會憤怒頂撞。"
+      "desc": "頭頂黑曜石巨角的中型蠻牛，防禦極高，被打後會憤怒頂撞。",
+      "element": "fire"
     },
     {
       "id": "cinder_rex_m",
@@ -48387,7 +48529,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "熔岩荒地的中型雙足火龍，背鰭熾熱發亮，攻擊力極高。"
+      "desc": "熔岩荒地的中型雙足火龍，背鰭熾熱發亮，攻擊力極高。",
+      "element": "fire"
     },
     {
       "id": "lava_golem",
@@ -48846,7 +48989,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "胸口閃著滾燙熔核的石巨人，平時靜立，被打會重拳砸地。"
+      "desc": "胸口閃著滾燙熔核的石巨人，平時靜立，被打會重拳砸地。",
+      "element": "earth"
     },
     {
       "id": "slag_crab",
@@ -49279,7 +49423,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "背負火山岩甲的巨型火蟹，雙鉗高溫驚人，被打才會夾人。"
+      "desc": "背負火山岩甲的巨型火蟹，雙鉗高溫驚人，被打才會夾人。",
+      "element": "water"
     },
     {
       "id": "blaze_wyrm",
@@ -49810,7 +49955,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "噴吐火星的火山大蜥蜴，動作迅速且會主動追擊旅人。"
+      "desc": "噴吐火星的火山大蜥蜴，動作迅速且會主動追擊旅人。",
+      "element": "fire"
     },
     {
       "id": "ash_moth",
@@ -50329,7 +50475,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "在火山口盤旋的中型巨蛾，翅膀拍動會灑下灼熱鱗粉。"
+      "desc": "在火山口盤旋的中型巨蛾，翅膀拍動會灑下灼熱鱗粉。",
+      "element": "wind"
     },
     {
       "id": "pyro_hound",
@@ -50860,7 +51007,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "體型碩大的火山獵犬，速度極快，會主動撲咬入侵者。"
+      "desc": "體型碩大的火山獵犬，速度極快，會主動撲咬入侵者。",
+      "element": "fire"
     },
     {
       "id": "thunder_mantis",
@@ -51293,7 +51441,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "舉著發光電光雙鐮的中型洞窟巨蟲，在暗處會主動揮鐮突襲。"
+      "desc": "舉著發光電光雙鐮的中型洞窟巨蟲，在暗處會主動揮鐮突襲。",
+      "element": "thunder"
     },
     {
       "id": "ruin_warden",
@@ -51752,7 +51901,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "胸口鑲著發光晶核的高大遺跡守衛，出手緩慢但威力驚人。"
+      "desc": "胸口鑲著發光晶核的高大遺跡守衛，出手緩慢但威力驚人。",
+      "element": "dark"
     },
     {
       "id": "prism_rex",
@@ -52268,7 +52418,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "地底深處的結晶暴龍，背上晶體在黑暗中閃閃發光。"
+      "desc": "地底深處的結晶暴龍，背上晶體在黑暗中閃閃發光。",
+      "element": "light"
     },
     {
       "id": "volt_wyvern",
@@ -52787,7 +52938,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "在巨大地穴飛翔的帶電飛龍，雙翼拍動時會發出電弧聲。"
+      "desc": "在巨大地穴飛翔的帶電飛龍，雙翼拍動時會發出電弧聲。",
+      "element": "wind"
     },
     {
       "id": "amethyst_crab",
@@ -53220,7 +53372,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "背甲長滿紫水晶柱的洞窟巨蟹，被打才會舉起水晶大鉗。"
+      "desc": "背甲長滿紫水晶柱的洞窟巨蟹，被打才會舉起水晶大鉗。",
+      "element": "water"
     },
     {
       "id": "gloom_drake",
@@ -53751,7 +53904,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "擅長在洞穴岩壁間伏擊的中型暗色巨蜥，雙眼發著青光。"
+      "desc": "擅長在洞穴岩壁間伏擊的中型暗色巨蜥，雙眼發著青光。",
+      "element": "dark"
     },
     {
       "id": "deep_boar",
@@ -54282,7 +54436,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "皮膚如花崗岩般堅硬的地底大野豬，被打後會憤怒衝撞。"
+      "desc": "皮膚如花崗岩般堅硬的地底大野豬，被打後會憤怒衝撞。",
+      "element": "dark"
     },
     {
       "id": "crystal_slime",
@@ -54653,7 +54808,8 @@
           "chance": 0.6
         }
       ],
-      "desc": "體內包著發光礦石的巨大果凍怪，平時緩慢彈跳，被打才撞人。"
+      "desc": "體內包著發光礦石的巨大果凍怪，平時緩慢彈跳，被打才撞人。",
+      "element": "dark"
     }
   ],
   "newItems": [
@@ -54864,7 +55020,8 @@
         "shape": "scale",
         "color": "#4f94bd"
       },
-      "edible": false
+      "edible": false,
+      "element": "water"
     },
     {
       "id": "frost_boots",
@@ -54883,7 +55040,8 @@
       "edible": false,
       "req": {
         "level": 6
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "ash_chest",
@@ -54903,12 +55061,14 @@
       "req": {
         "level": 14,
         "vit": 8
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "prism_sword",
       "name": "晶鱗單手劍",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "sword",
         "damage": 8,
@@ -54924,6 +55084,7 @@
           "gem": "#c27dff",
           "variant": 2
         },
+        "element": "ice",
         "req": {
           "level": 10,
           "dex": 7
@@ -55604,6 +55765,30 @@
       "food": 2
     },
     {
+      "id": "tidal_fin",
+      "name": "潮汐鰭",
+      "type": "material",
+      "rarity": 3,
+      "desc": "潮汐海龍身上的水藍背鰭，可鍛造水屬性裝備。",
+      "icon": {
+        "shape": "scale",
+        "color": "#5ce1ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "tidal_pearl",
+      "name": "海龍珠",
+      "type": "material",
+      "rarity": 4,
+      "desc": "潮汐海龍體內凝聚的海洋寶珠，可鍛造頂級水屬性武防。",
+      "icon": {
+        "shape": "gem",
+        "color": "#33b5ff"
+      },
+      "edible": false
+    },
+    {
       "id": "charm_guard",
       "name": "堅守護符",
       "type": "charm",
@@ -55629,7 +55814,8 @@
         "shape": "scale",
         "color": "#6e4d32"
       },
-      "edible": false
+      "edible": false,
+      "element": "wood"
     },
     {
       "id": "grass_chest",
@@ -55645,7 +55831,8 @@
         "shape": "scale",
         "color": "#4e8c4d"
       },
-      "edible": false
+      "edible": false,
+      "element": "wood"
     },
     {
       "id": "ice_helm",
@@ -55664,7 +55851,8 @@
       "edible": false,
       "req": {
         "level": 6
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "frost_chest",
@@ -55684,7 +55872,8 @@
       "req": {
         "level": 8,
         "vit": 6
-      }
+      },
+      "element": "ice"
     },
     {
       "id": "stone_helm",
@@ -55704,7 +55893,8 @@
       "req": {
         "level": 10,
         "vit": 7
-      }
+      },
+      "element": "earth"
     },
     {
       "id": "obsidian_helm",
@@ -55724,7 +55914,8 @@
       "req": {
         "level": 14,
         "vit": 8
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "amethyst_helm",
@@ -55744,7 +55935,8 @@
       "req": {
         "level": 11,
         "int": 7
-      }
+      },
+      "element": "dark"
     },
     {
       "id": "dino_chest",
@@ -55764,7 +55956,8 @@
       "req": {
         "level": 7,
         "str": 6
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "dino_boots",
@@ -55783,7 +55976,8 @@
       "edible": false,
       "req": {
         "level": 6
-      }
+      },
+      "element": "wood"
     },
     {
       "id": "flame_helm",
@@ -55803,7 +55997,8 @@
       "req": {
         "level": 16,
         "str": 9
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "molten_chest",
@@ -55823,12 +56018,14 @@
       "req": {
         "level": 18,
         "vit": 10
-      }
+      },
+      "element": "fire"
     },
     {
       "id": "frost_sword",
       "name": "冰牙單手劍",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "sword",
         "damage": 8,
@@ -55844,6 +56041,7 @@
           "gem": "#5ce1e6",
           "variant": 0
         },
+        "element": "ice",
         "req": {
           "level": 6,
           "dex": 6
@@ -55861,6 +56059,7 @@
       "id": "obsidian_sword",
       "name": "黑岩單手劍",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "sword",
         "damage": 9,
@@ -55876,6 +56075,7 @@
           "gem": "#ff9e3d",
           "variant": 1
         },
+        "element": "fire",
         "req": {
           "level": 15,
           "str": 8
@@ -55893,6 +56093,7 @@
       "id": "dino_sword",
       "name": "龍牙單手劍",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "sword",
         "damage": 9,
@@ -55908,6 +56109,7 @@
           "gem": "#ffe047",
           "variant": 1
         },
+        "element": "wood",
         "req": {
           "level": 7,
           "str": 6,
@@ -55926,6 +56128,7 @@
       "id": "wyvern_sword",
       "name": "飛龍單手劍",
       "type": "weapon",
+      "element": "wind",
       "weapon": {
         "kind": "sword",
         "damage": 9,
@@ -55941,6 +56144,7 @@
           "gem": "#ffe600",
           "variant": 2
         },
+        "element": "wind",
         "req": {
           "level": 7,
           "dex": 6
@@ -55958,6 +56162,7 @@
       "id": "thunder_sword",
       "name": "雷角單手劍",
       "type": "weapon",
+      "element": "thunder",
       "weapon": {
         "kind": "sword",
         "damage": 12,
@@ -55973,6 +56178,7 @@
           "gem": "#66f2ff",
           "variant": 2
         },
+        "element": "thunder",
         "req": {
           "level": 13,
           "str": 8,
@@ -56089,6 +56295,7 @@
       "id": "petal_dual",
       "name": "草葉雙刃刀",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "dual",
         "damage": 5,
@@ -56101,7 +56308,8 @@
           "handle": "#5c4028",
           "guard": "#a3d977",
           "gem": "#fff066"
-        }
+        },
+        "element": "wood"
       },
       "durability": 280,
       "rarity": 1,
@@ -56115,6 +56323,7 @@
       "id": "frost_dual",
       "name": "霜毛雙刃刀",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "dual",
         "damage": 7,
@@ -56128,6 +56337,7 @@
           "guard": "#d6ecff",
           "gem": "#4dc4ff"
         },
+        "element": "ice",
         "req": {
           "level": 7,
           "dex": 6
@@ -56145,6 +56355,7 @@
       "id": "molten_dual",
       "name": "熔核雙刃刀",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "dual",
         "damage": 10,
@@ -56159,6 +56370,7 @@
           "guard": "#8a4f54",
           "gem": "#ffea47"
         },
+        "element": "fire",
         "req": {
           "level": 17,
           "dex": 9
@@ -56251,6 +56463,7 @@
       "id": "bee_rapier",
       "name": "蜂針突刺劍",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "rapier",
         "damage": 6,
@@ -56263,7 +56476,8 @@
           "handle": "#523b21",
           "guard": "#b58d3d",
           "gem": "#7ae85c"
-        }
+        },
+        "element": "wood"
       },
       "durability": 300,
       "rarity": 2,
@@ -56277,6 +56491,7 @@
       "id": "ice_rapier",
       "name": "冰晶突刺劍",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "rapier",
         "damage": 8,
@@ -56290,6 +56505,7 @@
           "guard": "#cceeff",
           "gem": "#66f2ff"
         },
+        "element": "ice",
         "req": {
           "level": 7,
           "dex": 6
@@ -56307,6 +56523,7 @@
       "id": "amethyst_rapier",
       "name": "紫晶突刺劍",
       "type": "weapon",
+      "element": "dark",
       "weapon": {
         "kind": "rapier",
         "damage": 11,
@@ -56320,6 +56537,7 @@
           "guard": "#947aff",
           "gem": "#66f2ff"
         },
+        "element": "dark",
         "req": {
           "level": 13,
           "dex": 8
@@ -56422,6 +56640,7 @@
       "id": "wind_katana",
       "name": "風紋長刃刀",
       "type": "weapon",
+      "element": "wind",
       "weapon": {
         "kind": "katana",
         "damage": 7,
@@ -56435,7 +56654,8 @@
           "handle": "#3c543e",
           "guard": "#7cb874",
           "gem": "#ffe047"
-        }
+        },
+        "element": "wind"
       },
       "durability": 320,
       "rarity": 2,
@@ -56449,6 +56669,7 @@
       "id": "frostw_katana",
       "name": "霜翼長刃刀",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "katana",
         "damage": 10,
@@ -56463,6 +56684,7 @@
           "guard": "#7aa6d6",
           "gem": "#4da6ff"
         },
+        "element": "ice",
         "req": {
           "level": 9,
           "dex": 7
@@ -56480,6 +56702,7 @@
       "id": "flame_katana",
       "name": "炎龍長刃刀",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "katana",
         "damage": 14,
@@ -56494,6 +56717,7 @@
           "guard": "#c94c24",
           "gem": "#ffee44"
         },
+        "element": "fire",
         "req": {
           "level": 17,
           "str": 8,
@@ -56677,6 +56901,7 @@
       "id": "oak_greatsword",
       "name": "橡木雙手劍",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "greatsword",
         "damage": 13,
@@ -56690,6 +56915,7 @@
           "guard": "#6e4e32",
           "gem": "#a8ff66"
         },
+        "element": "wood",
         "req": {
           "level": 7,
           "str": 6
@@ -56707,6 +56933,7 @@
       "id": "aurora_gsword",
       "name": "極光雙手劍",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "greatsword",
         "damage": 18,
@@ -56720,6 +56947,7 @@
           "guard": "#c4f2ff",
           "gem": "#ff88ff"
         },
+        "element": "ice",
         "req": {
           "level": 10,
           "str": 8
@@ -56737,6 +56965,7 @@
       "id": "molten_gsword",
       "name": "熔核雙手劍",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "greatsword",
         "damage": 23,
@@ -56750,6 +56979,7 @@
           "guard": "#7a3f44",
           "gem": "#ffe047"
         },
+        "element": "fire",
         "req": {
           "level": 18,
           "str": 10
@@ -56891,6 +57121,7 @@
       "id": "shell_waraxe",
       "name": "硬殼重戰斧",
       "type": "weapon",
+      "element": "earth",
       "weapon": {
         "kind": "waraxe",
         "damage": 11,
@@ -56903,7 +57134,8 @@
           "handle": "#573d27",
           "guard": "#7a593d",
           "gem": "#70ba56"
-        }
+        },
+        "element": "earth"
       },
       "durability": 360,
       "rarity": 2,
@@ -56917,6 +57149,7 @@
       "id": "basalt_waraxe",
       "name": "玄岩重戰斧",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "waraxe",
         "damage": 15,
@@ -56930,6 +57163,7 @@
           "guard": "#d96b38",
           "gem": "#ff8c2b"
         },
+        "element": "fire",
         "req": {
           "level": 14,
           "str": 8
@@ -56947,6 +57181,7 @@
       "id": "obsidian_waraxe",
       "name": "黑曜重戰斧",
       "type": "weapon",
+      "element": "earth",
       "weapon": {
         "kind": "waraxe",
         "damage": 19,
@@ -56960,6 +57195,7 @@
           "guard": "#b89ed9",
           "gem": "#ff6a2b"
         },
+        "element": "earth",
         "req": {
           "level": 17,
           "str": 9
@@ -57059,6 +57295,7 @@
       "id": "stone_hammer",
       "name": "石像重戰錘",
       "type": "weapon",
+      "element": "earth",
       "weapon": {
         "kind": "hammer",
         "damage": 13,
@@ -57072,6 +57309,7 @@
           "guard": "#b0b8c4",
           "gem": "#5ce1e6"
         },
+        "element": "earth",
         "req": {
           "level": 10,
           "str": 7
@@ -57089,6 +57327,7 @@
       "id": "icecore_hammer",
       "name": "冰核重戰錘",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "hammer",
         "damage": 17,
@@ -57102,6 +57341,7 @@
           "guard": "#d6ecff",
           "gem": "#ffffff"
         },
+        "element": "ice",
         "req": {
           "level": 9,
           "str": 7
@@ -57119,6 +57359,7 @@
       "id": "lava_hammer",
       "name": "熔岩重戰錘",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "hammer",
         "damage": 21,
@@ -57132,6 +57373,7 @@
           "guard": "#a36b5e",
           "gem": "#ff6a2b"
         },
+        "element": "fire",
         "req": {
           "level": 18,
           "str": 10
@@ -57237,6 +57479,7 @@
       "id": "spine_spear",
       "name": "刺針騎士槍",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "spear",
         "damage": 9,
@@ -57250,7 +57493,8 @@
           "handle": "#573d27",
           "guard": "#859c5b",
           "gem": "#ff8c33"
-        }
+        },
+        "element": "wood"
       },
       "durability": 320,
       "rarity": 2,
@@ -57264,6 +57508,7 @@
       "id": "frost_spear",
       "name": "霜牙騎士槍",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "spear",
         "damage": 13,
@@ -57278,6 +57523,7 @@
           "guard": "#e0f4ff",
           "gem": "#4ad0ff"
         },
+        "element": "ice",
         "req": {
           "level": 7,
           "dex": 6
@@ -57295,6 +57541,7 @@
       "id": "thunder_spear",
       "name": "雷角騎士槍",
       "type": "weapon",
+      "element": "thunder",
       "weapon": {
         "kind": "spear",
         "damage": 17,
@@ -57309,6 +57556,7 @@
           "guard": "#8e83b0",
           "gem": "#66f2ff"
         },
+        "element": "thunder",
         "req": {
           "level": 14,
           "str": 8,
@@ -57395,6 +57643,7 @@
       "id": "dino_halberd",
       "name": "龍背長柄戟",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "halberd",
         "damage": 12,
@@ -57409,6 +57658,7 @@
           "guard": "#c9b885",
           "gem": "#ff8c33"
         },
+        "element": "wood",
         "req": {
           "level": 7,
           "str": 6
@@ -57426,6 +57676,7 @@
       "id": "chill_halberd",
       "name": "寒風長柄戟",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "halberd",
         "damage": 15,
@@ -57440,6 +57691,7 @@
           "guard": "#cceeff",
           "gem": "#5ce1e6"
         },
+        "element": "ice",
         "req": {
           "level": 8,
           "str": 7
@@ -57457,6 +57709,7 @@
       "id": "flame_halberd",
       "name": "炎鱗長柄戟",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "halberd",
         "damage": 19,
@@ -57471,6 +57724,7 @@
           "guard": "#b86e42",
           "gem": "#ffe047"
         },
+        "element": "fire",
         "req": {
           "level": 17,
           "str": 9,
@@ -57564,6 +57818,7 @@
       "id": "moss_flail",
       "name": "苔磚流星錘",
       "type": "weapon",
+      "element": "earth",
       "weapon": {
         "kind": "flail",
         "damage": 10,
@@ -57576,7 +57831,8 @@
           "handle": "#523b21",
           "guard": "#9499a1",
           "gem": "#a8ff66"
-        }
+        },
+        "element": "earth"
       },
       "durability": 340,
       "rarity": 2,
@@ -57590,6 +57846,7 @@
       "id": "snow_flail",
       "name": "雪晶流星錘",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "flail",
         "damage": 14,
@@ -57603,6 +57860,7 @@
           "guard": "#e6f7ff",
           "gem": "#66d9ff"
         },
+        "element": "ice",
         "req": {
           "level": 8,
           "str": 7
@@ -57620,6 +57878,7 @@
       "id": "thunder_flail",
       "name": "雷電流星錘",
       "type": "weapon",
+      "element": "thunder",
       "weapon": {
         "kind": "flail",
         "damage": 18,
@@ -57633,6 +57892,7 @@
           "guard": "#8e83b0",
           "gem": "#66f2ff"
         },
+        "element": "thunder",
         "req": {
           "level": 14,
           "str": 9
@@ -57810,6 +58070,7 @@
       "id": "crab_fist",
       "name": "蟹殼鐵拳套",
       "type": "weapon",
+      "element": "water",
       "weapon": {
         "kind": "fist",
         "damage": 4,
@@ -57823,7 +58084,8 @@
           "handle": "#5c3c24",
           "guard": "#8c5d3c",
           "gem": "#70ba56"
-        }
+        },
+        "element": "water"
       },
       "durability": 300,
       "rarity": 1,
@@ -57837,6 +58099,7 @@
       "id": "quartz_fist",
       "name": "白晶鐵拳套",
       "type": "weapon",
+      "element": "light",
       "weapon": {
         "kind": "fist",
         "damage": 6,
@@ -57851,6 +58114,7 @@
           "guard": "#b8c4d9",
           "gem": "#5ce1e6"
         },
+        "element": "light",
         "req": {
           "level": 10,
           "dex": 7
@@ -57868,6 +58132,7 @@
       "id": "flame_fist",
       "name": "炎核鐵拳套",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "fist",
         "damage": 8,
@@ -57882,6 +58147,7 @@
           "guard": "#8a4a3f",
           "gem": "#ffee44"
         },
+        "element": "fire",
         "req": {
           "level": 17,
           "str": 8,
@@ -57972,6 +58238,7 @@
       "id": "vine_bow",
       "name": "青藤獵人弓",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "bow",
         "damage": 7,
@@ -57984,7 +58251,8 @@
           "handle": "#573d27",
           "guard": "#a3d977",
           "gem": "#ffe047"
-        }
+        },
+        "element": "wood"
       },
       "durability": 320,
       "rarity": 1,
@@ -57998,6 +58266,7 @@
       "id": "owl_bow",
       "name": "雪羽獵人弓",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "bow",
         "damage": 10,
@@ -58011,6 +58280,7 @@
           "guard": "#9be2ff",
           "gem": "#4da6ff"
         },
+        "element": "ice",
         "req": {
           "level": 7,
           "dex": 6
@@ -58028,6 +58298,7 @@
       "id": "jade_bow",
       "name": "翠羽獵人弓",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "bow",
         "damage": 14,
@@ -58041,6 +58312,7 @@
           "guard": "#a8ff66",
           "gem": "#ffe047"
         },
+        "element": "wood",
         "req": {
           "level": 8,
           "dex": 7
@@ -58198,6 +58470,7 @@
       "id": "bark_crossbow",
       "name": "硬木十字弩",
       "type": "weapon",
+      "element": "wood",
       "weapon": {
         "kind": "crossbow",
         "damage": 9,
@@ -58211,7 +58484,8 @@
           "handle": "#4f3520",
           "guard": "#b8966e",
           "gem": "#7de05a"
-        }
+        },
+        "element": "wood"
       },
       "durability": 340,
       "rarity": 2,
@@ -58225,6 +58499,7 @@
       "id": "ice_crossbow",
       "name": "冰甲十字弩",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "crossbow",
         "damage": 13,
@@ -58239,6 +58514,7 @@
           "guard": "#cceeff",
           "gem": "#66f2ff"
         },
+        "element": "ice",
         "req": {
           "level": 8,
           "dex": 7
@@ -58256,6 +58532,7 @@
       "id": "shadow_crossbow",
       "name": "暗影十字弩",
       "type": "weapon",
+      "element": "dark",
       "weapon": {
         "kind": "crossbow",
         "damage": 17,
@@ -58269,6 +58546,7 @@
           "guard": "#a88eff",
           "gem": "#66f2ff"
         },
+        "element": "dark",
         "req": {
           "level": 13,
           "dex": 8
@@ -58382,6 +58660,7 @@
       "id": "dew_sling",
       "name": "嫩枝大彈弓",
       "type": "weapon",
+      "element": "water",
       "weapon": {
         "kind": "sling",
         "damage": 5,
@@ -58394,7 +58673,8 @@
           "handle": "#5c4028",
           "guard": "#b8e094",
           "gem": "#ffe047"
-        }
+        },
+        "element": "water"
       },
       "durability": 280,
       "rarity": 1,
@@ -58408,6 +58688,7 @@
       "id": "glow_sling",
       "name": "螢光大彈弓",
       "type": "weapon",
+      "element": "light",
       "weapon": {
         "kind": "sling",
         "damage": 7,
@@ -58421,6 +58702,7 @@
           "guard": "#a3fff0",
           "gem": "#c27dff"
         },
+        "element": "light",
         "req": {
           "level": 10,
           "dex": 7
@@ -58438,6 +58720,7 @@
       "id": "ember_sling",
       "name": "餘燼大彈弓",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "sling",
         "damage": 9,
@@ -58451,6 +58734,7 @@
           "guard": "#b86342",
           "gem": "#ffee44"
         },
+        "element": "fire",
         "req": {
           "level": 14,
           "dex": 8
@@ -58579,9 +58863,107 @@
       "edible": false
     },
     {
+      "id": "tidal_spear",
+      "name": "潮汐騎士槍",
+      "type": "weapon",
+      "element": "water",
+      "weapon": {
+        "kind": "spear",
+        "damage": 15,
+        "speed": 0.52,
+        "scale": {
+          "str": "B",
+          "dex": "A"
+        },
+        "look": {
+          "blade": "#5ce1ff",
+          "handle": "#1e4a73",
+          "guard": "#b8ecff",
+          "gem": "#ffe84d"
+        },
+        "element": "water",
+        "model": [
+          [
+            "cyl",
+            0.055,
+            1.82,
+            0.055,
+            0,
+            0.42,
+            0,
+            "h"
+          ],
+          [
+            "sphere",
+            0.14,
+            0.14,
+            0.14,
+            0,
+            1.32,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.08,
+            0.32,
+            0.08,
+            -0.14,
+            1.44,
+            0,
+            "g",
+            0,
+            0,
+            0.38
+          ],
+          [
+            "cone",
+            0.08,
+            0.32,
+            0.08,
+            0.14,
+            1.44,
+            0,
+            "g",
+            0,
+            0,
+            -0.38
+          ],
+          [
+            "box",
+            0.12,
+            0.34,
+            0.04,
+            0,
+            1.56,
+            0,
+            "a"
+          ],
+          [
+            "cone",
+            0.12,
+            0.36,
+            0.045,
+            0,
+            1.9,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 500,
+      "rarity": 4,
+      "desc": "潮汐海龍長角與海龍珠鍛造的水屬性長槍，能刺穿火系魔物。",
+      "icon": {
+        "color": "#5ce1ff"
+      },
+      "edible": false
+    },
+    {
       "id": "dew_staff",
       "name": "晨露魔法杖",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "staff",
         "damage": 6,
@@ -58609,6 +58991,7 @@
       "id": "oak_staff",
       "name": "橡木魔法杖",
       "type": "weapon",
+      "element": "thunder",
       "weapon": {
         "kind": "staff",
         "damage": 9,
@@ -58724,6 +59107,7 @@
       "id": "frost_staff",
       "name": "霜花魔法杖",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "staff",
         "damage": 10,
@@ -58755,6 +59139,7 @@
       "id": "aurora_staff",
       "name": "極光魔法杖",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "staff",
         "damage": 12,
@@ -58786,6 +59171,7 @@
       "id": "glacier_staff",
       "name": "霜翼魔法杖",
       "type": "weapon",
+      "element": "ice",
       "weapon": {
         "kind": "staff",
         "damage": 14,
@@ -58888,6 +59274,7 @@
       "id": "glow_staff",
       "name": "螢光魔法杖",
       "type": "weapon",
+      "element": "thunder",
       "weapon": {
         "kind": "staff",
         "damage": 11,
@@ -58919,6 +59306,7 @@
       "id": "amethyst_staff",
       "name": "紫晶魔法杖",
       "type": "weapon",
+      "element": "thunder",
       "weapon": {
         "kind": "staff",
         "damage": 14,
@@ -59018,6 +59406,7 @@
       "id": "ember_staff",
       "name": "餘燼魔法杖",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "staff",
         "damage": 13,
@@ -59049,6 +59438,7 @@
       "id": "flame_staff",
       "name": "炎龍魔法杖",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "staff",
         "damage": 15,
@@ -59138,6 +59528,7 @@
       "id": "molten_staff",
       "name": "熔核魔法杖",
       "type": "weapon",
+      "element": "fire",
       "weapon": {
         "kind": "staff",
         "damage": 16,
@@ -59247,12 +59638,116 @@
       "edible": false
     },
     {
+      "id": "tidal_staff",
+      "name": "潮汐魔法杖",
+      "type": "weapon",
+      "element": "water",
+      "weapon": {
+        "kind": "staff",
+        "damage": 11,
+        "speed": 0.43,
+        "element": "water",
+        "scale": {
+          "int": "A"
+        },
+        "look": {
+          "blade": "#5ce1ff",
+          "handle": "#1e4a73",
+          "guard": "#9eeaff",
+          "gem": "#ffe84d"
+        },
+        "req": {
+          "level": 8,
+          "int": 6
+        },
+        "model": [
+          [
+            "cyl",
+            0.05,
+            1.2,
+            0.05,
+            0,
+            0.22,
+            0,
+            "h"
+          ],
+          [
+            "cyl",
+            0.09,
+            0.07,
+            0.09,
+            0,
+            0.8,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.22,
+            0.06,
+            0.04,
+            -0.14,
+            0.92,
+            0,
+            "c",
+            0,
+            0,
+            0.4
+          ],
+          [
+            "box",
+            0.22,
+            0.06,
+            0.04,
+            0.14,
+            0.92,
+            0,
+            "c",
+            0,
+            0,
+            -0.4
+          ],
+          [
+            "box",
+            0.14,
+            0.14,
+            0.14,
+            0,
+            0.98,
+            0,
+            "g",
+            0,
+            0,
+            0.785
+          ],
+          [
+            "cone",
+            0.08,
+            0.22,
+            0.08,
+            0,
+            1.16,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 460,
+      "rarity": 4,
+      "desc": "潮汐海龍珠打造的藍色水屬性法杖，對火屬性魔物效果拔群。",
+      "icon": {
+        "color": "#5ce1ff"
+      },
+      "edible": false
+    },
+    {
       "id": "bark_legs",
       "name": "樹皮褲甲",
       "type": "armor",
       "slot": "legs",
       "armor": 0.06,
       "set": "bark",
+      "element": "wood",
       "weight": 2,
       "rarity": 1,
       "desc": "樹皮鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59269,6 +59764,7 @@
       "slot": "legs",
       "armor": 0.08,
       "set": "crab",
+      "element": "water",
       "weight": 3,
       "rarity": 2,
       "desc": "蟹殼鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59285,6 +59781,7 @@
       "slot": "legs",
       "armor": 0.08,
       "set": "grass",
+      "element": "wood",
       "weight": 3,
       "rarity": 2,
       "desc": "草鱗鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59301,6 +59798,7 @@
       "slot": "legs",
       "armor": 0.09,
       "set": "stone_guard",
+      "element": "earth",
       "weight": 4,
       "rarity": 3,
       "desc": "石像鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59321,6 +59819,7 @@
       "slot": "legs",
       "armor": 0.09,
       "set": "crystal",
+      "element": "dark",
       "weight": 3,
       "rarity": 3,
       "desc": "紫晶鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59341,6 +59840,7 @@
       "slot": "legs",
       "armor": 0.11,
       "set": "frost",
+      "element": "ice",
       "weight": 4,
       "rarity": 3,
       "desc": "冰晶鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59360,6 +59860,7 @@
       "slot": "legs",
       "armor": 0.11,
       "set": "ash",
+      "element": "fire",
       "weight": 4,
       "rarity": 3,
       "desc": "黑岩鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59380,6 +59881,7 @@
       "slot": "legs",
       "armor": 0.12,
       "set": "dino",
+      "element": "wood",
       "weight": 5,
       "rarity": 3,
       "desc": "龍甲鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59400,6 +59902,7 @@
       "slot": "legs",
       "armor": 0.13,
       "set": "moss",
+      "element": "earth",
       "weight": 5,
       "rarity": 4,
       "desc": "苔岩鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59420,6 +59923,7 @@
       "slot": "legs",
       "armor": 0.13,
       "set": "molten",
+      "element": "fire",
       "weight": 6,
       "rarity": 4,
       "desc": "熔核鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
@@ -59434,10 +59938,92 @@
       }
     },
     {
+      "id": "tidal_helm",
+      "name": "潮汐頭盔",
+      "type": "armor",
+      "slot": "head",
+      "armor": 0.1,
+      "set": "tidal",
+      "element": "water",
+      "weight": 4,
+      "rarity": 4,
+      "desc": "潮汐海龍素材鍛造的水屬性頭盔，能有效減輕火屬性傷害。",
+      "icon": {
+        "shape": "scale",
+        "color": "#5ce1ff"
+      },
+      "edible": false,
+      "req": {
+        "level": 7
+      }
+    },
+    {
+      "id": "tidal_chest",
+      "name": "潮汐鎧甲",
+      "type": "armor",
+      "slot": "body",
+      "armor": 0.17,
+      "set": "tidal",
+      "element": "water",
+      "weight": 6,
+      "rarity": 4,
+      "desc": "潮汐海龍素材鍛造的水屬性鎧甲，能有效減輕火屬性傷害。",
+      "icon": {
+        "shape": "scale",
+        "color": "#2e6b9e"
+      },
+      "edible": false,
+      "req": {
+        "level": 8,
+        "vit": 6
+      }
+    },
+    {
+      "id": "tidal_legs",
+      "name": "潮汐褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.12,
+      "set": "tidal",
+      "element": "water",
+      "weight": 5,
+      "rarity": 4,
+      "desc": "潮汐海龍素材鍛造的水屬性褲甲，能有效減輕火屬性傷害。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#3d82bd"
+      },
+      "edible": false,
+      "req": {
+        "level": 7
+      }
+    },
+    {
+      "id": "tidal_boots",
+      "name": "潮汐護靴",
+      "type": "armor",
+      "slot": "feet",
+      "armor": 0.08,
+      "set": "tidal",
+      "element": "water",
+      "weight": 3,
+      "rarity": 4,
+      "desc": "潮汐海龍素材鍛造的水屬性護靴，能有效減輕火屬性傷害。",
+      "icon": {
+        "shape": "scale",
+        "color": "#5ce1ff"
+      },
+      "edible": false,
+      "req": {
+        "level": 6
+      }
+    },
+    {
       "id": "grass_shield",
       "name": "草鱗圓盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "wood",
       "armor": 0.02,
       "weight": 2,
       "shield": {
@@ -59464,6 +60050,7 @@
       "name": "蟹殼圓盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "water",
       "armor": 0.02,
       "weight": 3,
       "shield": {
@@ -59490,6 +60077,7 @@
       "name": "霜毛圓盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "ice",
       "armor": 0.03,
       "weight": 3,
       "shield": {
@@ -59519,6 +60107,7 @@
       "name": "石像方盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "earth",
       "armor": 0.04,
       "weight": 5,
       "shield": {
@@ -59549,6 +60138,7 @@
       "name": "龍甲方盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "wood",
       "armor": 0.04,
       "weight": 5,
       "shield": {
@@ -59579,6 +60169,7 @@
       "name": "玄岩方盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "fire",
       "armor": 0.05,
       "weight": 6,
       "shield": {
@@ -59609,6 +60200,7 @@
       "name": "翠羽風盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "wood",
       "armor": 0.04,
       "weight": 4,
       "shield": {
@@ -59713,6 +60305,7 @@
       "name": "冰晶晶盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "ice",
       "armor": 0.05,
       "weight": 5,
       "shield": {
@@ -59814,6 +60407,7 @@
       "name": "熔核炎盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "fire",
       "armor": 0.06,
       "weight": 7,
       "shield": {
@@ -59942,6 +60536,7 @@
       "name": "雷角神盾",
       "type": "shield",
       "slot": "offhand",
+      "element": "thunder",
       "armor": 0.06,
       "weight": 6,
       "shield": {
@@ -61648,6 +62243,17 @@
       },
       {
         "result": {
+          "id": "tidal_spear",
+          "count": 1
+        },
+        "needs": {
+          "tidal_fin": 3,
+          "tidal_pearl": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
           "id": "dew_staff",
           "count": 1
         },
@@ -61758,6 +62364,17 @@
       },
       {
         "result": {
+          "id": "tidal_staff",
+          "count": 1
+        },
+        "needs": {
+          "tidal_pearl": 1,
+          "tidal_fin": 2,
+          "wisdom_gem": 1
+        }
+      },
+      {
+        "result": {
           "id": "bark_legs",
           "count": 1
         },
@@ -61861,6 +62478,49 @@
           "molten_core": 2,
           "flame_scale": 3,
           "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "tidal_helm",
+          "count": 1
+        },
+        "needs": {
+          "tidal_fin": 2,
+          "tidal_pearl": 1,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "tidal_chest",
+          "count": 1
+        },
+        "needs": {
+          "tidal_fin": 4,
+          "tidal_pearl": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "tidal_legs",
+          "count": 1
+        },
+        "needs": {
+          "tidal_fin": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "tidal_boots",
+          "count": 1
+        },
+        "needs": {
+          "tidal_fin": 2,
+          "dew_drop": 2,
+          "iron_ingot": 1
         }
       },
       {
@@ -62330,7 +62990,15 @@
       "amethyst_staff": 73,
       "ember_staff": 67,
       "flame_staff": 79,
-      "molten_staff": 85
+      "molten_staff": 85,
+      "tidal_fin": 10,
+      "tidal_pearl": 24,
+      "tidal_spear": 66,
+      "tidal_staff": 56,
+      "tidal_helm": 48,
+      "tidal_chest": 68,
+      "tidal_legs": 52,
+      "tidal_boots": 42
     }
   }
 }
