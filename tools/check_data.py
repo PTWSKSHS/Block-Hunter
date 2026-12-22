@@ -56,7 +56,7 @@ def check_story(base_items, base_monsters):
     story_files = sorted(glob.glob(os.path.join(ROOT, 'data', 'story', '*.json')))
     assert story_files, '找不到 data/story/*.json'
 
-    valid_goals = {'talk', 'collect', 'craft', 'kill', 'reach', 'answer', 'level', 'ruin', 'pet', 'core'}
+    valid_goals = {'talk', 'collect', 'craft', 'kill', 'reach', 'answer', 'level', 'ruin', 'pet', 'core', 'finale'}
     valid_reach = {'village', 'nest_moss', 'nest_snow', 'nest_lava', 'cave', 'camp'}
     valid_subjects = {'chinese', 'math', 'science', 'social', 'english', 'any'}
     valid_shards = {'shard_chinese', 'shard_english', 'shard_science', 'shard_math', 'shard_social', 'any'}
@@ -156,6 +156,8 @@ def check_story(base_items, base_monsters):
             elif gtype == 'core':
                 assert target in {'get', 'purify'}, f'{fname}: {qid} core target={target} 不合法'
                 assert goal.get('id', 'any') in valid_shards, f'{fname}: {qid} core id 不合法'
+            elif gtype == 'finale':
+                assert target == 'clear', f'{fname}: {qid} finale target={target} 不合法'
 
             for it in q.get('reward', {}).get('items', []):
                 assert not str(it['id']).startswith('shard_'), f'{fname}: {qid} 晶核碎片不可放進獎勵'
@@ -579,7 +581,11 @@ def check_bosses(known_items, known_monsters):
 
         atks = b.get('attacks', [])
         enraged_cnt = sum(1 for a in atks if a.get('enragedOnly'))
-        if sz == 'large':
+        if b.get('special') == 'temple':
+            assert 2500 <= b.get('hp', 0) <= 4000, f'{bid} temple hp 超出 2500~4000'
+            assert 2.0 <= b.get('scale', 0) <= 3.0, f'{bid} temple scale 超出 2.0~3.0'
+            assert len(atks) >= 3, f'{bid} temple 招式少於 3 種'
+        elif sz == 'large':
             assert 400 <= b.get('hp', 0) <= 900, f'{bid} large hp 超出 400~900'
             assert 1.5 <= b.get('scale', 0) <= 2.2, f'{bid} large scale 超出 1.5~2.2'
             assert len(atks) >= 4 and enraged_cnt >= 1, f'{bid} large 招式或 enragedOnly 不足'

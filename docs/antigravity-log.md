@@ -1,5 +1,26 @@
 # Antigravity 工作紀錄
 
+## 2026-12-22（A28 晶核守衛與終章收尾）
+
+### 完成項目
+- **新增終章頭目「晶核守衛（`crystalguardian`）」**（`tools/build_bosses.py`、`data/bosses.json`）：
+  - 設定 `special: "temple"`、`biome: "grass"`、`size: "large"`、`flying: false`、`scale: 2.3`、`hp: 3200`、`fleeAt: 0`、`enrageAt: 0.5`。
+  - 原創 52 部位白銀聖殿五色水晶石像外型：嵌入紅（國語胸核／額晶）、藍（數學右臂晶）、綠（自然左臂晶）、黃（社會皇冠）、紫（英語背環／膝甲）發光晶核。
+  - 3 個可破壞部位：`crown`（晶核冠）、`armL`（左臂晶）、`armR`（右臂晶）；6 種招式包含 `bite`、`slam`、`charge`、`breath`、`rain`、`roar`；剝取物為 `wisdom_gem`、`diamond`、`gold_coin`。
+- **終章事件與主線任務**（`src/game/story.js`、`data/story/finale.json`、`tools/check_data.py`）：
+  - `story.js` 訂閱 `game.on('finale', d => ...)`，於 `d.what === 'clear'` 時推進 `{ type: 'finale', target: 'clear' }`。
+  - `finale.json` 於 `fn-02`（淨化社會晶核）與 `fn-03`（榮耀凱旋青苔村）之間新增主線 `fn-02b`「打倒晶核守衛」，對話說明大地圖 💎 神殿標記與五晶核連答 3 題開門規則。
+  - `check_data.py` 新增 `finale` 目標檢查與 `special === 'temple'` 數值驗證。
+
+### 測試結果
+- `python -I tools/build_bosses.py`、`python -I tools/check_data.py`、`node --check src/game/story.js`：全部通過（`bosses=12`、`ALL DATA CHECKS PASSED`）。
+- 瀏覽器與神殿實測（由 Claude Code 驗收）：晶核守衛外型與招式正常、晶核冠可破壞、打倒後「打倒晶核守衛」任務完成並接到回報長老、`smoke-test.html` **16 / 16 項全部通過**。
+
+### 需轉告 Claude Code 的事項
+- A28 已提交並推送至 `main`。
+
+---
+
 ## 2026-12-22（A26 第二～四章與終章劇情 ＋ A27 天氣與遺跡音效）
 
 ### 完成項目

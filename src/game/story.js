@@ -161,6 +161,9 @@ export async function setupStory(game) {
       if (!d) return;
       bumpQuest('core', (g) => g.target === d.what && (!g.id || g.id === 'any' || g.id === d.id), 1);
     });
+    game.on('finale', (d) => {
+      if (d && d.what === 'clear') bumpQuest('finale', (g) => g.target === 'clear', 1);
+    });
     game.on('level', (d) => {
       const ch = currentChapter();
       if (!ch || !d) return;

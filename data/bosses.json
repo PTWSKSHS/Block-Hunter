@@ -11956,6 +11956,1103 @@
       ],
       "carveTimes": 3,
       "desc": "只在夜晚出沒的神秘紫翼飛龍，會從夜空俯衝並召喚蝙蝠群。"
+    },
+    {
+      "id": "crystalguardian",
+      "name": "晶核守衛",
+      "size": "large",
+      "biome": "grass",
+      "time": "any",
+      "special": "temple",
+      "scale": 2.3,
+      "hp": 3200,
+      "speed": 3.2,
+      "aggroRange": 26,
+      "element": "thunder",
+      "rageColor": "#ff66e6",
+      "enrageAt": 0.5,
+      "fleeAt": 0,
+      "respawnDays": 1,
+      "nestDistance": [
+        140,
+        320
+      ],
+      "flying": false,
+      "model": {
+        "radius": 1.35,
+        "height": 3.6,
+        "parts": [
+          {
+            "id": "torso",
+            "shape": "box",
+            "size": [
+              1.58,
+              1.38,
+              1.08
+            ],
+            "pos": [
+              0,
+              2.02,
+              0
+            ],
+            "color": "#b8c7dc"
+          },
+          {
+            "id": "chestArmor",
+            "shape": "box",
+            "size": [
+              1.34,
+              0.88,
+              0.36
+            ],
+            "pos": [
+              0,
+              2.15,
+              0.48
+            ],
+            "color": "#8295b3"
+          },
+          {
+            "id": "waist",
+            "shape": "cylinder",
+            "size": [
+              0.88,
+              0.46,
+              0.82
+            ],
+            "pos": [
+              0,
+              1.24,
+              0
+            ],
+            "color": "#8295b3",
+            "top": 1.15
+          },
+          {
+            "id": "pelvis",
+            "shape": "box",
+            "size": [
+              1.22,
+              0.44,
+              0.9
+            ],
+            "pos": [
+              0,
+              0.94,
+              0
+            ],
+            "color": "#b8c7dc"
+          },
+          {
+            "id": "coreRed",
+            "shape": "sphere",
+            "size": [
+              0.52,
+              0.52,
+              0.36
+            ],
+            "pos": [
+              0,
+              2.12,
+              0.64
+            ],
+            "color": "#ff4d5e",
+            "glow": true
+          },
+          {
+            "id": "coreRing",
+            "shape": "box",
+            "size": [
+              0.76,
+              0.76,
+              0.16
+            ],
+            "pos": [
+              0,
+              2.12,
+              0.58
+            ],
+            "color": "#ffe047",
+            "rot": [
+              0,
+              0,
+              45
+            ],
+            "glow": true
+          },
+          {
+            "id": "haloTop",
+            "shape": "cone",
+            "size": [
+              0.22,
+              0.72,
+              0.22
+            ],
+            "pos": [
+              0,
+              3.05,
+              -0.52
+            ],
+            "color": "#c27dff",
+            "rot": [
+              -18,
+              0,
+              0
+            ],
+            "glow": true
+          },
+          {
+            "id": "haloL",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.64,
+              0.2
+            ],
+            "pos": [
+              -0.58,
+              2.76,
+              -0.48
+            ],
+            "color": "#5ce67e",
+            "rot": [
+              -22,
+              0,
+              28
+            ],
+            "glow": true
+          },
+          {
+            "id": "haloR",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.64,
+              0.2
+            ],
+            "pos": [
+              0.58,
+              2.76,
+              -0.48
+            ],
+            "color": "#4da6ff",
+            "rot": [
+              -22,
+              0,
+              -28
+            ],
+            "glow": true
+          },
+          {
+            "id": "backCore",
+            "shape": "sphere",
+            "size": [
+              0.46,
+              0.46,
+              0.32
+            ],
+            "pos": [
+              0,
+              2.15,
+              -0.58
+            ],
+            "color": "#c27dff",
+            "glow": true
+          },
+          {
+            "id": "shoulderL",
+            "shape": "sphere",
+            "size": [
+              0.62,
+              0.6,
+              0.62
+            ],
+            "pos": [
+              -1.04,
+              2.48,
+              0.04
+            ],
+            "color": "#8295b3"
+          },
+          {
+            "id": "shoulderR",
+            "shape": "sphere",
+            "size": [
+              0.62,
+              0.6,
+              0.62
+            ],
+            "pos": [
+              1.04,
+              2.48,
+              0.04
+            ],
+            "color": "#8295b3"
+          },
+          {
+            "id": "pauldronL",
+            "shape": "box",
+            "size": [
+              0.66,
+              0.34,
+              0.7
+            ],
+            "pos": [
+              -1.08,
+              2.76,
+              0.04
+            ],
+            "color": "#5ce67e",
+            "rot": [
+              0,
+              0,
+              18
+            ],
+            "glow": true
+          },
+          {
+            "id": "pauldronR",
+            "shape": "box",
+            "size": [
+              0.66,
+              0.34,
+              0.7
+            ],
+            "pos": [
+              1.08,
+              2.76,
+              0.04
+            ],
+            "color": "#4da6ff",
+            "rot": [
+              0,
+              0,
+              -18
+            ],
+            "glow": true
+          },
+          {
+            "id": "neck",
+            "shape": "cylinder",
+            "size": [
+              0.5,
+              0.36,
+              0.5
+            ],
+            "pos": [
+              0,
+              2.76,
+              0.06
+            ],
+            "color": "#8295b3"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.92,
+              0.84,
+              0.86
+            ],
+            "pos": [
+              0,
+              3.12,
+              0.12
+            ],
+            "color": "#b8c7dc",
+            "anim": "headLook"
+          },
+          {
+            "id": "visor",
+            "shape": "box",
+            "size": [
+              0.76,
+              0.28,
+              0.2
+            ],
+            "pos": [
+              0,
+              0.08,
+              0.42
+            ],
+            "color": "#8295b3",
+            "parent": "head"
+          },
+          {
+            "id": "jaw",
+            "shape": "box",
+            "size": [
+              0.68,
+              0.24,
+              0.68
+            ],
+            "pos": [
+              0,
+              -0.34,
+              0.12
+            ],
+            "color": "#8295b3",
+            "parent": "head"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              -0.22,
+              0.08,
+              0.5
+            ],
+            "color": "#ffffff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.14,
+              0.14,
+              0.08
+            ],
+            "pos": [
+              0.22,
+              0.08,
+              0.5
+            ],
+            "color": "#ffffff",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "crownBase",
+            "shape": "box",
+            "size": [
+              0.78,
+              0.2,
+              0.74
+            ],
+            "pos": [
+              0,
+              0.46,
+              0
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head",
+            "breakable": "crown"
+          },
+          {
+            "id": "crownMid",
+            "shape": "cone",
+            "size": [
+              0.24,
+              0.74,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.78,
+              0.06
+            ],
+            "color": "#ffe047",
+            "glow": true,
+            "parent": "head",
+            "breakable": "crown"
+          },
+          {
+            "id": "crownL",
+            "shape": "cone",
+            "size": [
+              0.18,
+              0.58,
+              0.18
+            ],
+            "pos": [
+              -0.34,
+              0.66,
+              0
+            ],
+            "color": "#ff4d5e",
+            "rot": [
+              0,
+              0,
+              20
+            ],
+            "glow": true,
+            "parent": "head",
+            "breakable": "crown"
+          },
+          {
+            "id": "crownR",
+            "shape": "cone",
+            "size": [
+              0.18,
+              0.58,
+              0.18
+            ],
+            "pos": [
+              0.34,
+              0.66,
+              0
+            ],
+            "color": "#4da6ff",
+            "rot": [
+              0,
+              0,
+              -20
+            ],
+            "glow": true,
+            "parent": "head",
+            "breakable": "crown"
+          },
+          {
+            "id": "crownB",
+            "shape": "cone",
+            "size": [
+              0.18,
+              0.52,
+              0.18
+            ],
+            "pos": [
+              0,
+              0.64,
+              -0.3
+            ],
+            "color": "#c27dff",
+            "rot": [
+              -20,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "head",
+            "breakable": "crown"
+          },
+          {
+            "id": "browGem",
+            "shape": "sphere",
+            "size": [
+              0.18,
+              0.18,
+              0.14
+            ],
+            "pos": [
+              0,
+              0.26,
+              0.44
+            ],
+            "color": "#ff4d5e",
+            "glow": true,
+            "parent": "head"
+          },
+          {
+            "id": "armL",
+            "shape": "box",
+            "size": [
+              0.48,
+              0.72,
+              0.48
+            ],
+            "pos": [
+              -1.18,
+              2.02,
+              0.1
+            ],
+            "color": "#b8c7dc",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "breakable": "armL"
+          },
+          {
+            "id": "elbowL",
+            "shape": "sphere",
+            "size": [
+              0.44,
+              0.4,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.42,
+              0.02
+            ],
+            "color": "#8295b3",
+            "parent": "armL",
+            "breakable": "armL"
+          },
+          {
+            "id": "forearmL",
+            "shape": "cylinder",
+            "size": [
+              0.44,
+              0.68,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.82,
+              0.06
+            ],
+            "color": "#b8c7dc",
+            "top": 0.86,
+            "parent": "armL",
+            "breakable": "armL"
+          },
+          {
+            "id": "armCryL1",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.58,
+              0.2
+            ],
+            "pos": [
+              -0.28,
+              -0.78,
+              0.04
+            ],
+            "color": "#5ce67e",
+            "rot": [
+              0,
+              0,
+              68
+            ],
+            "glow": true,
+            "parent": "armL",
+            "breakable": "armL"
+          },
+          {
+            "id": "armCryL2",
+            "shape": "cone",
+            "size": [
+              0.16,
+              0.44,
+              0.16
+            ],
+            "pos": [
+              -0.26,
+              -1.04,
+              0.12
+            ],
+            "color": "#5ce67e",
+            "rot": [
+              15,
+              0,
+              52
+            ],
+            "glow": true,
+            "parent": "armL",
+            "breakable": "armL"
+          },
+          {
+            "id": "fistL",
+            "shape": "box",
+            "size": [
+              0.56,
+              0.46,
+              0.56
+            ],
+            "pos": [
+              0,
+              -1.25,
+              0.1
+            ],
+            "color": "#8295b3",
+            "parent": "armL",
+            "breakable": "armL"
+          },
+          {
+            "id": "knuckleL",
+            "shape": "sphere",
+            "size": [
+              0.38,
+              0.28,
+              0.38
+            ],
+            "pos": [
+              0,
+              -1.44,
+              0.14
+            ],
+            "color": "#5ce67e",
+            "glow": true,
+            "parent": "armL",
+            "breakable": "armL"
+          },
+          {
+            "id": "armR",
+            "shape": "box",
+            "size": [
+              0.48,
+              0.72,
+              0.48
+            ],
+            "pos": [
+              1.18,
+              2.02,
+              0.1
+            ],
+            "color": "#b8c7dc",
+            "anim": "legSwing",
+            "phase": 0,
+            "breakable": "armR"
+          },
+          {
+            "id": "elbowR",
+            "shape": "sphere",
+            "size": [
+              0.44,
+              0.4,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.42,
+              0.02
+            ],
+            "color": "#8295b3",
+            "parent": "armR",
+            "breakable": "armR"
+          },
+          {
+            "id": "forearmR",
+            "shape": "cylinder",
+            "size": [
+              0.44,
+              0.68,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.82,
+              0.06
+            ],
+            "color": "#b8c7dc",
+            "top": 0.86,
+            "parent": "armR",
+            "breakable": "armR"
+          },
+          {
+            "id": "armCryR1",
+            "shape": "cone",
+            "size": [
+              0.2,
+              0.58,
+              0.2
+            ],
+            "pos": [
+              0.28,
+              -0.78,
+              0.04
+            ],
+            "color": "#4da6ff",
+            "rot": [
+              0,
+              0,
+              -68
+            ],
+            "glow": true,
+            "parent": "armR",
+            "breakable": "armR"
+          },
+          {
+            "id": "armCryR2",
+            "shape": "cone",
+            "size": [
+              0.16,
+              0.44,
+              0.16
+            ],
+            "pos": [
+              0.26,
+              -1.04,
+              0.12
+            ],
+            "color": "#4da6ff",
+            "rot": [
+              15,
+              0,
+              -52
+            ],
+            "glow": true,
+            "parent": "armR",
+            "breakable": "armR"
+          },
+          {
+            "id": "fistR",
+            "shape": "box",
+            "size": [
+              0.56,
+              0.46,
+              0.56
+            ],
+            "pos": [
+              0,
+              -1.25,
+              0.1
+            ],
+            "color": "#8295b3",
+            "parent": "armR",
+            "breakable": "armR"
+          },
+          {
+            "id": "knuckleR",
+            "shape": "sphere",
+            "size": [
+              0.38,
+              0.28,
+              0.38
+            ],
+            "pos": [
+              0,
+              -1.44,
+              0.14
+            ],
+            "color": "#4da6ff",
+            "glow": true,
+            "parent": "armR",
+            "breakable": "armR"
+          },
+          {
+            "id": "thighL",
+            "shape": "box",
+            "size": [
+              0.52,
+              0.52,
+              0.52
+            ],
+            "pos": [
+              -0.5,
+              0.76,
+              0
+            ],
+            "color": "#b8c7dc",
+            "anim": "legSwing",
+            "phase": 0
+          },
+          {
+            "id": "kneeL",
+            "shape": "sphere",
+            "size": [
+              0.42,
+              0.34,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.26,
+              0.08
+            ],
+            "color": "#c27dff",
+            "glow": true,
+            "parent": "thighL"
+          },
+          {
+            "id": "shinL",
+            "shape": "cylinder",
+            "size": [
+              0.44,
+              0.46,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.54,
+              0
+            ],
+            "color": "#8295b3",
+            "top": 0.88,
+            "parent": "thighL"
+          },
+          {
+            "id": "footL",
+            "shape": "box",
+            "size": [
+              0.56,
+              0.22,
+              0.66
+            ],
+            "pos": [
+              0,
+              -0.78,
+              0.1
+            ],
+            "color": "#b8c7dc",
+            "parent": "thighL"
+          },
+          {
+            "id": "toeLL",
+            "shape": "cone",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              -0.14,
+              -0.78,
+              0.44
+            ],
+            "color": "#ffe047",
+            "rot": [
+              75,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "thighL"
+          },
+          {
+            "id": "toeRL",
+            "shape": "cone",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              0.14,
+              -0.78,
+              0.44
+            ],
+            "color": "#ffe047",
+            "rot": [
+              75,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "thighL"
+          },
+          {
+            "id": "thighR",
+            "shape": "box",
+            "size": [
+              0.52,
+              0.52,
+              0.52
+            ],
+            "pos": [
+              0.5,
+              0.76,
+              0
+            ],
+            "color": "#b8c7dc",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "kneeR",
+            "shape": "sphere",
+            "size": [
+              0.42,
+              0.34,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.26,
+              0.08
+            ],
+            "color": "#c27dff",
+            "glow": true,
+            "parent": "thighR"
+          },
+          {
+            "id": "shinR",
+            "shape": "cylinder",
+            "size": [
+              0.44,
+              0.46,
+              0.44
+            ],
+            "pos": [
+              0,
+              -0.54,
+              0
+            ],
+            "color": "#8295b3",
+            "top": 0.88,
+            "parent": "thighR"
+          },
+          {
+            "id": "footR",
+            "shape": "box",
+            "size": [
+              0.56,
+              0.22,
+              0.66
+            ],
+            "pos": [
+              0,
+              -0.78,
+              0.1
+            ],
+            "color": "#b8c7dc",
+            "parent": "thighR"
+          },
+          {
+            "id": "toeLR",
+            "shape": "cone",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              -0.14,
+              -0.78,
+              0.44
+            ],
+            "color": "#ffe047",
+            "rot": [
+              75,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "thighR"
+          },
+          {
+            "id": "toeRR",
+            "shape": "cone",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              0.14,
+              -0.78,
+              0.44
+            ],
+            "color": "#ffe047",
+            "rot": [
+              75,
+              0,
+              0
+            ],
+            "glow": true,
+            "parent": "thighR"
+          }
+        ]
+      },
+      "breakable": {
+        "crown": {
+          "name": "晶核冠",
+          "hp": 260,
+          "drop": "wisdom_gem"
+        },
+        "armL": {
+          "name": "左臂晶",
+          "hp": 240,
+          "drop": "diamond"
+        },
+        "armR": {
+          "name": "右臂晶",
+          "hp": 240,
+          "drop": "diamond"
+        }
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "name": "晶刃重拳",
+          "damage": 10,
+          "range": 3.6,
+          "angle": 60,
+          "windup": 0.7,
+          "cooldown": 2.6,
+          "maxDist": 4.5,
+          "recover": 0.9,
+          "announce": false
+        },
+        {
+          "type": "slam",
+          "name": "五色晶震",
+          "element": "thunder",
+          "damage": 12,
+          "radius": 5.8,
+          "offset": 3.2,
+          "windup": 0.95,
+          "cooldown": 5.5,
+          "maxDist": 7,
+          "recover": 1.2
+        },
+        {
+          "type": "charge",
+          "name": "晶核突進",
+          "damage": 11,
+          "speed": 15,
+          "duration": 1.15,
+          "windup": 0.85,
+          "cooldown": 6.5,
+          "minDist": 5,
+          "maxDist": 24,
+          "recover": 1.1
+        },
+        {
+          "type": "breath",
+          "name": "光輝吐息",
+          "element": "thunder",
+          "damage": 4,
+          "range": 11,
+          "angle": 32,
+          "duration": 2.2,
+          "windup": 1.0,
+          "cooldown": 8.5,
+          "maxDist": 11,
+          "recover": 1.2
+        },
+        {
+          "type": "rain",
+          "name": "五色晶雨",
+          "element": "thunder",
+          "damage": 8,
+          "count": 8,
+          "spread": 10,
+          "radius": 2.5,
+          "windup": 1.15,
+          "delay": 0.85,
+          "cooldown": 10,
+          "maxDist": 28,
+          "recover": 1.3,
+          "enragedOnly": true
+        },
+        {
+          "type": "roar",
+          "name": "神殿怒吼",
+          "damage": 5,
+          "radius": 11,
+          "knock": 18,
+          "windup": 0.85,
+          "cooldown": 11,
+          "maxDist": 10,
+          "recover": 1.0,
+          "enragedOnly": true
+        }
+      ],
+      "carve": [
+        [
+          "wisdom_gem",
+          0.8
+        ],
+        [
+          "diamond",
+          0.7
+        ],
+        [
+          "gold_coin",
+          0.9
+        ]
+      ],
+      "carveTimes": 4,
+      "desc": "守護知識晶核的古代五色水晶石像，身上嵌著五科發光晶核。"
     }
   ]
 }

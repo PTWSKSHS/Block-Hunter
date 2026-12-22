@@ -19,7 +19,14 @@
       { "who": "scholar", "text": "五塊碎片終於齊全了！快把最後的「社會」晶核碎片淨化吧！" }
     ],
     "fn_q2_done": [
-      { "who": "scholar", "text": "國語、英語、自然、數學、社會，五塊知識晶核全部亮起來了！" },
+      { "who": "scholar", "text": "五塊知識晶核全部亮起來了！大地圖的 💎 就是晶核神殿！" },
+      { "who": "traveler", "text": "去神殿大門放上五塊晶核、連答 3 題開門，打倒晶核守衛吧！" }
+    ],
+    "fn_q2b_start": [
+      { "who": "traveler", "text": "晶核神殿就在大地圖 💎 標記處！打開大門後準備迎接試煉！" }
+    ],
+    "fn_q2b_done": [
+      { "who": "narrator", "text": "晶核守衛化作五色光芒融入神殿，知識晶核終於完全復原！" },
       { "who": "traveler", "text": "青苔村與四方世界已恢復和諧，回去見林長老吧！" }
     ],
     "fn_q3_start": [
@@ -74,6 +81,18 @@
       "done": "fn_q2_done"
     },
     {
+      "id": "fn-02b",
+      "type": "main",
+      "title": "打倒晶核守衛",
+      "giver": "traveler",
+      "desc": "前往大地圖 💎 晶核神殿，連答 3 題打開大門並擊敗晶核守衛。",
+      "goal": { "type": "finale", "target": "clear", "count": 1 },
+      "reward": { "items": [ { "id": "diamond", "count": 5 } ], "gold": 250, "xp": 350 },
+      "requires": ["fn-02"],
+      "start": "fn_q2b_start",
+      "done": "fn_q2b_done"
+    },
+    {
       "id": "fn-03",
       "type": "main",
       "title": "榮耀凱旋青苔村",
@@ -81,7 +100,7 @@
       "desc": "與林長老交談，慶祝知識晶核完全復原。",
       "goal": { "type": "talk", "target": "elder", "count": 1 },
       "reward": { "items": [ { "id": "cook_milk_shake", "count": 3 } ], "gold": 300, "xp": 400 },
-      "requires": ["fn-02"],
+      "requires": ["fn-02b"],
       "start": "fn_q3_start",
       "done": "fn_q3_done"
     },

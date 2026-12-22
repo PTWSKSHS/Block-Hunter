@@ -570,6 +570,68 @@ def build_magmaturtle():
     return {'radius': 1.35, 'height': 2.3, 'parts': parts}
 
 
+def build_crystalguardian():
+    """晶核守衛：原創五色水晶石像（紅國語、藍數學、綠自然、黃社會、紫英語嵌於身軀，52 部位）。"""
+    c1, c3, eye = '#b8c7dc', '#8295b3', '#ffffff'
+    c_red, c_blue, c_green, c_yellow, c_purple = '#ff4d5e', '#4da6ff', '#5ce67e', '#ffe047', '#c27dff'
+    parts = [
+        # 白銀聖殿石像軀幹＋五色晶核＋背部光環（14 部位）
+        part('torso', 'box', [1.58, 1.38, 1.08], [0, 2.02, 0], c1),
+        part('chestArmor', 'box', [1.34, 0.88, 0.36], [0, 2.15, 0.48], c3),
+        part('waist', 'cylinder', [0.88, 0.46, 0.82], [0, 1.24, 0], c3, top=1.15),
+        part('pelvis', 'box', [1.22, 0.44, 0.9], [0, 0.94, 0], c1),
+        part('coreRed', 'sphere', [0.52, 0.52, 0.36], [0, 2.12, 0.64], c_red, glow=True),
+        part('coreRing', 'box', [0.76, 0.76, 0.16], [0, 2.12, 0.58], c_yellow, glow=True, rot=[0, 0, 45]),
+        part('haloTop', 'cone', [0.22, 0.72, 0.22], [0, 3.05, -0.52], c_purple, glow=True, rot=[-18, 0, 0]),
+        part('haloL', 'cone', [0.2, 0.64, 0.2], [-0.58, 2.76, -0.48], c_green, glow=True, rot=[-22, 0, 28]),
+        part('haloR', 'cone', [0.2, 0.64, 0.2], [0.58, 2.76, -0.48], c_blue, glow=True, rot=[-22, 0, -28]),
+        part('backCore', 'sphere', [0.46, 0.46, 0.32], [0, 2.15, -0.58], c_purple, glow=True),
+        part('shoulderL', 'sphere', [0.62, 0.6, 0.62], [-1.04, 2.48, 0.04], c3),
+        part('shoulderR', 'sphere', [0.62, 0.6, 0.62], [1.04, 2.48, 0.04], c3),
+        part('pauldronL', 'box', [0.66, 0.34, 0.7], [-1.08, 2.76, 0.04], c_green, glow=True, rot=[0, 0, 18]),
+        part('pauldronR', 'box', [0.66, 0.34, 0.7], [1.08, 2.76, 0.04], c_blue, glow=True, rot=[0, 0, -18]),
+        # 石像頭與黃色晶核皇冠（12 部位，crown 為可破壞部位）
+        part('neck', 'cylinder', [0.5, 0.36, 0.5], [0, 2.76, 0.06], c3),
+        part('head', 'box', [0.92, 0.84, 0.86], [0, 3.12, 0.12], c1, anim='headLook'),
+        part('visor', 'box', [0.76, 0.28, 0.2], [0, 0.08, 0.42], c3, parent='head'),
+        part('jaw', 'box', [0.68, 0.24, 0.68], [0, -0.34, 0.12], c3, parent='head'),
+        part('eyeL', 'sphere', [0.14, 0.14, 0.08], [-0.22, 0.08, 0.5], eye, glow=True, parent='head'),
+        part('eyeR', 'sphere', [0.14, 0.14, 0.08], [0.22, 0.08, 0.5], eye, glow=True, parent='head'),
+        part('crownBase', 'box', [0.78, 0.2, 0.74], [0, 0.46, 0], c_yellow, glow=True, parent='head', brk='crown'),
+        part('crownMid', 'cone', [0.24, 0.74, 0.24], [0, 0.78, 0.06], c_yellow, glow=True, parent='head', brk='crown'),
+        part('crownL', 'cone', [0.18, 0.58, 0.18], [-0.34, 0.66, 0], c_red, glow=True, rot=[0, 0, 20], parent='head', brk='crown'),
+        part('crownR', 'cone', [0.18, 0.58, 0.18], [0.34, 0.66, 0], c_blue, glow=True, rot=[0, 0, -20], parent='head', brk='crown'),
+        part('crownB', 'cone', [0.18, 0.52, 0.18], [0, 0.64, -0.3], c_purple, glow=True, rot=[-20, 0, 0], parent='head', brk='crown'),
+        part('browGem', 'sphere', [0.18, 0.18, 0.14], [0, 0.26, 0.44], c_red, glow=True, parent='head'),
+        # 左臂綠晶臂（7 部位，brk='armL'）
+        part('armL', 'box', [0.48, 0.72, 0.48], [-1.18, 2.02, 0.1], c1, anim='legSwing', phase=0.5, brk='armL'),
+        part('elbowL', 'sphere', [0.44, 0.4, 0.44], [0, -0.42, 0.02], c3, parent='armL', brk='armL'),
+        part('forearmL', 'cylinder', [0.44, 0.68, 0.44], [0, -0.82, 0.06], c1, top=0.86, parent='armL', brk='armL'),
+        part('armCryL1', 'cone', [0.2, 0.58, 0.2], [-0.28, -0.78, 0.04], c_green, glow=True, rot=[0, 0, 68], parent='armL', brk='armL'),
+        part('armCryL2', 'cone', [0.16, 0.44, 0.16], [-0.26, -1.04, 0.12], c_green, glow=True, rot=[15, 0, 52], parent='armL', brk='armL'),
+        part('fistL', 'box', [0.56, 0.46, 0.56], [0, -1.25, 0.1], c3, parent='armL', brk='armL'),
+        part('knuckleL', 'sphere', [0.38, 0.28, 0.38], [0, -1.44, 0.14], c_green, glow=True, parent='armL', brk='armL'),
+        # 右臂藍晶臂（7 部位，brk='armR'）
+        part('armR', 'box', [0.48, 0.72, 0.48], [1.18, 2.02, 0.1], c1, anim='legSwing', phase=0, brk='armR'),
+        part('elbowR', 'sphere', [0.44, 0.4, 0.44], [0, -0.42, 0.02], c3, parent='armR', brk='armR'),
+        part('forearmR', 'cylinder', [0.44, 0.68, 0.44], [0, -0.82, 0.06], c1, top=0.86, parent='armR', brk='armR'),
+        part('armCryR1', 'cone', [0.2, 0.58, 0.2], [0.28, -0.78, 0.04], c_blue, glow=True, rot=[0, 0, -68], parent='armR', brk='armR'),
+        part('armCryR2', 'cone', [0.16, 0.44, 0.16], [0.26, -1.04, 0.12], c_blue, glow=True, rot=[15, 0, -52], parent='armR', brk='armR'),
+        part('fistR', 'box', [0.56, 0.46, 0.56], [0, -1.25, 0.1], c3, parent='armR', brk='armR'),
+        part('knuckleR', 'sphere', [0.38, 0.28, 0.38], [0, -1.44, 0.14], c_blue, glow=True, parent='armR', brk='armR'),
+        # 雙腿聖殿石柱＋紫晶膝甲（12 部位）
+        *sum(([
+            part(f'thigh{s}', 'box', [0.52, 0.52, 0.52], [sx * 0.5, 0.76, 0], c1, anim='legSwing', phase=ph),
+            part(f'knee{s}', 'sphere', [0.42, 0.34, 0.44], [0, -0.26, 0.08], c_purple, glow=True, parent=f'thigh{s}'),
+            part(f'shin{s}', 'cylinder', [0.44, 0.46, 0.44], [0, -0.54, 0], c3, top=0.88, parent=f'thigh{s}'),
+            part(f'foot{s}', 'box', [0.56, 0.22, 0.66], [0, -0.78, 0.1], c1, parent=f'thigh{s}'),
+            part(f'toeL{s}', 'cone', [0.14, 0.26, 0.14], [-0.14, -0.78, 0.44], c_yellow, glow=True, rot=[75, 0, 0], parent=f'thigh{s}'),
+            part(f'toeR{s}', 'cone', [0.14, 0.26, 0.14], [0.14, -0.78, 0.44], c_yellow, glow=True, rot=[75, 0, 0], parent=f'thigh{s}'),
+        ] for s, sx, ph in (('L', -1, 0), ('R', 1, 0.5))), []),
+    ]
+    return {'radius': 1.35, 'height': 3.6, 'parts': parts}
+
+
 BUILDERS = {
     'frostfang': build_frostfang,
     'moltendragon': build_moltendragon,
@@ -715,6 +777,27 @@ EXTRA_BOSSES = [
         ],
         'carve': [['amethyst_bit', 0.6], ['echo_wing', 0.6], ['thunder_crystal', 0.4]], 'carveTimes': 3,
         'desc': '只在夜晚出沒的神秘紫翼飛龍，會從夜空俯衝並召喚蝙蝠群。',
+    },
+    {
+        'id': 'crystalguardian', 'name': '晶核守衛', 'size': 'large', 'biome': 'grass', 'time': 'any', 'special': 'temple',
+        'scale': 2.3, 'hp': 3200, 'speed': 3.2, 'aggroRange': 26, 'element': 'thunder', 'rageColor': '#ff66e6',
+        'enrageAt': 0.5, 'fleeAt': 0, 'respawnDays': 1, 'nestDistance': [140, 320], 'flying': False,
+        'model': build_crystalguardian(),
+        'breakable': {
+            'crown': {'name': '晶核冠', 'hp': 260, 'drop': 'wisdom_gem'},
+            'armL': {'name': '左臂晶', 'hp': 240, 'drop': 'diamond'},
+            'armR': {'name': '右臂晶', 'hp': 240, 'drop': 'diamond'},
+        },
+        'attacks': [
+            {'type': 'bite', 'name': '晶刃重拳', 'damage': 10, 'range': 3.6, 'angle': 60, 'windup': 0.7, 'cooldown': 2.6, 'maxDist': 4.5, 'recover': 0.9, 'announce': False},
+            {'type': 'slam', 'name': '五色晶震', 'element': 'thunder', 'damage': 12, 'radius': 5.8, 'offset': 3.2, 'windup': 0.95, 'cooldown': 5.5, 'maxDist': 7, 'recover': 1.2},
+            {'type': 'charge', 'name': '晶核突進', 'damage': 11, 'speed': 15, 'duration': 1.15, 'windup': 0.85, 'cooldown': 6.5, 'minDist': 5, 'maxDist': 24, 'recover': 1.1},
+            {'type': 'breath', 'name': '光輝吐息', 'element': 'thunder', 'damage': 4, 'range': 11, 'angle': 32, 'duration': 2.2, 'windup': 1.0, 'cooldown': 8.5, 'maxDist': 11, 'recover': 1.2},
+            {'type': 'rain', 'name': '五色晶雨', 'element': 'thunder', 'damage': 8, 'count': 8, 'spread': 10, 'radius': 2.5, 'windup': 1.15, 'delay': 0.85, 'cooldown': 10, 'maxDist': 28, 'recover': 1.3, 'enragedOnly': True},
+            {'type': 'roar', 'name': '神殿怒吼', 'damage': 5, 'radius': 11, 'knock': 18, 'windup': 0.85, 'cooldown': 11, 'maxDist': 10, 'recover': 1.0, 'enragedOnly': True},
+        ],
+        'carve': [['wisdom_gem', 0.8], ['diamond', 0.7], ['gold_coin', 0.9]], 'carveTimes': 4,
+        'desc': '守護知識晶核的古代五色水晶石像，身上嵌著五科發光晶核。',
     },
 ]
 
