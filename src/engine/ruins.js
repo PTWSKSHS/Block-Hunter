@@ -69,6 +69,7 @@ export function planRuins(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 
 const cache = new Map();
 export function stampRuins(ruins, data, x0, z0, heightAt) {
   for (const r of ruins) {
+    const R = r.R || 7;                 // 晶核神殿比較大
     const RR = R + 4;
     if (x0 + CHUNK_W <= r.x - RR || x0 > r.x + RR || z0 + CHUNK_W <= r.z - RR || z0 > r.z + RR) continue;
     const set = (wx, y, wz, id) => {
@@ -94,7 +95,7 @@ export function stampRuins(ruins, data, x0, z0, heightAt) {
       }
     }
     let list = cache.get(r.id);
-    if (!list) { list = buildRuin(r); cache.set(r.id, list); }
+    if (!list) { list = r.temple ? buildTemple(r) : buildRuin(r); cache.set(r.id, list); }
     for (let i = 0; i < list.length; i += 4) set(r.x + list[i], r.y + list[i + 1], r.z + list[i + 2], list[i + 3]);
   }
 }
@@ -141,5 +142,60 @@ function buildRuin(r) {
     if (Math.abs(x) <= 1) continue;
     put(x, 1, z, B.MOSSY);
   }
+  return L;
+}
+
+// ---------- 晶核神殿（終章）：大競技場、四角水晶柱、中央祭壇，入口是要五塊晶核才能開的大門 ----------
+export const TEMPLE_R = 15;
+export const TEMPLE_GATE_CELLS = [];
+for (let x = -2; x <= 2; x++) for (let y = 1; y <= 4; y++) TEMPLE_GATE_CELLS.push([x, y, TEMPLE_R]);
+
+// 離出生地 140～320 格的草原平地
+export function planTemple(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 8 }) {
+  for (let i = 0; i < 600; i++) {
+    const a = hash2(seed + 991, i, 1) * Math.PI * 2, d = 140 + hash2(seed + 992, i, 2) * 180;
+    const x = Math.round(spawn.x + Math.cos(a) * d), z = Math.round(spawn.z + Math.sin(a) * d);
+    if (gen.biomeAt(x, z) !== 0) continue;
+    const h = gen.heightAt(x, z);
+    if (h <= SEA_LEVEL + 1 || h > CHUNK_H - 20) continue;
+    let lo = h, hi = h;
+    for (const [dx, dz] of [[-15, -15], [15, -15], [-15, 15], [15, 15], [0, 15], [0, -15], [15, 0], [-15, 0]]) {
+      const hh = gen.heightAt(x + dx, z + dz); lo = Math.min(lo, hh); hi = Math.max(hi, hh);
+    }
+    if (hi - lo > (i < 400 ? 6 : 10) || lo <= SEA_LEVEL) continue;
+    if (avoid.some((v) => Math.hypot(v.x - x, v.z - z) < v.r + TEMPLE_R + 10)) continue;
+    if (touchesDiffs(diffs, x, z, TEMPLE_R + 6)) continue;
+    return { id: 'temple', name: '晶核神殿', x, z, y: h, biome: 0, temple: true, R: TEMPLE_R };
+  }
+  return null;
+}
+
+function buildTemple(r) {
+  const L = [];
+  const put = (x, y, z, id) => L.push(x, y, z, id);
+  const T = TEMPLE_R;
+  // 地板（三層打不壞），中間一圈刻石花紋
+  for (let x = -T; x <= T; x++) for (let z = -T; z <= T; z++) {
+    const ring = Math.max(Math.abs(x), Math.abs(z));
+    put(x, 0, z, ring === 6 || ring === 11 ? B.RUIN_GLYPH : B.RUIN);
+    put(x, -1, z, B.RUIN); put(x, -2, z, B.RUIN);
+    for (let y = 1; y <= 12; y++) put(x, y, z, B.AIR);
+  }
+  // 外牆高 8，屋頂鏤空（看得到天空，頭目打得開）
+  for (let a = -T; a <= T; a++) for (const [x, z] of [[a, -T], [a, T], [-T, a], [T, a]]) {
+    for (let y = 1; y <= 8; y++) put(x, y, z, y === 4 && Math.abs(a) % 4 === 0 ? B.RUIN_GLYPH : B.RUIN);
+    if (Math.abs(a) % 2 === 0) put(x, 9, z, B.RUIN);
+  }
+  // 入口大門（南面 +z）
+  for (const [x, y, z] of TEMPLE_GATE_CELLS) put(x, y, z, B.RUIN_GATE);
+  put(-3, 5, T, B.RUIN_GLYPH); put(3, 5, T, B.RUIN_GLYPH); put(0, 6, T, B.RUIN_GLYPH);
+  // 四角水晶柱
+  for (const [x, z] of [[-10, -10], [10, -10], [-10, 10], [10, 10]]) {
+    for (let y = 1; y <= 7; y++) put(x, y, z, y % 3 === 0 ? B.RUIN_GLYPH : B.RUIN);
+    put(x, 8, z, B.ICE);
+  }
+  // 中央祭壇
+  for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) put(x, 1, z, B.RUIN);
+  put(0, 2, 0, B.RUIN_GLYPH);
   return L;
 }

@@ -32,6 +32,7 @@ import { setupWeather } from './weather.js';
 import { setupCores } from './cores.js';
 import { setupCoopBoss } from './coopBoss.js';
 import { setupVillageBuild } from './villageBuild.js';
+import { setupTemple } from './temple.js';
 
 export async function setupModules(game) {
   // 事件：給劇情任務、料理等模組訂閱（kill／collect／craft／answer／level／biome）
@@ -129,6 +130,7 @@ export async function setupModules(game) {
     }
   } catch (e) { /* 還沒有 bosses.json */ }
   game.bossState = { mossbeast: { defeatedDay: null } };
+  game.monsterDefs = monsters;
   game.carcasses = [];
   game.onWorldCreated = () => {
     if (game.mobs) game.mobs.clear();
@@ -138,6 +140,7 @@ export async function setupModules(game) {
     game.nest = findNest(game.world.gen, game.seed);
     game.nests = [];
     for (const [key, def] of Object.entries(monsters.large)) {
+      if (def.special) continue;   // 晶核守衛這類特殊頭目不放巢穴（在晶核神殿出現）
       const n = key === 'mossbeast' ? game.nest : findBossNest(game.world.gen, game.seed, { ...def, biome: def.biomeKey || 'grass', id: key });
       if (n) game.nests.push({ key, name: def.name, x: n.x, z: n.z, respawnDays: def.respawnDays || 2, def });
     }
@@ -280,6 +283,7 @@ export async function setupModules(game) {
   setupCores(game);
   setupCoopBoss(game);
   setupVillageBuild(game);
+  setupTemple(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {
     try { const m = await import(path); if (m[fn]) await m[fn](game); }

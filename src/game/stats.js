@@ -28,6 +28,7 @@ export const ACHIEVEMENTS = [
   { id: 'english10', name: '英語連對 10 題', desc: '英語連續答對 10 題' },
   { id: 'ruin', name: '遺跡探險家', desc: '連答 3 題打開遺跡的機關門' },
   { id: 'ruin5', name: '遺跡尋寶王', desc: '打開 5 個遺跡寶箱' },
+  { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
 ];
 
 const MONSTER_INFO = {

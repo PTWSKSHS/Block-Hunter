@@ -141,6 +141,8 @@ export function setupMinimap(game) {
       if (sx < 8 || sy < 8 || sx > W - 8 || sy > W - 8) continue;
       mark(r.x + 0.5, r.z + 0.5, '🏛', big ? r.name : '');
     }
+    const tpl = game.temple && game.temple.mapMark && game.temple.mapMark();
+    if (tpl) mark(tpl.x + 0.5, tpl.z + 0.5, '💎', big ? tpl.name : '');
     if (game.shopPos) mark(game.shopPos.x + 0.5, game.shopPos.z + 0.5, '🏪', big ? '雜貨攤' : '');
     // 大型魔物巢穴與重生倒數
     const lines = [];
