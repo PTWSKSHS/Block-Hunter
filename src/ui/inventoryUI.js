@@ -146,7 +146,15 @@ export class InventoryUI {
     if (!s) return true;
     if (k === 'res' || k === 'fout') return false;
     if (k === 'hand') return false;
-    if (k === 'armor') { const it = ITEMS[s.id]; const def = EQUIP_SLOTS.find((x) => x.id === v); return !!(it && def && it.type === def.type && (def.type !== 'armor' && def.type !== 'accessory' || it.slot === v)); }
+    if (k === 'armor') {
+      const it = ITEMS[s.id]; const def = EQUIP_SLOTS.find((x) => x.id === v);
+      const ok = !!(it && def && it.type === def.type && (def.type !== 'armor' && def.type !== 'accessory' || it.slot === v));
+      if (ok && this.game.growth) {
+        const miss = this.game.growth.reqShort(it);
+        if (miss.length) { this.reqMsg = `${it.name}還不能裝備：${miss.join('、')}`; return false; }
+      }
+      return ok;
+    }
     if (k === 'ffuel') return !!ITEMS[s.id].fuel;
     return true;
   }
@@ -181,7 +189,8 @@ export class InventoryUI {
         s.count -= half;
       } else { this.cursor = s; this.set(ref, null); }
     } else {
-      if (!this.accepts(ref, c)) { this.tip('這個東西不能放在這裡'); return; }
+      this.reqMsg = '';
+      if (!this.accepts(ref, c)) { this.tip(this.reqMsg || '這個東西不能放在這裡'); return; }
       if (!s) {
         if (right) { this.set(ref, { ...c, count: 1 }); c.count--; if (c.count <= 0) this.cursor = null; }
         else { this.set(ref, c); this.cursor = null; }
@@ -223,6 +232,7 @@ export class InventoryUI {
       else if (ITEMS[s.id].type === 'backpack' && !g.inv.extraUsed()) targets = ['armor:back'];
       else targets = (+v < 9 ? range(9, g.inv.slots.length) : range(0, 9)).map((i) => 'inv:' + i);
     } else targets = range(0, g.inv.slots.length).map((i) => 'inv:' + i);
+    this.reqMsg = '';
     // 先疊到同物品，再找空格
     for (const pass of [0, 1]) {
       for (const t of targets) {
@@ -238,6 +248,7 @@ export class InventoryUI {
       }
     }
     if (s.count <= 0) this.set(ref, null);
+    else if (this.reqMsg) this.tip(this.reqMsg);
     g.inv.changed();
     this.refresh();
   }

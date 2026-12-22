@@ -110,6 +110,23 @@ export class Growth {
     g.updateArmor && g.updateArmor();
   }
 
+  // ---------- 裝備需求 ----------
+  // 物品的 req（或武器的 weapon.req）：{ level: 等級, str: 力量… }；回傳還差哪些，例如 ['等級需要 8']
+  reqShort(it) {
+    const req = { ...(it.req || {}), ...((it.weapon && it.weapon.req) || {}) };
+    const out = [];
+    for (const [k, v] of Object.entries(req)) {
+      if (k === 'level') { if (this.d.level < v) out.push(`等級需要 ${v}`); continue; }
+      const s = STATS.find((x) => x.id === k);
+      if (s && this.stat(k) < v) out.push(`${s.name}需要 ${v}`);
+    }
+    return out;
+  }
+  reqText(it) {
+    const req = { ...(it.req || {}), ...((it.weapon && it.weapon.req) || {}) };
+    return Object.entries(req).map(([k, v]) => (k === 'level' ? `等級 ${v}` : `${(STATS.find((x) => x.id === k) || { name: k }).name} ${v}`)).join('、');
+  }
+
   // ---------- 武器傷害 ----------
   // 回傳 { damage, short: 素質不足的提示 }
   weaponDamage(stack, it) {
@@ -119,9 +136,8 @@ export class Growth {
     // 素質加成
     for (const [st, grade] of Object.entries(w.scale || {})) dmg += w.damage * (GRADE[grade] || 0) * this.over(st) * 0.06;
     // 素質需求
-    for (const [st, req] of Object.entries(w.req || {})) {
-      if (this.stat(st) < req) { dmg *= 0.7; short = `${STATS.find((s) => s.id === st).name}需要 ${req}`; }
-    }
+    const miss = this.reqShort(it);
+    if (miss.length) { dmg *= 0.7; short = miss.join('、'); }
     // 強化
     if (stack && stack.enh) dmg *= 1 + ENH_BONUS * stack.enh;
     if (w.kind === 'sword' && this.has('sw_a1')) dmg *= 1.1;

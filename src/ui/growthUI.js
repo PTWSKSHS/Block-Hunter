@@ -368,15 +368,17 @@ function itemInfoHTML(game, id, stack) {
   if (it.tool) lines.push(`挖掘力 ${it.tool.tier}、攻擊 ${it.tool.damage}`);
   if (it.weapon) {
     const wd = game.growth.weaponDamage(stack, it);
-    lines.push(`攻擊 ${Math.round(wd.damage * 10) / 10}${stack && stack.enh ? `（已強化 +${stack.enh}）` : ''}${wd.short ? `，${wd.short}，傷害打七折` : ''}`);
+    lines.push(`攻擊 ${Math.round(wd.damage * 10) / 10}${stack && stack.enh ? `（已強化 +${stack.enh}）` : ''}`);
   }
   if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100)}%、重量 ${it.weight || 0}`);
   if (CHARMS[id]) lines.push(CHARMS[id].desc + '（在角色畫面裝上）');
   if (it.desc) lines.push(it.desc);
+  const reqT = game.growth.reqText(it), miss = game.growth.reqShort(it);
+  const reqLine = reqT ? `<div style="color:${miss.length ? '#ff8a7a' : '#8fe08a'}">需求：${esc(reqT)}${miss.length ? `（還差：${esc(miss.join('、'))}${it.weapon ? '，傷害打七折' : '，還不能裝備'}）` : ' ✔'}</div>` : '';
   const uses = usesOf(id), src = sourcesOf(game, id);
   const sell = game.shopData && game.shopData.sell[id];
   return `<b>${esc(it.name)}</b> <span class="muted">[${typeName}]</span> ${sell ? `<span style="color:${r.color}">${r.name}</span>` : ''}
-    ${lines.length ? `<div>${lines.map(esc).join('．')}</div>` : ''}
+    ${lines.length ? `<div>${lines.map(esc).join('．')}</div>` : ''}${reqLine}
     ${uses.length ? `<div>用途：${uses.map((u) => `${u.icon} ${esc(u.text)}`).join('　')}</div>` : ''}
     ${src.length ? `<div class="muted">取得：${src.map(esc).join('、')}</div>` : ''}
     ${sell ? `<div class="muted">💰 雜貨攤收購：${sell >= 1 ? `${sell} 金幣` : `${Math.round(1 / sell)} 個換 1 金幣`}</div>` : ''}`;
