@@ -443,6 +443,40 @@ export function setupPets(game) {
   }
   P.openPanel = openPets;
 
+  // ---------- 線上世界：別的玩家的夥伴（只顯示，跟在對方旁邊或被騎著） ----------
+  // 給 online.js：目前帶著的夥伴 { pk 頭目 key, pn 名字, pr 是否騎乘 }
+  P.netState = () => { const d = P.ent && activeData(); return d ? { pk: d.key, pn: d.name, pr: P.riding ? 1 : 0 } : { pk: '', pn: '', pr: 0 }; };
+  P.makeRemote = (key, name) => {
+    const nest = (game.nests || []).find((n) => n.key === key);
+    if (!nest) return null;
+    const body = key === 'mossbeast' ? new MossBeast(game, nest.def, null) : new BigMonster(game, nest.def, key, null);
+    const s = 1.5 / ((nest.def.model && nest.def.model.height) || 3.2);
+    body.group.scale.setScalar(s);
+    const tag = makeTag(); paintTag(tag, name, 1, false);
+    tag.position.y = 1.9 / s; tag.scale.multiplyScalar(1 / s); body.group.add(tag);
+    let first = true;
+    return {
+      // av：對方的人物位置，yaw：面向，riding：是否騎著
+      update(dt, av, yaw, riding) {
+        const g = body.group.position;
+        let tx, tz, ty = av.y;
+        if (riding) { tx = av.x; tz = av.z; ty = av.y - 0.9; }
+        else { tx = av.x + Math.sin(yaw) * 2; tz = av.z + Math.cos(yaw) * 2; }
+        if (first) { g.set(tx, ty, tz); first = false; }
+        const dx = tx - g.x, dz = tz - g.z, dd = Math.hypot(dx, dz);
+        let sp = 0;
+        if (riding || dd > 25) { g.set(tx, ty, tz); body.group.rotation.y = yaw + Math.PI; }
+        else if (dd > 1.2) { sp = Math.min(8, dd * 2); const st = Math.min(dd - 1.2, sp * dt); g.x += dx / dd * st; g.z += dz / dd * st; body.group.rotation.y = Math.atan2(dx, dz); }
+        if (!riding) {
+          const y = game.world.isReady(g.x, g.z) ? groundY(game.world, g.x, g.z, av.y + 1.2) : av.y;
+          g.y += (y - g.y) * Math.min(1, 10 * dt);
+        }
+        body.t += dt; body.walkT += dt * (riding ? 6 : sp) * 1.5; body.animate(dt, riding ? 4 : sp);
+      },
+      dispose() { body.remove(); },
+    };
+  };
+
   // 合體大絕：羈絆滿的夥伴在身邊時，大絕招答對後夥伴跟著放一招
   const COMBO = { dash: ['岩崩衝撞', 0x9ad86a], snow: ['冰霜咆哮', 0x9ad8ff], light: ['雷光爆發', 0xfff070], heat: ['熔岩噴發', 0xff7040], glide: ['烈焰俯衝', 0xff9a40] };
   game.on && game.on('ult', ({ mult }) => {

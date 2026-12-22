@@ -225,12 +225,21 @@ export function setupOnline(game) {
     p.setName(v.n || '玩家');
     p.target.set(v.x || 0, v.y || 0, v.z || 0);
     p.yaw = v.r || 0; p.seen = performance.now();
+    // 對方的夥伴
+    const pk = v.pk || '', pn = v.pn || '';
+    if (p.petKey !== pk + '|' + pn) {
+      p.petKey = pk + '|' + pn;
+      if (p.pet) { p.pet.dispose(); p.pet = null; }
+      if (pk && game.pets) p.pet = game.pets.makeRemote(pk, pn);
+    }
+    p.riding = !!v.pr;
     refreshList();
   }
   function removePlayer(id, announce) {
     const p = on.players.get(id);
     if (!p) return;
     if (announce) game.hud.toast(`${p.name} 下線了`);
+    if (p.pet) p.pet.dispose();
     p.dispose(); on.players.delete(id);
     refreshList();
   }
@@ -248,8 +257,10 @@ export function setupOnline(game) {
   function sendPos(force) {
     const p = game.player; if (!p || !on.active) return;
     const now = performance.now();
-    const cur = { x: +p.pos.x.toFixed(2), y: +p.pos.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.yaw.toFixed(2) };
+    const cur = { x: +p.pos.x.toFixed(2), y: +p.pos.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.yaw.toFixed(2), ...(game.pets ? game.pets.netState() : {}) };
     const l = on.lastSent;
+    const petChanged = l && (l.pk !== cur.pk || l.pn !== cur.pn || l.pr !== cur.pr);
+    if (petChanged) force = true;
     const moved = !l || Math.abs(l.x - cur.x) + Math.abs(l.y - cur.y) + Math.abs(l.z - cur.z) > 0.05 || Math.abs(l.r - cur.r) > 0.05;
     if (!force && !(moved && now - on.lastSend > 200) && now - on.lastSend < 5000) return;
     on.lastSend = now; on.lastSent = cur;
@@ -297,6 +308,7 @@ export function setupOnline(game) {
     for (const [id, p] of on.players) {
       if (now - p.seen > 20000) { removePlayer(id, false); continue; }
       p.update(dt);
+      if (p.pet) p.pet.update(dt, p.g.position, p.yaw, p.riding);
     }
     for (let i = on.markers.length - 1; i >= 0; i--) {
       const mk = on.markers[i]; mk.life -= dt;
