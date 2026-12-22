@@ -352,6 +352,7 @@ export class MobManager {
       if (!w.isReady(x, z)) return;
       y = w.surfaceY(Math.floor(x), Math.floor(z));
       if (y < 0) return;
+      if (g.safeZone && g.safeZone(x, z)) return;   // 村莊修好圍牆後，村子裡不會生出魔物
       const top = w.getBlock(Math.floor(x), y - 1, Math.floor(z));
       if (top < 0 || BLOCKS[top].liquid) return;
       biome = w.gen.biomeAt(Math.floor(x), Math.floor(z));

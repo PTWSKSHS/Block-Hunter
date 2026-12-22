@@ -131,8 +131,12 @@ export function setupMinimap(game) {
     for (const c of camps) mark(c.x + 0.5, c.z + 0.5, '🔥', big ? c.name : '');
     if (game.teleport) for (const t of game.teleport.points) mark(t.x, t.z, game.teleport.active.has(t.id) ? '🌀' : '⚪', big ? t.name : '');
     // 遺跡：探索過、而且在畫面內才顯示
+    // 瞭望高塔蓋好後：青苔村 600 格內的遺跡都會標出來
+    const spT = (game.towns || []).find((t) => t.id === 'spawn');
+    const tower = game.villageBuild && game.villageBuild.towerRuins() && spT;
     for (const r of game.ruins || []) {
-      if (!explored.has(Math.floor(r.x / TILE) + ',' + Math.floor(r.z / TILE))) continue;
+      const seen = explored.has(Math.floor(r.x / TILE) + ',' + Math.floor(r.z / TILE)) || (tower && Math.hypot(r.x - spT.x, r.z - spT.z) < 600);
+      if (!seen) continue;
       const [sx, sy] = toS(r.x, r.z);
       if (sx < 8 || sy < 8 || sx > W - 8 || sy > W - 8) continue;
       mark(r.x + 0.5, r.z + 0.5, '🏛', big ? r.name : '');

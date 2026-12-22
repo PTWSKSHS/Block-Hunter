@@ -206,9 +206,11 @@ export function setupVillage(game) {
     if (n.type === 'shop') btns.push(['shop', '🛒 買賣東西']);
     if (n.type === 'smith') btns.push(['forge', '⚒ 鍛造裝備']);
     if (n.type === 'kitchen' && game.openCooking) btns.push(['cook', '🍳 料理']);
+    if (n.type === 'hall' && n.t.id === 'spawn') btns.push(['build', '🏗 村莊建設']);
+    if (n.type === 'farm' && n.t.id === 'spawn' && game.villageBuild && game.villageBuild.done.garden) btns.push(['harvest', '🥕 拿今天的收成']);
     if (n.type === 'library') { btns.push(['wrong', '📕 錯題本']); btns.push(['core', '💎 淨化晶核']); }
     if (n.type === 'hatchery' || n.type === 'pen') { btns.push(['hatch', '🥚 孵蛋']); btns.push(['pets', '🐾 夥伴']); }
-    if (n.type === 'inn') btns.push(['rest', '🛏 休息（2 金幣）']);
+    if (n.type === 'inn') btns.push(['rest', game.villageBuild && game.villageBuild.freeInn() ? '🛏 休息（免費）' : '🛏 休息（2 金幣）']);
     if (['house', 'farm', 'pen', 'hall', 'library'].includes(n.type)) {
       const done = V.doneDay[n.id] === game.day;
       btns.push(done ? ['', '✔ 今天的委託完成了'] : ['quest', '❓ 村民委託（答題）']);
@@ -227,6 +229,8 @@ export function setupVillage(game) {
       else if (a === 'cook') game.openCooking();
       else if (a === 'wrong') game.openWrongBook && game.openWrongBook();
       else if (a === 'rest') rest();
+      else if (a === 'build') game.villageBuild && game.villageBuild.open();
+      else if (a === 'harvest') game.villageBuild && game.villageBuild.harvest();
       else if (a === 'core') game.cores && game.cores.open();
       else if (a === 'hatch') game.pets && game.pets.openHatch();
       else if (a === 'pets') game.pets && game.pets.openPanel();
@@ -236,10 +240,11 @@ export function setupVillage(game) {
 
   function rest() {
     const inv = game.inv;
-    if (inv.count('gold_coin') < 2) { game.hud.toast('金幣不夠（需要 2 枚）'); return; }
-    inv.remove('gold_coin', 2);
+    const free = game.villageBuild && game.villageBuild.freeInn();
+    if (!free && inv.count('gold_coin') < 2) { game.hud.toast('金幣不夠（需要 2 枚）'); return; }
+    if (!free) inv.remove('gold_coin', 2);
     const p = game.player;
-    p.hp = p.maxHp; p.food = Math.max(p.food, 16);
+    p.hp = p.maxHp; p.food = free ? p.maxFood || 20 : Math.max(p.food, 16);
     game.magic && game.magic.full();
     game.hud.toast('🛏 好好休息了一下，生命和魔力都回滿了！', 'good');
     game.audio.correct && game.audio.correct();
