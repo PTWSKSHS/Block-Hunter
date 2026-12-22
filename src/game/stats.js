@@ -1,4 +1,5 @@
 // 冒險紀錄：圖鑑（魔物、物品）、成就
+import { keyElement, weakTo, elTag } from './elements.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
 import { ITEMS } from './items.js';
@@ -113,7 +114,7 @@ export function openDex(game) {
       body.innerHTML = all.map(([k, d]) => {
         const seen = S.seen[k] || S.kills[k];
         return `<div class="book-item"><b style="font-size:19px">${seen ? esc(d.name) : '？？？'}</b> <span class="muted">${defs.large[k] ? '大型魔物' : d.temper ? ({ hostile: '兇猛', retaliate: '被打會反擊', flee: '被打會逃跑', pack: '群毆' }[d.temper]) : '小型魔物'}．打倒 ${S.kills[k] || 0} 次</span>
-          <div class="e">${seen ? esc(MONSTER_INFO[k] || d.desc || '') : '還沒有遇到過。'}</div></div>`;
+          <div class="e">${seen ? esc(MONSTER_INFO[k] || d.desc || '') : '還沒有遇到過。'}</div>${seen && keyElement(k, d) ? `<div style="font-size:15px;margin-top:2px">屬性 ${elTag(keyElement(k, d))}．<span style="color:#ffd84a">弱點 ${weakTo(keyElement(k, d)).map(elTag).join('、') || '沒有'}</span></div>` : ''}</div>`;
       }).join('');
     } else if (tab === 'item') {
       const ids = Object.keys(ITEMS);

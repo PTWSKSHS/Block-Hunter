@@ -1,6 +1,7 @@
 // 戰鬥：近戰攻擊、打擊回饋（停頓、震動、傷害數字）、大絕量表與大絕招答題
 import * as THREE from 'three';
 import { elementOf, elementColor } from './magic.js';
+import { itemElement, mobElement, matchup, ELEMENTS } from './elements.js';
 import { ITEMS } from './items.js';
 import { NODES } from './growthData.js';
 import { weaponClass, weaponLook } from './weapons.js';
@@ -161,9 +162,13 @@ export class Combat {
     if (w.short && !this.shortWarned) { this.shortWarned = true; g.hud.toast(`素質不夠（${w.short}），傷害打七折`, 'warn'); }
     if (mob.isBoss && mob.state === 'sleep') dmg *= 2;
     if (mob.isBoss && mob.state === 'recover') dmg *= 1.2;
+    // 屬性相剋：弱點 ×1.5、同屬性 ×0.5
+    const mu = matchup(w.weapon ? itemElement(w.it) : null, mobElement(mob));
+    dmg *= mu.mult;
     dmg = Math.round(dmg);
     mob.damage(dmg, part, g);
     this.feedback(pt, dmg, cls, mob.isBoss || big);
+    if (mu.kind) this.elemFeedback(mu, w, mob, pt);
     if (g.effects) g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : (w.color ? new THREE.Color(w.color).getHex() : 0xffffff), mob.isBoss || !!cls || big);
     if (C && C.stun && mob.alive && Math.random() < C.stun * mul * (gr && gr.has('ha_t2') ? 1.5 : 1)) this.stun(mob, pt);
     this.addUlt(dmg * (mob.isBoss ? 1.3 : 0.8) * (gr ? gr.ultGainMult() : 1));
@@ -274,6 +279,18 @@ export class Combat {
     g.audio.hit();
     this.damageNumber(pt, dmg, cls);
     g.particles.colorBurst(pt.x, pt.y, pt.z, 0xffffff, 4, 3, 0.6);
+  }
+
+  // 屬性提示：飄字＋第一次遇到這組相剋時說明原因
+  elemFeedback(mu, w, mob, pt) {
+    const g = this.game, atk = itemElement(w.it), def = mobElement(mob);
+    this.damageNumber(pt.clone().setY(pt.y + 0.9), mu.kind === 'weak' ? `${ELEMENTS[atk].icon}弱點！` : '抗性', mu.kind === 'weak' ? 'weak' : '');
+    const seen = (g.stats && g.stats.d && (g.stats.d.elemSeen = g.stats.d.elemSeen || {})) || (this.elemSeen = this.elemSeen || {});
+    const k = atk + '>' + def;
+    if (seen[k]) return;
+    seen[k] = 1;
+    if (mu.kind === 'weak') g.hud.toast(`${ELEMENTS[atk].icon}${ELEMENTS[atk].name}剋${ELEMENTS[def].icon}${ELEMENTS[def].name}：${mu.reason}！打${mob.name}傷害 ×1.5`, 'big');
+    else g.hud.toast(`${mob.name}也是${ELEMENTS[def].icon}${ELEMENTS[def].name}屬性，同屬性的武器傷害只有一半，換別的屬性試試`, 'warn');
   }
 
   damageNumber(pt, value, cls = '') {

@@ -3,6 +3,7 @@
 // 與 data/bosses.json（Antigravity 設計，模型格式同規格八的 parts）。
 // 招式種類由這裡實作；資料只能從 ATTACK_TYPES 裡挑、填數值。
 import * as THREE from 'three';
+import { norm, mobElement, itemElement } from './elements.js';
 import { Mob, box, groundY } from './mobs.js';
 import { ITEMS } from './items.js';
 import { hash2 } from '../engine/noise.js';
@@ -222,7 +223,11 @@ export class BigMonster extends Mob {
 
   hurtPlayer(dmg, knock) {
     const g = this.game;
-    const ok = g.player.damage(dmg * (this.enraged ? 1.15 : 1), this.name);
+    // 防具屬性抗性：每穿一件跟這招同屬性的防具，傷害少 7.5%（整套四件少 30%）
+    const el = norm((this.atk && this.atk.element) || null) || mobElement(this);
+    let res = 0;
+    if (el) for (const s of ['head', 'body', 'legs', 'feet']) { const st = g.inv.armor[s]; if (st && itemElement(ITEMS[st.id]) === el) res += 0.075; }
+    const ok = g.player.damage(dmg * (this.enraged ? 1.15 : 1) * (1 - res), this.name);
     if (ok && knock && g.armorSet !== this.def.knockImmuneSet) {
       _v.set(g.player.pos.x - this.pos.x, 0, g.player.pos.z - this.pos.z).normalize();
       g.player.vel.x += _v.x * knock; g.player.vel.z += _v.z * knock; g.player.vel.y = Math.max(g.player.vel.y, 6);

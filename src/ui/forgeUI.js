@@ -1,4 +1,5 @@
 // 鍛造台：用魔物素材打造防具與武器
+import { itemElement, elTag } from '../game/elements.js';
 import { openPanel, esc } from './panel.js';
 import { renderSlot } from './inventoryUI.js';
 import { ITEMS } from '../game/items.js';
@@ -68,7 +69,7 @@ export function openForge(game) {
       const stat = it.armor ? `防禦 ${Math.round(it.armor * 100)}%．重量 ${it.weight || 0}` : it.weapon ? `攻擊 ${it.weapon.damage}` : it.type === 'charm' ? '護符' : '';
       return `<div class="row" style="background:#1a1d24;border-radius:8px;padding:8px;margin-bottom:6px">
         <div class="slot" data-icon="${r.result.id}"></div>
-        <div style="flex:1"><b>${esc(it.name)}</b> <span class="muted">${stat}${it.set ? '．' + SET_TEXT[it.set] : ''}</span><div style="font-size:15px">${needs}</div></div>
+        <div style="flex:1"><b>${esc(it.name)}</b> ${itemElement(it) ? `<span style="color:#ffd84a">${elTag(itemElement(it))}</span> ` : ''}<span class="muted">${stat}${it.set ? '．' + SET_TEXT[it.set] : ''}</span><div style="font-size:15px">${needs}</div></div>
         <button class="btn small ${ok ? 'green' : 'gray'}" data-forge="${i}" ${ok ? '' : 'disabled'}>打造</button></div>`;
     }).join('') : `<p class="muted">${filt.ready ? '這一類目前沒有材料夠的裝備，取消「只看材料夠的」可以看全部。' : '這一類沒有可以打造的東西。'}</p>`;
     p.querySelectorAll('[data-icon]').forEach((el) => renderSlot(el, { id: el.dataset.icon, count: 1 }));

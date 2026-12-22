@@ -1,4 +1,5 @@
 // 成長系統的畫面與串接：營火堆、角色（配點、護符、負重）、技能樹、武器強化、物品說明
+import { itemElement, strongVs, ELEMENTS, elTag } from '../game/elements.js';
 import { openPanel, confirmBox, esc, panelOpen } from './panel.js';
 import { iconURL } from './icons.js';
 import { renderSlot } from './inventoryUI.js';
@@ -384,6 +385,9 @@ function itemInfoHTML(game, id, stack) {
   }
   if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * (stack && stack.fine ? 1.1 : 1) * 10) / 10}%、重量 ${it.weight || 0}`);
   if (stack && stack.fine) lines.push('精工打造的精良品：能力 +10%');
+  const iel = itemElement(it);
+  if (iel && it.weapon) lines.push(`屬性 ${elTag(iel)}：打${strongVs(iel).map(elTag).join('、')}屬性的魔物傷害 ×1.5，打${elTag(iel)}屬性只有一半`);
+  else if (iel && it.type === 'armor') lines.push(`屬性 ${elTag(iel)}：被${elTag(iel)}屬性的招式打到少受 7.5% 傷害（整套四件 30%）`);
   if (CHARMS[id]) lines.push(CHARMS[id].desc + '（在角色畫面裝上）');
   if (it.desc) lines.push(it.desc);
   const reqT = game.growth.reqText(it), miss = game.growth.reqShort(it);

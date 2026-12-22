@@ -33,6 +33,7 @@ import { setupCores } from './cores.js';
 import { setupCoopBoss } from './coopBoss.js';
 import { setupVillageBuild } from './villageBuild.js';
 import { setupTemple } from './temple.js';
+import { buildMaterialElements } from './elements.js';
 
 export async function setupModules(game) {
   // 事件：給劇情任務、料理等模組訂閱（kill／collect／craft／answer／level／biome）
@@ -129,6 +130,7 @@ export async function setupModules(game) {
       if (!(b.carve || []).length) monsters.large[b.id].carve = [['beast_bone', 1]];
     }
   } catch (e) { /* 還沒有 bosses.json */ }
+  buildMaterialElements(monsters);   // 魔物素材帶屬性（屬性相剋用）
   game.bossState = { mossbeast: { defeatedDay: null } };
   game.monsterDefs = monsters;
   game.carcasses = [];
