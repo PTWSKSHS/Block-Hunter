@@ -56,7 +56,7 @@ export function setupRuins(game) {
     }
     game.particles.colorBurst(r.x + 0.5, r.y + 2, r.z - 0.5, 0xffd060, 40, 4, 1.2);
     game.shake = 0.25;
-    game.audio.correct && game.audio.correct();
+    if (game.audio && game.audio.gate) game.audio.gate(); else game.audio.correct && game.audio.correct();
     game.hud.toast(`🏛 機關門打開了！${r.name}的寶箱就在裡面`, 'big');
     game.stats && game.stats.unlock && game.stats.unlock('ruin');
     game.emit && game.emit('ruin', { id: r.id, what: 'gate' });

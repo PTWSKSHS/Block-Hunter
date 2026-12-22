@@ -37,7 +37,7 @@ export function setupWeather(game) {
     return r < 0.62 ? 'clear' : r < 0.88 ? 'rain' : 'storm';
   }
 
-  let coverT = 0, center = new THREE.Vector3(), lastKind = null, boltT = 5;
+  let rainT = 0, coverT = 0, center = new THREE.Vector3(), lastKind = null, boltT = 5;
   game.addUpdater((dt) => {
     const p = game.player;
     if (!p || !game.world) return;
@@ -102,6 +102,9 @@ export function setupWeather(game) {
       }
     }
     W.flashT = Math.max(0, W.flashT - dt);
+    // 雨聲（音效由 audio.js 提供，沒有就不出聲）
+    rainT -= dt;
+    if (rainT <= 0) { rainT = 1; const lv = !wet || W.cover || mode !== 'rain' ? 0 : kind === 'storm' ? 1 : 0.5; if (game.audio && game.audio.rain) game.audio.rain(lv); }
   });
 
   // 給 main.js：天色與霧

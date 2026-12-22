@@ -272,6 +272,7 @@ export function setupPets(game) {
     game.petLight = false;
     if (on) {
       const d = activeData(), ab = ABILITY[d.ability];
+      game.emit && game.emit('pet', { what: 'ride', key: d.key, ability: d.ability });
       game.hud.toast(`🐾 騎上${d.name}！探索能力：${ab.name}（${ab.desc}）。再按一次騎乘鍵下來`, 'good');
     }
   }
@@ -341,6 +342,7 @@ export function setupPets(game) {
     if (s) { const r = Math.random(); s.q = r < 0.6 ? 1 : r < 0.9 ? 2 : 3; }
     P.taken[n.key] = game.day;
     game.hud.pickup && game.hud.pickup('egg_' + n.key, 1);
+    game.emit && game.emit('pet', { what: 'egg', key: n.key });
     game.hud.toast(`🥚 拿到了${n.def.name}蛋（${QUALITY[s ? s.q : 1]}）！帶回青苔村的孵化所交給飼育員`, 'big');
     // 母魔物回巢！
     const boss = game.boss;
@@ -396,7 +398,7 @@ export function setupPets(game) {
     if (!P.active) { P.active = d.uid; respawnEntity(); }
     game.audio.correct && game.audio.correct();
     game.hud.toast(`🐣 孵出了「${d.name}」（${d.species}）！按 P 看夥伴，按 H 騎乘`, 'big');
-    game.stats && game.stats.petHatched && game.stats.petHatched(d.key);
+    game.emit && game.emit('pet', { what: 'hatch', key: d.key, ability: d.ability });
     game.autoSave && game.autoSave();
   }
 
