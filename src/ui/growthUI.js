@@ -240,20 +240,28 @@ function openSkills(game, atCamp = false, after = null) {
   const p = openPanel(`<h2>技能樹</h2><div class="tabs" id="skTabs"></div><div id="skBody" style="min-width:min(640px,88vw)"></div><div id="skInfo" class="sk-info"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="skClose">關閉</button></div>`, { onClose: () => after && after() });
   const render = () => {
-    p.querySelector('#skTabs').innerHTML = Object.entries(TREES).map(([k, t]) => `<button class="btn small ${tree === k ? 'on' : 'gray'}" data-t="${k}">${t.name}</button>`).join('')
+    const TI = { sword: '⚔️', hammer: '🔨', bow: '🏹', common: '🌟', wisdom: '📘' };
+    p.querySelector('#skTabs').innerHTML = Object.entries(TREES).map(([k, t]) => {
+      const all = t.branches.flatMap((b) => b.nodes), got = all.filter((n) => gr.has(n.id)).length;
+      return `<button class="btn small sk-tab ${tree === k ? 'on' : 'gray'}" data-t="${k}">${TI[k] || '✨'} ${t.name}<small>${got}/${all.length}</small></button>`;
+    }).join('')
       + `<span class="sk-pts">技能點數：<b>${gr.d.skillPoints}</b></span>`;
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tree = b.dataset.t; sel = null; render(); });
     const t = TREES[tree];
     const bodyEl = p.querySelector('#skBody');
     if (t.locked) { bodyEl.innerHTML = `<p class="muted" style="padding:30px;text-align:center">🔒 ${esc(t.locked)}</p>`; p.querySelector('#skInfo').innerHTML = ''; return; }
-    bodyEl.innerHTML = `<div class="sk-tree">${t.branches.map((br) => `<div class="sk-col"><div class="sk-br">${br.name}</div>
+    const NI = { ult: '💥', enh: '⬆️', skill: '✨', passive: '◆' };
+    bodyEl.innerHTML = `${t.weapons ? `<div class="sk-for">適用武器：${esc(t.weapons)}${['sword', 'hammer', 'bow'].includes(tree) ? `　｜　目前大絕招：<b>${esc(NODES[gr.ultFor(tree)].name)}</b>` : ''}</div>` : ''}
+      <div class="sk-tree">${t.branches.map((br) => `<div class="sk-col"><div class="sk-br">${br.name}</div>
       ${[...br.nodes].reverse().map((n) => {
         const learned = gr.has(n.id), c = gr.canLearn(n.id);
         const st = learned ? 'learned' : c.ok ? 'ready' : 'locked';
-        const eq = gr.d.ult === n.id ? '<span class="sk-eq">裝備中</span>' : '';
-        return `<button class="sk-node ${st} ${n.type} ${sel === n.id ? 'sel' : ''}" data-n="${n.id}"><b>${n.name}</b><span>${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '強化' : n.type === 'skill' ? '主動' : '被動'}${n.free ? '．初始' : `．${n.cost} 點`}</span>${eq}</button>`;
-      }).join('<div class="sk-link"></div>')}</div>`).join('')}</div>
-      <p class="muted">每條分支由下往上學。學大絕招要通過「技能試煉」（3 題答對 2 題）。${atCamp ? '' : '到營火堆可以免費重置技能點數。'}</p>`;
+        const eq = gr.isEquippedUlt(n.id) ? '<span class="sk-eq">裝備中</span>' : '';
+        const icon = learned ? NI[n.type] || '◆' : c.ok ? NI[n.type] || '◆' : '🔒';
+        const link = n.prev ? `<div class="sk-link ${learned ? 'on' : gr.has(n.prev) ? 'half' : ''}"></div>` : '';
+        return `<button class="sk-node ${st} ${n.type} ${sel === n.id ? 'sel' : ''}" data-n="${n.id}"><i>${icon}</i><b>${n.name}</b><span>${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '強化' : n.type === 'skill' ? '主動' : '被動'}${n.free ? '．初始' : `．${n.cost} 點`}</span>${eq}</button>${link}`;
+      }).join('')}</div>`).join('')}</div>
+      <p class="muted">◆ 被動　💥 大絕招　⬆️ 大絕招強化　🔒 還不能學。每條分支由下往上學，要先學會下面那一招。學大絕招要通過「技能試煉」（3 題答對 2 題）。${atCamp ? '' : '到營火堆可以免費重置技能點數。'}</p>`;
     bodyEl.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { sel = b.dataset.n; render(); });
     renderInfo();
   };
@@ -263,16 +271,18 @@ function openSkills(game, atCamp = false, after = null) {
     const n = NODES[sel], learned = gr.has(sel), c = gr.canLearn(sel);
     box.innerHTML = `<b style="font-size:19px">${n.name}</b> <span class="muted">${n.type === 'ult' ? '大絕招' : n.type === 'enh' ? '大絕招強化' : n.type === 'skill' ? '主動技能' : '被動技能'}</span>
       <div style="margin:6px 0">${esc(n.desc)}</div>
+      ${n.prev ? `<div class="muted">前置技能：${gr.has(n.prev) ? '✔' : '✘'} ${esc(NODES[n.prev].name)}</div>` : ''}
+      ${n.tree && TREES[n.tree] && TREES[n.tree].weapons && n.type !== 'passive' ? `<div class="muted">使用時手上要拿：${esc(TREES[n.tree].weapons)}</div>` : ''}
       <div class="row">
         ${learned ? '<span style="color:#8f8">✔ 已經學會</span>' : `<button class="btn small ${c.ok ? 'green' : 'gray'}" id="skLearn" ${c.ok ? '' : 'disabled'}>${n.type === 'ult' ? '挑戰技能試煉並學習' : '學習'}（${n.cost} 點）</button>${c.ok ? '' : `<span class="muted">${esc(c.why)}</span>`}`}
-        ${learned && n.type === 'ult' ? (gr.d.ult === sel ? '<span class="sk-eq">裝備中</span>' : '<button class="btn small" id="skEquip">裝備這招大絕招</button>') : ''}
+        ${learned && n.type === 'ult' ? (gr.isEquippedUlt(sel) ? '<span class="sk-eq">裝備中</span>' : '<button class="btn small" id="skEquip">裝備這招大絕招</button>') : ''}
       </div>
       ${learned && (n.type === 'ult' || n.type === 'skill') && game.skillBar ? `<div class="row" style="margin-top:6px"><span class="muted">放進技能快捷欄：</span>${game.skillBar.slotsHTML(sel)}</div>` : ''}`;
     box.querySelectorAll('[data-bar]').forEach((b) => b.onclick = () => { game.skillBar.assign(+b.dataset.bar, sel); renderInfo(); });
     const lb = box.querySelector('#skLearn');
     if (lb) lb.onclick = () => learn(n);
     const eb = box.querySelector('#skEquip');
-    if (eb) eb.onclick = () => { gr.d.ult = sel; game.hud.toast(`大絕招換成「${n.name}」`, 'good'); render(); };
+    if (eb) eb.onclick = () => { gr.equipUlt(sel); game.hud.toast(`大絕招換成「${n.name}」`, 'good'); render(); };
   };
   const learn = async (n) => {
     if (n.type === 'ult') {
@@ -290,7 +300,7 @@ function openSkills(game, atCamp = false, after = null) {
     if (gr.learn(n.id)) {
       game.audio.correct();
       game.hud.toast(`學會了「${n.name}」！`, 'big');
-      if (n.type === 'ult') { gr.d.ult = n.id; game.hud.toast(`已經把大絕招換成「${n.name}」（可以在技能樹換回來）`, 'good'); }
+      if (n.type === 'ult') { gr.equipUlt(n.id); game.hud.toast(`已經把大絕招換成「${n.name}」（可以在技能樹換回來）`, 'good'); }
       game.stats && game.stats.learned && game.stats.learned(n.id);
     }
     render();

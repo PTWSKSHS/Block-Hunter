@@ -77,7 +77,8 @@ export class Combat {
   chargeRatio() {
     const C = this.weaponInfo().cls;
     if (!this.chargeT0 || !C || !C.charge) return 0;
-    return Math.min(1, (performance.now() - this.chargeT0) / 1000 / C.charge);
+    const fm = this.game.growth ? this.game.growth.chargeMul(C.family) : 1;
+    return Math.min(1, (performance.now() - this.chargeT0) / 1000 / (C.charge * fm));
   }
 
   // 放開攻擊鍵：蓄力武器在這時出手
@@ -144,10 +145,10 @@ export class Combat {
   applyHit(w, mob, part, pt, mul = 1, big = false) {
     const g = this.game, C = w.cls;
     const gr = g.growth;
-    const bonus = gr ? gr.onHit() : { mult: 1, crit: false };
+    const bonus = gr ? gr.onHit(w.family, mob) : { mult: 1, crit: false };
     let dmg = w.damage * mul * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0) + ((g.equipBonus && g.equipBonus.attack) || 0));   // 料理加成
     let cls = '';
-    if (part === 'head') { dmg *= gr ? gr.weakMult() : 1.5; cls = 'weak'; }
+    if (part === 'head') { dmg *= gr ? gr.weakMult(w.family) : 1.5; cls = 'weak'; }
     if (bonus.crit || Math.random() < 0.1 + ((C && C.crit) || 0)) { dmg *= 1.5; cls = 'crit'; }
     if (w.short && !this.shortWarned) { this.shortWarned = true; g.hud.toast(`素質不夠（${w.short}），傷害打七折`, 'warn'); }
     if (mob.isBoss && mob.state === 'sleep') dmg *= 2;
@@ -156,7 +157,7 @@ export class Combat {
     mob.damage(dmg, part, g);
     this.feedback(pt, dmg, cls, mob.isBoss || big);
     if (g.effects) g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : (w.color ? new THREE.Color(w.color).getHex() : 0xffffff), mob.isBoss || !!cls || big);
-    if (C && C.stun && mob.alive && Math.random() < C.stun * mul) this.stun(mob, pt);
+    if (C && C.stun && mob.alive && Math.random() < C.stun * mul * (gr && gr.has('ha_t2') ? 1.5 : 1)) this.stun(mob, pt);
     this.addUlt(dmg * (mob.isBoss ? 1.3 : 0.8) * (gr ? gr.ultGainMult() : 1));
   }
 
@@ -181,7 +182,8 @@ export class Combat {
     if (slot < 0) return;
     const s = g.inv.slots[slot];
     const ammoId = s.id;
-    s.count--; if (s.count <= 0) g.inv.slots[slot] = null;
+    // 節省彈藥：30% 不消耗
+    if (!(g.growth && g.growth.has('bo_t2') && Math.random() < 0.3)) { s.count--; if (s.count <= 0) g.inv.slots[slot] = null; }
     g.inv.changed && g.inv.changed();
     this.cd = w.speed;
     const mul = C.charge ? 0.6 + ((C.chargeMul || 1) - 0.6) * r : 1;
@@ -304,7 +306,7 @@ export class Combat {
     const g = this.game;
     this.casting = true;
     const w = this.weaponInfo();
-    const ultId = useId || (g.growth && g.growth.d.ult) || 'sw_a3';
+    const ultId = useId || (g.growth ? g.growth.ultFor(w.family) : 'sw_a3');
     const name = NODES[ultId] ? NODES[ultId].name : '旋風迴斬';
     const nextMult = COMBO_MULT[Math.min(this.combo + 1, this.cap()) - 1];
     const r = await g.ask('ult', { title: `大絕招：${name}`, reward: `${name}（傷害 ×${nextMult.toFixed(1)}）`, hint: true });
@@ -328,6 +330,7 @@ export class Combat {
   // 守護劍陣：持續時間內受傷減少，靠近的魔物每秒被反擊
   updateShield(dt) {
     const g = this.game;
+    if (this.warcryT > 0) { this.warcryT -= dt; if (this.warcryT <= 0) g.hud.toast('震天戰吼的效果結束了'); }
     if (!(this.shield > 0)) { if (g.player) g.player.damageMul = 1; return; }
     this.shield -= dt;
     g.player.damageMul = this.shield > 0 ? 0.2 : 1;
@@ -415,12 +418,84 @@ export class Combat {
       g.stats && g.stats.ultCast && g.stats.ultCast(this.combo);
       return;
     }
+    const done = () => { g.stats && g.stats.ultCast && g.stats.ultCast(this.combo); };
+    if (ultId === 'ha_t3') {
+      // 旋風重錘：原地轉好幾圈
+      const turns = gr && gr.has('ha_t4') ? 5 : 3;
+      dmg = Math.round(dmg * 0.45);
+      for (let i = 0; i < turns; i++) {
+        const go = () => { const c = g.player.pos.clone(); fx && fx.whirlwind(c, 0xffb347); g.shake = Math.max(g.shake, 0.12); deal(c, 5, false); };
+        if (fx) fx.after(0.15 + i * 0.4, go); else go();
+      }
+      return done();
+    }
+    if (ultId === 'ha_g3') {
+      // 震天戰吼：攻擊力提高、震退小型魔物
+      const strong = gr && gr.has('ha_g4');
+      this.warcryT = strong ? 15 : 10;
+      if (strong) g.player.hp = Math.min(g.player.maxHp, g.player.hp + 6);
+      for (const m of g.mobs.list) {
+        if (!m.alive || m.isBoss || m.owned || m.pos.distanceTo(p) > 6) continue;
+        m.knockback(new THREE.Vector3().subVectors(m.pos, p).setY(0).normalize(), 12);
+        m.stunT = 1.5;
+      }
+      g.particles.colorBurst(p.x, p.y + 1.2, p.z, 0xff7a30, 36, 7, 1.2);
+      fx && fx.groundSlam && fx.groundSlam(p, () => {});
+      return done();
+    }
+    if (ultId === 'bo_t3') {
+      // 貫穿光箭：前方直線上的魔物全部受傷
+      const strong = gr && gr.has('bo_t4');
+      const d2 = Math.round(dmg * 1.2 * (strong ? 1.3 : 1));
+      const o = g.player.pos.clone(); o.y += 1.5;
+      let hitAny = false;
+      for (const m of g.mobs.list) {
+        if (!m.alive || m.owned) continue;
+        const rel = new THREE.Vector3().subVectors(m.pos, p).setY(0);
+        const along = rel.dot(flat);
+        if (along < 0 || along > 22) continue;
+        const side = rel.clone().addScaledVector(flat, -along).length();
+        if (side > 1.5 + m.radius) continue;
+        const pt = m.pos.clone(); pt.y += m.height * 0.6;
+        m.damage(d2, 'body', g); this.damageNumber(pt, d2, 'crit');
+        fx && fx.hitSpark(pt, 0xbfe8ff, true);
+        if (strong && m.alive) this.stun(m, pt);
+        hitAny = true;
+      }
+      for (let i = 1; i <= 22; i += 1.5) { const q = o.clone().addScaledVector(dir, i); g.particles.colorBurst(q.x, q.y, q.z, 0xbfe8ff, 3, 0.6, 0.4); }
+      g.audio.bigHit();
+      if (!hitAny) g.hud.toast('可惜，前方沒有魔物……下次對準魔物再放！');
+      return done();
+    }
+    if (ultId === 'bo_g3') {
+      // 束縛陷阱：周圍魔物被綁住
+      const strong = gr && gr.has('bo_g4');
+      const t = strong ? 6 : 4;
+      if (strong) g.player.hp = Math.min(g.player.maxHp, g.player.hp + 6);
+      let n = 0;
+      for (const m of g.mobs.list) {
+        if (!m.alive || m.owned || m.pos.distanceTo(p) > 6 + m.radius) continue;
+        if (m.isBoss) { if (m.setState && !['sleep', 'limp'].includes(m.state)) m.setState('recover', Math.min(t, 3.5)); }
+        else m.stunT = t;
+        const pt = m.pos.clone(); pt.y += 0.3;
+        this.damageNumber(pt.clone().setY(pt.y + 1), '綁住', 'weak');
+        g.particles.colorBurst(pt.x, pt.y, pt.z, 0x5ac85a, 14, 2, 0.8);
+        n++;
+      }
+      g.particles.colorBurst(p.x, p.y + 0.2, p.z, 0x5ac85a, 40, 6, 0.6);
+      if (!n) g.hud.toast('附近沒有魔物被綁住……');
+      return done();
+    }
     // 旋風迴斬（強化後範圍與傷害提高）
-    const wideR = gr && gr.has('sw_a4') ? 9 : 7;
-    if (gr && gr.has('sw_a4')) dmg = Math.round(dmg * 1.2);
-    if (!fx) { deal(p, kind === 'bow' ? 20 : wideR, kind === 'bow'); }
+    // 預設招式依招式本身決定（不是依手上武器）
+    if (ultId === 'ha_a3') kind = 'hammer'; else if (ultId === 'bo_a3') kind = 'bow'; else kind = 'sword';
+    const enh = kind === 'hammer' ? 'ha_a4' : kind === 'bow' ? 'bo_a4' : 'sw_a4';
+    const strongU = gr && gr.has(enh);
+    if (strongU) dmg = Math.round(dmg * 1.2);
+    const wideR = strongU ? 9 : 7;
+    if (!fx) { deal(p, kind === 'bow' ? 20 : kind === 'hammer' ? (strongU ? 9.5 : 7.5) : wideR, kind === 'bow'); }
     else if (kind === 'hammer') {
-      fx.groundSlam(p, () => deal(g.player.pos.clone(), 7.5, false));
+      fx.groundSlam(p, () => deal(g.player.pos.clone(), strongU ? 9.5 : 7.5, false));
     } else if (kind === 'bow') {
       // 箭雨落在前方：有魔物就瞄準最近的魔物
       let center = p.clone().addScaledVector(flat, 9);
@@ -431,7 +506,7 @@ export class Combat {
         const toMob = new THREE.Vector3().subVectors(m.pos, p).setY(0).normalize();
         if (d < best && toMob.dot(flat) > 0.3) { best = d; center = m.pos.clone(); }
       }
-      fx.arrowRain(center, 5, color, () => deal(center, 6, false));
+      fx.arrowRain(center, strongU ? 7 : 5, color, () => deal(center, strongU ? 8 : 6, false));
     } else {
       fx.whirlwind(p, color);
       g.audio.bigHit();

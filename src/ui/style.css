@@ -239,7 +239,16 @@ body.touch #info { font-size: 12px; }
 .sk-tree { display: flex; gap: 14px; justify-content: center; }
 .sk-col { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 190px; }
 .sk-br { font-weight: bold; margin-bottom: 6px; color: #ccc; }
-.sk-link { width: 4px; height: 14px; background: #444; }
+.sk-link { width: 4px; height: 16px; background: #3a3d44; border-radius: 2px; }
+.sk-link.half { background: linear-gradient(#3a3d44, #7ab8ff); }
+.sk-link.on { background: #ffc94a; box-shadow: 0 0 6px #ffc94a; }
+.sk-node i { font-style: normal; font-size: 18px; line-height: 1; }
+.sk-node.locked { opacity: .7; }
+.sk-node.ult.learned { background: linear-gradient(160deg, #5a3a10, #2a1d08); }
+.sk-node.enh { border-style: dashed; }
+.sk-for { text-align: center; color: #bcd; margin: 4px 0 10px; font-size: 15px; }
+.sk-tab small { margin-left: 5px; opacity: .75; font-size: 11px; }
+.sk-col { background: #14161c; border-radius: 12px; padding: 8px; }
 .sk-node { width: 100%; min-height: 58px; border-radius: 10px; border: 2px solid #333; background: #1a1d24; color: #888; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-size: 16px; padding: 4px; }
 .sk-node span { font-size: 12px; }
 .sk-node.ult { border-radius: 16px; }

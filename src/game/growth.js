@@ -1,5 +1,6 @@
 // 成長系統：經驗值、等級、六項素質、武器加成與強化、負重、護符、技能
 import { ITEMS } from './items.js';
+import { weaponClass } from './weapons.js';
 import { STATS, BASE_STAT, xpNeed, XP, GRADE, ENH_BONUS, CHARMS, CHARM_SLOTS, NODES } from './growthData.js';
 
 export function newGrowth() {
@@ -8,7 +9,8 @@ export function newGrowth() {
     stats: Object.fromEntries(STATS.map((s) => [s.id, BASE_STAT])),
     statPoints: 0, skillPoints: 0,
     skills: {},                  // 已學會的技能 id → true
-    ult: 'sw_a3',                // 裝備中的大絕招
+    ult: 'sw_a3',                // 裝備中的大絕招（單手劍類；舊存檔用）
+    ultBy: { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3' },   // 每類武器各自裝備的大絕招
     skillBar: ['sw_a3', null, null, null, null],   // 技能快捷欄（最多 5 格）
     trials: {},                  // 技能試煉沒通過的日子：節點 id → 第幾天
     hintDay: 0, hintUsed: 0,     // 提示之光每天次數
@@ -35,6 +37,21 @@ export class Growth {
   }
   reset() { this.d = newGrowth(); this.apply(); }
 
+  // 現在手上武器類別要用的大絕招（空手或拿工具時算單手劍類）
+  ultFor(fam) {
+    const f = ['sword', 'hammer', 'bow'].includes(fam) ? fam : 'sword';
+    const by = this.d.ultBy || (this.d.ultBy = {});
+    if (f === 'sword' && !by.sword && this.d.ult) by.sword = this.d.ult;
+    const id = by[f];
+    return id && NODES[id] && NODES[id].tree === f && this.has(id) ? id : { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3' }[f];
+  }
+  equipUlt(id) {
+    const n = NODES[id];
+    if (!n) return;
+    (this.d.ultBy || (this.d.ultBy = {}))[n.tree] = id;
+    if (n.tree === 'sword') this.d.ult = id;
+  }
+  isEquippedUlt(id) { const n = NODES[id]; return !!n && this.ultFor(n.tree) === id; }
   has(id) { return !!(this.d.skills[id] || (NODES[id] && NODES[id].free)); }
   stat(id) { return this.d.stats[id] || BASE_STAT; }
   over(id) { return this.stat(id) - BASE_STAT; }
@@ -98,7 +115,7 @@ export class Growth {
     p.maxStamina = 100 + 8 * this.over('end');
     const ld = this.load_();
     p.rollDur = (0.35 + 0.015 * this.over('dex')) * (ld.id === 'heavy' ? 0.8 : 1);
-    p.rollCost = ld.id === 'light' ? 25 : ld.id === 'mid' ? 30 : 36;
+    p.rollCost = (ld.id === 'light' ? 25 : ld.id === 'mid' ? 30 : 36) * (this.has('bo_g1') ? 0.75 : 1);
     p.rollSpeed = ld.id === 'light' ? 10 : ld.id === 'mid' ? 8.5 : 7;
     let regen = 22;
     if (this.has('sw_g2')) regen *= 1.25;
@@ -106,7 +123,7 @@ export class Growth {
     p.staminaRegen = p.staminaRegenBase = regen;
     p.lavaDamage = this.charm('charm_heat') ? 1 : 3;
     g.digSpeedMul = this.charm('charm_mine') ? 1.25 : 1;
-    g.extraArmor = (this.has('sw_g1') ? 0.05 : 0) + (this.charm('charm_guard') ? 0.08 : 0);
+    g.extraArmor = (this.has('sw_g1') ? 0.05 : 0) + (this.has('ha_g1') ? 0.05 : 0) + (this.charm('charm_guard') ? 0.08 : 0);
     g.updateArmor && g.updateArmor();
   }
 
@@ -140,20 +157,27 @@ export class Growth {
     if (miss.length) { dmg *= 0.7; short = miss.join('、'); }
     // 強化
     if (stack && stack.enh) dmg *= 1 + ENH_BONUS * stack.enh;
-    if (w.kind === 'sword' && this.has('sw_a1')) dmg *= 1.1;
+    const fam = weaponClass(it).family;
+    if ((fam === 'sword' && this.has('sw_a1')) || (fam === 'hammer' && this.has('ha_a1')) || (fam === 'bow' && this.has('bo_a1'))) dmg *= 1.1;
     return { damage: dmg, short };
   }
 
   // 一般攻擊命中時的額外倍率（連段終結、翻滾反擊）；回傳 { mult, crit }
-  onHit() {
+  onHit(fam, mob) {
     let mult = 1, crit = false;
+    const g = this.game, p = g.player;
+    if (fam === 'hammer' && this.has('ha_t1') && mob && mob.isBoss) mult *= 1.15;
+    if (fam === 'hammer' && this.has('ha_g2') && p && p.hp < p.maxHp * 0.3) mult *= 1.25;
+    if (fam === 'bow' && this.has('bo_g2') && mob && p && mob.pos.distanceTo(p.pos) >= 8) mult *= 1.15;
+    if (g.combat && g.combat.warcryT > 0) mult *= 1.5;
     this.hitChain = this.hitTimer > 0 ? this.hitChain + 1 : 1;
     this.hitTimer = 1.2;
     if (this.has('sw_a2') && this.hitChain % 3 === 0) mult *= 1.4;
     if (this.has('sw_t2') && this.rollAfter > 0) { crit = true; this.rollAfter = 0; }
     return { mult, crit };
   }
-  weakMult() { return this.has('sw_t1') ? 1.8 : 1.5; }
+  weakMult(fam) { return (fam === 'bow' ? this.has('bo_t1') : this.has('sw_t1')) ? 1.8 : 1.5; }
+  chargeMul(fam) { return (fam === 'hammer' && this.has('ha_a2')) || (fam === 'bow' && this.has('bo_a2')) ? 0.75 : 1; }
   ultGainMult() { return (1 + 0.05 * this.over('int')) * (this.has('wi_2') ? 1.25 : 1); }
   comboCap() { return this.has('wi_3') ? 4 : 3; }
 
@@ -214,6 +238,7 @@ export class Growth {
     this.d.skills = {};
     this.d.skillPoints += back;
     this.d.ult = 'sw_a3';
+    this.d.ultBy = { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3' };
     this.apply();
     return back;
   }

@@ -52,6 +52,7 @@ export const CHARM_SLOTS = 2;
 export const TREES = {
   sword: {
     name: '單手劍',
+    weapons: '單手劍、雙刃刀、突刺劍、長刃刀、騎士槍、鐵拳套',
     branches: [
       { id: 'atk', name: '攻擊', nodes: [
         { id: 'sw_a1', name: '鋒利劍刃', type: 'passive', cost: 1, desc: '單手劍傷害提高 10%' },
@@ -73,8 +74,54 @@ export const TREES = {
       ] },
     ],
   },
-  hammer: { name: '重戰錘', locked: '拿到重戰錘之後開放（之後的版本加入）', branches: [] },
-  bow: { name: '獵人弓', locked: '拿到獵人弓之後開放（之後的版本加入）', branches: [] },
+  hammer: {
+    name: '重戰錘',
+    weapons: '雙手劍、重戰斧、重戰錘、長柄戟、流星錘',
+    branches: [
+      { id: 'atk', name: '攻擊', nodes: [
+        { id: 'ha_a1', name: '沉重打擊', type: 'passive', cost: 1, desc: '重戰錘類武器傷害提高 10%' },
+        { id: 'ha_a2', name: '蓄力大師', type: 'passive', cost: 1, desc: '重戰錘類武器蓄力時間縮短 25%' },
+        { id: 'ha_a3', name: '震地衝擊', type: 'ult', cost: 0, free: true, desc: '高高躍起往地面重擊，震波打中周圍 7.5 格內所有魔物' },
+        { id: 'ha_a4', name: '震地強化', type: 'enh', cost: 2, desc: '震地衝擊範圍變成 9.5 格、傷害提高 20%' },
+      ] },
+      { id: 'tec', name: '技巧', nodes: [
+        { id: 'ha_t1', name: '破甲重擊', type: 'passive', cost: 1, desc: '拿重戰錘類武器打大型魔物時，傷害提高 15%' },
+        { id: 'ha_t2', name: '暈眩專家', type: 'passive', cost: 1, desc: '打出暈眩的機率提高 50%' },
+        { id: 'ha_t3', name: '旋風重錘', type: 'ult', cost: 2, desc: '掄著武器原地轉 3 圈，每一圈都打中周圍 5 格內的魔物' },
+        { id: 'ha_t4', name: '重錘強化', type: 'enh', cost: 2, desc: '旋風重錘變成轉 5 圈' },
+      ] },
+      { id: 'grd', name: '守護', nodes: [
+        { id: 'ha_g1', name: '鐵壁身軀', type: 'passive', cost: 1, desc: '受到的傷害再減少 5%' },
+        { id: 'ha_g2', name: '背水一戰', type: 'passive', cost: 1, desc: '生命低於三成時，重戰錘類武器傷害提高 25%' },
+        { id: 'ha_g3', name: '震天戰吼', type: 'ult', cost: 2, desc: '大吼一聲：10 秒內攻擊力變成 1.5 倍，並把周圍的小型魔物震退' },
+        { id: 'ha_g4', name: '戰吼強化', type: 'enh', cost: 2, desc: '震天戰吼持續 15 秒，施放時回復 6 點生命' },
+      ] },
+    ],
+  },
+  bow: {
+    name: '獵人弓',
+    weapons: '獵人弓、十字弩、大彈弓',
+    branches: [
+      { id: 'atk', name: '攻擊', nodes: [
+        { id: 'bo_a1', name: '精準射擊', type: 'passive', cost: 1, desc: '獵人弓類武器傷害提高 10%' },
+        { id: 'bo_a2', name: '快速拉弓', type: 'passive', cost: 1, desc: '獵人弓類武器蓄力時間縮短 25%' },
+        { id: 'bo_a3', name: '流星箭雨', type: 'ult', cost: 0, free: true, desc: '朝天空射出一把箭，箭雨落在前方（會自動瞄準最近的魔物），打中 6 格內所有魔物' },
+        { id: 'bo_a4', name: '箭雨強化', type: 'enh', cost: 2, desc: '流星箭雨範圍變成 8 格、傷害提高 20%' },
+      ] },
+      { id: 'tec', name: '技巧', nodes: [
+        { id: 'bo_t1', name: '弱點獵手', type: 'passive', cost: 1, desc: '用獵人弓類武器打中頭部（弱點）的傷害從 1.5 倍提高到 1.8 倍' },
+        { id: 'bo_t2', name: '節省彈藥', type: 'passive', cost: 1, desc: '射擊時有 30% 機率不消耗箭或彈丸' },
+        { id: 'bo_t3', name: '貫穿光箭', type: 'ult', cost: 2, desc: '射出一道光箭，直線貫穿前方 22 格內的所有魔物' },
+        { id: 'bo_t4', name: '光箭強化', type: 'enh', cost: 2, desc: '貫穿光箭傷害提高 30%，被射中的魔物會暈眩' },
+      ] },
+      { id: 'grd', name: '守護', nodes: [
+        { id: 'bo_g1', name: '輕盈步伐', type: 'passive', cost: 1, desc: '翻滾消耗的體力減少 25%' },
+        { id: 'bo_g2', name: '遠距優勢', type: 'passive', cost: 1, desc: '離魔物 8 格以上時，獵人弓類武器傷害提高 15%' },
+        { id: 'bo_g3', name: '束縛陷阱', type: 'ult', cost: 2, desc: '在腳下張開藤蔓陷阱：周圍 6 格內的魔物被綁住 4 秒，趁機拉開距離' },
+        { id: 'bo_g4', name: '陷阱強化', type: 'enh', cost: 2, desc: '束縛陷阱綁住 6 秒，施放時回復 6 點生命' },
+      ] },
+    ],
+  },
   common: {
     name: '共同技能',
     branches: [
