@@ -130,6 +130,10 @@ export class Interact {
     if (it && (it.tool || it.weapon)) { if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！'); }
     g.stats && g.stats.blockBroken(def);
     g.onBlockBroken && g.onBlockBroken(hit, def);
+    // 底下的方塊被挖掉，上面的植物也一起掉下來
+    const up = g.world.getBlock(hit.x, hit.y + 1, hit.z);
+    if (up > 0 && BLOCKS[up].plant) { g.world.setBlock(hit.x, hit.y + 1, hit.z, B.AIR); this.dropPlant(BLOCKS[up]); }
+    if (def.plant) { this.dropPlant(def); return; }
     if (def.special === 'puzzle') { g.onPuzzleOre && g.onPuzzleOre(hit); return; }
     if (!harvest) { if (def.minTier > 0) g.hud.toast(`需要更好的工具才能取得「${def.name}」`); return; }
     let drop = def.drop;
@@ -138,6 +142,23 @@ export class Interact {
       const left = g.inv.add(drop, def.dropCount);
       if (left < def.dropCount) g.hud.pickup(drop, def.dropCount - left);
       if (left > 0) g.hud.toast('背包滿了！');
+    }
+  }
+
+  // 植物掉落：照 data/plants.js 的 drops；沒寫就掉植物本身
+  dropPlant(def) {
+    const g = this.game, p = def.plant;
+    const give = (id, n) => {
+      if (!ITEMS[id] || n <= 0) return;
+      const left = g.inv.add(id, n);
+      if (left < n) g.hud.pickup(id, n - left);
+      if (left > 0) g.hud.toast('背包滿了！');
+    };
+    if (!p.drops || p.self) give(def.key, 1);
+    for (const d of p.drops || []) {
+      if (Math.random() > (d.chance ?? 1)) continue;
+      const lo = d.min ?? 1, hi = d.max ?? lo;
+      give(d.id, lo + Math.floor(Math.random() * (hi - lo + 1)));
     }
   }
 
@@ -177,10 +198,14 @@ export class Interact {
     }
     if (it.type === 'food') { if (!fromTap) g.eat && g.eat(); return; }
     if (it.type !== 'block' || !hit) return;
-    const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz;
+    // 對著花草放方塊：直接取代那株花草
+    const onPlant = BLOCKS[hit.id].plant && !BLOCKS[it.block].plant;
+    const x = onPlant ? hit.x : hit.x + hit.nx, y = onPlant ? hit.y : hit.y + hit.ny, z = onPlant ? hit.z : hit.z + hit.nz;
     const cur = g.world.getBlock(x, y, z);
-    if (cur < 0 || (cur !== B.AIR && !BLOCKS[cur].liquid)) return;
+    if (cur < 0 || (cur !== B.AIR && !BLOCKS[cur].liquid && !BLOCKS[cur].plant)) return;
     const bdef = BLOCKS[it.block];
+    // 植物要種在實心方塊上
+    if (bdef.plant && (!g.world.isSolid(x, y - 1, z) || BLOCKS[cur].liquid)) { g.hud.toast(`${bdef.name}要種在地面上`); return; }
     if (bdef.solid && g.player.overlapsBlock(x, y, z)) return;
     if (g.mobs && bdef.solid && g.mobs.blockOverlapsMob(x, y, z)) return;
     // 火把要放在實心方塊上

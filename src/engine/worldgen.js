@@ -1,6 +1,10 @@
 // 世界生成：依種子產生地形、生態區、洞窟、礦石、樹木（純計算，在 Worker 執行）
 import { Noise, hash2, hash3 } from './noise.js';
-import { B, CHUNK_W, CHUNK_H, SEA_LEVEL } from './blocks.js';
+import { B, CHUNK_W, CHUNK_H, SEA_LEVEL, PLANT_DEFS } from './blocks.js';
+
+// 各區可以長的植物（依 data/plants.js）
+const PLANT_GROUND = { grass: [B.GRASS], snow: [B.SNOW], lava: [B.ASH], cave: [B.STONE, B.BASALT, B.GRAVEL] };
+const BIOME_KEY = ['grass', 'snow', 'lava'];
 
 export const BIOME = { GRASS: 0, SNOW: 1, LAVA: 2 };
 export const BIOME_NAMES = ['草原平野', '雪原冰峰', '熔岩荒地'];
@@ -151,7 +155,39 @@ export class WorldGen {
         else if (biome === BIOME.SNOW && r < 0.01) this.pine(data, x, h + 1, z, wx, wz);
       }
     }
+    this.plants(data, x0, z0, heights, biomes);
     return { data, heights, biomes };
+  }
+
+  // 野外植物：地面上的花草，和地底洞穴裡的發光植物
+  plants(data, x0, z0, heights, biomes) {
+    if (!PLANT_DEFS.length) return;
+    for (let z = 0; z < CHUNK_W; z++) {
+      for (let x = 0; x < CHUNK_W; x++) {
+        const wx = x0 + x, wz = z0 + z;
+        const h = heights[z * CHUNK_W + x], bk = BIOME_KEY[biomes[z * CHUNK_W + x]];
+        // 地面
+        if (h + 1 < CHUNK_H && data[idx(x, h + 1, z)] === 0) {
+          const ground = data[idx(x, h, z)];
+          let r = hash2(this.seed + 55, wx, wz), acc = 0;
+          for (const d of PLANT_DEFS) {
+            const p = d.plant;
+            if (p.biome !== bk) continue;
+            acc += p.density || 0;
+            if (r < acc) { if (PLANT_GROUND[bk].includes(ground)) data[idx(x, h + 1, z)] = d.id; break; }
+          }
+        }
+        // 洞穴：找空氣底下是石頭的位置
+        const rc = hash2(this.seed + 56, wx, wz);
+        let acc = 0, pick = null;
+        for (const d of PLANT_DEFS) { if (d.plant.biome !== 'cave') continue; acc += d.plant.density || 0; if (rc < acc) { pick = d; break; } }
+        if (!pick) continue;
+        const start = 6 + Math.floor(hash2(this.seed + 57, wx, wz) * 20);
+        for (let y = start; y < h - 2; y++) {
+          if (data[idx(x, y, z)] === 0 && PLANT_GROUND.cave.includes(data[idx(x, y - 1, z)])) { data[idx(x, y, z)] = pick.id; break; }
+        }
+      }
+    }
   }
 
   setIn(data, x, y, z, id, onlyAir) {

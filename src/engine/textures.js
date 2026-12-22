@@ -1,6 +1,7 @@
 // 程式繪製像素貼圖（16×16），組成圖集
 import * as THREE from 'three';
 import { TILE_NAMES, ATLAS_COLS } from './blocks.js';
+import { PLANTS } from '../../data/plants.js';
 import { mulberry32 } from './noise.js';
 
 const S = 16;
@@ -229,6 +230,20 @@ for (let i = 0; i < 10; i++) {
       t.set(x, y, [20, 20, 20], 200);
       if (k % 2) t.set(x + 1, y, [40, 40, 40], 180);
     }
+  };
+}
+
+// 植物貼圖：照 data/plants.js 的像素圖畫（由下往上貼齊，背景透明）
+for (const p of PLANTS) {
+  painters['plant_' + p.id] = (t) => {
+    t.clear();
+    const rows = (p.pattern || []).slice(-16), off = 16 - rows.length;
+    rows.forEach((row, y) => {
+      for (let x = 0; x < Math.min(16, row.length); x++) {
+        const c = p.palette && p.palette[row[x]];
+        if (c) t.set(x, y + off, hex(parseInt(c.replace('#', ''), 16)));
+      }
+    });
   };
 }
 

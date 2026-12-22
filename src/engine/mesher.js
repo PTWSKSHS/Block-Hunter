@@ -83,6 +83,7 @@ export function buildMesh(chunks) {
         const lx = x - P, lz = z - P;
         if (FURN[def.shape]) { const i = pidx(x, y, z); FURN[def.shape](solid, lx, y, lz, def, [sky[i] / 15, Math.max(blk[i], def.light) / 15], blocks, x, y, z); continue; }
         if (def.shape === 'camp') { addCamp(solid, lx, y, lz); continue; }
+        if (def.shape === 'cross') { const i = pidx(x, y, z); addCross(solid, lx, y, lz, def, sky[i] / 15, Math.max(blk[i], def.light) / 15, x * 31 + z * 17); continue; }
         if (def.shape === 'torch') { addTorch(solid, lx, y, lz, def); continue; }
         if (def.shape === 'slab') { addSlab(solid, blocks, sky, blk, x, y, z, def); continue; }
         const buf = id === B.WATER ? water : solid;
@@ -197,6 +198,27 @@ function addBox(buf, lx, y, lz, x0, y0, z0, x1, y1, z1, texFn, light, region) {
     }
     buf.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
     buf.n += 4;
+  }
+}
+
+// 植物：兩片交叉的面，正反兩面都畫；每株位置稍微錯開，看起來比較自然
+function addCross(buf, lx, y, lz, def, sl, bl, seed) {
+  const [u0, v0, u1, v1] = tileUV(def.tex.side);
+  const ox = ((seed * 7) % 5 - 2) * 0.03, oz = ((seed * 13) % 5 - 2) * 0.03;
+  const a = 0.1, b = 0.9;
+  for (const [x0, z0, x1, z1] of [[a, a, b, b], [a, b, b, a]]) {
+    for (const flip of [false, true]) {
+      const base = buf.n;
+      const P = [[x0, 0, z0, u0, v0], [x1, 0, z1, u1, v0], [x1, 1, z1, u1, v1], [x0, 1, z0, u0, v1]];
+      if (flip) P.reverse();
+      for (const [px, py, pz, tu, tv] of P) {
+        buf.pos.push(lx + px + ox, y + py, lz + pz + oz);
+        buf.uv.push(tu, tv);
+        buf.lt.push(sl, bl, 0.9);
+      }
+      buf.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      buf.n += 4;
+    }
   }
 }
 

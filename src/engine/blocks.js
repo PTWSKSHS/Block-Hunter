@@ -1,4 +1,5 @@
 // 方塊定義（主執行緒與 Worker 共用，不能 import three）
+import { PLANTS } from '../../data/plants.js';
 // 命名規則：基本方塊兩個字、礦石三個字、家具三個字
 
 // 貼圖圖塊清單（順序 = 圖集中的位置）
@@ -13,6 +14,10 @@ export const TILE_NAMES = [
   'shop_top', 'shop_side', 'camp_top', 'camp_side', 'camp_coal',
   'door_low', 'door_top', 'window', 'bookshelf', 'carpet', 'lantern', 'pot', 'flower',
 ];
+// 野外植物：每種一張貼圖，方塊編號從 100 開始（最多 120 種）
+export const PLANT_BASE = 100;
+const PLANT_LIST = PLANTS.slice(0, 120);
+for (const p of PLANT_LIST) TILE_NAMES.push('plant_' + p.id);
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
 export const ATLAS_COLS = 16;
@@ -113,6 +118,15 @@ add(B.FLOWER_POT, 'flower_pot', '小花盆', { tex: 'pot', opaque: false, hardne
 
 add(B.RUIN, 'ruin', '遺石', { tex: 'ruin_stone', hardness: -1, drop: null });
 add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 6 });
+
+// 野外植物（交叉面片、走得過去、一下就打掉）
+export const PLANT_DEFS = [];
+PLANT_LIST.forEach((p, i) => {
+  const id = PLANT_BASE + i;
+  add(id, 'plant_' + p.id, p.name, { tex: 'plant_' + p.id, solid: false, opaque: false, alpha: true, hardness: 0.05, shape: 'cross', light: p.light || 0, drop: null });
+  BLOCKS[id].plant = p;
+  PLANT_DEFS.push(BLOCKS[id]);
+});
 
 export const BLOCK_BY_KEY = {};
 for (const b of BLOCKS) if (b) BLOCK_BY_KEY[b.key] = b;
