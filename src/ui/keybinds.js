@@ -19,6 +19,8 @@ export const KEY_ACTIONS = [
   { id: 'chat', name: '訊息', def: 'Enter' },
   { id: 'fly', name: '飛行（測試用）', def: 'KeyG' },
   { id: 'descend', name: '飛行時往下', def: 'KeyC', hold: true },
+  { id: 'ride', name: '騎乘夥伴', def: 'KeyH' },
+  { id: 'pet', name: '夥伴', def: 'KeyP' },
   { id: 'sk0', name: '技能快捷 1', def: 'KeyZ' },
   { id: 'sk1', name: '技能快捷 2', def: 'KeyX' },
   { id: 'sk2', name: '技能快捷 3', def: 'KeyV' },

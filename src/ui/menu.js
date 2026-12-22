@@ -363,6 +363,7 @@ export function showHelp(game) {
       <tr><td>吃東西</td><td>T（手上拿食物按右鍵也可以）</td><td>吃東西鍵</td></tr>
       <tr><td>快捷欄</td><td>1～9、滑鼠滾輪</td><td>點選下方快捷欄</td></tr>
       <tr><td>技能快捷欄</td><td>Z X V B N</td><td>點左邊的技能格</td></tr>
+      <tr><td>夥伴／騎乘</td><td>P／H</td><td>「夥伴」「騎乘」鍵</td></tr>
       <tr><td>使用（傳送點）</td><td>F</td><td>使用鍵</td></tr>
       <tr><td>暫停</td><td>Esc</td><td>選單鍵</td></tr>
       <tr><td colspan="3" class="muted">電腦的按鍵都可以在「設定 → 自訂按鍵」改。</td></tr>

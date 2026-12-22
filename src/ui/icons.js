@@ -20,6 +20,7 @@ const SHAPES = {
   ingot: ['', '', '', '', '', '....cccccc......', '...caaaaaab.....', '..caaaaaaaab....', '..aaaaaaaaab....', '..bbbbbbbbbb....'],
   gem: ['', '', '', '......cc........', '.....caaa.......', '....caaaab......', '...caaaaabb.....', '....aaaabb......', '.....aabb.......', '......ab........'],
   crystal: ['', '', '.......c........', '......cab.......', '......cab.......', '.....ccabb..c...', '.....caabb.cab..', '..c..caabb.cab..', '.cab.caabb.cab..', '.cab.caabb.cab..', '..bbbbbbbbbbb...'],
+  egg: ['', '', '......cc........', '.....caaa.......', '....caaaab......', '....aabaab......', '...caaaaaab.....', '...aaabaaab.....', '...aaaaaabb.....', '....aaaabb......', '.....abbb.......'],
   apple: ['', '.......d........', '.......d.c......', '....aaadaaa.....', '...acaaaaaab....', '...caaaaaaab....', '...aaaaaaaab....', '...aaaaaaabb....', '....aaaaabb.....', '.....abbbb......'],
   meat: ['', '', '', '.....aaaa.......', '....acaaaab.....', '...acaaaaaab....', '...aaaaaaaab.cc.', '....aaaaaabbcc..', '.....abbbbb.....'],
   bread: ['', '', '', '', '....cccccc......', '...caaaaaaab....', '..caaaaaaaaab...', '..abbbbbbbbbb...'],

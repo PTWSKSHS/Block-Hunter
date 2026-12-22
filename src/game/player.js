@@ -144,7 +144,7 @@ export class Player {
     else this.stamina = Math.min(this.maxStamina, this.stamina + this.staminaRegen * dt);
     this.stamina = Math.max(0, this.stamina);
 
-    let speed = this.sprinting ? 6.4 : 4.3;
+    let speed = (this.sprinting ? 6.4 : 4.3) * (this.speedMul || 1);   // speedMul：騎乘夥伴、抱著蛋
     if (this.inWater || this.inLava) speed *= 0.55;
     let tx = wx * speed, tz = wz * speed;
     if (this.rollTime > 0) {
@@ -168,6 +168,8 @@ export class Player {
       this.vel.y -= GRAVITY * dt;
       if (this.vel.y < -40) this.vel.y = -40;
       if (input.jump && this.onGround) { this.vel.y = JUMP_V; this.onGround = false; }
+      // 騎乘會飛的夥伴：在空中按住跳躍可以滑翔
+      if (this.glide && input.jump && !this.onGround && this.vel.y < -2) { this.vel.y = -2; this.fallStart = null; }
     }
 
     // 自動跳躍（平板）
