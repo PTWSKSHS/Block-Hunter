@@ -206,7 +206,7 @@ export function setupVillage(game) {
     if (n.type === 'shop') btns.push(['shop', '🛒 買賣東西']);
     if (n.type === 'smith') btns.push(['forge', '⚒ 鍛造裝備']);
     if (n.type === 'kitchen' && game.openCooking) btns.push(['cook', '🍳 料理']);
-    if (n.type === 'library') btns.push(['wrong', '📕 錯題本']);
+    if (n.type === 'library') { btns.push(['wrong', '📕 錯題本']); btns.push(['core', '💎 淨化晶核']); }
     if (n.type === 'hatchery' || n.type === 'pen') { btns.push(['hatch', '🥚 孵蛋']); btns.push(['pets', '🐾 夥伴']); }
     if (n.type === 'inn') btns.push(['rest', '🛏 休息（2 金幣）']);
     if (['house', 'farm', 'pen', 'hall', 'library'].includes(n.type)) {
@@ -227,6 +227,7 @@ export function setupVillage(game) {
       else if (a === 'cook') game.openCooking();
       else if (a === 'wrong') game.openWrongBook && game.openWrongBook();
       else if (a === 'rest') rest();
+      else if (a === 'core') game.cores && game.cores.open();
       else if (a === 'hatch') game.pets && game.pets.openHatch();
       else if (a === 'pets') game.pets && game.pets.openPanel();
       else if (a === 'quest') quest(n);
