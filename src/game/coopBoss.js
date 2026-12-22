@@ -18,9 +18,19 @@ export function setupCoopBoss(game) {
   const myUid = () => game.onlineState && game.onlineState.uid;
   const fresh = (e) => performance.now() - e.t < 4000;
 
-  // 這隻頭目的隊長是誰
+  // 這隻頭目的隊長是誰：已經在當隊長的人優先（ls 越早越優先），
+  // 這樣答題暫停回來的人不會用自己停住的舊畫面把頭目血量蓋回去
+  let myLs = 0;
   function leaderOf(key) {
-    let best = myUid();
+    let best = null, bestLs = Infinity;
+    if (myLs) { best = myUid(); bestLs = myLs; }
+    for (const [id, e] of net) {
+      const L = e.v.b;
+      if (!fresh(e) || e.v.bn !== key || !L || L.dead || !L.ls) continue;
+      if (L.ls < bestLs || (L.ls === bestLs && id < best)) { best = id; bestLs = L.ls; }
+    }
+    if (best) return best;
+    best = myUid();
     for (const [id, e] of net) if (fresh(e) && e.v.bn === key && id < best) best = id;
     return best;
   }
@@ -63,16 +73,20 @@ export function setupCoopBoss(game) {
     const b = game.boss;
     const out = { bn: b && b.alive ? b.key : '', bd: myDmg };
     if (b && b.alive && !b.puppet) {
-      out.b = { i: b.coopId, hp: Math.round(b.hp * 10) / 10, x: +b.pos.x.toFixed(2), y: +b.pos.y.toFixed(2), z: +b.pos.z.toFixed(2), yw: +b.yaw.toFixed(2), s: b.state, e: b.enraged ? 1 : 0, dead: 0 };
+      out.b = { i: b.coopId, ls: myLs, hp: Math.round(b.hp * 10) / 10, x: +b.pos.x.toFixed(2), y: +b.pos.y.toFixed(2), z: +b.pos.z.toFixed(2), yw: +b.yaw.toFixed(2), s: b.state, e: b.enraged ? 1 : 0, dead: 0 };
     } else if (lastB && lastB.dead) out.b = lastB;
     else out.b = null;
     return out;
   };
 
-  let tick = 0;
+  let tick = 0, lastRun = 0;
   game.addUpdater((dt) => {
     const b = game.boss;
-    if (!on()) { if (b && b.puppet) b.puppet = false; return; }
+    if (!on()) { if (b && b.puppet) b.puppet = false; myLs = 0; return; }
+    // 剛從答題（暫停）回來：先放下隊長身分，有人接手就跟著他
+    const now = performance.now();
+    if (lastRun && now - lastRun > 1500) myLs = 0;
+    lastRun = now;
     // 頭目剛倒下：讓隊員知道（送 3 秒）
     if (lastB && lastB.dead && performance.now() - lastB.at > 3000) lastB = null;
     if (!b || !b.alive) return;
@@ -80,6 +94,7 @@ export function setupCoopBoss(game) {
     tick -= dt;
     const leader = leaderOf(b.key);
     if (leader === myUid()) {
+      if (!myLs) myLs = Date.now();
       // 隊長：加總隊員的傷害
       if (b.puppet) {
         // 剛接手隊長：之前隊員送來的傷害已經算在血量裡，不要重複
@@ -96,6 +111,7 @@ export function setupCoopBoss(game) {
       if (tick <= 0) { tick = 0.25; game.netDirty = true; }
       if (!b.alive) lastB = { i: b.coopId, dead: 1, at: performance.now(), x: +b.pos.x.toFixed(1), z: +b.pos.z.toFixed(1) };
     } else {
+      myLs = 0;
       // 隊員：用隊長的頭目資料
       const e = net.get(leader), L = e && e.v.b;
       if (!L) { b.puppet = false; return; }
