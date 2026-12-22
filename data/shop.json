@@ -45,6 +45,16 @@
    "id": "bed",
    "count": 1,
    "price": 15
+  },
+  {
+   "id": "leash",
+   "count": 1,
+   "price": 4
+  },
+  {
+   "id": "animal_feed",
+   "count": 4,
+   "price": 3
   }
  ],
  "sell": {

@@ -1108,6 +1108,26 @@
    },
    "desc": "生命上限 +4",
    "stack": 1
+  },
+  {
+   "id": "leash",
+   "name": "栓繩",
+   "type": "material",
+   "icon": {
+    "shape": "rope",
+    "color": "#c9a46a"
+   },
+   "desc": "對溫和的動物按右鍵（平板點牠）把牠牽回家；牽著的動物再按一次就綁在原地。同一種動物養 2 頭以上會自己生小寶寶"
+  },
+  {
+   "id": "animal_feed",
+   "name": "動物飼料",
+   "type": "material",
+   "icon": {
+    "shape": "feed",
+    "color": "#d8b45a"
+   },
+   "desc": "餵自己養的動物：小寶寶長得更快，大動物很快就會生寶寶"
   }
  ]
 }

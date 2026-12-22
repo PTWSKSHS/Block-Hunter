@@ -809,6 +809,27 @@
     "id": "iron_shot",
     "count": 100
    }
+  },
+  {
+   "ingredients": [
+    "bun_fur",
+    "bun_fur",
+    "slime_ball"
+   ],
+   "result": {
+    "id": "leash",
+    "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "apple",
+    "leaves"
+   ],
+   "result": {
+    "id": "animal_feed",
+    "count": 4
+   }
   }
  ],
  "smelting": [

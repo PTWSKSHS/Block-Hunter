@@ -315,10 +315,10 @@ export class MobManager {
     const p = g.player.pos;
     for (let i = this.list.length - 1; i >= 0; i--) {
       const m = this.list[i];
-      const far = !m.isBoss && m.pos.distanceTo(p) > 64;
+      const far = !m.isBoss && !m.owned && m.pos.distanceTo(p) > 64;   // 自己養的動物不會消失
       const fallen = m.pos.y < -20;
       // 白天時，地表的夜行魔物慢慢消失
-      const sunburn = !m.isBoss && m.def.time === 'night' && dl > 0.9 && Math.random() < dt * 0.1;
+      const sunburn = !m.isBoss && !m.owned && m.def.time === 'night' && dl > 0.9 && Math.random() < dt * 0.1;
       if (!m.alive || far || fallen || sunburn) {
         if (m.alive) { if (sunburn) g.particles.colorBurst(m.pos.x, m.pos.y + 0.4, m.pos.z, 0x998866, 8); m.remove(); }
         this.list.splice(i, 1);
@@ -330,7 +330,7 @@ export class MobManager {
 
   trySpawn() {
     const g = this.game, w = g.world, p = g.player.pos;
-    const small = this.list.filter((m) => !m.isBoss);
+    const small = this.list.filter((m) => !m.isBoss && !m.owned);
     const night = g.isNight();
     const hostileCount = small.filter((m) => m.def.hostile).length;
     const passiveCount = small.length - hostileCount;

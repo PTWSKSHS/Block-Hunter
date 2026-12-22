@@ -24,6 +24,8 @@ const SHAPES = {
   meat: ['', '', '', '.....aaaa.......', '....acaaaab.....', '...acaaaaaab....', '...aaaaaaaab.cc.', '....aaaaaabbcc..', '.....abbbbb.....'],
   bread: ['', '', '', '', '....cccccc......', '...caaaaaaab....', '..caaaaaaaaab...', '..abbbbbbbbbb...'],
   coin: ['', '', '.....cccc.......', '....caaaab......', '...caabbaab.....', '...cabaabab.....', '...cabaabab.....', '...caabbaab.....', '....aaaabb......', '.....bbbb.......'],
+  rope: ['', '......aab.......', '....ab...ab.....', '...a.......a....', '...a.......a....', '....ab...ab.....', '......aab.......', '.......a........', '........a.......', '.........ab.....', '..........ab....'],
+  feed: ['', '', '....c.c.c.......', '...caaaaab......', '..caaaaaaab.....', '..aabaabaab.....', '..aaaaaaaab.....', '...aaaaaab......', '....bbbbb.......'],
   shield: ['', '...dddddddd....', '..daaaaaaaad...', '..daaaccaaad...', '..daacggcaad...', '..daacggcaad...', '..daaaccaaad...', '...daaaaaad....', '....daaaad.....', '.....daad......', '......dd.......'],
   backpack: ['', '.....hhhh......', '....h....h.....', '...aaaaaaaa....', '..aaaaaaaaab...', '..acaddddaab...', '..aaadggdaab...', '..aaaddddaab...', '..aaaaaaaaab...', '..aaaaaaaaab...', '...bbbbbbbb....'],
   necklace: ['', '...d.......d....', '....d.....d.....', '.....d...d......', '......d.d.......', '.......c........', '......cac.......', '.....cagac......', '......cac.......', '.......c........'],
