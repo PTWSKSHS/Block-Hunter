@@ -249,12 +249,15 @@ export async function setupModules(game) {
     if (game.growth && game.growth.charm('charm_thorn') && mob.alive) mob.damage(2, 'body', game);
   };
   // 抗寒護符：在雪原冰峰體力回復加快；換區域時發出 biome 事件
-  let lastBiome = -1;
-  game.addUpdater(() => {
+  let lastBiome = -1, caveT = 0, underground = false;
+  game.addUpdater((dt) => {
     const p = game.player;
     if (game.world && game.running) {
-      const b = game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z));
-      if (b !== lastBiome) { lastBiome = b; game.emit('biome', { biome: ['grass', 'snow', 'lava'][b] }); }
+      // 在地底 8 格以下算「幽暗洞窟」（每 0.5 秒檢查一次）
+      caveT -= dt;
+      if (caveT <= 0) { caveT = 0.5; const sy = game.world.surfaceY(Math.floor(p.pos.x), Math.floor(p.pos.z)); underground = sy > 0 && p.pos.y < sy - 8; }
+      const b = underground ? 3 : game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z));
+      if (b !== lastBiome) { lastBiome = b; game.emit('biome', { biome: ['grass', 'snow', 'lava', 'cave'][b] }); }
     }
     if (!p.staminaRegenBase || !game.world) return;
     const B = game.buff || {};

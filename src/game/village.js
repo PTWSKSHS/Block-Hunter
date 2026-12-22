@@ -19,6 +19,8 @@ const ROLE = {
 };
 // 青苔村住的是劇情角色（data/story 裡的 NPC）
 const STORY_NPC = { hall: 'elder', smith: 'smith', kitchen: 'chef', library: 'scholar', hatchery: 'keeper' };
+// 其他村鎮的劇情角色（第二章起）：雪松鎮的商人＝雪松商隊隊長
+const TOWN_STORY_NPC = { snowpine: { shop: 'merchant' } };
 const NAMES = ['小松', '阿福', '小芳', '大山', '小琪', '阿杰', '小禾', '阿珠', '小凱', '阿婷', '小樹', '阿德', '小雨', '阿明', '小葉', '阿香'];
 const CHAT = {
   村民: ['今天天氣真好，適合去冒險！', '晚上魔物比較多，記得帶火把喔。', '聽說遺跡裡有會出題的機關門。', '多吃料理，力氣會變大！'],
@@ -51,7 +53,9 @@ export function setupVillage(game) {
     if (d.chat) Object.assign(CHAT, d.chat);
     if (d.english && d.english.length) ENGLISH.splice(0, ENGLISH.length, ...d.english.map((e) => [e.en, e.zh]));
   }).catch(() => {});
-  fetch('data/story/prologue.json').then((r) => r.json()).then((d) => { for (const n of d.npcs || []) storyNpcs[n.id] = n; }).catch(() => {});
+  for (const f of ['prologue', 'chapter2', 'chapter3', 'chapter4', 'finale']) {
+    fetch(`data/story/${f}.json`).then((r) => r.json()).then((d) => { for (const n of d.npcs || []) if (!storyNpcs[n.id] || f === 'prologue') storyNpcs[n.id] = n; }).catch(() => {});
+  }
 
   // 規劃村鎮：先用種子算好位置，避開巢穴與玩家蓋過東西的地方；存檔裡有就用存檔的（村鎮不會移動）
   function plan() {
@@ -87,7 +91,7 @@ export function setupVillage(game) {
     for (const b of layout) {
       if (b.type === 'well') continue;
       const r = ROLE[b.type] || ROLE.house;
-      const sid = t.id === 'spawn' ? STORY_NPC[b.type] : null;
+      const sid = t.id === 'spawn' ? STORY_NPC[b.type] : (TOWN_STORY_NPC[t.id] || {})[b.type] || null;
       const sn = sid && storyNpcs[sid];
       const name = sn ? sn.name : (r.role === '村民' || r.role === '農夫' ? '' : '') + NAMES[(hashStr(t.id) + i++) % NAMES.length];
       list.push({ t, type: b.type, role: sn ? sn.role : r.role, name, story: sid || null, home: [t.x + b.door[0] + 0.5, t.z + b.door[1] + 0.5], look: r });
