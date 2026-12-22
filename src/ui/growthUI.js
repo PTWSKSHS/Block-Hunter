@@ -194,8 +194,10 @@ function openCharacter(game, atCamp = false, after = null) {
     if (held && held.weapon) {
       const st = game.inv.slots[game.inv.selected];
       const wd = gr.weaponDamage(st, held);
-      const sc = Object.entries(held.weapon.scale || {}).map(([k, v]) => `${STATS.find((s) => s.id === k).name} ${v}`).join('、');
-      const rq = Object.entries(held.weapon.req || {}).map(([k, v]) => `${STATS.find((s) => s.id === k).name} ${v}`).join('、');
+      // 素質名稱（等級或不認得的代號也不會讓畫面壞掉）
+      const nm = (k) => (k === 'level' ? '等級' : (STATS.find((s) => s.id === k) || { name: k }).name);
+      const sc = Object.entries(held.weapon.scale || {}).map(([k, v]) => `${nm(k)} ${v}`).join('、');
+      const rq = Object.entries(held.weapon.req || {}).map(([k, v]) => `${nm(k)} ${v}`).join('、');
       weaponLine = `${esc(held.name)}${st && st.enh ? ` +${st.enh}` : ''}：攻擊 ${Math.round(wd.damage * 10) / 10}${sc ? `．加成 ${sc}` : ''}${rq ? `．需求 ${rq}` : ''}${wd.short ? ` <span style="color:#f99">（${wd.short}，傷害打七折）</span>` : ''}`;
     }
     const canAdd = atCamp && gr.d.statPoints > 0;
@@ -210,7 +212,7 @@ function openCharacter(game, atCamp = false, after = null) {
       </div>
       <h3>護符（最多 ${CHARM_SLOTS} 個）</h3>
       <div class="row">${gr.d.charms.map((c, i) => c
-        ? `<div class="charm-box"><img src="${iconURL(c)}"><div><b>${esc(CHARMS[c].name)}</b><div class="muted">${esc(CHARMS[c].desc)}</div></div><button class="btn small gray" data-off="${i}">卸下</button></div>`
+        ? `<div class="charm-box"><img src="${iconURL(c)}"><div><b>${esc((CHARMS[c] || { name: c }).name)}</b><div class="muted">${esc((CHARMS[c] || { desc: '' }).desc)}</div></div><button class="btn small gray" data-off="${i}">卸下</button></div>`
         : '<div class="charm-box empty">空的護符欄</div>').join('')}</div>
       ${charmInBag(game).length ? `<div class="muted" style="margin-top:6px">背包裡的護符：</div><div class="row">${charmInBag(game).map((id) => `<button class="btn small" data-on="${id}">裝上 ${esc(CHARMS[id].name)}</button>`).join('')}</div>`
         : '<p class="muted">護符可以在鍛造台打造（需要魔物素材）。</p>'}`;
