@@ -545,7 +545,7 @@
    "weight": 2
   },
   {
-   "id": "moss_helmet",
+   "id": "moss_helmet", "element": "earth",
    "name": "苔岩頭盔",
    "type": "armor",
    "slot": "head",
@@ -558,7 +558,7 @@
    "weight": 4
   },
   {
-   "id": "moss_chest",
+   "id": "moss_chest", "element": "earth",
    "name": "苔岩鎧甲",
    "type": "armor",
    "slot": "body",
@@ -571,7 +571,7 @@
    "weight": 7
   },
   {
-   "id": "moss_boots",
+   "id": "moss_boots", "element": "earth",
    "name": "苔岩護靴",
    "type": "armor",
    "slot": "feet",
@@ -584,7 +584,7 @@
    "weight": 3
   },
   {
-   "id": "moss_sword",
+   "id": "moss_sword", "element": "earth",
    "name": "苔岩單手劍",
    "type": "weapon",
    "weapon": {
