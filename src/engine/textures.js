@@ -159,12 +159,17 @@ const painters = {
     t.noise(0x5a3a1e, 10);
     t.rect(3, 3, 12, 12, 0xff7a20, 25); t.rect(5, 5, 10, 10, 0xffc040, 20); t.rect(7, 7, 8, 8, 0xfff0a0, 10);
   },
+  // 物品圖示用：透明底的營火小圖（石頭、交叉木柴、火焰）
   camp_side: (t) => {
-    t.noise(0x2a1c10, 6);
-    t.rect(0, 11, 15, 15, 0x6b4a2a, 8);
-    for (let i = 0; i < 16; i++) { t.set(i, 10 + (i % 4 === 0 ? 1 : 0), hex(0x8a5a2b)); }
-    t.rect(4, 3, 11, 10, 0xff7a20, 25); t.rect(6, 5, 9, 10, 0xffc040, 15); t.rect(7, 7, 8, 10, 0xfff0a0, 8);
+    t.clear();
+    const fl = ['.......a........', '......aa...a....', '.....aba..aa....', '....abba.aba....', '...abbcbaabba...', '...abccbbbcba...', '..abccccbccba...', '..abcccccccba...', '...abcccccba....'];
+    fl.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') t.set(x, y + 1, hex({ a: 0xe8401a, b: 0xff9a20, c: 0xffe27a }[ch])); }));
+    for (let i = 0; i < 10; i++) { t.set(3 + i, 10 + (i >> 2), hex(i % 3 ? 0x8a5a2b : 0x6b4424)); t.set(3 + i, 11 + (i >> 2), hex(0x5a3a1e)); t.set(12 - i, 10 + (i >> 2), hex(i % 3 ? 0x9a6a35 : 0x6b4424)); t.set(12 - i, 11 + (i >> 2), hex(0x5a3a1e)); }
+    t.rect(4, 11, 11, 12, 0xff7a20, 30);
+    for (let x = 1; x < 15; x++) { t.set(x, 14, hex(x % 4 === 0 ? 0x6a6a70 : 0x8a8a90)); t.set(x, 15, hex(0x5a5a60)); }
+    t.set(2, 13, hex(0x9a9aa0)); t.set(13, 13, hex(0x9a9aa0)); t.set(7, 13, hex(0x7a7a80));
   },
+  camp_coal: (t) => { t.noise(0x2a1a10, 10); t.specks(0xff6a1a, 26, 1); t.specks(0xffc040, 12); t.specks(0x1a1a1a, 10); },
   forge_top: (t) => { t.noise(0x4a4a50, 8); t.rect(2, 2, 13, 13, 0x2a2a30, 4); t.rect(4, 5, 11, 10, 0x8a8a94, 10); },
   forge_side: (t) => { painters.cobble(t); t.rect(3, 3, 12, 6, 0x2a2a30); t.rect(5, 4, 10, 5, 0xff6a20, 20); },
   brick: (t) => {

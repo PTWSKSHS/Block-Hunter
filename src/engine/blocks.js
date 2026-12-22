@@ -10,7 +10,7 @@ export const TILE_NAMES = [
   'chest_top', 'bed_top', 'bed_side', 'forge_top', 'forge_side', 'snow_block', 'pine_leaves', 'ash',
   'crack0', 'crack1', 'crack2', 'crack3', 'crack4', 'crack5', 'crack6', 'crack7',
   'crack8', 'crack9', 'brick', 'mossy', 'gravel', 'clay', 'ruin_stone', 'ruin_glyph',
-  'shop_top', 'shop_side', 'camp_top', 'camp_side',
+  'shop_top', 'shop_side', 'camp_top', 'camp_side', 'camp_coal',
 ];
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
@@ -89,7 +89,7 @@ add(B.GRAVEL, 'gravel', '礫石', { tex: 'gravel', hardness: 0.6, tool: 'shovel'
 // 雜貨攤：右鍵打開商店（會微微發光，晚上也找得到）
 add(B.SHOP, 'shop', '雜貨攤', { tex: { top: 'shop_top', side: 'shop_side' }, hardness: 1.5, tool: 'axe', special: 'shop', light: 8 });
 // 營火堆：休息升級、配點、技能、重生點、傳送
-add(B.CAMP, 'camp', '營火堆', { tex: { top: 'camp_top', side: 'camp_side' }, hardness: 1.0, tool: 'axe', special: 'camp', light: 14 });
+add(B.CAMP, 'camp', '營火堆', { tex: { top: 'camp_top', side: 'camp_side' }, hardness: 1.0, tool: 'axe', special: 'camp', light: 14, opaque: false, shape: 'camp' });
 add(B.RUIN, 'ruin', '遺石', { tex: 'ruin_stone', hardness: -1, drop: null });
 add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 6 });
 

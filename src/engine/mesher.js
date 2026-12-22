@@ -1,5 +1,5 @@
 // 網格產生：只產生外露面（face culling），含頂點 AO 與天光／方塊光（在 Worker 執行）
-import { BLOCKS, B, OPAQUE, LIGHT, CHUNK_W, CHUNK_H, ATLAS_COLS } from './blocks.js';
+import { BLOCKS, B, OPAQUE, LIGHT, CHUNK_W, CHUNK_H, ATLAS_COLS, TILE } from './blocks.js';
 
 const P = 8;                     // 四周補邊寬度（光照傳遞用）
 const W = CHUNK_W + P * 2;       // 32
@@ -81,6 +81,7 @@ export function buildMesh(chunks) {
         if (!id) continue;
         const def = BLOCKS[id];
         const lx = x - P, lz = z - P;
+        if (def.shape === 'camp') { addCamp(solid, lx, y, lz); continue; }
         if (def.shape === 'torch') { addTorch(solid, lx, y, lz, def); continue; }
         if (def.shape === 'slab') { addSlab(solid, blocks, sky, blk, x, y, z, def); continue; }
         const buf = id === B.WATER ? water : solid;
@@ -201,6 +202,23 @@ function addBox(buf, lx, y, lz, x0, y0, z0, x1, y1, z1, texFn, light, region) {
 function addTorch(buf, lx, y, lz, def) {
   const a = 7 / 16, b = 9 / 16;
   addBox(buf, lx, y, lz, a, 0, a, b, 10 / 16, b, () => def.tex.side, [1, 1], null);
+}
+
+// 營火堆：一圈石頭、交叉的木柴、中間發亮的炭火（火焰是另外的動畫模型，見 src/game/campfire.js）
+function addCamp(buf, lx, y, lz) {
+  const L = [1, 1], u = 1 / 16;
+  const stone = () => TILE.cobble, coal = () => TILE.camp_coal;
+  const logX = (F) => (F.a === 0 ? TILE.log_top : TILE.log_side);
+  const logZ = (F) => (F.a === 2 ? TILE.log_top : TILE.log_side);
+  // 石頭圍成一圈（高低不一）
+  const ring = [[1, 1, 4, 4, 3], [6, 0, 10, 3, 4], [12, 1, 15, 4, 3], [13, 6, 16, 10, 4], [12, 12, 15, 15, 3], [6, 13, 10, 16, 3], [1, 12, 4, 15, 4], [0, 6, 3, 10, 3]];
+  for (const [x0, z0, x1, z1, h] of ring) addBox(buf, lx, y, lz, x0 * u, 0, z0 * u, x1 * u, h * u, z1 * u, stone, L, null);
+  // 炭火
+  addBox(buf, lx, y, lz, 4 * u, 0, 4 * u, 12 * u, 1.5 * u, 12 * u, coal, L, null);
+  // 木柴：底下兩根東西向，上面一根南北向疊著
+  addBox(buf, lx, y, lz, 3 * u, 1 * u, 4.5 * u, 13 * u, 3.5 * u, 7 * u, logX, L, null);
+  addBox(buf, lx, y, lz, 3 * u, 1 * u, 9 * u, 13 * u, 3.5 * u, 11.5 * u, logX, L, null);
+  addBox(buf, lx, y, lz, 6.75 * u, 3.5 * u, 3 * u, 9.25 * u, 6 * u, 13 * u, logZ, L, null);
 }
 
 function addSlab(buf, blocks, sky, blk, x, y, z, def) {
