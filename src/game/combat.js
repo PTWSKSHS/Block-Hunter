@@ -177,6 +177,7 @@ export class Combat {
       if (mob.stunBuild < 3 || ['sleep', 'recover', 'limp'].includes(mob.state)) return;
       mob.stunBuild = 0;
       mob.setState && mob.setState('recover', 2.8);
+      mob.knocked = true;   // 飛龍被打暈會摔下來
       g.hud.toast(`${mob.def.name}被打暈了！快攻擊！`, 'big');
     } else mob.stunT = 1.2;
     this.damageNumber(pt.clone().setY(pt.y + 0.6), '暈', 'weak');

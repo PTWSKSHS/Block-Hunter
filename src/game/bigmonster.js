@@ -115,6 +115,7 @@ export class BigMonster extends Mob {
     if (ITEMS[pd.drop]) { g.inv.add(pd.drop, 1); g.hud.toast(`破壞了「${pd.name}」！得到 ${ITEMS[pd.drop].name}`, 'big'); }
     g.stats && g.stats.partBroken && g.stats.partBroken(this.key, part);
     this.clearMarkers();
+    this.knocked = true;
     this.setState('recover', 2.2);
   }
   breakVisual(part) { for (const h of this.hittables) if (h.userData.part === part) h.visible = false; }
@@ -159,6 +160,34 @@ export class BigMonster extends Mob {
     return Math.abs(d);
   }
 
+  // ---------- 飛行魔物：天上盤旋 → 預告 → 俯衝 → 地上停留 → 再飛起來 ----------
+  wingsBroken() { return Object.keys(this.broken).some((k) => /wing|翼/.test(k)); }
+  inAir() { return this.def.flying && this.airMode === 'air'; }
+  groundTime() {
+    if (this.wingsBroken()) return 9999;                // 翅膀被打壞：再也飛不起來
+    let t = 5;
+    if (this.enraged) t += 2;                           // 生氣、受傷：在地上待更久
+    if (this.hp / this.maxHp < 0.4) t += 1.5;
+    return t;
+  }
+  updateAir(dt) {
+    const g = this.game, H = this.def.flyHeight || 5;
+    if (this.airMode === undefined) { this.airMode = 'ground'; this.airT = 4; }
+    this.airT -= dt;
+    // 被打暈、部位被破壞（recover）時從天上摔下來
+    if (this.airMode === 'air' && this.knocked) { this.airMode = 'ground'; this.airT = this.groundTime() + 1; if (!this.hintFall) { this.hintFall = true; g.hud.toast(`${this.name}摔下來了！快攻擊！`, 'big'); } }
+    if (this.state === 'chase') {
+      if (this.airMode === 'air' && this.airT <= 0) { this.diveStarted = false; this.diveHit = false; this.setState('dive', 3.2); }
+      else if (this.airMode === 'ground' && this.airT <= 0) {
+        this.airMode = 'air'; this.airT = 4 + Math.random() * 2;
+        if (!this.hintAir) { this.hintAir = true; g.hud.toast(`${this.name}飛上天了！注意牠閃白光，那是要俯衝下來了，躲開後趁牠落地攻擊`, 'warn'); }
+      }
+    }
+    if (this.state === 'dive') return;   // 俯衝時高度由 dive 自己控制
+    if (this.knocked && this.state !== 'recover') this.knocked = false;
+    this.flyH = this.airMode === 'air' && ['chase', 'wind', 'breath', 'roar', 'recover'].includes(this.state) ? H : 0;
+  }
+
   // 大隻的走路：可以跨上比較高的台階
   moveBig(dt, wx, wz) {
     const w = this.game.world;
@@ -167,12 +196,20 @@ export class BigMonster extends Mob {
     const nx = this.pos.x + this.vel.x * dt, nz = this.pos.z + this.vel.z * dt;
     const step = Math.max(1.1, 0.55 * this.S);
     if (this.def.flying && this.state !== 'sleep' && this.state !== 'limp') {
-      this.pos.x = nx; this.pos.z = nz;
-      const gy = groundY(w, nx, nz, this.pos.y + 4);
-      const want = gy + this.flyH;
-      this.pos.y += (want - this.pos.y) * Math.min(1, 2.5 * dt);
-      this.blocked = false; this.onGround = this.flyH < 0.3;
-      return;
+      // 往下找地面（groundY 一次只找 8 格，飛高了要多找幾次，不然會以為下面沒地面而一直往上飛）
+      let from = this.pos.y + 4, gy = groundY(w, nx, nz, from);
+      for (let n = 0; n < 6 && gy <= from - 8 + 0.01; n++) { from -= 8; gy = groundY(w, nx, nz, from); }
+      // 底下的地形還沒載入時，groundY 會回傳起點高度；這時沿用上次的地面高度
+      if (gy >= from - 0.01) gy = this.lastGy ?? this.pos.y - this.flyH;
+      else this.lastGy = gy;
+      // 在天上（或還沒降落）時用飛的；落地後就跟一般魔物一樣走路
+      if (this.flyH > 0.05 || this.pos.y - gy > 0.3) {
+        this.pos.x = nx; this.pos.z = nz;
+        const want = gy + this.flyH;
+        this.pos.y += (want - this.pos.y) * Math.min(1, (this.state === 'dive' ? 7 : this.flyH > 0.05 ? 2.5 : 4) * dt);
+        this.blocked = false; this.onGround = this.flyH < 0.3;
+        return;
+      }
     }
     const gy = groundY(w, nx, nz, this.pos.y + step);
     if (gy - this.pos.y <= step + 0.05) { this.pos.x = nx; this.pos.z = nz; this.blocked = false; }
@@ -196,7 +233,8 @@ export class BigMonster extends Mob {
   // ---- 選招 ----
   pickAttack(dist) {
     const ok = this.attacks.filter((a) => (this.cds[a.name || a.type] || 0) <= 0 && (!a.enragedOnly || this.enraged)
-      && dist >= (a.minDist || 0) && dist <= (a.maxDist || 99) && !(a.needPart && this.broken[a.needPart]));
+      && dist >= (a.minDist || 0) && dist <= (a.maxDist || 99) && !(a.needPart && this.broken[a.needPart])
+      && (!this.inAir() || ['projectile', 'breath', 'rain', 'roar', 'summon'].includes(a.type)));
     if (!ok.length) return null;
     let r = Math.random() * ok.reduce((s, a) => s + (a.weight || 1), 0);
     for (const a of ok) { r -= a.weight || 1; if (r <= 0) return a; }
@@ -351,7 +389,7 @@ export class BigMonster extends Mob {
     let wx = 0, wz = 0, speed = 0;
     this.root.rotation.set(0, 0, this.state === 'limp' ? this.root.rotation.z : 0);
     this.root.position.y = 0;
-    this.flyH = d.flying && ['chase', 'wind', 'recover', 'breath', 'roar'].includes(this.state) ? (d.flyHeight || 5) : 0;
+    if (d.flying) this.updateAir(dt); else this.flyH = 0;
     const reach = this.radius + 1.5;
     // 玩家不會被擠進魔物身體裡
     if (dist < this.radius * 0.85 && Math.abs(p.y - this.pos.y) < this.height && this.state !== 'sleep') {
@@ -437,6 +475,43 @@ export class BigMonster extends Mob {
           if (front && dist < this.radius + (a.range || 9) && Math.abs(p.y - this.pos.y) < this.height + 2) this.hurtPlayer(a.damage || 2, 2);
         }
         if (this.stateT <= 0) this.setState('recover', a.recover ?? 1.2);
+        break;
+      }
+      case 'dive': {
+        // 俯衝：先在空中閃白光預告，再朝玩家衝下來，落地後停一下（近戰的好機會）
+        const H = d.flyHeight || 5, el = 3.2 - this.stateT;
+        if (el < 0.7) {
+          this.facePlayer(3, dt);
+          this.glowAll(Math.floor(el * 12) % 2 ? 0xffffff : 0x000000);
+          this.flyH = H;
+          this.diveTarget = p.clone();
+          this.root.rotation.x = -0.25;
+          break;
+        }
+        if (!this.diveStarted) {
+          this.diveStarted = true; this.glowAll(0x000000); g.audio.roar();
+          this.diveDist0 = Math.max(4, Math.hypot(this.diveTarget.x - this.pos.x, this.diveTarget.z - this.pos.z));
+        }
+        const tx = this.diveTarget.x - this.pos.x, tz = this.diveTarget.z - this.pos.z, hd = Math.hypot(tx, tz) || 0.01;
+        const sp = 15 * this.speedMul;
+        this.yaw = Math.atan2(tx, tz);
+        wx = tx / hd * sp; wz = tz / hd * sp; speed = sp;
+        this.flyH = Math.max(0, H * Math.min(1, (hd - this.radius * 0.5) / this.diveDist0));
+        this.root.rotation.x = 0.4;
+        if (!this.diveHit && dist < this.radius + 1.2 && Math.abs(p.y - this.pos.y) < this.height + 1) {
+          this.diveHit = true;
+          const ch = this.attacks.find((a) => a.type === 'charge');
+          this.hurtPlayer((ch && ch.damage) || 6, 12);
+        }
+        if (hd < this.radius * 0.6 + 0.6 || this.stateT <= 0) {
+          this.flyH = 0;
+          this.shockwave(this.pos.x, this.pos.y, this.pos.z, this.radius + 1.5, this.elemColor);
+          g.particles.colorBurst(this.pos.x, this.pos.y + 0.3, this.pos.z, 0x8a7a6a, 24, 6, 1.2);
+          g.shake = Math.max(g.shake, 0.35); g.audio.bigHit();
+          this.airMode = 'ground'; this.airT = this.groundTime();
+          if (!this.hintLand) { this.hintLand = true; g.hud.toast(`${this.name}落地了！趁牠在地上，用近戰武器攻擊！`, 'big'); }
+          this.setState('recover', 1.8);
+        }
         break;
       }
       case 'recover':
