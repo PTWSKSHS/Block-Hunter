@@ -169,6 +169,38 @@ const painters = {
     for (let x = 1; x < 15; x++) { t.set(x, 14, hex(x % 4 === 0 ? 0x6a6a70 : 0x8a8a90)); t.set(x, 15, hex(0x5a5a60)); }
     t.set(2, 13, hex(0x9a9aa0)); t.set(13, 13, hex(0x9a9aa0)); t.set(7, 13, hex(0x7a7a80));
   },
+  // ---------- 門窗傢俱 ----------
+  door_low: (t) => {
+    painters.planks(t);
+    for (let y = 0; y < 16; y++) { t.set(0, y, hex(0x5a3a1e)); t.set(15, y, hex(0x5a3a1e)); }
+    for (let x = 0; x < 16; x++) { t.set(x, 15, hex(0x5a3a1e)); t.set(x, 7, hex(0x6b4424)); }
+    t.rect(3, 9, 12, 13, 0x8a6236, 6);
+    t.set(12, 3, hex(0xe0c060)); t.set(12, 4, hex(0xb8902a));
+  },
+  door_top: (t) => {
+    painters.planks(t);
+    for (let y = 0; y < 16; y++) { t.set(0, y, hex(0x5a3a1e)); t.set(15, y, hex(0x5a3a1e)); }
+    for (let x = 0; x < 16; x++) t.set(x, 0, hex(0x5a3a1e));
+    t.rect(3, 3, 12, 11, 0x9fd4ff, 8); t.rect(7, 3, 8, 11, 0x5a3a1e); t.rect(3, 7, 12, 7, 0x5a3a1e);
+    t.set(4, 4, hex(0xffffff)); t.set(5, 4, hex(0xe8f6ff));
+  },
+  window: (t) => {
+    t.clear();
+    for (let i = 0; i < 16; i++) { for (const k of [0, 15]) { t.set(i, k, hex(0x7a5228)); t.set(k, i, hex(0x7a5228)); } t.set(i, 7, hex(0x7a5228)); t.set(7, i, hex(0x7a5228)); t.set(i, 8, hex(0x6b4424)); t.set(8, i, hex(0x6b4424)); }
+    for (const [x, y] of [[2, 2], [3, 2], [2, 3], [10, 2], [11, 2], [10, 3], [2, 10], [3, 10], [2, 11], [10, 10], [11, 10], [10, 11]]) t.set(x, y, hex(0xe8f6ff));
+  },
+  bookshelf: (t) => {
+    painters.planks(t);
+    const cols = [0xb83a3a, 0x3a6ab8, 0x3a9a4a, 0xd8a83a, 0x8a4ab8, 0x3aa8a8];
+    for (const y0 of [1, 9]) {
+      for (let x = 1; x < 15; x++) { const c = cols[(x * 7 + y0) % cols.length]; const h = 5 + ((x * 3 + y0) % 2); for (let y = y0 + 6 - h; y < y0 + 6; y++) t.set(x, y, hex(c)); }
+      for (let x = 0; x < 16; x++) t.set(x, y0 + 6, hex(0x5a3a1e));
+    }
+  },
+  carpet: (t) => { t.noise(0xb83030, 10); for (let i = 0; i < 16; i++) { t.set(i, 1, hex(0xf0c040)); t.set(i, 14, hex(0xf0c040)); t.set(1, i, hex(0xf0c040)); t.set(14, i, hex(0xf0c040)); } t.rect(6, 6, 9, 9, 0xf0c040, 10); },
+  lantern: (t) => { t.noise(0xffc850, 14); t.rect(0, 0, 15, 1, 0x3a3a40); t.rect(0, 14, 15, 15, 0x3a3a40); for (let y = 0; y < 16; y++) { t.set(0, y, hex(0x3a3a40)); t.set(15, y, hex(0x3a3a40)); } t.rect(5, 5, 10, 10, 0xfff2b0, 8); },
+  pot: (t) => { t.noise(0xb8603a, 10); for (let x = 0; x < 16; x++) { t.set(x, 0, hex(0xd07a4a)); t.set(x, 1, hex(0xd07a4a)); t.set(x, 2, hex(0x8a4428)); } },
+  flower: (t) => { t.noise(0xf06a9a, 16); t.rect(6, 6, 9, 9, 0xffe060, 6); },
   camp_coal: (t) => { t.noise(0x2a1a10, 10); t.specks(0xff6a1a, 26, 1); t.specks(0xffc040, 12); t.specks(0x1a1a1a, 10); },
   forge_top: (t) => { t.noise(0x4a4a50, 8); t.rect(2, 2, 13, 13, 0x2a2a30, 4); t.rect(4, 5, 11, 10, 0x8a8a94, 10); },
   forge_side: (t) => { painters.cobble(t); t.rect(3, 3, 12, 6, 0x2a2a30); t.rect(5, 4, 10, 5, 0xff6a20, 20); },

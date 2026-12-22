@@ -11,6 +11,7 @@ export const TILE_NAMES = [
   'crack0', 'crack1', 'crack2', 'crack3', 'crack4', 'crack5', 'crack6', 'crack7',
   'crack8', 'crack9', 'brick', 'mossy', 'gravel', 'clay', 'ruin_stone', 'ruin_glyph',
   'shop_top', 'shop_side', 'camp_top', 'camp_side', 'camp_coal',
+  'door_low', 'door_top', 'window', 'bookshelf', 'carpet', 'lantern', 'pot', 'flower',
 ];
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
@@ -23,6 +24,9 @@ export const B = {
   LAVA: 16, BEDROCK: 17, COBBLE: 18, GLASS: 19, TORCH: 20, TABLE: 21, PUZZLE_ORE: 22,
   ICE_ORE: 23, FIRE_ORE: 24, THUNDER_ORE: 25, FURNACE: 26, CHEST: 27, BED: 28, SNOW_BLOCK: 29,
   PINE_LEAVES: 30, ASH: 31, FORGE: 32, BRICK: 33, MOSSY: 34, GRAVEL: 35, RUIN: 36, RUIN_GLYPH: 37, SHOP: 38, CAMP: 39,
+  // 門：一個方塊只存編號，所以「方向（x/z）× 開關 × 上下半」各用一個編號
+  DOOR_X: 40, DOOR_X_TOP: 41, DOOR_Z: 42, DOOR_Z_TOP: 43, DOOR_XO: 44, DOOR_XO_TOP: 45, DOOR_ZO: 46, DOOR_ZO_TOP: 47,
+  WINDOW: 48, FENCE: 49, STOOL: 50, DINING: 51, BOOKSHELF: 52, CARPET: 53, LANTERN: 54, FLOWER_POT: 55,
 };
 
 function def(id, key, name, o) {
@@ -44,6 +48,9 @@ function def(id, key, name, o) {
     alpha: !!o.alpha,
     tex: { top: TILE[tex.top], side: TILE[tex.side], bottom: TILE[tex.bottom], front: TILE[tex.front || tex.side] },
     special: o.special || null,
+    noItem: !!o.noItem,     // 不是背包物品（門的其他狀態）
+    wall: !!o.wall,         // 小動物、魔物過不去（柵欄、關著的門）
+    door: o.door || null,   // 門：{ axis, open, top }
   };
 }
 
@@ -90,6 +97,20 @@ add(B.GRAVEL, 'gravel', '礫石', { tex: 'gravel', hardness: 0.6, tool: 'shovel'
 add(B.SHOP, 'shop', '雜貨攤', { tex: { top: 'shop_top', side: 'shop_side' }, hardness: 1.5, tool: 'axe', special: 'shop', light: 8 });
 // 營火堆：休息升級、配點、技能、重生點、傳送
 add(B.CAMP, 'camp', '營火堆', { tex: { top: 'camp_top', side: 'camp_side' }, hardness: 1.0, tool: 'axe', special: 'camp', light: 14, opaque: false, shape: 'camp' });
+// ---------- 門窗傢俱（家具三個字） ----------
+for (const [id, axis, open, top] of [[B.DOOR_X, 'x', false, false], [B.DOOR_X_TOP, 'x', false, true], [B.DOOR_Z, 'z', false, false], [B.DOOR_Z_TOP, 'z', false, true],
+  [B.DOOR_XO, 'x', true, false], [B.DOOR_XO_TOP, 'x', true, true], [B.DOOR_ZO, 'z', true, false], [B.DOOR_ZO_TOP, 'z', true, true]]) {
+  add(id, id === B.DOOR_X ? 'door' : 'door_' + id, '木頭門', { tex: top ? 'door_top' : 'door_low', opaque: false, alpha: true, solid: !open, wall: !open, hardness: 0.8, tool: 'axe', drop: top ? null : 'door', shape: 'door', noItem: id !== B.DOOR_X, door: { axis, open, top } });
+}
+add(B.WINDOW, 'window', '玻璃窗', { tex: 'window', opaque: false, alpha: true, hardness: 0.4, tool: 'axe' });
+add(B.FENCE, 'fence', '木柵欄', { tex: 'planks', opaque: false, hardness: 0.8, tool: 'axe', shape: 'fence', wall: true });
+add(B.STOOL, 'stool', '木板凳', { tex: 'planks', opaque: false, hardness: 0.5, tool: 'axe', shape: 'stool', solid: false });
+add(B.DINING, 'dining', '木餐桌', { tex: { top: 'table_top', side: 'planks' }, opaque: false, hardness: 0.8, tool: 'axe', shape: 'dining' });
+add(B.BOOKSHELF, 'bookshelf', '大書櫃', { tex: { top: 'planks', side: 'bookshelf' }, hardness: 1.0, tool: 'axe' });
+add(B.CARPET, 'carpet', '紅地毯', { tex: 'carpet', opaque: false, hardness: 0.1, shape: 'carpet', solid: false });
+add(B.LANTERN, 'lantern', '小燈籠', { tex: 'lantern', opaque: false, hardness: 0.2, shape: 'lantern', solid: false, light: 15 });
+add(B.FLOWER_POT, 'flower_pot', '小花盆', { tex: 'pot', opaque: false, hardness: 0.1, shape: 'pot', solid: false });
+
 add(B.RUIN, 'ruin', '遺石', { tex: 'ruin_stone', hardness: -1, drop: null });
 add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 6 });
 

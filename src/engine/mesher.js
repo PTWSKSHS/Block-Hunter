@@ -81,6 +81,7 @@ export function buildMesh(chunks) {
         if (!id) continue;
         const def = BLOCKS[id];
         const lx = x - P, lz = z - P;
+        if (FURN[def.shape]) { const i = pidx(x, y, z); FURN[def.shape](solid, lx, y, lz, def, [sky[i] / 15, Math.max(blk[i], def.light) / 15], blocks, x, y, z); continue; }
         if (def.shape === 'camp') { addCamp(solid, lx, y, lz); continue; }
         if (def.shape === 'torch') { addTorch(solid, lx, y, lz, def); continue; }
         if (def.shape === 'slab') { addSlab(solid, blocks, sky, blk, x, y, z, def); continue; }
@@ -203,6 +204,50 @@ function addTorch(buf, lx, y, lz, def) {
   const a = 7 / 16, b = 9 / 16;
   addBox(buf, lx, y, lz, a, 0, a, b, 10 / 16, b, () => def.tex.side, [1, 1], null);
 }
+
+// ---------- 門窗傢俱的形狀 ----------
+const U = 1 / 16;
+const FURN = {
+  // 門：薄板。關著時沿 axis 擋住；打開時轉 90 度貼在一邊
+  door(buf, lx, y, lz, def, L) {
+    const d = def.door, t = () => def.tex.side, th = 3 * U;
+    if (d.axis === 'x') { if (!d.open) addBox(buf, lx, y, lz, 0, 0, 0, 1, 1, th, t, L, null); else addBox(buf, lx, y, lz, 0, 0, 0, th, 1, 1, t, L, null); }
+    else if (!d.open) addBox(buf, lx, y, lz, 0, 0, 0, th, 1, 1, t, L, null);
+    else addBox(buf, lx, y, lz, 0, 0, 1 - th, 1, 1, 1, t, L, null);
+  },
+  // 柵欄：中間柱子，旁邊有柵欄或實心方塊就接橫木
+  fence(buf, lx, y, lz, def, L, blocks, x, yy, z) {
+    const t = () => def.tex.side;
+    addBox(buf, lx, y, lz, 6 * U, 0, 6 * U, 10 * U, 1, 10 * U, t, L, null);
+    const link = (nx, nz) => { const n = blocks[pidx(nx, yy, nz)]; return n === B.FENCE || OPAQUE[n] || (BLOCKS[n] && BLOCKS[n].door); };
+    for (const [h0, h1] of [[6, 9], [12, 15]]) {
+      if (link(x - 1, z)) addBox(buf, lx, y, lz, 0, h0 * U, 7 * U, 6 * U, h1 * U, 9 * U, t, L, null);
+      if (link(x + 1, z)) addBox(buf, lx, y, lz, 10 * U, h0 * U, 7 * U, 1, h1 * U, 9 * U, t, L, null);
+      if (link(x, z - 1)) addBox(buf, lx, y, lz, 7 * U, h0 * U, 0, 9 * U, h1 * U, 6 * U, t, L, null);
+      if (link(x, z + 1)) addBox(buf, lx, y, lz, 7 * U, h0 * U, 10 * U, 9 * U, h1 * U, 1, t, L, null);
+    }
+  },
+  stool(buf, lx, y, lz, def, L) {
+    const t = () => def.tex.side;
+    addBox(buf, lx, y, lz, 3 * U, 7 * U, 3 * U, 13 * U, 9 * U, 13 * U, t, L, null);
+    for (const [a, b] of [[4, 4], [10, 4], [4, 10], [10, 10]]) addBox(buf, lx, y, lz, a * U, 0, b * U, (a + 2) * U, 7 * U, (b + 2) * U, t, L, null);
+  },
+  dining(buf, lx, y, lz, def, L) {
+    addBox(buf, lx, y, lz, 0, 13 * U, 0, 1, 1, 1, (F) => (F.a === 1 ? def.tex.top : def.tex.side), L, null);
+    for (const [a, b] of [[1, 1], [13, 1], [1, 13], [13, 13]]) addBox(buf, lx, y, lz, a * U, 0, b * U, (a + 2) * U, 13 * U, (b + 2) * U, () => def.tex.side, L, null);
+  },
+  carpet(buf, lx, y, lz, def, L) { addBox(buf, lx, y, lz, 0, 0, 0, 1, U, 1, () => def.tex.side, L, null); },
+  lantern(buf, lx, y, lz, def, L) {
+    addBox(buf, lx, y, lz, 5 * U, 0, 5 * U, 11 * U, 8 * U, 11 * U, () => def.tex.side, L, null);
+    addBox(buf, lx, y, lz, 6 * U, 8 * U, 6 * U, 10 * U, 9 * U, 10 * U, () => TILE.basalt, L, null);
+  },
+  pot(buf, lx, y, lz, def, L) {
+    addBox(buf, lx, y, lz, 5 * U, 0, 5 * U, 11 * U, 6 * U, 11 * U, () => def.tex.side, L, null);
+    addBox(buf, lx, y, lz, 7.5 * U, 6 * U, 7.5 * U, 8.5 * U, 11 * U, 8.5 * U, () => TILE.leaves, L, null);
+    addBox(buf, lx, y, lz, 5.5 * U, 8 * U, 7.5 * U, 7.5 * U, 9 * U, 8.5 * U, () => TILE.leaves, L, null);
+    addBox(buf, lx, y, lz, 6.5 * U, 11 * U, 6.5 * U, 9.5 * U, 13 * U, 9.5 * U, () => TILE.flower, L, null);
+  },
+};
 
 // 營火堆：一圈石頭、交叉的木柴、中間發亮的炭火（火焰是另外的動畫模型，見 src/game/campfire.js）
 function addCamp(buf, lx, y, lz) {

@@ -120,6 +120,8 @@ export class Interact {
     const g = this.game;
     const def = BLOCKS[hit.id];
     g.world.setBlock(hit.x, hit.y, hit.z, B.AIR);
+    // 門有上下兩半：拆一半，另一半也一起拆掉
+    if (def.door) { const oy = hit.y + (def.door.top ? -1 : 1), o = g.world.getBlock(hit.x, oy, hit.z); if (o > 0 && BLOCKS[o].door) g.world.setBlock(hit.x, oy, hit.z, B.AIR); }
     this.resetBreak();
     g.audio && g.audio.breakBlock(def);
     g.particles && g.particles.burst(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5, def);
@@ -139,6 +141,19 @@ export class Interact {
     }
   }
 
+  // 開關門（上下兩半一起換）
+  toggleDoor(x, y, z, def) {
+    const g = this.game, d = def.door;
+    const by = d.top ? y - 1 : y;
+    const map = { x: [B.DOOR_X, B.DOOR_X_TOP, B.DOOR_XO, B.DOOR_XO_TOP], z: [B.DOOR_Z, B.DOOR_Z_TOP, B.DOOR_ZO, B.DOOR_ZO_TOP] }[d.axis];
+    const open = !d.open;
+    // 關門時不能把自己夾在裡面
+    if (!open && (g.player.overlapsBlock(x, by, z) || g.player.overlapsBlock(x, by + 1, z))) { g.hud.toast('先走出門口再關門'); return; }
+    g.world.setBlock(x, by, z, open ? map[2] : map[0]);
+    if (BLOCKS[g.world.getBlock(x, by + 1, z)] && BLOCKS[g.world.getBlock(x, by + 1, z)].door) g.world.setBlock(x, by + 1, z, open ? map[3] : map[1]);
+    g.audio && g.audio.place && g.audio.place();
+  }
+
   // fromTap：觸控輕點畫面，只放方塊／開家具，不會吃東西
   use(hit, fromTap = false) {
     const g = this.game;
@@ -146,6 +161,7 @@ export class Interact {
     // 先處理家具
     if (hit) {
       const def = BLOCKS[hit.id];
+      if (def.door) { this.toggleDoor(hit.x, hit.y, hit.z, def); return; }
       if (def.special && def.special !== 'puzzle') { g.onUseBlock && g.onUseBlock(def.special, hit); return; }
     }
     const s = g.inv.held;
@@ -161,6 +177,18 @@ export class Interact {
     if (g.mobs && bdef.solid && g.mobs.blockOverlapsMob(x, y, z)) return;
     // 火把要放在實心方塊上
     if (it.block === B.TORCH && !g.world.isSolid(x, y - 1, z)) { g.hud.toast('火把要放在方塊上面'); return; }
+    // 門：要兩格高，依面向決定方向
+    if (it.block === B.DOOR_X) {
+      if (g.world.getBlock(x, y + 1, z) !== B.AIR) { g.hud.toast('門需要兩格高的空間'); return; }
+      const yaw = g.player.yaw;
+      const alongX = Math.abs(Math.cos(yaw)) > Math.abs(Math.sin(yaw));   // 面向南北 → 門沿 x 方向擋住
+      const lo = alongX ? B.DOOR_X : B.DOOR_Z, hi = alongX ? B.DOOR_X_TOP : B.DOOR_Z_TOP;
+      if (g.world.setBlock(x, y, z, lo)) {
+        g.world.setBlock(x, y + 1, z, hi);
+        g.inv.consumeHeld(1); g.stats && g.stats.placed(); g.hud.swing(); g.audio && g.audio.place();
+      }
+      return;
+    }
     if (g.world.setBlock(x, y, z, it.block)) {
       g.inv.consumeHeld(1);
       g.stats && g.stats.placed();

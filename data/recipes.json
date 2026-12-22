@@ -758,6 +758,107 @@
     "id": "life_ring",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "PP",
+    "PP",
+    "PP"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "result": {
+    "id": "door",
+    "count": 2
+   }
+  },
+  {
+   "pattern": [
+    "SGS",
+    "GSG",
+    "SGS"
+   ],
+   "key": {
+    "S": "stick",
+    "G": "glass"
+   },
+   "result": {
+    "id": "window",
+    "count": 4
+   }
+  },
+  {
+   "pattern": [
+    "PSP",
+    "PSP"
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "fence",
+    "count": 6
+   }
+  },
+  {
+   "pattern": [
+    "PPP",
+    "S S"
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "stool",
+    "count": 2
+   }
+  },
+  {
+   "pattern": [
+    "PPP",
+    "S S",
+    "S S"
+   ],
+   "key": {
+    "P": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "dining",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "PPP",
+    "BBB",
+    "PPP"
+   ],
+   "key": {
+    "P": "planks",
+    "B": "leaves"
+   },
+   "result": {
+    "id": "bookshelf",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "T"
+   ],
+   "key": {
+    "C": "cobble",
+    "T": "torch"
+   },
+   "result": {
+    "id": "lantern",
+    "count": 2
+   }
   }
  ],
  "shapeless": [
@@ -829,6 +930,28 @@
    "result": {
     "id": "animal_feed",
     "count": 4
+   }
+  },
+  {
+   "ingredients": [
+    "bun_fur",
+    "bun_fur",
+    "apple"
+   ],
+   "result": {
+    "id": "carpet",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "cobble",
+    "dirt",
+    "apple"
+   ],
+   "result": {
+    "id": "flower_pot",
+    "count": 1
    }
   }
  ],

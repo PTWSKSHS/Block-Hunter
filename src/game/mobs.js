@@ -22,6 +22,7 @@ export function groundY(world, x, z, fromY) {
   for (let y = Math.floor(fromY + 1.5); y > fromY - 8 && y > 0; y--) {
     const id = world.getBlock(bx, y, bz);
     if (id < 0) return fromY;
+    if (SOLID[id] && BLOCKS[id].wall) return y + 2;   // 柵欄、關著的門：太高過不去
     if (SOLID[id] && BLOCKS[id].shape === 'cube') return y + 1;
   }
   return fromY - 8;
