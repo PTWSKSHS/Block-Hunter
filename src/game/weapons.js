@@ -274,9 +274,10 @@ export class HeldView {
     if (this.shield) {
       // 平常放在左下角，舉盾時移到畫面中間擋在前面
       const k = (this.guardK = (this.guardK || 0) + ((this.guard ? 1 : 0) - (this.guardK || 0)) * Math.min(1, dt * 14));
-      this.shield.position.set(-.55 + .35 * k, -.55 + .3 * k, -1.0 + .25 * k);
-      this.shield.rotation.set(-.1 * (1 - k), .5 * (1 - k), 0);
-      this.shield.scale.setScalar(.75);
+      // 舉盾時移到左前方、稍微側一點，畫面中間還看得到魔物
+      this.shield.position.set(-.62 + .24 * k, -.52 + .2 * k, -1.05 + .05 * k);
+      this.shield.rotation.set(-.1 * (1 - k), .55 - .2 * k, .08 * k);
+      this.shield.scale.setScalar(.55 + .05 * k);
     }
     if (!this.model) return;
     this.t += dt;
