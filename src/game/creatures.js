@@ -55,6 +55,7 @@ export async function loadCreatures(game) {
       biomes: c.biomes.filter((b) => b in BIOME_NUM).map((b) => BIOME_NUM[b]),
       cave: c.biomes.includes('cave'),
       color: parts.length ? parts[0].color : '#888888',
+      produce: c.produce && ITEMS[c.produce.id] ? c.produce : null,   // 養的動物定時產出的東西
       drops: (c.drops || []).filter((d) => ITEMS[d.id]).map((d) => [d.id, d.min, d.max, d.chance]),
       weight: c.spawnWeight || 3,
       xp: Math.max(2, Math.round(c.hp / 4 + (c.temper === 'hostile' ? 2 : 0) + (c.damage || 0))),
