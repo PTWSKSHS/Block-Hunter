@@ -65,6 +65,10 @@ onmessage = (e) => {
       chunks.clear();
       queue.length = 0;
       break;
+    case 'towns':
+      gen.towns = m.towns || [];
+      chunks.clear();
+      break;
     case 'mesh':
       if (m.priority) queue.unshift(m); else queue.push(m);
       process();

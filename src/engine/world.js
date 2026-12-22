@@ -78,7 +78,15 @@ export class World {
     this.worker.onmessage = (e) => this.onWorker(e.data);
     this.worker.onerror = (e) => console.error('Chunk Worker 錯誤', e.message || e);
     this.worker.postMessage({ type: 'init', seed, diffs: this.diffs });
+    this.towns = [];
   }
+  // 村莊與城市：交給 Worker 蓋進地形（要在第一次載入地形前呼叫）
+  setTowns(towns) {
+    this.towns = towns || [];
+    this.gen.towns = this.towns;
+    this.worker.postMessage({ type: 'towns', towns: this.towns });
+  }
+
 
   setViewDist(d) {
     this.viewDist = d;

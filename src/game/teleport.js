@@ -14,6 +14,15 @@ export function setupTeleport(game) {
   function buildPoints() {
     const gen = game.world.gen, pts = [];
     const add = (id, name, x, z) => { x = Math.floor(x) + 0.5; z = Math.floor(z) + 0.5; pts.push({ id, name, x, z, y: gen.heightAt(Math.floor(x), Math.floor(z)) }); };
+    // 有村莊與城市時：傳送點就是各個村鎮的廣場（城市對城市）
+    if (game.towns && game.towns.length) {
+      for (const t of game.towns) add(t.id, t.name, t.x, t.z);
+      for (const m of models.values()) game.scene.remove(m);
+      models.clear();
+      T.points = pts;
+      for (const p of pts) models.set(p.id, makeModel(p));
+      return;
+    }
     add('spawn', '出生之地', game.spawn.x + 4, game.spawn.z + 4);
     // 雜貨攤離出生點很近就不另外放
     if (game.shopPos && !game.shopPos.none && Math.hypot(game.shopPos.x - game.spawn.x, game.shopPos.z - game.spawn.z) > 40) add('shop', '雜貨攤前', game.shopPos.x + 3, game.shopPos.z - 3);
@@ -110,7 +119,7 @@ export function setupTeleport(game) {
   game.addUpdater((dt, st) => {
     clock += dt;
     if (!game.world || !game.player) return;
-    const key = game.seed + ':' + (game.shopPos ? game.shopPos.x : '') + ':' + (game.nests ? game.nests.length : 0);
+    const key = game.seed + ':' + (game.shopPos ? game.shopPos.x : '') + ':' + (game.nests ? game.nests.length : 0) + ':' + (game.towns || []).map((t) => t.x + ',' + t.z).join(';');
     if (key !== builtFor) { builtFor = key; buildPoints(); refreshLook(); }
     // 傳送後：等地形載入再落地
     if (T.fix) {

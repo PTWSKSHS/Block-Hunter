@@ -5,6 +5,7 @@ import { B, CHUNK_W, CHUNK_H, SEA_LEVEL, PLANT_DEFS } from './blocks.js';
 // 各區可以長的植物（依 data/plants.js）
 const PLANT_GROUND = { grass: [B.GRASS], snow: [B.SNOW], lava: [B.ASH], cave: [B.STONE, B.BASALT, B.GRAVEL] };
 const BIOME_KEY = ['grass', 'snow', 'lava'];
+import { stampTowns } from './towns.js';
 
 export const BIOME = { GRASS: 0, SNOW: 1, LAVA: 2 };
 export const BIOME_NAMES = ['草原平野', '雪原冰峰', '熔岩荒地'];
@@ -26,6 +27,7 @@ export class WorldGen {
     this.n3 = new Noise(this.seed + 202);
     this.cave = new Noise(this.seed + 303);
     this.cave2 = new Noise(this.seed + 404);
+    this.towns = [];   // 村莊與城市（由主執行緒規劃後傳進來）
   }
 
   // 溫度：負 = 寒冷、正 = 炎熱；出生點附近固定溫和（草原）
@@ -156,6 +158,13 @@ export class WorldGen {
       }
     }
     this.plants(data, x0, z0, heights, biomes);
+    if (this.towns.length) {
+      stampTowns(this.towns, data, x0, z0, (x, z) => this.heightAt(x, z), (k) => { const d = PLANT_DEFS.find((p) => p.plant.id === k); return d ? d.id : 0; });
+      // 村鎮範圍的地面高度改成廣場高度（小地圖、生怪用）
+      for (const t of this.towns) for (let z = 0; z < CHUNK_W; z++) for (let x = 0; x < CHUNK_W; x++) {
+        if (Math.max(Math.abs(x0 + x - t.x), Math.abs(z0 + z - t.z)) <= t.r) heights[z * CHUNK_W + x] = t.y;
+      }
+    }
     return { data, heights, biomes };
   }
 
