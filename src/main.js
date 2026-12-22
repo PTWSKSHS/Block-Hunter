@@ -11,6 +11,7 @@ import { Interact } from './game/interact.js';
 import { Audio } from './game/audio.js';
 import { loadItems, ITEMS } from './game/items.js';
 import { writeSave, loadSettings, storeSettings } from './game/save.js';
+import { currentBinds } from './ui/keybinds.js';
 import { Input } from './ui/input.js';
 import { TouchControls } from './ui/touch.js';
 import { HUD } from './ui/hud.js';
@@ -97,6 +98,7 @@ class Game {
     if (!this.testMode) storeSettings(s);
     this.renderer.setPixelRatio(s.pixelRatio);
     this.input.sensitivity = s.sensitivity;
+    this.input.setBinds(currentBinds(s));
     this.audio.volume = s.volume;
     if (this.applyMusicVolume) this.applyMusicVolume();
     this.touch.size = s.touchSize; this.touch.opacity = s.touchOpacity; this.touch.applyStyle();

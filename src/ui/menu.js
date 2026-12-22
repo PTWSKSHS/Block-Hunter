@@ -1,4 +1,5 @@
 // 標題畫面、暫停選單、設定、存檔欄位
+import { showKeybinds } from './keybinds.js';
 import { openPanel, confirmBox, closeAll } from './panel.js';
 import { SLOTS, saveSummary, readSave, writeSave, deleteSave, exportSave, importSaveFile } from '../game/save.js';
 import { cloud, signIn, signOut, getProfile, setGuardians, ensureLoaded, signInPassword, authErrorText } from '../net/cloud.js';
@@ -328,6 +329,7 @@ export function showSettings(game) {
     <label class="set">自動跳上一格高的方塊<input type="checkbox" id="sAuto" ${s.autoJump ? 'checked' : ''}></label>
     <label class="set">顯示座標與 FPS<input type="checkbox" id="sFps" ${s.showInfo ? 'checked' : ''}></label>
     ${game.running && game.options ? `<label class="set">倒下的時候<select id="sDeath" style="font-size:17px">${Object.entries(DEATH_MODES).map(([k, v]) => `<option value="${k}" ${game.options.deathMode === k ? 'selected' : ''}>${v.name}：${v.desc}</option>`).join('')}</select></label>` : ''}
+    ${game.input.isTouch ? '' : '<label class="set">鍵盤按鍵<button class="btn small" id="sKeys">⌨️ 自訂按鍵</button></label>'}
     <div class="row" style="justify-content:space-between"><button class="btn small gray" id="sAdmin">👪 家長管理（需要 PIN 碼）</button><button class="btn green" id="sOk">完成</button></div>`);
   const bindRange = (id, key, num = true) => {
     const el = p.querySelector('#' + id);
@@ -339,6 +341,7 @@ export function showSettings(game) {
   bindCheck('sTouch', 'showTouch'); bindCheck('sAuto', 'autoJump'); bindCheck('sFps', 'showInfo');
   const sd = p.querySelector('#sDeath');
   if (sd) sd.onchange = () => { game.options.deathMode = sd.value; game.hud && game.hud.toast(`倒下懲罰改為「${DEATH_MODES[sd.value].name}」`, 'good'); };
+  const sk = p.querySelector('#sKeys'); if (sk) sk.onclick = () => showKeybinds(game);
   p.querySelector('#sOk').onclick = () => p.close();
   p.querySelector('#sAdmin').onclick = () => openAdmin(game);
 }
@@ -359,7 +362,10 @@ export function showHelp(game) {
       <tr><td>背包／合成</td><td>E</td><td>背包鍵</td></tr>
       <tr><td>吃東西</td><td>T（手上拿食物按右鍵也可以）</td><td>吃東西鍵</td></tr>
       <tr><td>快捷欄</td><td>1～9、滑鼠滾輪</td><td>點選下方快捷欄</td></tr>
+      <tr><td>技能快捷欄</td><td>Z X V B N</td><td>點左邊的技能格</td></tr>
+      <tr><td>使用（傳送點）</td><td>F</td><td>使用鍵</td></tr>
       <tr><td>暫停</td><td>Esc</td><td>選單鍵</td></tr>
+      <tr><td colspan="3" class="muted">電腦的按鍵都可以在「設定 → 自訂按鍵」改。</td></tr>
     </table>
     <h3>小提示</h3>
     <p style="font-size:16px;line-height:1.6">先用手撿木頭（挖原木）→ 做木板 → 做工作台 → 做木鎬去挖石頭。<br>

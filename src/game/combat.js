@@ -300,11 +300,11 @@ export class Combat {
     g.touch && g.touch.setUltReady(this.ult >= 100);
   }
 
-  async castUlt() {
+  async castUlt(useId) {
     const g = this.game;
     this.casting = true;
     const w = this.weaponInfo();
-    const ultId = (g.growth && g.growth.d.ult) || 'sw_a3';
+    const ultId = useId || (g.growth && g.growth.d.ult) || 'sw_a3';
     const name = NODES[ultId] ? NODES[ultId].name : '旋風迴斬';
     const nextMult = COMBO_MULT[Math.min(this.combo + 1, this.cap()) - 1];
     const r = await g.ask('ult', { title: `大絕招：${name}`, reward: `${name}（傷害 ×${nextMult.toFixed(1)}）`, hint: true });

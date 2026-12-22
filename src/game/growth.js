@@ -9,6 +9,7 @@ export function newGrowth() {
     statPoints: 0, skillPoints: 0,
     skills: {},                  // 已學會的技能 id → true
     ult: 'sw_a3',                // 裝備中的大絕招
+    skillBar: ['sw_a3', null, null, null, null],   // 技能快捷欄（最多 5 格）
     trials: {},                  // 技能試煉沒通過的日子：節點 id → 第幾天
     hintDay: 0, hintUsed: 0,     // 提示之光每天次數
     charms: [null, null],        // 裝備中的護符

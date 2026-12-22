@@ -81,6 +81,12 @@ export const TREES = {
       { id: 'travel', name: '旅行', nodes: [
         { id: 'co_tp', name: '魔法傳送', type: 'skill', cost: 10, desc: '打開大地圖（M），點任何去過的地方就能直接傳送過去。冷卻 90 秒，和頭目戰鬥時不能用。（站在傳送點上互相傳送不用學這招）' },
       ] },
+      { id: 'hotkey', name: '快捷欄', nodes: [
+        { id: 'co_hk2', name: '快捷欄二', type: 'passive', cost: 1, desc: '技能快捷欄多 1 格（共 2 格）。一開始就有 1 格。' },
+        { id: 'co_hk3', name: '快捷欄三', type: 'passive', cost: 3, desc: '技能快捷欄多 1 格（共 3 格）' },
+        { id: 'co_hk4', name: '快捷欄四', type: 'passive', cost: 5, desc: '技能快捷欄多 1 格（共 4 格）' },
+        { id: 'co_hk5', name: '快捷欄五', type: 'passive', cost: 7, desc: '技能快捷欄多 1 格（共 5 格）' },
+      ] },
     ],
   },
   wisdom: {

@@ -266,7 +266,9 @@ function openSkills(game, atCamp = false, after = null) {
       <div class="row">
         ${learned ? '<span style="color:#8f8">✔ 已經學會</span>' : `<button class="btn small ${c.ok ? 'green' : 'gray'}" id="skLearn" ${c.ok ? '' : 'disabled'}>${n.type === 'ult' ? '挑戰技能試煉並學習' : '學習'}（${n.cost} 點）</button>${c.ok ? '' : `<span class="muted">${esc(c.why)}</span>`}`}
         ${learned && n.type === 'ult' ? (gr.d.ult === sel ? '<span class="sk-eq">裝備中</span>' : '<button class="btn small" id="skEquip">裝備這招大絕招</button>') : ''}
-      </div>`;
+      </div>
+      ${learned && (n.type === 'ult' || n.type === 'skill') && game.skillBar ? `<div class="row" style="margin-top:6px"><span class="muted">放進技能快捷欄：</span>${game.skillBar.slotsHTML(sel)}</div>` : ''}`;
+    box.querySelectorAll('[data-bar]').forEach((b) => b.onclick = () => { game.skillBar.assign(+b.dataset.bar, sel); renderInfo(); });
     const lb = box.querySelector('#skLearn');
     if (lb) lb.onclick = () => learn(n);
     const eb = box.querySelector('#skEquip');
