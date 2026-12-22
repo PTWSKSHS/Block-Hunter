@@ -58063,95 +58063,121 @@
             0.11,
             0,
             0,
-            -0.03,
+            -0.04,
             "g"
           ],
           [
             "box",
             0.06,
-            0.34,
+            0.28,
             0.06,
             0,
-            0.25,
-            -0.03,
+            0.22,
+            -0.06,
             "a",
-            0.24,
+            0.35,
             0,
             0
           ],
           [
             "box",
-            0.05,
-            0.34,
-            0.05,
+            0.055,
+            0.28,
+            0.055,
             0,
-            0.54,
-            0.07,
+            0.44,
+            0.04,
+            "a",
+            0.68,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.045,
+            0.26,
+            0.045,
+            0,
+            0.61,
+            0.18,
             "c",
-            0.62,
+            0.98,
             0,
             0
           ],
           [
             "cone",
-            0.06,
-            0.18,
-            0.06,
-            0,
-            0.72,
+            0.055,
             0.16,
+            0.055,
+            0,
+            0.71,
+            0.29,
             "g",
-            0.7,
+            1.05,
             0,
             0
           ],
           [
             "box",
             0.06,
-            0.34,
+            0.28,
             0.06,
             0,
-            -0.25,
-            -0.03,
+            -0.22,
+            -0.06,
             "a",
-            -0.24,
+            -0.35,
             0,
             0
           ],
           [
             "box",
-            0.05,
-            0.34,
-            0.05,
+            0.055,
+            0.28,
+            0.055,
             0,
-            -0.54,
-            0.07,
+            -0.44,
+            0.04,
+            "a",
+            -0.68,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.045,
+            0.26,
+            0.045,
+            0,
+            -0.61,
+            0.18,
             "c",
-            -0.62,
+            -0.98,
             0,
             0
           ],
           [
             "cone",
-            0.06,
-            0.18,
-            0.06,
-            0,
-            -0.72,
+            0.055,
             0.16,
+            0.055,
+            0,
+            -0.71,
+            0.29,
             "g",
-            2.441592653589793,
+            2.0915926535897933,
             0,
             0
           ],
           [
             "box",
             0.014,
-            1.24,
+            1.38,
             0.014,
             0,
             0,
-            0.16,
+            0.28,
             "g",
             0,
             0,
@@ -58432,9 +58458,9 @@
         "model": [
           [
             "cyl",
-            0.065,
-            0.36,
-            0.065,
+            0.04,
+            0.22,
+            0.04,
             0,
             0,
             0,
@@ -58442,11 +58468,11 @@
           ],
           [
             "box",
-            0.065,
-            0.32,
-            0.065,
-            -0.11,
-            0.29,
+            0.04,
+            0.2,
+            0.04,
+            -0.07,
+            0.17,
             0,
             "a",
             0,
@@ -58455,11 +58481,11 @@
           ],
           [
             "box",
-            0.065,
-            0.32,
-            0.065,
-            0.11,
-            0.29,
+            0.04,
+            0.2,
+            0.04,
+            0.07,
+            0.17,
             0,
             "a",
             0,
@@ -58468,60 +58494,60 @@
           ],
           [
             "cone",
-            0.07,
-            0.14,
-            0.07,
-            -0.18,
-            0.46,
+            0.045,
+            0.09,
+            0.045,
+            -0.11,
+            0.28,
             0,
             "g"
           ],
           [
             "cone",
-            0.07,
-            0.14,
-            0.07,
-            0.18,
-            0.46,
+            0.045,
+            0.09,
+            0.045,
+            0.11,
+            0.28,
             0,
             "g"
           ],
           [
             "box",
-            0.014,
-            0.22,
-            0.014,
-            -0.17,
-            0.46,
-            0.06,
-            "g",
-            -0.6,
-            0,
-            0,
-            "string"
-          ],
-          [
-            "box",
-            0.014,
-            0.22,
-            0.014,
-            0.17,
-            0.46,
-            0.06,
-            "g",
-            -0.6,
-            0,
-            0,
-            "string"
-          ],
-          [
-            "box",
-            0.1,
-            0.05,
-            0.03,
-            0,
-            0.41,
+            0.01,
             0.14,
+            0.01,
+            -0.1,
+            0.28,
+            0.04,
+            "g",
+            -0.6,
+            0,
+            0,
+            "string"
+          ],
+          [
+            "box",
+            0.01,
+            0.14,
+            0.01,
+            0.1,
+            0.28,
+            0.04,
+            "g",
+            -0.6,
+            0,
+            0,
+            "string"
+          ],
+          [
+            "box",
+            0.06,
+            0.03,
+            0.02,
+            0,
+            0.25,
+            0.09,
             "d",
             0,
             0,
@@ -58530,12 +58556,12 @@
           ],
           [
             "sphere",
-            0.07,
-            0.07,
-            0.07,
+            0.045,
+            0.045,
+            0.045,
             0,
-            0.41,
-            0.16,
+            0.25,
+            0.1,
             "g",
             0,
             0,
@@ -58549,6 +58575,674 @@
       "desc": "餘燼石與耐火毛製成的高彈力彈弓，連射火力強。",
       "icon": {
         "color": "#ff7733"
+      },
+      "edible": false
+    },
+    {
+      "id": "dew_staff",
+      "name": "晨露魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 6,
+        "speed": 0.45,
+        "element": "ice",
+        "scale": {
+          "int": "B"
+        },
+        "look": {
+          "blade": "#66e0ff",
+          "handle": "#573d27",
+          "guard": "#85c470",
+          "gem": "#a8ff66"
+        }
+      },
+      "durability": 280,
+      "rarity": 1,
+      "desc": "晨露珠凝結的入門魔法杖，能射出冰涼魔力彈。",
+      "icon": {
+        "color": "#66e0ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "oak_staff",
+      "name": "橡木魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 9,
+        "speed": 0.44,
+        "element": "thunder",
+        "scale": {
+          "int": "A"
+        },
+        "look": {
+          "blade": "#a8ff66",
+          "handle": "#4f3520",
+          "guard": "#6e4e32",
+          "gem": "#ffe047"
+        },
+        "req": {
+          "level": 7,
+          "int": 6
+        },
+        "model": [
+          [
+            "cyl",
+            0.055,
+            1.15,
+            0.055,
+            0,
+            0.2,
+            0,
+            "h"
+          ],
+          [
+            "cyl",
+            0.08,
+            0.06,
+            0.08,
+            0,
+            -0.36,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.05,
+            0.24,
+            0.05,
+            -0.09,
+            0.86,
+            0,
+            "h",
+            0,
+            0,
+            0.45
+          ],
+          [
+            "box",
+            0.05,
+            0.24,
+            0.05,
+            0.09,
+            0.86,
+            0,
+            "h",
+            0,
+            0,
+            -0.45
+          ],
+          [
+            "sphere",
+            0.16,
+            0.16,
+            0.16,
+            0,
+            0.96,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.06,
+            0.14,
+            0.06,
+            -0.16,
+            1.0,
+            0,
+            "c",
+            0,
+            0,
+            0.3
+          ],
+          [
+            "cone",
+            0.06,
+            0.14,
+            0.06,
+            0.16,
+            1.0,
+            0,
+            "c",
+            0,
+            0,
+            -0.3
+          ]
+        ]
+      },
+      "durability": 380,
+      "rarity": 3,
+      "desc": "古樹守衛橡木心製成的雙叉法杖，能喚來雷電魔彈。",
+      "icon": {
+        "color": "#a8ff66"
+      },
+      "edible": false
+    },
+    {
+      "id": "frost_staff",
+      "name": "霜花魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 10,
+        "speed": 0.44,
+        "element": "ice",
+        "scale": {
+          "int": "A"
+        },
+        "look": {
+          "blade": "#9be2ff",
+          "handle": "#3a4a66",
+          "guard": "#cceeff",
+          "gem": "#5ce1e6"
+        },
+        "req": {
+          "level": 6,
+          "int": 6
+        }
+      },
+      "durability": 380,
+      "rarity": 2,
+      "desc": "霜花粉打造的雪原法杖，魔力彈附帶寒冰減速。",
+      "icon": {
+        "color": "#9be2ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "aurora_staff",
+      "name": "極光魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 12,
+        "speed": 0.43,
+        "element": "ice",
+        "scale": {
+          "int": "A"
+        },
+        "look": {
+          "blade": "#7ef2d4",
+          "handle": "#354966",
+          "guard": "#d6ecff",
+          "gem": "#ff88ff"
+        },
+        "req": {
+          "level": 9,
+          "int": 8
+        }
+      },
+      "durability": 450,
+      "rarity": 3,
+      "desc": "極光粉閃耀夢幻光輝，射出的魔彈能短暫凍住敵人。",
+      "icon": {
+        "color": "#7ef2d4"
+      },
+      "edible": false
+    },
+    {
+      "id": "glacier_staff",
+      "name": "霜翼魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 14,
+        "speed": 0.42,
+        "element": "ice",
+        "scale": {
+          "int": "S"
+        },
+        "look": {
+          "blade": "#66d9ff",
+          "handle": "#2d4159",
+          "guard": "#d6ecff",
+          "gem": "#ffffff"
+        },
+        "req": {
+          "level": 10,
+          "int": 9
+        },
+        "model": [
+          [
+            "cyl",
+            0.05,
+            1.2,
+            0.05,
+            0,
+            0.22,
+            0,
+            "h"
+          ],
+          [
+            "cyl",
+            0.09,
+            0.07,
+            0.09,
+            0,
+            0.8,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.22,
+            0.06,
+            0.04,
+            -0.14,
+            0.92,
+            0,
+            "c",
+            0,
+            0,
+            0.4
+          ],
+          [
+            "box",
+            0.22,
+            0.06,
+            0.04,
+            0.14,
+            0.92,
+            0,
+            "c",
+            0,
+            0,
+            -0.4
+          ],
+          [
+            "box",
+            0.14,
+            0.14,
+            0.14,
+            0,
+            0.98,
+            0,
+            "g",
+            0,
+            0,
+            0.785
+          ],
+          [
+            "cone",
+            0.08,
+            0.22,
+            0.08,
+            0,
+            1.16,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 520,
+      "rarity": 4,
+      "desc": "霜翼冰龍雙翼造型的頂級冰杖，蘊含極地寒氣。",
+      "icon": {
+        "color": "#66d9ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "glow_staff",
+      "name": "螢光魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 11,
+        "speed": 0.44,
+        "element": "thunder",
+        "scale": {
+          "int": "A"
+        },
+        "look": {
+          "blade": "#66ffdb",
+          "handle": "#384b5e",
+          "guard": "#b8c4d9",
+          "gem": "#ffe600"
+        },
+        "req": {
+          "level": 10,
+          "int": 7
+        }
+      },
+      "durability": 420,
+      "rarity": 3,
+      "desc": "洞窟螢光粉打造的雷屬性法杖，在暗處格外明亮。",
+      "icon": {
+        "color": "#66ffdb"
+      },
+      "edible": false
+    },
+    {
+      "id": "amethyst_staff",
+      "name": "紫晶魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 14,
+        "speed": 0.42,
+        "element": "thunder",
+        "scale": {
+          "int": "S"
+        },
+        "look": {
+          "blade": "#c27dff",
+          "handle": "#2e2445",
+          "guard": "#8e83b0",
+          "gem": "#66f2ff"
+        },
+        "req": {
+          "level": 13,
+          "int": 9
+        },
+        "model": [
+          [
+            "cyl",
+            0.05,
+            1.2,
+            0.05,
+            0,
+            0.22,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.12,
+            0.06,
+            0.12,
+            0,
+            0.8,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.06,
+            0.24,
+            0.06,
+            -0.12,
+            0.94,
+            0,
+            "c",
+            0,
+            0,
+            0.35
+          ],
+          [
+            "cone",
+            0.06,
+            0.24,
+            0.06,
+            0.12,
+            0.94,
+            0,
+            "c",
+            0,
+            0,
+            -0.35
+          ],
+          [
+            "sphere",
+            0.15,
+            0.15,
+            0.15,
+            0,
+            0.96,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.07,
+            0.22,
+            0.07,
+            0,
+            1.14,
+            0,
+            "g"
+          ]
+        ]
+      },
+      "durability": 520,
+      "rarity": 4,
+      "desc": "紫晶與雷獸角共鳴的皇冠法杖，容易電暈魔物。",
+      "icon": {
+        "color": "#c27dff"
+      },
+      "edible": false
+    },
+    {
+      "id": "ember_staff",
+      "name": "餘燼魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 13,
+        "speed": 0.44,
+        "element": "fire",
+        "scale": {
+          "int": "A"
+        },
+        "look": {
+          "blade": "#ff8c2b",
+          "handle": "#422629",
+          "guard": "#7a4f54",
+          "gem": "#ffee44"
+        },
+        "req": {
+          "level": 14,
+          "int": 8
+        }
+      },
+      "durability": 460,
+      "rarity": 3,
+      "desc": "餘燼石點燃的火焰法杖，能射出持續燃燒的火球。",
+      "icon": {
+        "color": "#ff8c2b"
+      },
+      "edible": false
+    },
+    {
+      "id": "flame_staff",
+      "name": "炎龍魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 15,
+        "speed": 0.42,
+        "element": "fire",
+        "scale": {
+          "int": "S"
+        },
+        "look": {
+          "blade": "#ff5722",
+          "handle": "#3b2024",
+          "guard": "#8a3f38",
+          "gem": "#ffe047"
+        },
+        "req": {
+          "level": 16,
+          "int": 9
+        },
+        "model": [
+          [
+            "cyl",
+            0.055,
+            1.22,
+            0.055,
+            0,
+            0.22,
+            0,
+            "h"
+          ],
+          [
+            "box",
+            0.14,
+            0.08,
+            0.14,
+            0,
+            0.8,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.06,
+            0.28,
+            0.06,
+            -0.12,
+            0.96,
+            0,
+            "c",
+            0,
+            0,
+            0.3
+          ],
+          [
+            "cone",
+            0.06,
+            0.28,
+            0.06,
+            0.12,
+            0.96,
+            0,
+            "c",
+            0,
+            0,
+            -0.3
+          ],
+          [
+            "sphere",
+            0.17,
+            0.17,
+            0.17,
+            0,
+            0.98,
+            0,
+            "g"
+          ]
+        ]
+      },
+      "durability": 560,
+      "rarity": 4,
+      "desc": "炎龍雙角杖頭的強力火杖，魔力彈威猛熾熱。",
+      "icon": {
+        "color": "#ff5722"
+      },
+      "edible": false
+    },
+    {
+      "id": "molten_staff",
+      "name": "熔核魔法杖",
+      "type": "weapon",
+      "weapon": {
+        "kind": "staff",
+        "damage": 16,
+        "speed": 0.41,
+        "element": "fire",
+        "scale": {
+          "int": "S"
+        },
+        "look": {
+          "blade": "#ff6a2b",
+          "handle": "#2d2228",
+          "guard": "#7a6b8f",
+          "gem": "#ffffff"
+        },
+        "req": {
+          "level": 18,
+          "int": 10
+        },
+        "model": [
+          [
+            "cyl",
+            0.06,
+            1.24,
+            0.06,
+            0,
+            0.22,
+            0,
+            "h"
+          ],
+          [
+            "cyl",
+            0.1,
+            0.08,
+            0.1,
+            0,
+            0.8,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.24,
+            0.05,
+            0.24,
+            0,
+            0.96,
+            0,
+            "d",
+            0.3,
+            0,
+            0.3
+          ],
+          [
+            "sphere",
+            0.19,
+            0.19,
+            0.19,
+            0,
+            0.98,
+            0,
+            "g"
+          ],
+          [
+            "cone",
+            0.06,
+            0.2,
+            0.06,
+            -0.16,
+            1.02,
+            0,
+            "g",
+            0,
+            0,
+            0.45
+          ],
+          [
+            "cone",
+            0.06,
+            0.2,
+            0.06,
+            0.16,
+            1.02,
+            0,
+            "g",
+            0,
+            0,
+            -0.45
+          ],
+          [
+            "cone",
+            0.08,
+            0.24,
+            0.08,
+            0,
+            1.18,
+            0,
+            "c"
+          ]
+        ]
+      },
+      "durability": 620,
+      "rarity": 4,
+      "desc": "黑曜與熔核晶鍛造的傳說法杖，智慧越高威力越驚人。",
+      "icon": {
+        "color": "#ff6a2b"
       },
       "edible": false
     },
@@ -60954,6 +61648,116 @@
       },
       {
         "result": {
+          "id": "dew_staff",
+          "count": 1
+        },
+        "needs": {
+          "dew_drop": 3,
+          "stick": 2,
+          "wisdom_gem": 1
+        }
+      },
+      {
+        "result": {
+          "id": "oak_staff",
+          "count": 1
+        },
+        "needs": {
+          "oak_heart": 2,
+          "wyvern_scale": 2,
+          "wisdom_gem": 1
+        }
+      },
+      {
+        "result": {
+          "id": "frost_staff",
+          "count": 1
+        },
+        "needs": {
+          "frost_dust": 3,
+          "ice_crystal": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "aurora_staff",
+          "count": 1
+        },
+        "needs": {
+          "aurora_dust": 3,
+          "ice_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "glacier_staff",
+          "count": 1
+        },
+        "needs": {
+          "frost_wing": 3,
+          "ice_core": 2,
+          "wisdom_gem": 1
+        }
+      },
+      {
+        "result": {
+          "id": "glow_staff",
+          "count": 1
+        },
+        "needs": {
+          "glow_powder": 3,
+          "quartz_chip": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "amethyst_staff",
+          "count": 1
+        },
+        "needs": {
+          "amethyst_bit": 3,
+          "thunder_horn": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "ember_staff",
+          "count": 1
+        },
+        "needs": {
+          "ember_core": 3,
+          "ember_plume": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "flame_staff",
+          "count": 1
+        },
+        "needs": {
+          "flame_scale": 3,
+          "fire_crystal": 2,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "molten_staff",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "obsidian_chip": 3,
+          "wisdom_gem": 1
+        }
+      },
+      {
+        "result": {
           "id": "bark_legs",
           "count": 1
         },
@@ -61516,7 +62320,17 @@
       "dino_ring": 48,
       "molten_ring": 72,
       "fresh_milk": 2,
-      "bird_egg": 2
+      "bird_egg": 2,
+      "dew_staff": 26,
+      "oak_staff": 44,
+      "frost_staff": 50,
+      "aurora_staff": 61,
+      "glacier_staff": 73,
+      "glow_staff": 56,
+      "amethyst_staff": 73,
+      "ember_staff": 67,
+      "flame_staff": 79,
+      "molten_staff": 85
     }
   }
 }

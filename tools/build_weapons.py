@@ -19,6 +19,7 @@ WEAPON_SPEC = {
     'bow':        {'cname': '獵人弓', 'dmg': (5, 14),  'spd': (0.33, 0.37), 'sell': (28, 68)},
     'crossbow':   {'cname': '十字弩', 'dmg': (7, 18),  'spd': (0.85, 0.95), 'sell': (32, 82)},
     'sling':      {'cname': '大彈弓', 'dmg': (3, 9),   'spd': (0.26, 0.30), 'sell': (22, 52)},
+    'staff':      {'cname': '魔法杖', 'dmg': (6, 16),  'spd': (0.40, 0.48), 'sell': (26, 85)},
 }
 
 
@@ -153,17 +154,19 @@ def custom_model(kind):
             ['box', 0.26, 0.22, 0.15, 0, -0.01, 0.21, 'd'],
             ['sphere', 0.12, 0.12, 0.06, 0, 0.02, -0.16, 'g'],
         ]
-    if kind == 'bow':  # 翠羽獵人弓：雙翼展翅弓臂＋發光弓弦（含 string 標籤）
+    if kind == 'bow':  # 翠羽獵人弓：弧形彎曲雙翼弓臂＋發光弓弦（含 string 標籤）
         return [
             ['box', 0.08, 0.22, 0.08, 0, 0, 0, 'h'],
-            ['sphere', 0.11, 0.11, 0.11, 0, 0, -0.03, 'g'],
-            ['box', 0.06, 0.34, 0.06, 0, 0.25, -0.03, 'a', 0.24, 0, 0],
-            ['box', 0.05, 0.34, 0.05, 0, 0.54, 0.07, 'c', 0.62, 0, 0],
-            ['cone', 0.06, 0.18, 0.06, 0, 0.72, 0.16, 'g', 0.7, 0, 0],
-            ['box', 0.06, 0.34, 0.06, 0, -0.25, -0.03, 'a', -0.24, 0, 0],
-            ['box', 0.05, 0.34, 0.05, 0, -0.54, 0.07, 'c', -0.62, 0, 0],
-            ['cone', 0.06, 0.18, 0.06, 0, -0.72, 0.16, 'g', -0.7 + R, 0, 0],
-            ['box', 0.014, 1.24, 0.014, 0, 0, 0.16, 'g', 0, 0, 0, 'string'],
+            ['sphere', 0.11, 0.11, 0.11, 0, 0, -0.04, 'g'],
+            ['box', 0.06, 0.28, 0.06, 0, 0.22, -0.06, 'a', 0.35, 0, 0],
+            ['box', 0.055, 0.28, 0.055, 0, 0.44, 0.04, 'a', 0.68, 0, 0],
+            ['box', 0.045, 0.26, 0.045, 0, 0.61, 0.18, 'c', 0.98, 0, 0],
+            ['cone', 0.055, 0.16, 0.055, 0, 0.71, 0.29, 'g', 1.05, 0, 0],
+            ['box', 0.06, 0.28, 0.06, 0, -0.22, -0.06, 'a', -0.35, 0, 0],
+            ['box', 0.055, 0.28, 0.055, 0, -0.44, 0.04, 'a', -0.68, 0, 0],
+            ['box', 0.045, 0.26, 0.045, 0, -0.61, 0.18, 'c', -0.98, 0, 0],
+            ['cone', 0.055, 0.16, 0.055, 0, -0.71, 0.29, 'g', -1.05 + R, 0, 0],
+            ['box', 0.014, 1.38, 0.014, 0, 0, 0.28, 'g', 0, 0, 0, 'string'],
         ]
     if kind == 'crossbow':  # 暗影十字弩：蝙蝠翼雙弩臂＋發光弩弦與弩箭（含 string／ammo）
         return [
@@ -176,17 +179,17 @@ def custom_model(kind):
             ['box', 0.88, 0.014, 0.014, 0, 0.05, -0.18, 'g', 0, 0, 0, 'string'],
             ['box', 0.03, 0.03, 0.54, 0, 0.07, -0.1, 'c', 0, 0, 0, 'ammo'],
         ]
-    # sling: 餘燼大彈弓（含 string／ammo）
+    # sling: 餘燼大彈弓（整體約 0.6 倍，含 string／ammo）
     return [
-        ['cyl', 0.065, 0.36, 0.065, 0, 0, 0, 'h'],
-        ['box', 0.065, 0.32, 0.065, -0.11, 0.29, 0, 'a', 0, 0, 0.42],
-        ['box', 0.065, 0.32, 0.065, 0.11, 0.29, 0, 'a', 0, 0, -0.42],
-        ['cone', 0.07, 0.14, 0.07, -0.18, 0.46, 0, 'g'],
-        ['cone', 0.07, 0.14, 0.07, 0.18, 0.46, 0, 'g'],
-        ['box', 0.014, 0.22, 0.014, -0.17, 0.46, 0.06, 'g', -0.6, 0, 0, 'string'],
-        ['box', 0.014, 0.22, 0.014, 0.17, 0.46, 0.06, 'g', -0.6, 0, 0, 'string'],
-        ['box', 0.1, 0.05, 0.03, 0, 0.41, 0.14, 'd', 0, 0, 0, 'string'],
-        ['sphere', 0.07, 0.07, 0.07, 0, 0.41, 0.16, 'g', 0, 0, 0, 'ammo'],
+        ['cyl', 0.04, 0.22, 0.04, 0, 0, 0, 'h'],
+        ['box', 0.04, 0.2, 0.04, -0.07, 0.17, 0, 'a', 0, 0, 0.42],
+        ['box', 0.04, 0.2, 0.04, 0.07, 0.17, 0, 'a', 0, 0, -0.42],
+        ['cone', 0.045, 0.09, 0.045, -0.11, 0.28, 0, 'g'],
+        ['cone', 0.045, 0.09, 0.045, 0.11, 0.28, 0, 'g'],
+        ['box', 0.01, 0.14, 0.01, -0.1, 0.28, 0.04, 'g', -0.6, 0, 0, 'string'],
+        ['box', 0.01, 0.14, 0.01, 0.1, 0.28, 0.04, 'g', -0.6, 0, 0, 'string'],
+        ['box', 0.06, 0.03, 0.02, 0, 0.25, 0.09, 'd', 0, 0, 0, 'string'],
+        ['sphere', 0.045, 0.045, 0.045, 0, 0.25, 0.1, 'g', 0, 0, 0, 'ammo'],
     ]
 
 
@@ -398,8 +401,94 @@ WEAPON_REQ_MAP = {
 }
 
 
+def staff_model(theme):
+    """為頭目／高級魔法杖建立專屬 3D 造型（握把在原點、往 +Y 延伸至約 1.15）。"""
+    if theme == 'oak':  # 橡木魔法杖：雙叉樹枝＋懸浮翡翠核
+        return [
+            ['cyl', 0.055, 1.15, 0.055, 0, 0.2, 0, 'h'],
+            ['cyl', 0.08, 0.06, 0.08, 0, -0.36, 0, 'd'],
+            ['box', 0.05, 0.24, 0.05, -0.09, 0.86, 0, 'h', 0, 0, 0.45],
+            ['box', 0.05, 0.24, 0.05, 0.09, 0.86, 0, 'h', 0, 0, -0.45],
+            ['sphere', 0.16, 0.16, 0.16, 0, 0.96, 0, 'g'],
+            ['cone', 0.06, 0.14, 0.06, -0.16, 1.0, 0, 'c', 0, 0, 0.3],
+            ['cone', 0.06, 0.14, 0.06, 0.16, 1.0, 0, 'c', 0, 0, -0.3],
+        ]
+    if theme == 'glacier':  # 霜翼魔法杖：冰龍雙翼杖頭＋菱形冰核
+        return [
+            ['cyl', 0.05, 1.2, 0.05, 0, 0.22, 0, 'h'],
+            ['cyl', 0.09, 0.07, 0.09, 0, 0.8, 0, 'd'],
+            ['box', 0.22, 0.06, 0.04, -0.14, 0.92, 0, 'c', 0, 0, 0.4],
+            ['box', 0.22, 0.06, 0.04, 0.14, 0.92, 0, 'c', 0, 0, -0.4],
+            ['box', 0.14, 0.14, 0.14, 0, 0.98, 0, 'g', 0, 0, 0.785],
+            ['cone', 0.08, 0.22, 0.08, 0, 1.16, 0, 'c'],
+        ]
+    if theme == 'amethyst':  # 紫晶魔法杖：三叉紫晶皇冠＋雷電核心
+        return [
+            ['cyl', 0.05, 1.2, 0.05, 0, 0.22, 0, 'h'],
+            ['box', 0.12, 0.06, 0.12, 0, 0.8, 0, 'd'],
+            ['cone', 0.06, 0.24, 0.06, -0.12, 0.94, 0, 'c', 0, 0, 0.35],
+            ['cone', 0.06, 0.24, 0.06, 0.12, 0.94, 0, 'c', 0, 0, -0.35],
+            ['sphere', 0.15, 0.15, 0.15, 0, 0.96, 0, 'g'],
+            ['cone', 0.07, 0.22, 0.07, 0, 1.14, 0, 'g'],
+        ]
+    if theme == 'flame':  # 炎龍魔法杖：雙龍角＋懸浮火球
+        return [
+            ['cyl', 0.055, 1.22, 0.055, 0, 0.22, 0, 'h'],
+            ['box', 0.14, 0.08, 0.14, 0, 0.8, 0, 'd'],
+            ['cone', 0.06, 0.28, 0.06, -0.12, 0.96, 0, 'c', 0, 0, 0.3],
+            ['cone', 0.06, 0.28, 0.06, 0.12, 0.96, 0, 'c', 0, 0, -0.3],
+            ['sphere', 0.17, 0.17, 0.17, 0, 0.98, 0, 'g'],
+        ]
+    # molten：熔核魔法杖：黑曜巨爪＋雙環熔核晶
+    return [
+        ['cyl', 0.06, 1.24, 0.06, 0, 0.22, 0, 'h'],
+        ['cyl', 0.1, 0.08, 0.1, 0, 0.8, 0, 'd'],
+        ['box', 0.24, 0.05, 0.24, 0, 0.96, 0, 'd', 0.3, 0, 0.3],
+        ['sphere', 0.19, 0.19, 0.19, 0, 0.98, 0, 'g'],
+        ['cone', 0.06, 0.2, 0.06, -0.16, 1.02, 0, 'g', 0, 0, 0.45],
+        ['cone', 0.06, 0.2, 0.06, 0.16, 1.02, 0, 'g', 0, 0, -0.45],
+        ['cone', 0.08, 0.24, 0.08, 0, 1.18, 0, 'c'],
+    ]
+
+
+# A23：10 把魔法杖（草2、雪3、洞2、熔岩3，涵蓋 ice/fire/thunder 與頭目自訂造型）
+# (id, name, dmg, spd, element, scale, req, dur, rarity, look, needs, theme, desc)
+STAFFS_DEF = [
+    ('dew_staff',      '晨露魔法杖',  6, 0.45, 'ice',     {'int': 'B'}, None, 280, 1,
+     {'blade': '#66e0ff', 'handle': '#573d27', 'guard': '#85c470', 'gem': '#a8ff66'},
+     {'dew_drop': 3, 'stick': 2, 'wisdom_gem': 1}, None, '晨露珠凝結的入門魔法杖，能射出冰涼魔力彈。'),
+    ('oak_staff',      '橡木魔法杖',  9, 0.44, 'thunder', {'int': 'A'}, {'level': 7, 'int': 6}, 380, 3,
+     {'blade': '#a8ff66', 'handle': '#4f3520', 'guard': '#6e4e32', 'gem': '#ffe047'},
+     {'oak_heart': 2, 'wyvern_scale': 2, 'wisdom_gem': 1}, 'oak', '古樹守衛橡木心製成的雙叉法杖，能喚來雷電魔彈。'),
+    ('frost_staff',    '霜花魔法杖', 10, 0.44, 'ice',     {'int': 'A'}, {'level': 6, 'int': 6}, 380, 2,
+     {'blade': '#9be2ff', 'handle': '#3a4a66', 'guard': '#cceeff', 'gem': '#5ce1e6'},
+     {'frost_dust': 3, 'ice_crystal': 2, 'stick': 2}, None, '霜花粉打造的雪原法杖，魔力彈附帶寒冰減速。'),
+    ('aurora_staff',   '極光魔法杖', 12, 0.43, 'ice',     {'int': 'A'}, {'level': 9, 'int': 8}, 450, 3,
+     {'blade': '#7ef2d4', 'handle': '#354966', 'guard': '#d6ecff', 'gem': '#ff88ff'},
+     {'aurora_dust': 3, 'ice_core': 1, 'gold_ingot': 1}, None, '極光粉閃耀夢幻光輝，射出的魔彈能短暫凍住敵人。'),
+    ('glacier_staff',  '霜翼魔法杖', 14, 0.42, 'ice',     {'int': 'S'}, {'level': 10, 'int': 9}, 520, 4,
+     {'blade': '#66d9ff', 'handle': '#2d4159', 'guard': '#d6ecff', 'gem': '#ffffff'},
+     {'frost_wing': 3, 'ice_core': 2, 'wisdom_gem': 1}, 'glacier', '霜翼冰龍雙翼造型的頂級冰杖，蘊含極地寒氣。'),
+    ('glow_staff',     '螢光魔法杖', 11, 0.44, 'thunder', {'int': 'A'}, {'level': 10, 'int': 7}, 420, 3,
+     {'blade': '#66ffdb', 'handle': '#384b5e', 'guard': '#b8c4d9', 'gem': '#ffe600'},
+     {'glow_powder': 3, 'quartz_chip': 2, 'iron_ingot': 1}, None, '洞窟螢光粉打造的雷屬性法杖，在暗處格外明亮。'),
+    ('amethyst_staff', '紫晶魔法杖', 14, 0.42, 'thunder', {'int': 'S'}, {'level': 13, 'int': 9}, 520, 4,
+     {'blade': '#c27dff', 'handle': '#2e2445', 'guard': '#8e83b0', 'gem': '#66f2ff'},
+     {'amethyst_bit': 3, 'thunder_horn': 1, 'gold_ingot': 1}, 'amethyst', '紫晶與雷獸角共鳴的皇冠法杖，容易電暈魔物。'),
+    ('ember_staff',    '餘燼魔法杖', 13, 0.44, 'fire',    {'int': 'A'}, {'level': 14, 'int': 8}, 460, 3,
+     {'blade': '#ff8c2b', 'handle': '#422629', 'guard': '#7a4f54', 'gem': '#ffee44'},
+     {'ember_core': 3, 'ember_plume': 2, 'iron_ingot': 1}, None, '餘燼石點燃的火焰法杖，能射出持續燃燒的火球。'),
+    ('flame_staff',    '炎龍魔法杖', 15, 0.42, 'fire',    {'int': 'S'}, {'level': 16, 'int': 9}, 560, 4,
+     {'blade': '#ff5722', 'handle': '#3b2024', 'guard': '#8a3f38', 'gem': '#ffe047'},
+     {'flame_scale': 3, 'fire_crystal': 2, 'gold_ingot': 1}, 'flame', '炎龍雙角杖頭的強力火杖，魔力彈威猛熾熱。'),
+    ('molten_staff',   '熔核魔法杖', 16, 0.41, 'fire',    {'int': 'S'}, {'level': 18, 'int': 10}, 620, 4,
+     {'blade': '#ff6a2b', 'handle': '#2d2228', 'guard': '#7a6b8f', 'gem': '#ffffff'},
+     {'molten_core': 2, 'obsidian_chip': 3, 'wisdom_gem': 1}, 'molten', '黑曜與熔核晶鍛造的傳說法杖，智慧越高威力越驚人。'),
+]
+
+
 def build_weapons_bundle():
-    """產生 45 把武器的 newItems、forge 配方與 shop.sell 收購價。"""
+    """產生 45 把武器 + 10 把魔法杖（共 55 把）的 newItems、forge 配方與 shop.sell 收購價。"""
     items = []
     forge = []
     sell = {}
@@ -435,4 +524,37 @@ def build_weapons_bundle():
         smin, smax = spec['sell']
         ratio = (dmg - dmin) / max(1, (dmax - dmin))
         sell[wid] = int(round(smin + ratio * (smax - smin)))
+
+    spec = WEAPON_SPEC['staff']
+    dmin, dmax = spec['dmg']
+    smin, smax = spec['sell']
+    for wid, name, dmg, spd, elem, scale, req, dur, rarity, look, needs, theme, desc in STAFFS_DEF:
+        assert len(name) == 5 and name.endswith('魔法杖'), f'{wid} 名稱 {name} 須為五字且結尾魔法杖'
+        wobj = {
+            'kind': 'staff',
+            'damage': dmg,
+            'speed': spd,
+            'element': elem,
+            'scale': scale,
+            'look': look,
+        }
+        if req:
+            wobj['req'] = req
+        if theme:
+            wobj['model'] = staff_model(theme)
+        items.append({
+            'id': wid,
+            'name': name,
+            'type': 'weapon',
+            'weapon': wobj,
+            'durability': dur,
+            'rarity': rarity,
+            'desc': desc,
+            'icon': {'color': look['blade']},
+            'edible': False,
+        })
+        forge.append({'result': {'id': wid, 'count': 1}, 'needs': needs})
+        ratio = (dmg - dmin) / max(1, (dmax - dmin))
+        sell[wid] = int(round(smin + ratio * (smax - smin)))
+
     return items, forge, sell

@@ -314,8 +314,9 @@
         const L = w.look || {};
         const reqStr = w.req ? Object.entries(w.req).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' / ') : '無';
         const sw = (c, label) => c ? `<span style="display:inline-block;padding:1px 6px;border-radius:4px;background:${c};color:#111;font-weight:bold;margin-right:4px;">${label}</span>` : '';
+        const elemZh = { fire: '🔥 火', ice: '❄️ 冰', thunder: '⚡ 雷' }[w.element] || '';
         document.getElementById('info').innerHTML = `
-          <div><strong>${it.name}</strong>（類別：${cls.name} ${w.kind}｜${w.model ? '✨ 自訂頭目造型 ' + w.model.length + ' 部位' : '類別模板'}）</div>
+          <div><strong>${it.name}</strong>（類別：${cls.name} ${w.kind}${elemZh ? '｜屬性：' + elemZh : ''}｜${w.model ? '✨ 自訂頭目造型 ' + w.model.length + ' 部位' : '類別模板'}）</div>
           <div>傷害：<strong>${w.damage}</strong>｜攻速：${w.speed ?? cls.speed}s｜需求：${reqStr}｜耐久：${it.durability || 300}</div>
           <div style="margin:4px 0;">配色：${sw(L.blade, '刃')}${sw(L.handle, '柄')}${sw(L.guard, '護手')}${sw(L.gem, '寶石')}</div>
           <div>說明：${it.desc}</div>

@@ -1,5 +1,28 @@
 # Antigravity 工作紀錄
 
+## 2026-12-22（A23 魔法杖大擴充：四區共 10 把原創魔法杖）
+
+### 完成項目
+- **10 把原創魔法杖（`kind: "staff"`）**（`tools/build_weapons.py`、`tools/build_creatures.py`、`data/creatures.json`）：
+  - **草原（2 把）**：`晨露魔法杖`（ice, 傷害 6）、`橡木魔法杖`（thunder, 傷害 9, 頭目自訂雙叉樹枝造型）。
+  - **雪原（3 把）**：`霜花魔法杖`（ice, 傷害 10）、`極光魔法杖`（ice, 傷害 12）、`霜翼魔法杖`（ice, 傷害 14, 頭目自訂冰龍雙翼造型）。
+  - **洞窟（2 把）**：`螢光魔法杖`（thunder, 傷害 11）、`紫晶魔法杖`（thunder, 傷害 14, 頭目自訂皇冠雷電造型）。
+  - **熔岩（3 把）**：`餘燼魔法杖`（fire, 傷害 13）、`炎龍魔法杖`（fire, 傷害 15, 頭目自訂炎龍雙角造型）、`熔核魔法杖`（fire, 傷害 16, 頭目自訂黑曜巨晶造型）。
+  - 全部皆為五字命名、`scale: {int}`、`req`（level＋int）、`look`、`forge` 鍛造配方與 `shop.sell` 收購價。
+- **順手微調 A18 建議**：`翠羽獵人弓` 增加弓身弧形彎度；`餘燼大彈弓` 整體縮小至約 0.6 倍。
+- **檢查程式與預覽頁**（`tools/check_data.py`、`tools/creature-preview.html`）：
+  - `check_data.py` 支援 `staff`（至少 8 把，damage 6～16）與 `element`（`fire`/`ice`/`thunder`）驗證。
+  - `creature-preview.html` 的「⚔️ 武器」分頁可預覽 10 把魔法杖 3D 模型並顯示火／冰／雷屬性。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`weapons=55` 含 10 把魔法杖、`ALL DATA CHECKS PASSED`）。
+- 瀏覽器檢查（由 Claude Code 實測）：`smoke-test.html` **16 / 16 項全部通過**、魔法杖預覽 10 把正常無錯誤。
+
+### 需轉告 Claude Code 的事項
+- A23 已提交並推送至 `main`。
+
+---
+
 ## 2026-12-22（A19 裝備細分 ＋ A20 畜養標記 ＋ A21 動物產物 ＋ A22 裝備需求）
 
 ### 完成項目

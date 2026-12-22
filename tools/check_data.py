@@ -401,6 +401,7 @@ def check_creatures(base_items, base_monsters):
         'bow':        ('獵人弓', (5, 14),  (0.33, 0.37)),
         'crossbow':   ('十字弩', (7, 18),  (0.85, 0.95)),
         'sling':      ('大彈弓', (3, 9),   (0.26, 0.30)),
+        'staff':      ('魔法杖', (6, 16),  (0.40, 0.48)),
     }
     forge_results = {r['result']['id'] for r in recipes.get('forge', [])}
     weapon_counts = {k: 0 for k in weapon_spec}
@@ -420,6 +421,8 @@ def check_creatures(base_items, base_monsters):
         if 'speed' in w:
             spd = w['speed']
             assert smin <= spd <= smax, f'{wid} speed({spd}) 超出 {kind} 範圍 {smin}~{smax}'
+        if 'element' in w:
+            assert w['element'] in {'fire', 'ice', 'thunder'}, f'{wid} weapon.element 不合法：{w["element"]}'
         look = w.get('look', {})
         for ck in ('blade', 'handle', 'guard'):
             assert re.match(r'^#[0-9a-fA-F]{6}$', look.get(ck, '')), f'{wid} look.{ck} 須為 #xxxxxx'
@@ -439,7 +442,8 @@ def check_creatures(base_items, base_monsters):
     total_weapons = sum(weapon_counts.values())
     assert total_weapons >= 42, f'武器總數({total_weapons})須至少 42 把'
     for k, cnt in weapon_counts.items():
-        assert cnt >= 3, f'武器類別 {k} 數量({cnt})少於 3 把'
+        need = 8 if k == 'staff' else 3
+        assert cnt >= need, f'武器類別 {k} 數量({cnt})少於 {need} 把'
 
     # 規格十二：褲甲、盾牌、背包、飾品檢查
     base_items_full = json.load(open(os.path.join(ROOT, 'data', 'items.json'), encoding='utf-8')).get('items', [])
