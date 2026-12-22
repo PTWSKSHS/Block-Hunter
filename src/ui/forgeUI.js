@@ -4,25 +4,73 @@ import { renderSlot } from './inventoryUI.js';
 import { ITEMS } from '../game/items.js';
 import { RECIPES } from '../game/crafting.js';
 import { enhanceHTML, doEnhance } from './growthUI.js';
+import { WEAPON_CLASSES } from '../game/weapons.js';
 
 const SET_TEXT = { iron: '鐵製套裝：全套再增加 5% 防禦', moss: '苔岩套裝：全套每 5 秒回復 1 生命，且不會被衝撞撞飛' };
+
+// 部位篩選：依物品種類分組（記住上次選的）
+const PARTS = [
+  ['all', '全部'], ['weapon', '武器'], ['head', '頭盔'], ['body', '胸甲'], ['legs', '褲甲'], ['feet', '腿甲'],
+  ['shield', '盾牌'], ['accessory', '飾品'], ['backpack', '背包'], ['other', '其他'],
+];
+function partOf(it) {
+  if (!it) return 'other';
+  if (it.weapon || it.type === 'weapon') return 'weapon';
+  if (it.type === 'armor') return ['head', 'body', 'legs', 'feet'].includes(it.slot) ? it.slot : 'other';
+  if (it.type === 'shield' || it.shield) return 'shield';
+  if (it.type === 'accessory' || it.type === 'charm') return 'accessory';
+  if (it.type === 'backpack') return 'backpack';
+  return 'other';
+}
+const filt = { part: 'all', kind: 'all', ready: false };
+const kindOf = (it) => (it && it.weapon && it.weapon.kind) || 'sword';
 
 export function openForge(game) {
   const p = openPanel(`<h2>⚒ 鍛造台</h2><p class="muted">用魔物素材和礦石打造裝備。打造時會出一題：答對就是 <b style="color:#ffd84a">★精良</b> 品（能力 +10%），答錯也照樣打造。打造好的防具，到背包（E）把它放進裝備欄就能穿上。</p>
     <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button></div>
+    <div id="fgFilter" style="max-width:640px;margin:6px 0"></div>
     <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="fgClose">關閉</button></div>`);
+  const canMake = (r) => Object.entries(r.needs).every(([id, n]) => game.inv.count(id) >= n);
+  // 武器再分種類（單手劍、重戰錘、獵人弓……）
+  const weaponRow = () => {
+    const kc = {};
+    for (const r of RECIPES.forge) { const it = ITEMS[r.result.id]; if (partOf(it) === 'weapon') kc[kindOf(it)] = (kc[kindOf(it)] || 0) + 1; }
+    const keys = Object.keys(WEAPON_CLASSES).filter((k) => kc[k]);
+    return `<div class="row" style="flex-wrap:wrap;gap:4px;margin-top:4px;padding-left:12px;border-left:3px solid #3a6ea5">
+      <button class="btn small ${filt.kind === 'all' ? 'on' : 'gray'}" data-kind="all">全部武器</button>${keys.map((k) =>
+      `<button class="btn small ${filt.kind === k ? 'on' : 'gray'}" data-kind="${k}">${esc(WEAPON_CLASSES[k].name)} ${kc[k]}</button>`).join('')}</div>`;
+  };
+  const renderFilter = () => {
+    const box = p.querySelector('#fgFilter');
+    const cnt = {};
+    for (const r of RECIPES.forge) { const k = partOf(ITEMS[r.result.id]); cnt[k] = (cnt[k] || 0) + 1; }
+    cnt.all = RECIPES.forge.length;
+    box.innerHTML = `<div class="row" style="flex-wrap:wrap;gap:4px">${PARTS.filter(([k]) => cnt[k]).map(([k, n]) =>
+      `<button class="btn small ${filt.part === k ? 'on' : 'gray'}" data-part="${k}">${n} ${cnt[k]}</button>`).join('')}</div>
+      ${filt.part === 'weapon' ? weaponRow() : ''}
+      <label style="display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:15px"><input type="checkbox" id="fgReady" ${filt.ready ? 'checked' : ''} style="width:20px;height:20px">只看材料夠的</label>`;
+    box.querySelectorAll('[data-part]').forEach((b) => b.onclick = () => { filt.part = b.dataset.part; filt.kind = 'all'; renderFilter(); render(); });
+    box.querySelectorAll('[data-kind]').forEach((b) => b.onclick = () => { filt.kind = b.dataset.kind; renderFilter(); render(); });
+    box.querySelector('#fgReady').onchange = (e) => { filt.ready = e.target.checked; render(); };
+  };
   const render = () => {
-    p.querySelector('#fgList').innerHTML = RECIPES.forge.map((r, i) => {
+    const list = RECIPES.forge.map((r, i) => [r, i]).filter(([r]) => {
       const it = ITEMS[r.result.id];
-      const ok = Object.entries(r.needs).every(([id, n]) => game.inv.count(id) >= n);
+      if (filt.part !== 'all' && partOf(it) !== filt.part) return false;
+      if (filt.part === 'weapon' && filt.kind !== 'all' && kindOf(it) !== filt.kind) return false;
+      return !filt.ready || canMake(r);
+    });
+    p.querySelector('#fgList').innerHTML = list.length ? list.map(([r, i]) => {
+      const it = ITEMS[r.result.id];
+      const ok = canMake(r);
       const needs = Object.entries(r.needs).map(([id, n]) => `<span style="color:${game.inv.count(id) >= n ? '#8f8' : '#f99'}">${esc(ITEMS[id].name)} ${game.inv.count(id)}/${n}</span>`).join('、');
       const stat = it.armor ? `防禦 ${Math.round(it.armor * 100)}%．重量 ${it.weight || 0}` : it.weapon ? `攻擊 ${it.weapon.damage}` : it.type === 'charm' ? '護符' : '';
       return `<div class="row" style="background:#1a1d24;border-radius:8px;padding:8px;margin-bottom:6px">
         <div class="slot" data-icon="${r.result.id}"></div>
         <div style="flex:1"><b>${esc(it.name)}</b> <span class="muted">${stat}${it.set ? '．' + SET_TEXT[it.set] : ''}</span><div style="font-size:15px">${needs}</div></div>
         <button class="btn small ${ok ? 'green' : 'gray'}" data-forge="${i}" ${ok ? '' : 'disabled'}>打造</button></div>`;
-    }).join('');
+    }).join('') : `<p class="muted">${filt.ready ? '這一類目前沒有材料夠的裝備，取消「只看材料夠的」可以看全部。' : '這一類沒有可以打造的東西。'}</p>`;
     p.querySelectorAll('[data-icon]').forEach((el) => renderSlot(el, { id: el.dataset.icon, count: 1 }));
     p.querySelectorAll('[data-forge]').forEach((b) => b.onclick = async () => {
       const r = RECIPES.forge[+b.dataset.forge];
@@ -62,11 +110,13 @@ export function openForge(game) {
     p.querySelector('#fgT1').className = `btn small ${t === 1 ? 'on' : 'gray'}`;
     p.querySelector('#fgT2').className = `btn small ${t === 2 ? 'on' : 'gray'}`;
     p.querySelector('#fgList').style.display = t === 1 ? '' : 'none';
+    p.querySelector('#fgFilter').style.display = t === 1 ? '' : 'none';
     p.querySelector('#fgEnh').style.display = t === 2 ? '' : 'none';
     if (t === 2) renderEnh(); else render();
   };
   p.querySelector('#fgT1').onclick = () => tab(1);
   p.querySelector('#fgT2').onclick = () => tab(2);
+  renderFilter();
   render();
   p.querySelector('#fgClose').onclick = () => p.close();
 }
