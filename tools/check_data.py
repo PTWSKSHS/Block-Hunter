@@ -3,6 +3,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -580,6 +581,91 @@ def check_bosses(known_items, known_monsters):
     print(f'bosses OK: {len(bosses)} bosses ({", ".join(b["name"] for b in bosses)})')
 
 
+def check_plants(known_items):
+    ppath = os.path.join(ROOT, 'data', 'plants.js')
+    if not os.path.exists(ppath):
+        print('plants.js 尚未建立，略過檢查')
+        return
+    res = subprocess.run(
+        ['node', '-e', "import('./data/plants.js').then(m=>console.log(JSON.stringify(m.PLANTS)))"],
+        cwd=ROOT, capture_output=True, text=True, encoding='utf-8', check=True
+    )
+    plants = json.loads(res.stdout)
+    assert 40 <= len(plants) <= 120, f'植物數量({len(plants)})須在 40~120 之間'
+
+    pids = set()
+    biome_cnt = {'grass': 0, 'snow': 0, 'lava': 0, 'cave': 0}
+    biome_dens = {'grass': 0.0, 'snow': 0.0, 'lava': 0.0, 'cave': 0.0}
+    dropped_ids = set()
+
+    for p in plants:
+        pid = p.get('id', '')
+        assert re.match(r'^[a-z0-9_]+$', pid) and pid not in pids, f'植物 id 重複或不合法：{pid}'
+        pids.add(pid)
+        assert len(p.get('name', '')) == 3, f'{pid} 植物名稱({p.get("name")})須三個字'
+        bm = p.get('biome')
+        assert bm in biome_cnt, f'{pid} biome 不合法：{bm}'
+        dens = p.get('density', 0)
+        assert 0 < dens <= 0.12, f'{pid} density({dens}) 須在 0~0.12'
+        biome_cnt[bm] += 1
+        biome_dens[bm] += dens
+        if 'light' in p:
+            assert 0 <= p['light'] <= 15, f'{pid} light 超出 0~15'
+
+        pal = p.get('palette', {})
+        for ck, cv in pal.items():
+            assert re.match(r'^#[0-9a-fA-F]{6}$', cv), f'{pid} palette.{ck} 色碼錯誤'
+        pat = p.get('pattern', [])
+        assert pat, f'{pid} pattern 不可為空'
+        for row in pat:
+            assert len(row) == 16, f'{pid} pattern 每列須為 16 格'
+            for ch in row:
+                assert ch == '.' or ch in pal, f'{pid} pattern 字元 {ch} 不在 palette 內'
+
+        for dr in p.get('drops', []):
+            assert dr.get('id') in known_items, f'{pid} 掉落未知物品：{dr.get("id")}'
+            assert 0 < dr.get('chance', 0) <= 1, f'{pid} 掉落機率錯誤'
+            dropped_ids.add(dr['id'])
+
+    for bm in ('grass', 'snow', 'lava'):
+        assert biome_cnt[bm] >= 8, f'區域 {bm} 植物({biome_cnt[bm]})少於 8 種'
+    assert biome_cnt['cave'] >= 6, f'洞窟植物({biome_cnt["cave"]})少於 6 種'
+    for bm, td in biome_dens.items():
+        assert td <= 0.25 + 1e-9, f'區域 {bm} density 總和({td:.3f})超過 0.25'
+
+    for req_ing in ('mushroom', 'wild_herb', 'honey_pot', 'wheat_ear', 'frost_berry', 'chili_pod'):
+        assert req_ing in dropped_ids, f'料理食材 {req_ing} 沒有任何植物可以採到'
+
+    print(f'plants OK: {len(plants)} plants, biomes={biome_cnt}, density={ {k: round(v, 3) for k, v in biome_dens.items()} }')
+
+
+def check_villagers():
+    vpath = os.path.join(ROOT, 'data', 'villagers.json')
+    if not os.path.exists(vpath):
+        print('villagers.json 尚未建立，略過檢查')
+        return
+    data = json.load(open(vpath, encoding='utf-8'))
+    names = data.get('names', [])
+    assert len(names) >= 16, f'villagers names({len(names)}) 少於 16 個'
+    for n in names:
+        assert isinstance(n, str) and len(n) == 2, f'villagers 名字 {n} 須為兩個字'
+
+    chat = data.get('chat', {})
+    req_roles = ['村民', '農夫', '村長', '牧場主人', '學者', '廚師', '鐵匠', '飼育員', '商人', '旅館老闆']
+    for role in req_roles:
+        lines = chat.get(role, [])
+        assert len(lines) >= 6, f'villagers chat.{role} 少於 6 句'
+        for ln in lines:
+            assert isinstance(ln, str) and ln.strip(), f'villagers chat.{role} 不可為空字串'
+
+    english = data.get('english', [])
+    assert len(english) >= 30, f'villagers english({len(english)}) 少於 30 句'
+    for e in english:
+        assert e.get('en', '').strip() and e.get('zh', '').strip(), f'villagers english 格式錯誤：{e}'
+
+    print(f'villagers OK: {len(names)} names, {len(req_roles)} roles, {len(english)} english sentences')
+
+
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     extra_items, extra_monsters = load_extra_story_ids()
@@ -587,6 +673,9 @@ if __name__ == '__main__':
     craft_targets, sell_keys, new_item_map, c_ids = check_creatures(items, monsters)
     check_bosses(items | set(new_item_map.keys()), monsters | c_ids)
     cook_counts = check_cooking(items, set(new_item_map.keys()))
+    cook_ings = {x['id'] for x in json.load(open(os.path.join(ROOT, 'data', 'cooking.json'), encoding='utf-8')).get('newIngredients', [])}
+    check_plants(items | set(new_item_map.keys()) | cook_ings)
+    check_villagers()
     for iid, it in new_item_map.items():
         c_cnt = len(craft_targets.get(iid, set()))
         k_cnt = cook_counts.get(iid, 0)

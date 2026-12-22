@@ -111,6 +111,7 @@
   <script type="module">
     import * as THREE from '../vendor/three.module.js';
     import { buildWeaponModel, buildShieldModel, WEAPON_CLASSES } from '../src/game/weapons.js';
+    import { PLANTS } from '../data/plants.js';
 
     const BIOME_ZH = { grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟' };
     const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑', pack: '群毆' };
@@ -323,6 +324,57 @@
         `;
       }
 
+      function buildPlant(p) {
+        while (root.children.length) root.remove(root.children[0]);
+        animParts = [];
+        const h = p.pattern.length;
+        const cv = document.createElement('canvas');
+        cv.width = 16; cv.height = h;
+        const ctx = cv.getContext('2d');
+        p.pattern.forEach((row, y) => {
+          for (let x = 0; x < 16; x++) {
+            const ch = row[x];
+            if (ch === '.' || !p.palette[ch]) continue;
+            ctx.fillStyle = p.palette[ch];
+            ctx.fillRect(x, y, 1, 1);
+          }
+        });
+        const tex = new THREE.CanvasTexture(cv);
+        tex.magFilter = THREE.NearestFilter;
+        tex.minFilter = THREE.NearestFilter;
+        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+        const geo = new THREE.PlaneGeometry(0.95, 0.95 * (h / 16));
+        const m1 = new THREE.Mesh(geo, mat);
+        const m2 = new THREE.Mesh(geo, mat);
+        m1.rotation.y = Math.PI / 4;
+        m2.rotation.y = -Math.PI / 4;
+        const grp = new THREE.Group();
+        grp.add(m1, m2);
+        grp.position.set(0, 0.48 * (h / 16), 0);
+        root.add(grp);
+        camDist = 1.9;
+        camTargetY = 0.36;
+        const dropsText = p.drops ? p.drops.map((d) => `${itemNameMap[d.id] || d.id}×${d.min}~${d.max}(${Math.round(d.chance * 100)}%)`).join('、') : `${p.name}本身`;
+        const bigUrl = (() => {
+          const c2 = document.createElement('canvas');
+          c2.width = 64; c2.height = h * 4;
+          const x2 = c2.getContext('2d');
+          x2.imageSmoothingEnabled = false;
+          x2.drawImage(cv, 0, 0, 64, h * 4);
+          return c2.toDataURL();
+        })();
+        document.getElementById('info').innerHTML = `
+          <div style="display:flex;gap:14px;align-items:center;">
+            <img src="${bigUrl}" style="background:#0d131c;border:1px solid #2e3d54;border-radius:8px;padding:6px;image-rendering:pixelated;" />
+            <div>
+              <div><strong>${p.name}</strong>（區域：${BIOME_ZH[p.biome] || p.biome}｜密度：${p.density}｜發光：${p.light || 0}）</div>
+              <div>掉落物：${dropsText}${p.self ? '（同時掉落植物本身）' : ''}</div>
+              <div>方塊代號：<code>plant_${p.id}</code></div>
+            </div>
+          </div>
+        `;
+      }
+
       const listEl = document.getElementById('list');
       const filtersEl = document.getElementById('filters');
       document.getElementById('count').textContent = allEntries.length;
@@ -330,6 +382,25 @@
       let activeBiome = 'all';
       function renderList() {
         listEl.innerHTML = '';
+        if (activeBiome === 'plant') {
+          document.getElementById('count').textContent = PLANTS.length;
+          PLANTS.forEach((p, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
+            btn.innerHTML = `
+              <span>${p.name} <small style="color:#9fb0c7;">(${BIOME_ZH[p.biome] || p.biome})</small></span>
+              <span class="tag ${p.light ? 'pack' : ''}">${p.light ? '發光' + p.light : '植物'}</span>
+            `;
+            btn.addEventListener('click', () => {
+              for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
+              btn.classList.add('active');
+              buildPlant(p);
+            });
+            listEl.appendChild(btn);
+          });
+          if (PLANTS.length) buildPlant(PLANTS[0]);
+          return;
+        }
         if (activeBiome === 'shield') {
           document.getElementById('count').textContent = shieldList.length;
           shieldList.forEach((s, idx) => {
@@ -396,7 +467,7 @@
         if (shown.length) buildCreature(shown[0]);
       }
 
-      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器'], ['shield', '🛡️ 盾牌']]) {
+      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器'], ['shield', '🛡️ 盾牌'], ['plant', '🌿 植物']]) {
         const fb = document.createElement('button');
         fb.className = 'ctrl-btn' + (key === 'all' ? ' on' : '');
         fb.textContent = label;

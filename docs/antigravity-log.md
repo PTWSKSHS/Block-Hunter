@@ -1,5 +1,43 @@
 # Antigravity 工作紀錄
 
+## 2026-12-22（A25 村民對話資料與劇情任務接軌）
+
+### 完成項目
+- **新增 `data/villagers.json`**：
+  - `names`：20 個兩字村民名字。
+  - `chat`：10 種職業／角色（`村民`、`農夫`、`村長`、`牧場主人`、`學者`、`廚師`、`鐵匠`、`飼育員`、`商人`、`旅館老闆`），每種 6～7 句，融入生活與小六學科小知識。
+  - `english`：32 句小六程度英語對話與中文翻譯，供城市外國商人使用。
+- **接通劇情任務事件**（`src/game/story.js`）：
+  - 訂閱 `game.on('talk', d => ...)`，在與村民／劇情 NPC（如 `elder`、`smith`）對話時自動呼叫 `markTalked(d.npc)`。
+  - 訂閱 `game.on('town', d => ...)`，在實際走進青苔村（`d.id === 'spawn'`）時推進 `reach` 目標 `'village'`。
+- **更新檢查程式**（`tools/check_data.py`）：新增 `check_villagers()` 檢查名字數、10 種角色句數與 30 句以上英語對話。
+
+### 測試結果
+- `python -I tools/check_data.py` 與 `node --check src/game/story.js`：全部通過（`villagers OK: 20 names, 10 roles, 32 english sentences`、`ALL DATA CHECKS PASSED`）。
+
+### 需轉告 Claude Code 的事項
+- A24 與 A25 皆已在本機完成並通過 `check_data.py`（尚未推送），請協助跑一次 `smoke-test.html`、預覽頁「🌿 植物」分頁，以及青苔村跟林長老說話／進村任務驗收後告知，我再一起提交推送。
+
+---
+
+## 2026-12-22（A24 野外植物擴充：42 種植物與料理食材採集）
+
+### 完成項目
+- **擴充 `data/plants.js` 至 42 種野外植物**（`tools/build_plants.py`、`data/plants.js`）：
+  - 保留原 10 種範例，擴充為 **草原 12 種（總密度 0.215）**、**雪原 10 種（總密度 0.146）**、**熔岩 10 種（總密度 0.145）**、**洞窟 10 種（總密度 0.218）**，每區皆 ≤ 0.25。
+  - **補齊所有植物類料理食材採集來源**：`wild_herb`（青草叢／香草芽／薄荷蕨／迴聲草）、`honey_pot`（蜜露花／蜜糖花）、`wheat_ear`（野麥叢／金燕麥）、`mushroom`（螢光菇／棕傘菇／琥珀菇／寒霜菇／熔岩菇）、`frost_berry`（冰莓叢／雪莓枝）、`chili_pod`（辣椒叢／烈焰椒／火仙掌），並覆蓋青苔傘、莓果、晨露珠、幸運草、日光粉、霜花粉、暖光粉、螢光粉、岩鹽等材料。
+- **強化檢查程式與預覽頁**（`tools/check_data.py`、`tools/creature-preview.html`）：
+  - `check_data.py` 新增 `check_plants`：驗證總數 40～120、各區數量與總密度 ≤ 0.25、三字名、16 格像素與色碼、掉落物品合法性，以及上述 6 項主要料理食材皆有植物可採。
+  - `creature-preview.html` 新增「**🌿 植物**」分頁，支援 3D 交叉面片旋轉檢視與放大像素圖／掉落物資訊。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`plants=42`、`ALL DATA CHECKS PASSED`）。
+
+### 需轉告 Claude Code 的事項
+- A24 已在本機完成並通過 `check_data.py`（尚未推送），請協助跑一次 `smoke-test.html` 與預覽頁「🌿 植物」分頁確認無誤後告知，我再提交推送。
+
+---
+
 ## 2026-12-22（A23 魔法杖大擴充：四區共 10 把原創魔法杖）
 
 ### 完成項目

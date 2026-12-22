@@ -1,5 +1,5 @@
 // 野外植物資料（主執行緒與 Worker 共用，所以用 JS 檔而不是 JSON）
-// 規格見 HANDOFF_ANTIGRAVITY.md 規格十二。名稱三個字。
+// 規格見 HANDOFF_ANTIGRAVITY.md A24。名稱三個字。
 //   id       英文小寫代號（不可重複，方塊會叫 plant_<id>）
 //   name     名稱（三個字）
 //   biome    'grass' 草原、'snow' 雪原、'lava' 熔岩、'cave' 洞窟（地底洞穴的地面）
@@ -11,154 +11,1239 @@
 //   self     有 drops 時是否也掉落植物本身（可以拿去種在別處當裝飾）
 export const PLANTS = [
   {
-    id: 'tallgrass', name: '青草叢', biome: 'grass', density: 0.1,
-    pattern: [
-      '.....a.......a..',
-      '..a..a...a...a..',
-      '..a..ab..a..ba..',
-      '..ab.ab..ab.ba..',
-      '.bab.ab.bab.bab.',
-      '.bab.abbbab.bab.',
-      '.babbabbbabbbab.',
-      'bbabbabbbabbbabb',
+    "id": "tallgrass",
+    "name": "青草叢",
+    "biome": "grass",
+    "density": 0.1,
+    "pattern": [
+      ".....a.......a..",
+      "..a..a...a...a..",
+      "..a..ab..a..ba..",
+      "..ab.ab..ab.ba..",
+      ".bab.ab.bab.bab.",
+      ".bab.abbbab.bab.",
+      ".babbabbbabbbab.",
+      "bbabbabbbabbbabb"
     ],
-    palette: { a: '#8ad860', b: '#4a9a3a' },
-    drops: [{ id: 'wild_herb', min: 1, max: 1, chance: 0.08 }],
+    "palette": {
+      "a": "#8ad860",
+      "b": "#4a9a3a"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.08
+      }
+    ]
   },
   {
-    id: 'yellowbud', name: '小黃花', biome: 'grass', density: 0.012,
-    pattern: [
-      '.....pppp.......',
-      '....ppccpp......',
-      '....ppccpp......',
-      '.....pppp.......',
-      '.......s........',
-      '.......s..l.....',
-      '.....l.s.ll.....',
-      '.....llsll......',
-      '.......s........',
-      '.......s........',
+    "id": "yellowbud",
+    "name": "小黃花",
+    "biome": "grass",
+    "density": 0.012,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
     ],
-    palette: { p: '#ffd83a', c: '#e07a1a', s: '#3a8a30', l: '#5ab848' },
+    "palette": {
+      "p": "#ffd83a",
+      "c": "#e07a1a",
+      "s": "#3a8a30",
+      "l": "#5ab848"
+    }
   },
   {
-    id: 'bellflower', name: '紫鈴花', biome: 'grass', density: 0.008,
-    pattern: [
-      '.......s........',
-      '......ss........',
-      '.....pps..s.....',
-      '....pppp..ss....',
-      '....p..p.pps....',
-      '.........pppp...',
-      '.......s.p..p...',
-      '......ls........',
-      '.......sl.......',
-      '.......s........',
+    "id": "bellflower",
+    "name": "紫鈴花",
+    "biome": "grass",
+    "density": 0.008,
+    "pattern": [
+      ".......s........",
+      "......ss........",
+      ".....pps..s.....",
+      "....pppp..ss....",
+      "....p..p.pps....",
+      ".........pppp...",
+      ".......s.p..p...",
+      "......ls........",
+      ".......sl.......",
+      ".......s........"
     ],
-    palette: { p: '#b070e8', s: '#3a8a30', l: '#5ab848' },
+    "palette": {
+      "p": "#b070e8",
+      "s": "#3a8a30",
+      "l": "#5ab848"
+    }
   },
   {
-    id: 'wildwheat', name: '野麥叢', biome: 'grass', density: 0.005,
-    pattern: [
-      '..y....y....y...',
-      '.yy...yy...yy...',
-      '.yy...yy...yy...',
-      '..yy...yy...yy..',
-      '..s....s....s...',
-      '..s....s....s...',
-      '..s...s.s...s...',
-      '.s....s..s...s..',
-      '.s...s...s....s.',
+    "id": "wildwheat",
+    "name": "野麥叢",
+    "biome": "grass",
+    "density": 0.01,
+    "pattern": [
+      "..y....y....y...",
+      ".yy...yy...yy...",
+      ".yy...yy...yy...",
+      "..yy...yy...yy..",
+      "..s....s....s...",
+      "..s....s....s...",
+      "..s...s.s...s...",
+      ".s....s..s...s..",
+      ".s...s...s....s."
     ],
-    palette: { y: '#f0c850', s: '#b8a050' },
-    drops: [{ id: 'wheat_ear', min: 1, max: 2, chance: 1 }],
+    "palette": {
+      "y": "#f0c850",
+      "s": "#b8a050"
+    },
+    "drops": [
+      {
+        "id": "wheat_ear",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
   },
   {
-    id: 'frostgrass', name: '冰晶草', biome: 'snow', density: 0.03, light: 4,
-    pattern: [
-      '.......a........',
-      '...a...a...a....',
-      '...ab.aba.ab....',
-      '..aab.aba.abb...',
-      '..abb.abb.abb...',
-      '.aabbaabbaabb...',
-      '.abbbabbbabbb...',
+    "id": "nectarflower",
+    "name": "蜜露花",
+    "biome": "grass",
+    "density": 0.012,
+    "pattern": [
+      "...ppp....ppp...",
+      "..ppcpp..ppcpp..",
+      "...ppp....ppp...",
+      "....s......s....",
+      "....s..ll..s....",
+      "....sl.ss.ls....",
+      ".....ssssss.....",
+      ".......ss.......",
+      ".......ss......."
     ],
-    palette: { a: '#e8fbff', b: '#7fd8f0' },
+    "palette": {
+      "p": "#ff9ed2",
+      "c": "#ffd83a",
+      "s": "#3a8a30",
+      "l": "#66c952"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      }
+    ],
+    "self": true
   },
   {
-    id: 'frostberry', name: '冰莓叢', biome: 'snow', density: 0.008,
-    pattern: [
-      '.....gghgg......',
-      '...gghrgghg.....',
-      '..ghrgghgrhg....',
-      '..gghgrghggg....',
-      '.ghrggghgrgg....',
-      '..gghgrghggh....',
-      '...ggh.s.hg.....',
-      '.......s........',
+    "id": "honeysuckle",
+    "name": "蜜糖花",
+    "biome": "grass",
+    "density": 0.008,
+    "light": 2,
+    "pattern": [
+      ".......s........",
+      "......ss........",
+      ".....pps..s.....",
+      "....pppp..ss....",
+      "....p..p.pps....",
+      ".........pppp...",
+      ".......s.p..p...",
+      "......ls........",
+      ".......sl.......",
+      ".......s........"
     ],
-    palette: { g: '#4a8a7a', h: '#6ab0a0', r: '#7ce4ff', s: '#5a4a3a' },
-    drops: [{ id: 'frost_berry', min: 1, max: 3, chance: 1 }],
+    "palette": {
+      "p": "#ffe878",
+      "s": "#4a963c",
+      "l": "#7be064"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
   },
   {
-    id: 'flameflower', name: '火焰花', biome: 'lava', density: 0.015, light: 6,
-    pattern: [
-      '.......y........',
-      '......yoy.......',
-      '.....yoroy......',
-      '.....orrro......',
-      '......oro.......',
-      '.......s........',
-      '......ls........',
-      '.......sl.......',
-      '.......s........',
+    "id": "herbsprout",
+    "name": "香草芽",
+    "biome": "grass",
+    "density": 0.015,
+    "pattern": [
+      "..l..........l..",
+      ".lll...ll...lll.",
+      "..lll.llll.lll..",
+      "...llllllllll...",
+      "....llssssll....",
+      "..lll.ssss.lll..",
+      "......ssss......",
+      ".....ssssss....."
     ],
-    palette: { y: '#ffe060', o: '#ff8a20', r: '#e83a1a', s: '#5a3a2a', l: '#8a5a3a' },
+    "palette": {
+      "l": "#6ee072",
+      "s": "#387d3b"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
   },
   {
-    id: 'chilibush', name: '辣椒叢', biome: 'lava', density: 0.008,
-    pattern: [
-      '.....gghgg......',
-      '...gghrgghg.....',
-      '..ghrrgghrhg....',
-      '..gghrrghrgg....',
-      '.ghggrhggrgg....',
-      '..gghgrghggh....',
-      '...ggh.s.hg.....',
-      '.......s........',
+    "id": "cloverpatch",
+    "name": "幸運草",
+    "biome": "grass",
+    "density": 0.012,
+    "pattern": [
+      "....gg....gg....",
+      "...gggg..gggg...",
+      "....gg.dd.gg....",
+      "...gg.dddd.gg...",
+      "..gggg.ss.gggg..",
+      "...gg..ss..gg...",
+      ".......ss.......",
+      "......ssss......"
     ],
-    palette: { g: '#6a7a3a', h: '#8a9a4a', r: '#e84830', s: '#5a3a2a' },
-    drops: [{ id: 'chili_pod', min: 1, max: 2, chance: 1 }],
+    "palette": {
+      "g": "#4db853",
+      "d": "#8ef584",
+      "s": "#2e7534"
+    },
+    "drops": [
+      {
+        "id": "clover_leaf",
+        "min": 1,
+        "max": 1,
+        "chance": 0.7
+      }
+    ],
+    "self": true
   },
   {
-    id: 'drygrass', name: '枯草叢', biome: 'lava', density: 0.04,
-    pattern: [
-      '...a........a...',
-      '...a..a.....a...',
-      '..ab..a..a..ab..',
-      '..ab.ab..a..ab..',
-      '.bab.ab.bab.bab.',
-      '.babbabbbab.bab.',
-      'bbabbabbbabbbabb',
+    "id": "sunflower",
+    "name": "向陽花",
+    "biome": "grass",
+    "density": 0.008,
+    "light": 3,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
     ],
-    palette: { a: '#c8a060', b: '#8a6a3a' },
-    drops: [{ id: 'stick', min: 1, max: 1, chance: 0.2 }],
+    "palette": {
+      "p": "#ffe033",
+      "c": "#7a4a1e",
+      "s": "#3d8f34",
+      "l": "#6bd15a"
+    },
+    "drops": [
+      {
+        "id": "sun_pollen",
+        "min": 1,
+        "max": 1,
+        "chance": 0.8
+      }
+    ],
+    "self": true
   },
   {
-    id: 'glowshroom', name: '螢光菇', biome: 'cave', density: 0.06, light: 9,
-    pattern: [
-      '....cccccc......',
-      '...ccdccdcc.....',
-      '..cccccccccc....',
-      '..cdccccccdc....',
-      '.....ssss.......',
-      '.....ssss.......',
-      '.....ssss.......',
-      '....ssssss......',
+    "id": "berrybush",
+    "name": "野莓叢",
+    "biome": "grass",
+    "density": 0.01,
+    "pattern": [
+      ".....gghgg......",
+      "...gghrgghg.....",
+      "..ghrgghgrhg....",
+      "..gghgrghggg....",
+      ".ghrggghgrgg....",
+      "..gghgrghggh....",
+      "...ggh.s.hg.....",
+      ".......s........"
     ],
-    palette: { c: '#5ae8c8', d: '#d8fff4', s: '#e8e0c8' },
-    drops: [{ id: 'mushroom', min: 1, max: 1, chance: 1 }],
-    self: true,
+    "palette": {
+      "g": "#3f8a42",
+      "h": "#64ba68",
+      "r": "#ff5268",
+      "s": "#5a3a2a"
+    },
+    "drops": [
+      {
+        "id": "berry_seed",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
   },
+  {
+    "id": "dewleaf",
+    "name": "晨露葉",
+    "biome": "grass",
+    "density": 0.01,
+    "light": 2,
+    "pattern": [
+      "......ll..ll....",
+      ".....lllllll....",
+      "....ll..s..ll...",
+      "........s.......",
+      "....ll..s.......",
+      "...llll.s..ll...",
+      ".....ll.s.lll...",
+      "........s......."
+    ],
+    "palette": {
+      "l": "#5ce1e6",
+      "s": "#3c8c64"
+    },
+    "drops": [
+      {
+        "id": "dew_drop",
+        "min": 1,
+        "max": 1,
+        "chance": 0.8
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "goldoat",
+    "name": "金燕麥",
+    "biome": "grass",
+    "density": 0.01,
+    "pattern": [
+      "..y....y....y...",
+      ".yy...yy...yy...",
+      ".yy...yy...yy...",
+      "..yy...yy...yy..",
+      "..s....s....s...",
+      "..s....s....s...",
+      "..s...s.s...s...",
+      ".s....s..s...s..",
+      ".s...s...s....s."
+    ],
+    "palette": {
+      "y": "#ffe680",
+      "s": "#c9a64b"
+    },
+    "drops": [
+      {
+        "id": "wheat_ear",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "frostgrass",
+    "name": "冰晶草",
+    "biome": "snow",
+    "density": 0.03,
+    "light": 4,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#e8fbff",
+      "b": "#7fd8f0"
+    }
+  },
+  {
+    "id": "frostberry",
+    "name": "冰莓叢",
+    "biome": "snow",
+    "density": 0.012,
+    "pattern": [
+      ".....gghgg......",
+      "...gghrgghg.....",
+      "..ghrgghgrhg....",
+      "..gghgrghggg....",
+      ".ghrggghgrgg....",
+      "..gghgrghggh....",
+      "...ggh.s.hg.....",
+      ".......s........"
+    ],
+    "palette": {
+      "g": "#4a8a7a",
+      "h": "#6ab0a0",
+      "r": "#7ce4ff",
+      "s": "#5a4a3a"
+    },
+    "drops": [
+      {
+        "id": "frost_berry",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  {
+    "id": "snowberry",
+    "name": "雪莓枝",
+    "biome": "snow",
+    "density": 0.01,
+    "light": 2,
+    "pattern": [
+      ".....gghgg......",
+      "...gghrgghg.....",
+      "..ghrgghgrhg....",
+      "..gghgrghggg....",
+      ".ghrggghgrgg....",
+      "..gghgrghggh....",
+      "...ggh.s.hg.....",
+      ".......s........"
+    ],
+    "palette": {
+      "g": "#5b9aa8",
+      "h": "#8cd2e0",
+      "r": "#ffffff",
+      "s": "#4e4238"
+    },
+    "drops": [
+      {
+        "id": "frost_berry",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "frostflower",
+    "name": "霜雪花",
+    "biome": "snow",
+    "density": 0.014,
+    "light": 3,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#c4f0ff",
+      "c": "#4da6ff",
+      "s": "#4e7c96",
+      "l": "#7dbad9"
+    },
+    "drops": [
+      {
+        "id": "frost_dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.8
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "snowlotus",
+    "name": "雪蓮花",
+    "biome": "snow",
+    "density": 0.01,
+    "light": 5,
+    "pattern": [
+      "....pp....pp....",
+      "..pppp.cc.pppp..",
+      "..pppppccppppp..",
+      "...pppppppppp...",
+      "..gggggggggggg..",
+      "...gggggggggg..."
+    ],
+    "palette": {
+      "p": "#e6f9ff",
+      "c": "#ffe866",
+      "g": "#5ba3b8"
+    },
+    "drops": [
+      {
+        "id": "snow_pearl",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "mintfern",
+    "name": "薄荷蕨",
+    "biome": "snow",
+    "density": 0.014,
+    "pattern": [
+      "..l..........l..",
+      ".lll...ll...lll.",
+      "..lll.llll.lll..",
+      "...llllllllll...",
+      "....llssssll....",
+      "..lll.ssss.lll..",
+      "......ssss......",
+      ".....ssssss....."
+    ],
+    "palette": {
+      "l": "#7ef2d4",
+      "s": "#3e7d74"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "aurorafern",
+    "name": "極光蕨",
+    "biome": "snow",
+    "density": 0.012,
+    "light": 7,
+    "pattern": [
+      "..l..........l..",
+      ".lll...ll...lll.",
+      "..lll.llll.lll..",
+      "...llllllllll...",
+      "....llssssll....",
+      "..lll.ssss.lll..",
+      "......ssss......",
+      ".....ssssss....."
+    ],
+    "palette": {
+      "l": "#8cffd9",
+      "s": "#5b72b8"
+    },
+    "drops": [
+      {
+        "id": "aurora_dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "icebell",
+    "name": "冰鈴蘭",
+    "biome": "snow",
+    "density": 0.012,
+    "light": 4,
+    "pattern": [
+      ".......s........",
+      "......ss........",
+      ".....pps..s.....",
+      "....pppp..ss....",
+      "....p..p.pps....",
+      ".........pppp...",
+      ".......s.p..p...",
+      "......ls........",
+      ".......sl.......",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#b3e5ff",
+      "s": "#4b7a8c",
+      "l": "#82bcd4"
+    }
+  },
+  {
+    "id": "chillcap",
+    "name": "寒霜菇",
+    "biome": "snow",
+    "density": 0.016,
+    "light": 3,
+    "pattern": [
+      "....cccccc......",
+      "...ccdccdcc.....",
+      "..cccccccccc....",
+      "..cdccccccdc....",
+      ".....ssss.......",
+      ".....ssss.......",
+      ".....ssss.......",
+      "....ssssss......"
+    ],
+    "palette": {
+      "c": "#7ce4ff",
+      "d": "#ffffff",
+      "s": "#cfe4f2"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 1,
+        "chance": 0.9
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "pinecone",
+    "name": "雪松芽",
+    "biome": "snow",
+    "density": 0.016,
+    "pattern": [
+      ".....a.......a..",
+      "..a..a...a...a..",
+      "..a..ab..a..ba..",
+      "..ab.ab..ab.ba..",
+      ".bab.ab.bab.bab.",
+      ".bab.abbbab.bab.",
+      ".babbabbbabbbab.",
+      "bbabbabbbabbbabb"
+    ],
+    "palette": {
+      "a": "#9ad6c8",
+      "b": "#4a7a78"
+    },
+    "drops": [
+      {
+        "id": "stick",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "flameflower",
+    "name": "火焰花",
+    "biome": "lava",
+    "density": 0.015,
+    "light": 6,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#ff8a20",
+      "c": "#ffe060",
+      "s": "#5a3a2a",
+      "l": "#8a5a3a"
+    }
+  },
+  {
+    "id": "chilibush",
+    "name": "辣椒叢",
+    "biome": "lava",
+    "density": 0.012,
+    "pattern": [
+      ".....gghgg......",
+      "...gghrgghg.....",
+      "..ghrgghgrhg....",
+      "..gghgrghggg....",
+      ".ghrggghgrgg....",
+      "..gghgrghggh....",
+      "...ggh.s.hg.....",
+      ".......s........"
+    ],
+    "palette": {
+      "g": "#6a7a3a",
+      "h": "#8a9a4a",
+      "r": "#e84830",
+      "s": "#5a3a2a"
+    },
+    "drops": [
+      {
+        "id": "chili_pod",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  {
+    "id": "drygrass",
+    "name": "枯草叢",
+    "biome": "lava",
+    "density": 0.04,
+    "pattern": [
+      ".....a.......a..",
+      "..a..a...a...a..",
+      "..a..ab..a..ba..",
+      "..ab.ab..ab.ba..",
+      ".bab.ab.bab.bab.",
+      ".bab.abbbab.bab.",
+      ".babbabbbabbbab.",
+      "bbabbabbbabbbabb"
+    ],
+    "palette": {
+      "a": "#c8a060",
+      "b": "#8a6a3a"
+    },
+    "drops": [
+      {
+        "id": "stick",
+        "min": 1,
+        "max": 1,
+        "chance": 0.2
+      }
+    ]
+  },
+  {
+    "id": "blazepepper",
+    "name": "烈焰椒",
+    "biome": "lava",
+    "density": 0.01,
+    "light": 4,
+    "pattern": [
+      ".....gghgg......",
+      "...gghrgghg.....",
+      "..ghrgghgrhg....",
+      "..gghgrghggg....",
+      ".ghrggghgrgg....",
+      "..gghgrghggh....",
+      "...ggh.s.hg.....",
+      ".......s........"
+    ],
+    "palette": {
+      "g": "#7a4a2a",
+      "h": "#a86838",
+      "r": "#ff5722",
+      "s": "#42261e"
+    },
+    "drops": [
+      {
+        "id": "chili_pod",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "sparkweed",
+    "name": "火星草",
+    "biome": "lava",
+    "density": 0.016,
+    "light": 5,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#ffb84d",
+      "b": "#cc441a"
+    },
+    "drops": [
+      {
+        "id": "ember_dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.7
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "magmacap",
+    "name": "熔岩菇",
+    "biome": "lava",
+    "density": 0.012,
+    "light": 6,
+    "pattern": [
+      "....cccccc......",
+      "...ccdccdcc.....",
+      "..cccccccccc....",
+      "..cdccccccdc....",
+      ".....ssss.......",
+      ".....ssss.......",
+      ".....ssss.......",
+      "....ssssss......"
+    ],
+    "palette": {
+      "c": "#ff5722",
+      "d": "#ffe066",
+      "s": "#6e4e4e"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 1,
+        "chance": 0.8
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "cinderfern",
+    "name": "灰燼蕨",
+    "biome": "lava",
+    "density": 0.012,
+    "pattern": [
+      "..l..........l..",
+      ".lll...ll...lll.",
+      "..lll.llll.lll..",
+      "...llllllllll...",
+      "....llssssll....",
+      "..lll.ssss.lll..",
+      "......ssss......",
+      ".....ssssss....."
+    ],
+    "palette": {
+      "l": "#b88c68",
+      "s": "#5c4238"
+    },
+    "drops": [
+      {
+        "id": "coal",
+        "min": 1,
+        "max": 1,
+        "chance": 0.45
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "flamecactus",
+    "name": "火仙掌",
+    "biome": "lava",
+    "density": 0.01,
+    "light": 2,
+    "pattern": [
+      "......gggg......",
+      "......gddg......",
+      "..gg..gggg..gg..",
+      "..gg..gggg..gg..",
+      "..gggggggggggg..",
+      "......gggg......",
+      "......gddg......",
+      ".....gggggg....."
+    ],
+    "palette": {
+      "g": "#8a5e3b",
+      "d": "#ff7733"
+    },
+    "drops": [
+      {
+        "id": "chili_pod",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "emberlotus",
+    "name": "炎蓮花",
+    "biome": "lava",
+    "density": 0.008,
+    "light": 7,
+    "pattern": [
+      "....pp....pp....",
+      "..pppp.cc.pppp..",
+      "..pppppccppppp..",
+      "...pppppppppp...",
+      "..gggggggggggg..",
+      "...gggggggggg..."
+    ],
+    "palette": {
+      "p": "#ff6a2b",
+      "c": "#ffee55",
+      "g": "#5c3832"
+    },
+    "drops": [
+      {
+        "id": "ember_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "ashbell",
+    "name": "赤鈴花",
+    "biome": "lava",
+    "density": 0.01,
+    "light": 4,
+    "pattern": [
+      ".......s........",
+      "......ss........",
+      ".....pps..s.....",
+      "....pppp..ss....",
+      "....p..p.pps....",
+      ".........pppp...",
+      ".......s.p..p...",
+      "......ls........",
+      ".......sl.......",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#ff6644",
+      "s": "#6b4436",
+      "l": "#9c6648"
+    }
+  },
+  {
+    "id": "glowshroom",
+    "name": "螢光菇",
+    "biome": "cave",
+    "density": 0.055,
+    "light": 9,
+    "pattern": [
+      "....cccccc......",
+      "...ccdccdcc.....",
+      "..cccccccccc....",
+      "..cdccccccdc....",
+      ".....ssss.......",
+      ".....ssss.......",
+      ".....ssss.......",
+      "....ssssss......"
+    ],
+    "palette": {
+      "c": "#5ae8c8",
+      "d": "#d8fff4",
+      "s": "#e8e0c8"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "browncap",
+    "name": "棕傘菇",
+    "biome": "cave",
+    "density": 0.03,
+    "pattern": [
+      ".....cccc.......",
+      "....ccddcc......",
+      "...cccccccc.....",
+      "......ss........",
+      "......ss...ccc..",
+      "......ss..ccdcc.",
+      ".....ssss...s...",
+      "....ssssss.sss.."
+    ],
+    "palette": {
+      "c": "#b88252",
+      "d": "#ebd2b0",
+      "s": "#dfd3c3"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "ambercap",
+    "name": "琥珀菇",
+    "biome": "cave",
+    "density": 0.02,
+    "light": 6,
+    "pattern": [
+      "....cccccc......",
+      "...ccdccdcc.....",
+      "..cccccccccc....",
+      "..cdccccccdc....",
+      ".....ssss.......",
+      ".....ssss.......",
+      ".....ssss.......",
+      "....ssssss......"
+    ],
+    "palette": {
+      "c": "#ffaa33",
+      "d": "#fff0a8",
+      "s": "#e6d8be"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "mossshroom",
+    "name": "青苔菇",
+    "biome": "cave",
+    "density": 0.022,
+    "light": 3,
+    "pattern": [
+      ".....cccc.......",
+      "....ccddcc......",
+      "...cccccccc.....",
+      "......ss........",
+      "......ss...ccc..",
+      "......ss..ccdcc.",
+      ".....ssss...s...",
+      "....ssssss.sss.."
+    ],
+    "palette": {
+      "c": "#66c968",
+      "d": "#b8ffb0",
+      "s": "#cfd6c5"
+    },
+    "drops": [
+      {
+        "id": "spore_cap",
+        "min": 1,
+        "max": 1,
+        "chance": 0.85
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "lumifern",
+    "name": "發光蕨",
+    "biome": "cave",
+    "density": 0.02,
+    "light": 7,
+    "pattern": [
+      "..l..........l..",
+      ".lll...ll...lll.",
+      "..lll.llll.lll..",
+      "...llllllllll...",
+      "....llssssll....",
+      "..lll.ssss.lll..",
+      "......ssss......",
+      ".....ssssss....."
+    ],
+    "palette": {
+      "l": "#66ffdb",
+      "s": "#326e68"
+    },
+    "drops": [
+      {
+        "id": "glow_powder",
+        "min": 1,
+        "max": 1,
+        "chance": 0.7
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "crystalreed",
+    "name": "紫晶草",
+    "biome": "cave",
+    "density": 0.018,
+    "light": 6,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#e0b3ff",
+      "b": "#944dff"
+    },
+    "drops": [
+      {
+        "id": "amethyst_bit",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "saltcrystal",
+    "name": "鹽晶草",
+    "biome": "cave",
+    "density": 0.018,
+    "light": 4,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#ffffff",
+      "b": "#c9d6e8"
+    },
+    "drops": [
+      {
+        "id": "rock_salt",
+        "min": 1,
+        "max": 2,
+        "chance": 0.9
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "quartzbud",
+    "name": "白晶花",
+    "biome": "cave",
+    "density": 0.012,
+    "light": 5,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#e6f2ff",
+      "c": "#7ce4ff",
+      "s": "#5c6b7a",
+      "l": "#8ea2b8"
+    },
+    "drops": [
+      {
+        "id": "quartz_chip",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "echofern",
+    "name": "迴聲草",
+    "biome": "cave",
+    "density": 0.013,
+    "light": 5,
+    "pattern": [
+      "......ll..ll....",
+      ".....lllllll....",
+      "....ll..s..ll...",
+      "........s.......",
+      "....ll..s.......",
+      "...llll.s..ll...",
+      ".....ll.s.lll...",
+      "........s......."
+    ],
+    "palette": {
+      "l": "#a88eff",
+      "s": "#4b3f73"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.7
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "thunderbud",
+    "name": "雷鳴花",
+    "biome": "cave",
+    "density": 0.01,
+    "light": 8,
+    "pattern": [
+      "...ppp....ppp...",
+      "..ppcpp..ppcpp..",
+      "...ppp....ppp...",
+      "....s......s....",
+      "....s..ll..s....",
+      "....sl.ss.ls....",
+      ".....ssssss.....",
+      ".......ss.......",
+      ".......ss......."
+    ],
+    "palette": {
+      "p": "#ffe047",
+      "c": "#66f2ff",
+      "s": "#484066",
+      "l": "#7a6ea6"
+    },
+    "drops": [
+      {
+        "id": "thunder_dust",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
+  }
 ];

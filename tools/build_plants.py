@@ -1,0 +1,248 @@
+# 產生 data/plants.js（42 種野外植物：草12、雪10、熔岩10、洞窟10，保留原 10 種範例）
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# 幾種 16 格寬的像素模板（可搭配不同 palette 產生多樣植物外型）
+TPL = {
+    'grass_tuft': [
+        '.....a.......a..',
+        '..a..a...a...a..',
+        '..a..ab..a..ba..',
+        '..ab.ab..ab.ba..',
+        '.bab.ab.bab.bab.',
+        '.bab.abbbab.bab.',
+        '.babbabbbabbbab.',
+        'bbabbabbbabbbabb',
+    ],
+    'flower_round': [
+        '.....pppp.......',
+        '....ppccpp......',
+        '....ppccpp......',
+        '.....pppp.......',
+        '.......s........',
+        '.......s..l.....',
+        '.....l.s.ll.....',
+        '.....llsll......',
+        '.......s........',
+        '.......s........',
+    ],
+    'flower_bell': [
+        '.......s........',
+        '......ss........',
+        '.....pps..s.....',
+        '....pppp..ss....',
+        '....p..p.pps....',
+        '.........pppp...',
+        '.......s.p..p...',
+        '......ls........',
+        '.......sl.......',
+        '.......s........',
+    ],
+    'flower_twin': [
+        '...ppp....ppp...',
+        '..ppcpp..ppcpp..',
+        '...ppp....ppp...',
+        '....s......s....',
+        '....s..ll..s....',
+        '....sl.ss.ls....',
+        '.....ssssss.....',
+        '.......ss.......',
+        '.......ss.......',
+    ],
+    'wheat': [
+        '..y....y....y...',
+        '.yy...yy...yy...',
+        '.yy...yy...yy...',
+        '..yy...yy...yy..',
+        '..s....s....s...',
+        '..s....s....s...',
+        '..s...s.s...s...',
+        '.s....s..s...s..',
+        '.s...s...s....s.',
+    ],
+    'berry_bush': [
+        '.....gghgg......',
+        '...gghrgghg.....',
+        '..ghrgghgrhg....',
+        '..gghgrghggg....',
+        '.ghrggghgrgg....',
+        '..gghgrghggh....',
+        '...ggh.s.hg.....',
+        '.......s........',
+    ],
+    'crystal_spire': [
+        '.......a........',
+        '...a...a...a....',
+        '...ab.aba.ab....',
+        '..aab.aba.abb...',
+        '..abb.abb.abb...',
+        '.aabbaabbaabb...',
+        '.abbbabbbabbb...',
+    ],
+    'mushroom_cap': [
+        '....cccccc......',
+        '...ccdccdcc.....',
+        '..cccccccccc....',
+        '..cdccccccdc....',
+        '.....ssss.......',
+        '.....ssss.......',
+        '.....ssss.......',
+        '....ssssss......',
+    ],
+    'mushroom_tall': [
+        '.....cccc.......',
+        '....ccddcc......',
+        '...cccccccc.....',
+        '......ss........',
+        '......ss...ccc..',
+        '......ss..ccdcc.',
+        '.....ssss...s...',
+        '....ssssss.sss..',
+    ],
+    'fern': [
+        '..l..........l..',
+        '.lll...ll...lll.',
+        '..lll.llll.lll..',
+        '...llllllllll...',
+        '....llssssll....',
+        '..lll.ssss.lll..',
+        '......ssss......',
+        '.....ssssss.....',
+    ],
+    'vine_sprout': [
+        '......ll..ll....',
+        '.....lllllll....',
+        '....ll..s..ll...',
+        '........s.......',
+        '....ll..s.......',
+        '...llll.s..ll...',
+        '.....ll.s.lll...',
+        '........s.......',
+    ],
+    'clover': [
+        '....gg....gg....',
+        '...gggg..gggg...',
+        '....gg.dd.gg....',
+        '...gg.dddd.gg...',
+        '..gggg.ss.gggg..',
+        '...gg..ss..gg...',
+        '.......ss.......',
+        '......ssss......',
+    ],
+    'cactus_mini': [
+        '......gggg......',
+        '......gddg......',
+        '..gg..gggg..gg..',
+        '..gg..gggg..gg..',
+        '..gggggggggggg..',
+        '......gggg......',
+        '......gddg......',
+        '.....gggggg.....',
+    ],
+    'lotus': [
+        '....pp....pp....',
+        '..pppp.cc.pppp..',
+        '..pppppccppppp..',
+        '...pppppppppp...',
+        '..gggggggggggg..',
+        '...gggggggggg...',
+    ],
+}
+
+# (id, name, biome, density, light, tpl, palette, drops, self)
+PLANTS_SPEC = [
+    # === 草原 grass（12 種，density 總和 = 0.215 <= 0.25）===
+    ('tallgrass',    '青草叢', 'grass', 0.100, 0, 'grass_tuft',   {'a': '#8ad860', 'b': '#4a9a3a'}, [('wild_herb', 1, 1, 0.08)], False),
+    ('yellowbud',    '小黃花', 'grass', 0.012, 0, 'flower_round', {'p': '#ffd83a', 'c': '#e07a1a', 's': '#3a8a30', 'l': '#5ab848'}, None, False),
+    ('bellflower',   '紫鈴花', 'grass', 0.008, 0, 'flower_bell',  {'p': '#b070e8', 's': '#3a8a30', 'l': '#5ab848'}, None, False),
+    ('wildwheat',    '野麥叢', 'grass', 0.010, 0, 'wheat',        {'y': '#f0c850', 's': '#b8a050'}, [('wheat_ear', 1, 2, 1.0)], False),
+    ('nectarflower', '蜜露花', 'grass', 0.012, 0, 'flower_twin',  {'p': '#ff9ed2', 'c': '#ffd83a', 's': '#3a8a30', 'l': '#66c952'}, [('honey_pot', 1, 1, 1.0)], True),
+    ('honeysuckle',  '蜜糖花', 'grass', 0.008, 2, 'flower_bell',  {'p': '#ffe878', 's': '#4a963c', 'l': '#7be064'}, [('honey_pot', 1, 2, 1.0)], True),
+    ('herbsprout',   '香草芽', 'grass', 0.015, 0, 'fern',         {'l': '#6ee072', 's': '#387d3b'}, [('wild_herb', 1, 2, 1.0)], True),
+    ('cloverpatch',  '幸運草', 'grass', 0.012, 0, 'clover',       {'g': '#4db853', 'd': '#8ef584', 's': '#2e7534'}, [('clover_leaf', 1, 1, 0.7)], True),
+    ('sunflower',    '向陽花', 'grass', 0.008, 3, 'flower_round', {'p': '#ffe033', 'c': '#7a4a1e', 's': '#3d8f34', 'l': '#6bd15a'}, [('sun_pollen', 1, 1, 0.8)], True),
+    ('berrybush',    '野莓叢', 'grass', 0.010, 0, 'berry_bush',   {'g': '#3f8a42', 'h': '#64ba68', 'r': '#ff5268', 's': '#5a3a2a'}, [('berry_seed', 1, 2, 1.0)], True),
+    ('dewleaf',      '晨露葉', 'grass', 0.010, 2, 'vine_sprout',  {'l': '#5ce1e6', 's': '#3c8c64'}, [('dew_drop', 1, 1, 0.8)], True),
+    ('goldoat',      '金燕麥', 'grass', 0.010, 0, 'wheat',        {'y': '#ffe680', 's': '#c9a64b'}, [('wheat_ear', 1, 2, 1.0)], True),
+
+    # === 雪原 snow（10 種，density 總和 = 0.146 <= 0.25）===
+    ('frostgrass',   '冰晶草', 'snow', 0.030, 4, 'crystal_spire', {'a': '#e8fbff', 'b': '#7fd8f0'}, None, False),
+    ('frostberry',   '冰莓叢', 'snow', 0.012, 0, 'berry_bush',    {'g': '#4a8a7a', 'h': '#6ab0a0', 'r': '#7ce4ff', 's': '#5a4a3a'}, [('frost_berry', 1, 3, 1.0)], False),
+    ('snowberry',    '雪莓枝', 'snow', 0.010, 2, 'berry_bush',    {'g': '#5b9aa8', 'h': '#8cd2e0', 'r': '#ffffff', 's': '#4e4238'}, [('frost_berry', 1, 2, 1.0)], True),
+    ('frostflower',  '霜雪花', 'snow', 0.014, 3, 'flower_round',  {'p': '#c4f0ff', 'c': '#4da6ff', 's': '#4e7c96', 'l': '#7dbad9'}, [('frost_dust', 1, 1, 0.8)], True),
+    ('snowlotus',    '雪蓮花', 'snow', 0.010, 5, 'lotus',         {'p': '#e6f9ff', 'c': '#ffe866', 'g': '#5ba3b8'}, [('snow_pearl', 1, 1, 0.6)], True),
+    ('mintfern',     '薄荷蕨', 'snow', 0.014, 0, 'fern',          {'l': '#7ef2d4', 's': '#3e7d74'}, [('wild_herb', 1, 2, 1.0)], True),
+    ('aurorafern',   '極光蕨', 'snow', 0.012, 7, 'fern',          {'l': '#8cffd9', 's': '#5b72b8'}, [('aurora_dust', 1, 1, 0.35)], True),
+    ('icebell',      '冰鈴蘭', 'snow', 0.012, 4, 'flower_bell',   {'p': '#b3e5ff', 's': '#4b7a8c', 'l': '#82bcd4'}, None, False),
+    ('chillcap',     '寒霜菇', 'snow', 0.016, 3, 'mushroom_cap',  {'c': '#7ce4ff', 'd': '#ffffff', 's': '#cfe4f2'}, [('mushroom', 1, 1, 0.9)], True),
+    ('pinecone',     '雪松芽', 'snow', 0.016, 0, 'grass_tuft',    {'a': '#9ad6c8', 'b': '#4a7a78'}, [('stick', 1, 1, 0.4)], True),
+
+    # === 熔岩 lava（10 種，density 總和 = 0.145 <= 0.25）===
+    ('flameflower',  '火焰花', 'lava', 0.015, 6, 'flower_round',  {'p': '#ff8a20', 'c': '#ffe060', 's': '#5a3a2a', 'l': '#8a5a3a'}, None, False),
+    ('chilibush',    '辣椒叢', 'lava', 0.012, 0, 'berry_bush',    {'g': '#6a7a3a', 'h': '#8a9a4a', 'r': '#e84830', 's': '#5a3a2a'}, [('chili_pod', 1, 2, 1.0)], False),
+    ('drygrass',     '枯草叢', 'lava', 0.040, 0, 'grass_tuft',    {'a': '#c8a060', 'b': '#8a6a3a'}, [('stick', 1, 1, 0.2)], False),
+    ('blazepepper',  '烈焰椒', 'lava', 0.010, 4, 'berry_bush',    {'g': '#7a4a2a', 'h': '#a86838', 'r': '#ff5722', 's': '#42261e'}, [('chili_pod', 1, 3, 1.0)], True),
+    ('sparkweed',    '火星草', 'lava', 0.016, 5, 'crystal_spire', {'a': '#ffb84d', 'b': '#cc441a'}, [('ember_dust', 1, 1, 0.7)], True),
+    ('magmacap',     '熔岩菇', 'lava', 0.012, 6, 'mushroom_cap',  {'c': '#ff5722', 'd': '#ffe066', 's': '#6e4e4e'}, [('mushroom', 1, 1, 0.8)], True),
+    ('cinderfern',   '灰燼蕨', 'lava', 0.012, 0, 'fern',          {'l': '#b88c68', 's': '#5c4238'}, [('coal', 1, 1, 0.45)], True),
+    ('flamecactus',  '火仙掌', 'lava', 0.010, 2, 'cactus_mini',   {'g': '#8a5e3b', 'd': '#ff7733'}, [('chili_pod', 1, 1, 0.6)], True),
+    ('emberlotus',   '炎蓮花', 'lava', 0.008, 7, 'lotus',         {'p': '#ff6a2b', 'c': '#ffee55', 'g': '#5c3832'}, [('ember_core', 1, 1, 0.25)], True),
+    ('ashbell',      '赤鈴花', 'lava', 0.010, 4, 'flower_bell',   {'p': '#ff6644', 's': '#6b4436', 'l': '#9c6648'}, None, False),
+
+    # === 洞窟 cave（10 種，density 總和 = 0.218 <= 0.25）===
+    ('glowshroom',   '螢光菇', 'cave', 0.055, 9, 'mushroom_cap',  {'c': '#5ae8c8', 'd': '#d8fff4', 's': '#e8e0c8'}, [('mushroom', 1, 1, 1.0)], True),
+    ('browncap',     '棕傘菇', 'cave', 0.030, 0, 'mushroom_tall', {'c': '#b88252', 'd': '#ebd2b0', 's': '#dfd3c3'}, [('mushroom', 1, 2, 1.0)], True),
+    ('ambercap',     '琥珀菇', 'cave', 0.020, 6, 'mushroom_cap',  {'c': '#ffaa33', 'd': '#fff0a8', 's': '#e6d8be'}, [('mushroom', 1, 2, 1.0)], True),
+    ('mossshroom',   '青苔菇', 'cave', 0.022, 3, 'mushroom_tall', {'c': '#66c968', 'd': '#b8ffb0', 's': '#cfd6c5'}, [('spore_cap', 1, 1, 0.85)], True),
+    ('lumifern',     '發光蕨', 'cave', 0.020, 7, 'fern',          {'l': '#66ffdb', 's': '#326e68'}, [('glow_powder', 1, 1, 0.7)], True),
+    ('crystalreed',  '紫晶草', 'cave', 0.018, 6, 'crystal_spire', {'a': '#e0b3ff', 'b': '#944dff'}, [('amethyst_bit', 1, 1, 0.25)], True),
+    ('saltcrystal',  '鹽晶草', 'cave', 0.018, 4, 'crystal_spire', {'a': '#ffffff', 'b': '#c9d6e8'}, [('rock_salt', 1, 2, 0.9)], True),
+    ('quartzbud',    '白晶花', 'cave', 0.012, 5, 'flower_round',  {'p': '#e6f2ff', 'c': '#7ce4ff', 's': '#5c6b7a', 'l': '#8ea2b8'}, [('quartz_chip', 1, 1, 0.5)], True),
+    ('echofern',     '迴聲草', 'cave', 0.013, 5, 'vine_sprout',   {'l': '#a88eff', 's': '#4b3f73'}, [('wild_herb', 1, 1, 0.7)], True),
+    ('thunderbud',   '雷鳴花', 'cave', 0.010, 8, 'flower_twin',   {'p': '#ffe047', 'c': '#66f2ff', 's': '#484066', 'l': '#7a6ea6'}, [('thunder_dust', 1, 1, 0.4)], True),
+]
+
+
+def main():
+    plants = []
+    for pid, name, biome, dens, light, tpl_key, pal, drops, self_drop in PLANTS_SPEC:
+        obj = {
+            'id': pid,
+            'name': name,
+            'biome': biome,
+            'density': dens,
+        }
+        if light:
+            obj['light'] = light
+        obj['pattern'] = TPL[tpl_key]
+        obj['palette'] = pal
+        if drops:
+            obj['drops'] = [{'id': did, 'min': mn, 'max': mx, 'chance': ch} for did, mn, mx, ch in drops]
+        if self_drop:
+            obj['self'] = True
+        plants.append(obj)
+
+    header = (
+        "// 野外植物資料（主執行緒與 Worker 共用，所以用 JS 檔而不是 JSON）\n"
+        "// 規格見 HANDOFF_ANTIGRAVITY.md A24。名稱三個字。\n"
+        "//   id       英文小寫代號（不可重複，方塊會叫 plant_<id>）\n"
+        "//   name     名稱（三個字）\n"
+        "//   biome    'grass' 草原、'snow' 雪原、'lava' 熔岩、'cave' 洞窟（地底洞穴的地面）\n"
+        "//   density  每一格地面長出這種植物的機率（0～0.12；同一區全部加起來不要超過 0.25）\n"
+        "//   light    會發光（0～15，0 = 不發光）\n"
+        "//   pattern  16 格寬的像素圖（由上往下，最後一列貼地；'.' 是透明）\n"
+        "//   palette  pattern 裡每個字母的顏色\n"
+        "//   drops    打掉時掉落：[{ id, min, max, chance }]；不寫就掉落植物本身\n"
+        "//   self     有 drops 時是否也掉落植物本身（可以拿去種在別處當裝飾）\n"
+    )
+    body = 'export const PLANTS = ' + json.dumps(plants, ensure_ascii=False, indent=2) + ';\n'
+    out = os.path.join(ROOT, 'data', 'plants.js')
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(header + body)
+    print(f'plants.js written: {len(plants)} plants')
+
+
+if __name__ == '__main__':
+    main()
