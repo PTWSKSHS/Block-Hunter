@@ -343,6 +343,7 @@ export class Combat {
       const mult = COMBO_MULT[this.combo - 1];
       this.ult = 0;
       this.unleash(w.family === 'none' ? 'sword' : w.family, Math.round((40 + w.damage * 3) * mult), name, mult, ultId);
+      g.emit && g.emit('ult', { mult });   // 夥伴合體大絕會接這個
     } else {
       this.combo = 0;
       this.ult = 50;

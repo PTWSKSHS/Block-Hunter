@@ -78,15 +78,50 @@ export function setupPets(game) {
       const pp = game.player.pos;
       this.pos.set(pp.x + 2, pp.y, pp.z + 2);
       this.atkCd = 0; this.speed = 0; this.target = null;
-      this.tag = makeTag(data.name);
+      this.hp = data.hpNow ?? petMaxHp(data);
+      this.faint = 0;
+      this.tag = makeTag();
+      paintTag(this.tag, data.name, this.hp / petMaxHp(data), false);
       this.body.group.add(this.tag);
       this.tag.position.y = 1.9 / this.scale;
       this.tag.scale.multiplyScalar(1 / this.scale);
     }
     remove() { this.body.remove(); }
+    // 夥伴受傷：血量歸零就累倒（不會死），休息一陣子恢復一半
+    hurt(n) {
+      const d = this.data;
+      if (this.faint) return;
+      this.hp = Math.max(0, this.hp - n);
+      this.body.flash = 0.15;
+      if (this.hp <= 0) {
+        this.faint = 40;
+        if (P.riding) setRiding(false);
+        this.target = null;
+        game.hud.toast(`😵 ${d.name}累倒了！休息 40 秒就會恢復（帶牠遠離魔物比較安全）`, 'warn');
+      }
+      this.drawTag();
+    }
+    drawTag() {
+      const pct = this.hp / petMaxHp(this.data);
+      if (Math.abs(pct - (this.tagPct ?? -1)) < 0.02 && !!this.faint === this.tagFaint) return;
+      this.tagPct = pct; this.tagFaint = !!this.faint;
+      paintTag(this.tag, this.data.name, pct, !!this.faint);
+    }
     update(dt) {
       const p = game.player, b = this.body, d = this.data;
       b.t += dt;
+      // 累倒：躺著不動，時間到恢復一半血量
+      if (this.faint) {
+        this.faint -= dt;
+        if (b.root) b.root.rotation.z = Math.PI / 2;
+        const gy = groundY(game.world, this.pos.x, this.pos.z, this.pos.y + 1.2);
+        this.pos.y += (gy - this.pos.y) * Math.min(1, 12 * dt);
+        if (this.faint <= 0) { this.faint = 0; this.hp = petMaxHp(d) / 2; if (b.root) b.root.rotation.z = 0; game.hud.toast(`🐾 ${d.name}恢復精神了！`, 'good'); }
+        this.drawTag();
+        return;
+      }
+      // 沒在打架時慢慢回血
+      if (!this.target && this.hp < petMaxHp(d)) { this.hp = Math.min(petMaxHp(d), this.hp + dt * 0.5); this.drawTag(); }
       if (P.riding) {
         this.pos.set(p.pos.x, p.pos.y - 0.9, p.pos.z);
         b.group.rotation.y = p.yaw + Math.PI;
@@ -124,6 +159,15 @@ export function setupPets(game) {
       this.pos.y += (gy - this.pos.y) * Math.min(1, 12 * dt);
       b.walkT += dt * sp * 1.5;
       b.animate(dt, sp);
+      // 貼著魔物打時會被反擊（頭目打得比較痛）
+      if (this.target && dist <= stop + 0.6) {
+        this.hurtT = (this.hurtT || 0) - dt;
+        if (this.hurtT <= 0) {
+          this.hurtT = this.target.isBoss ? 1.6 : 2.2;
+          const md = this.target.def.damage || (this.target.isBoss ? 5 : 2);
+          if (Math.random() < 0.6) this.hurt(Math.max(1, md * (this.target.isBoss ? 0.8 : 0.6)));
+        }
+      }
       // 攻擊
       this.atkCd -= dt;
       if (this.target && dist <= stop + 0.4 && this.atkCd <= 0) {
@@ -140,15 +184,25 @@ export function setupPets(game) {
       }
     }
   }
-  function makeTag(text) {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 48;
-    const x = c.getContext('2d');
-    x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(0, 0, 256, 48);
-    x.fillStyle = '#9effa8'; x.font = 'bold 26px sans-serif'; x.textAlign = 'center'; x.fillText('🐾 ' + text, 128, 33);
+  function makeTag() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthWrite: false }));
-    s.scale.set(1.3, 0.25, 1);
+    s.scale.set(1.3, 0.33, 1);
+    s.userData.canvas = c;
     return s;
   }
+  // 名牌：名字＋血條（累倒時顯示 💤）
+  function paintTag(s, text, pct, faint) {
+    const c = s.userData.canvas, x = c.getContext('2d');
+    x.clearRect(0, 0, 256, 64);
+    x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(0, 0, 256, 64);
+    x.fillStyle = faint ? '#aab4c4' : '#9effa8'; x.font = 'bold 26px sans-serif'; x.textAlign = 'center';
+    x.fillText((faint ? '💤 ' : '🐾 ') + text, 128, 30);
+    x.fillStyle = '#333'; x.fillRect(28, 42, 200, 12);
+    x.fillStyle = pct > 0.5 ? '#5bd46a' : pct > 0.25 ? '#e8c040' : '#e05050'; x.fillRect(28, 42, 200 * Math.max(0, pct), 12);
+    s.material.map.needsUpdate = true;
+  }
+  const petMaxHp = (d) => Math.round(d.hp * (1 + 0.1 * (d.lv - 1)));
   const petAtk = (d) => d.atk * (1 + 0.08 * (d.lv - 1)) * (1 + d.bond / 200);
   function gainBond(d, n) { const was = d.bond; d.bond = Math.min(100, d.bond + n); if (was < 100 && d.bond >= 100) game.hud.toast(`💞 和${d.name}的羈絆滿了！`, 'big'); }
   function gainXp(d, n) {
@@ -250,6 +304,7 @@ export function setupPets(game) {
   function toggleRide() {
     if (P.riding) { setRiding(false); game.hud.toast('從夥伴身上下來了'); return; }
     if (!P.ent) { game.hud.toast(P.list.length ? '先按 P 選一隻夥伴帶在身邊' : '還沒有夥伴。去魔物巢穴拿蛋，帶回青苔村孵化所孵化吧！'); return; }
+    if (P.ent.faint) { game.hud.toast(`${P.ent.data.name}累倒了，讓牠休息一下`); return; }
     if (P.ent.pos.distanceTo(game.player.pos) > 6) { game.hud.toast('夥伴離太遠了，等牠跑過來'); return; }
     if (game.player.inWater) { game.hud.toast('在水裡不能騎乘'); return; }
     setRiding(true);
@@ -339,6 +394,34 @@ export function setupPets(game) {
   }
   P.openPanel = openPets;
 
+  // 合體大絕：羈絆滿的夥伴在身邊時，大絕招答對後夥伴跟著放一招
+  const COMBO = { dash: ['岩崩衝撞', 0x9ad86a], snow: ['冰霜咆哮', 0x9ad8ff], light: ['雷光爆發', 0xfff070], heat: ['熔岩噴發', 0xff7040], glide: ['烈焰俯衝', 0xff9a40] };
+  game.on && game.on('ult', ({ mult }) => {
+    const e = P.ent;
+    if (!e || e.faint || e.data.bond < 100) return;
+    if (e.pos.distanceTo(game.player.pos) > 12) return;
+    const [name, color] = COMBO[e.data.ability] || COMBO.dash;
+    setTimeout(() => {
+      if (!P.ent || P.ent !== e) return;
+      // 跳到最近的魔物身邊，範圍爆發
+      let tgt = null, best = 15;
+      for (const m of game.mobs.list) { if (!m.alive) continue; const dd = m.pos.distanceTo(game.player.pos); if (dd < best) { best = dd; tgt = m; } }
+      const c = tgt ? tgt.pos.clone() : e.pos.clone();
+      if (tgt && !P.riding) e.pos.set(c.x - 1, c.y, c.z - 1);
+      const dmg = Math.round((30 + petAtk(e.data) * 6) * (mult || 1));
+      for (const m of game.mobs.list) {
+        if (!m.alive || m.pos.distanceTo(c) > 5 + m.radius) continue;
+        const pt = m.pos.clone(); pt.y += m.height * 0.6;
+        m.damage(dmg, 'body', game);
+        game.combat.damageNumber(pt, dmg, 'crit');
+      }
+      game.particles.colorBurst(c.x, c.y + 1, c.z, color, 40, 6, 1.2);
+      game.effects && game.effects.shockwave(c, 5, color); game.effects && game.effects.pillar(c, color, 6);
+      game.shake = 0.35;
+      game.hud.toast(`💞 合體大絕「${name}」！${e.data.name}一起出招！`, 'big');
+    }, 700);
+  });
+
   // 對夥伴按 F 餵食（手上拿食物）
   const prevUse = game.tryUseEntity;
   game.tryUseEntity = () => {
@@ -349,12 +432,16 @@ export function setupPets(game) {
     if (P.ent.pos.distanceTo(game.player.pos) > 3.5) return false;
     game.inv.consumeHeld(1);
     gainBond(P.ent.data, 5);
+    if (!P.ent.faint) { P.ent.hp = Math.min(petMaxHp(P.ent.data), P.ent.hp + 10); P.ent.drawTag(); }
     game.particles.colorBurst(P.ent.pos.x, P.ent.pos.y + 1.2, P.ent.pos.z, 0xff8ab0, 12, 2, 0.8);
     game.hud.toast(`💞 ${P.ent.data.name}很開心！羈絆 ${P.ent.data.bond}／100`, 'good');
     return true;
   };
 
-  game.saveHandlers.push((d) => { d.pets = { list: P.list, active: P.active, taken: P.taken }; });
+  game.saveHandlers.push((d) => {
+    if (P.ent) P.ent.data.hpNow = P.ent.faint ? petMaxHp(P.ent.data) / 2 : Math.round(P.ent.hp);
+    d.pets = { list: P.list, active: P.active, taken: P.taken };
+  });
   game.loadHandlers.push((d) => {
     const s = d.pets || {};
     P.list = s.list || []; P.active = s.active || null; P.taken = s.taken || {};
