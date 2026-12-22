@@ -300,3 +300,6 @@ body.touch #ultWrap { top: 280px; }
 #skillBar .sb-slot.off { opacity: .5; border-color: #a05050; }
 body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: column; }
 @media (max-width: 1100px) { #skillBar .sb-slot { width: 48px; } }
+
+/* 精工打造的精良品 */
+.fine-star { position: absolute; left: 2px; top: 0; color: #ffd84a; font-size: 13px; text-shadow: 0 0 3px #000, 0 0 6px #ffb000; pointer-events: none; }

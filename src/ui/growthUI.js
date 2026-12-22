@@ -380,14 +380,15 @@ function itemInfoHTML(game, id, stack) {
     const wd = game.growth.weaponDamage(stack, it);
     lines.push(`攻擊 ${Math.round(wd.damage * 10) / 10}${stack && stack.enh ? `（已強化 +${stack.enh}）` : ''}`);
   }
-  if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100)}%、重量 ${it.weight || 0}`);
+  if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * (stack && stack.fine ? 1.1 : 1) * 10) / 10}%、重量 ${it.weight || 0}`);
+  if (stack && stack.fine) lines.push('精工打造的精良品：能力 +10%');
   if (CHARMS[id]) lines.push(CHARMS[id].desc + '（在角色畫面裝上）');
   if (it.desc) lines.push(it.desc);
   const reqT = game.growth.reqText(it), miss = game.growth.reqShort(it);
   const reqLine = reqT ? `<div style="color:${miss.length ? '#ff8a7a' : '#8fe08a'}">需求：${esc(reqT)}${miss.length ? `（還差：${esc(miss.join('、'))}${it.weapon ? '，傷害打七折' : '，還不能裝備'}）` : ' ✔'}</div>` : '';
   const uses = usesOf(id), src = sourcesOf(game, id);
   const sell = game.shopData && game.shopData.sell[id];
-  return `<b>${esc(it.name)}</b> <span class="muted">[${typeName}]</span> ${sell ? `<span style="color:${r.color}">${r.name}</span>` : ''}
+  return `${stack && stack.fine ? '<b style="color:#ffd84a">★精良 </b>' : ''}<b>${esc(it.name)}</b> <span class="muted">[${typeName}]</span> ${sell ? `<span style="color:${r.color}">${r.name}</span>` : ''}
     ${lines.length ? `<div>${lines.map(esc).join('．')}</div>` : ''}${reqLine}
     ${uses.length ? `<div>用途：${uses.map((u) => `${u.icon} ${esc(u.text)}`).join('　')}</div>` : ''}
     ${src.length ? `<div class="muted">取得：${src.map(esc).join('、')}</div>` : ''}

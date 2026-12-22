@@ -157,6 +157,7 @@ export class Growth {
     if (miss.length) { dmg *= 0.7; short = miss.join('、'); }
     // 強化
     if (stack && stack.enh) dmg *= 1 + ENH_BONUS * stack.enh;
+    if (stack && stack.fine) dmg *= 1.1;   // 精工打造的精良品
     const fam = weaponClass(it).family;
     if ((fam === 'sword' && this.has('sw_a1')) || (fam === 'hammer' && this.has('ha_a1')) || (fam === 'bow' && this.has('bo_a1'))) dmg *= 1.1;
     return { damage: dmg, short };

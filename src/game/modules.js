@@ -202,7 +202,7 @@ export async function setupModules(game) {
     for (const k of Object.keys(a)) {
       const s = a[k], it = s && ITEMS[s.id];
       if (!it) continue;
-      sum += it.armor || 0;
+      sum += (it.armor || 0) * (s.fine ? 1.1 : 1);   // 精良品防禦 +10%
       if (it.set) sets[it.set] = (sets[it.set] || 0) + 1;
       for (const [bk, bv] of Object.entries(it.bonus || {})) eq[bk] = (eq[bk] || 0) + bv;
     }
