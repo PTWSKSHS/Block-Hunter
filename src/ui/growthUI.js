@@ -240,7 +240,7 @@ function openSkills(game, atCamp = false, after = null) {
   const p = openPanel(`<h2>技能樹</h2><div class="tabs" id="skTabs"></div><div id="skBody" style="min-width:min(640px,88vw)"></div><div id="skInfo" class="sk-info"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="skClose">關閉</button></div>`, { onClose: () => after && after() });
   const render = () => {
-    const TI = { sword: '⚔️', hammer: '🔨', bow: '🏹', common: '🌟', wisdom: '📘' };
+    const TI = { sword: '⚔️', hammer: '🔨', bow: '🏹', magic: '🪄', common: '🌟', wisdom: '📘' };
     p.querySelector('#skTabs').innerHTML = Object.entries(TREES).map(([k, t]) => {
       const all = t.branches.flatMap((b) => b.nodes), got = all.filter((n) => gr.has(n.id)).length;
       return `<button class="btn small sk-tab ${tree === k ? 'on' : 'gray'}" data-t="${k}">${TI[k] || '✨'} ${t.name}<small>${got}/${all.length}</small></button>`;

@@ -122,6 +122,30 @@ export const TREES = {
       ] },
     ],
   },
+  magic: {
+    name: '魔法杖',
+    weapons: '魔法杖',
+    branches: [
+      { id: 'atk', name: '攻擊', nodes: [
+        { id: 'ma_a1', name: '魔力增幅', type: 'passive', cost: 1, desc: '魔力彈和魔法技能的威力提高 15%' },
+        { id: 'ma_a2', name: '快速詠唱', type: 'passive', cost: 1, desc: '魔法技能的冷卻時間縮短 25%' },
+        { id: 'ma_a3', name: '隕石天降', type: 'ult', cost: 0, free: true, desc: '召喚巨大隕石落在前方（會自動瞄準最近的魔物），打中 5.5 格內所有魔物' },
+        { id: 'ma_a4', name: '隕石強化', type: 'enh', cost: 2, desc: '隕石天降範圍變成 7 格、傷害提高 25%' },
+      ] },
+      { id: 'ele', name: '元素', nodes: [
+        { id: 'ma_e1', name: '火球術', type: 'skill', cost: 1, desc: '射出火球，撞到魔物或方塊就爆炸，打中 3.5 格內的魔物（魔力 18，冷卻 3 秒）' },
+        { id: 'ma_e2', name: '冰霜新星', type: 'skill', cost: 2, desc: '以自己為中心放出寒氣，周圍 5.5 格的魔物受傷並被凍住 3 秒（魔力 25，冷卻 10 秒）' },
+        { id: 'ma_e3', name: '雷霆落擊', type: 'skill', cost: 2, desc: '天上的雷打中附近 16 格內最近的 4 隻魔物，有機會打暈（魔力 30，冷卻 8 秒）' },
+        { id: 'ma_e4', name: '元素精通', type: 'passive', cost: 3, desc: '魔法威力再提高 20%；火球爆炸變大、凍住更久、雷霆打 6 隻' },
+      ] },
+      { id: 'grd', name: '守護', nodes: [
+        { id: 'ma_g1', name: '魔力泉源', type: 'passive', cost: 1, desc: '魔力上限 +30，自然恢復快 30%' },
+        { id: 'ma_g2', name: '治癒術', type: 'skill', cost: 2, desc: '回復生命（6 點＋智慧加成）。拿什麼武器都能用（魔力 25，冷卻 12 秒）' },
+        { id: 'ma_g3', name: '魔法護盾', type: 'skill', cost: 2, desc: '8 秒內受到的傷害減半（魔力 30，冷卻 20 秒）' },
+        { id: 'ma_g4', name: '冥想', type: 'passive', cost: 2, desc: '站著不動時魔力恢復快 50%；答對題目多回 15 點魔力' },
+      ] },
+    ],
+  },
   common: {
     name: '共同技能',
     branches: [

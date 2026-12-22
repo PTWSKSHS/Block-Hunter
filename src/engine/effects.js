@@ -166,7 +166,12 @@ export class Effects {
   // 飛行中的箭、弩箭、彈丸
   projectile(fx, color, ammoColor) {
     const grp = new THREE.Group();
-    if (fx === 'pellet') {
+    if (fx === 'magic') {
+      // 魔力彈：會發光的球
+      const c = color ? new THREE.Color(color) : new THREE.Color(0x9ad8ff);
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })));
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
+    } else if (fx === 'pellet') {
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshLambertMaterial({ color: ammoColor || 0x888888 }));
       grp.add(m);
     } else {

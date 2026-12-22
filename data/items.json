@@ -1128,6 +1128,122 @@
     "color": "#d8b45a"
    },
    "desc": "餵自己養的動物：小寶寶長得更快，大動物很快就會生寶寶"
+  },
+  {
+   "id": "wood_staff",
+   "name": "木製魔法杖",
+   "type": "weapon",
+   "weapon": {
+    "kind": "staff",
+    "damage": 5,
+    "scale": {
+     "int": "A"
+    },
+    "look": {
+     "blade": "#7ad0ff",
+     "handle": "#6b4424",
+     "guard": "#c8ccd4"
+    }
+   },
+   "durability": 200,
+   "icon": {
+    "color": "#7ad0ff"
+   },
+   "desc": "發射魔力彈（用魔力），可以施放魔法技能"
+  },
+  {
+   "id": "ice_staff",
+   "name": "冰晶魔法杖",
+   "type": "weapon",
+   "weapon": {
+    "kind": "staff",
+    "damage": 8,
+    "element": "ice",
+    "scale": {
+     "int": "A"
+    },
+    "look": {
+     "blade": "#8fe8ff",
+     "handle": "#6b4424",
+     "guard": "#c8ccd4"
+    },
+    "req": {
+     "level": 5,
+     "int": 5
+    }
+   },
+   "durability": 320,
+   "icon": {
+    "color": "#8fe8ff"
+   },
+   "desc": "冰屬性：魔力彈會讓小魔物停住一下"
+  },
+  {
+   "id": "fire_staff",
+   "name": "火晶魔法杖",
+   "type": "weapon",
+   "weapon": {
+    "kind": "staff",
+    "damage": 9,
+    "element": "fire",
+    "scale": {
+     "int": "A"
+    },
+    "look": {
+     "blade": "#ff6a20",
+     "handle": "#6b4424",
+     "guard": "#c8ccd4"
+    },
+    "req": {
+     "level": 8,
+     "int": 6
+    }
+   },
+   "durability": 360,
+   "icon": {
+    "color": "#ff6a20"
+   },
+   "desc": "火屬性：魔力彈會讓魔物燃燒 3 秒"
+  },
+  {
+   "id": "thunder_staff",
+   "name": "雷晶魔法杖",
+   "type": "weapon",
+   "weapon": {
+    "kind": "staff",
+    "damage": 11,
+    "element": "thunder",
+    "scale": {
+     "int": "A"
+    },
+    "look": {
+     "blade": "#ffe14a",
+     "handle": "#6b4424",
+     "guard": "#c8ccd4"
+    },
+    "req": {
+     "level": 10,
+     "int": 7
+    }
+   },
+   "durability": 400,
+   "icon": {
+    "color": "#ffe14a"
+   },
+   "desc": "雷屬性：魔力彈有機會打暈魔物"
+  },
+  {
+   "id": "mana_potion",
+   "name": "魔力藥水",
+   "type": "material",
+   "potion": {
+    "mana": 40
+   },
+   "icon": {
+    "shape": "potion",
+    "color": "#4a8aff"
+   },
+   "desc": "右鍵（平板點畫面）喝下，魔力 +40"
   }
  ]
 }

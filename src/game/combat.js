@@ -1,5 +1,6 @@
 // 戰鬥：近戰攻擊、打擊回饋（停頓、震動、傷害數字）、大絕量表與大絕招答題
 import * as THREE from 'three';
+import { elementOf, elementColor } from './magic.js';
 import { ITEMS } from './items.js';
 import { NODES } from './growthData.js';
 import { weaponClass, weaponLook } from './weapons.js';
@@ -57,6 +58,13 @@ export class Combat {
       // 遠程：瞄著近距離方塊時照常挖；其他情況拉弓／射擊
       if (blockDist < 3.6 && !this.chargeT0) return false;
       if (this.cd > 0) return true;
+      if (C.mana) {
+        // 魔法杖：用魔力發射魔力彈
+        if (this.cd > 0) return true;
+        if ((g.player.mana || 0) < C.mana) { if (!this.manaWarned) { this.manaWarned = true; g.hud.toast('魔力不夠了！休息一下、答對題目或喝魔力藥水都能恢復', 'warn'); setTimeout(() => { this.manaWarned = false; }, 3000); } return true; }
+        this.fire(w, 1);
+        return true;
+      }
       if (this.ammoSlot(C) < 0) {
         if (!this.ammoWarned) { this.ammoWarned = true; g.hud.toast(`沒有${C.ammo.includes('arrow') ? '箭矢' : '彈丸'}了！到工作台做（1 個材料就能做 100 個）`, 'warn'); }
         return true;
@@ -178,12 +186,16 @@ export class Combat {
   // 遠程：射出箭或彈丸
   fire(w, r) {
     const g = this.game, C = w.cls;
-    const slot = this.ammoSlot(C);
-    if (slot < 0) return;
-    const s = g.inv.slots[slot];
-    const ammoId = s.id;
-    // 節省彈藥：30% 不消耗
-    if (!(g.growth && g.growth.has('bo_t2') && Math.random() < 0.3)) { s.count--; if (s.count <= 0) g.inv.slots[slot] = null; }
+    let ammoId = null;
+    if (C.mana) g.player.mana -= C.mana;   // 魔法杖用魔力
+    else {
+      const slot = this.ammoSlot(C);
+      if (slot < 0) return;
+      const s = g.inv.slots[slot];
+      ammoId = s.id;
+      // 節省彈藥：30% 不消耗
+      if (!(g.growth && g.growth.has('bo_t2') && Math.random() < 0.3)) { s.count--; if (s.count <= 0) g.inv.slots[slot] = null; }
+    }
     g.inv.changed && g.inv.changed();
     this.cd = w.speed;
     const mul = C.charge ? 0.6 + ((C.chargeMul || 1) - 0.6) * r : 1;
@@ -191,9 +203,10 @@ export class Combat {
     const speed = C.ranged.speed * (C.charge ? 0.55 + 0.45 * r : 1);
     const pos = this.aimO.clone().addScaledVector(this.aimD, 0.5);
     const vel = this.aimD.clone().multiplyScalar(speed);
-    const mesh = g.effects ? g.effects.projectile(C.fx, w.color, ITEMS[ammoId] && ITEMS[ammoId].icon && ITEMS[ammoId].icon.color) : null;
+    const element = C.mana ? elementOf(w.it) : null;
+    const mesh = g.effects ? g.effects.projectile(C.fx, element ? elementColor(element) : w.color, ITEMS[ammoId] && ITEMS[ammoId].icon && ITEMS[ammoId].icon.color) : null;
     if (mesh) mesh.position.copy(pos);
-    (this.shots = this.shots || []).push({ pos, vel, mesh, life: 3, w, mul, bonus, C, hitSet: new Set(), full: r >= 1 });
+    (this.shots = this.shots || []).push({ pos, vel, mesh, life: 3, w, mul, bonus, C, hitSet: new Set(), full: r >= 1, element });
     g.audio.swing && g.audio.swing();
     g.heldView && g.heldView.swing();
     if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
@@ -211,16 +224,28 @@ export class Combat {
         s.vel.y -= s.C.ranged.gravity * dt;
         const len = s.vel.length() * dt;
         d.copy(s.vel).normalize();
-        const hit = g.mobs.raycast(s.pos, d, len);
+        let hit = g.mobs.raycast(s.pos, d, len);
+        // 火球從魔物旁邊擦過也會爆炸（孩子比較容易打中）
+        if (!hit && s.explode) { const near = g.mobs.list.find((m) => m.alive && !m.owned && m.pos.clone().setY(m.pos.y + m.height * 0.5).distanceTo(s.pos) < 1.2 + m.radius); if (near) hit = { mob: near, dist: 0, part: 'body' }; }
         if (hit && !s.hitSet.has(hit.mob)) {
           s.hitSet.add(hit.mob);
           const pt = s.pos.clone().addScaledVector(d, hit.dist);
           const ww = { ...s.w, damage: s.w.damage + s.bonus };
-          this.applyHit(ww, hit.mob, hit.part, pt, s.mul, s.full);
-          if (!s.C.ranged.pierce) dead = true;
+          if (s.explode) { g.magic && g.magic.explode(pt, s.explode); dead = true; }
+          else {
+            this.applyHit(ww, hit.mob, hit.part, pt, s.mul, s.full);
+            if (s.element && g.magic) g.magic.onStaffHit(hit.mob, s.element, pt);
+            if (!s.C.ranged.pierce) dead = true;
+          }
         }
         const wb = !dead && g.world.raycast(s.pos, d, len);
-        if (wb) { s.pos.addScaledVector(d, Math.max(0, wb.dist - 0.1)); s.stuck = true; s.life = Math.min(s.life, 1.5); }
+        if (wb && (s.explode || s.element)) {
+          // 火球撞牆爆炸、魔力彈撞牆消失
+          s.pos.addScaledVector(d, Math.max(0, wb.dist - 0.1));
+          if (s.explode && g.magic) g.magic.explode(s.pos.clone(), s.explode);
+          else g.particles.colorBurst(s.pos.x, s.pos.y, s.pos.z, elementColor(s.element), 6, 1.5, 0.5);
+          dead = true;
+        } else if (wb) { s.pos.addScaledVector(d, Math.max(0, wb.dist - 0.1)); s.stuck = true; s.life = Math.min(s.life, 1.5); }
         else if (!dead) s.pos.addScaledVector(s.vel, dt);
         if (s.mesh) { s.mesh.position.copy(s.pos); s.mesh.lookAt(s.pos.clone().add(d)); }
       }
@@ -331,9 +356,9 @@ export class Combat {
   updateShield(dt) {
     const g = this.game;
     if (this.warcryT > 0) { this.warcryT -= dt; if (this.warcryT <= 0) g.hud.toast('震天戰吼的效果結束了'); }
-    if (!(this.shield > 0)) { if (g.player) g.player.damageMul = 1; return; }
+    if (!(this.shield > 0)) { if (g.player) g.player.damageMul = g.magic && g.magic.shieldT > 0 ? 0.5 : 1; return; }
     this.shield -= dt;
-    g.player.damageMul = this.shield > 0 ? 0.2 : 1;
+    g.player.damageMul = (this.shield > 0 ? 0.2 : 1) * (g.magic && g.magic.shieldT > 0 ? 0.5 : 1);
     this.shieldTick = (this.shieldTick || 0) - dt;
     if (this.shieldTick <= 0 && this.shield > 0) {
       this.shieldTick = 1;
@@ -419,6 +444,26 @@ export class Combat {
       return;
     }
     const done = () => { g.stats && g.stats.ultCast && g.stats.ultCast(this.combo); };
+    if (ultId === 'ma_a3') {
+      // 隕石天降：巨大隕石落在前方（自動瞄準最近的魔物）
+      const strong = gr && gr.has('ma_a4');
+      if (strong) dmg = Math.round(dmg * 1.25);
+      let center = p.clone().addScaledVector(flat, 8), best = 22;
+      for (const m of g.mobs.list) {
+        if (!m.alive || m.owned) continue;
+        const d = m.pos.distanceTo(p), toMob = new THREE.Vector3().subVectors(m.pos, p).setY(0).normalize();
+        if (d < best && toMob.dot(flat) > 0.3) { best = d; center = m.pos.clone(); }
+      }
+      fx && fx.pillar && fx.pillar(center, 0xff7a30, 18, 0.9, 0.6);
+      const hit = () => {
+        deal(center, strong ? 7 : 5.5, false);
+        g.particles.colorBurst(center.x, center.y + 0.5, center.z, 0xff7a30, 60, 9, 1.5);
+        g.particles.colorBurst(center.x, center.y + 0.5, center.z, 0x5a3a2a, 30, 6, 1.2);
+        g.shake = 0.35;
+      };
+      if (fx) fx.after(0.7, hit); else hit();
+      return done();
+    }
     if (ultId === 'ha_t3') {
       // 旋風重錘：原地轉好幾圈
       const turns = gr && gr.has('ha_t4') ? 5 : 3;

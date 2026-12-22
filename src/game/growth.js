@@ -10,7 +10,7 @@ export function newGrowth() {
     statPoints: 0, skillPoints: 0,
     skills: {},                  // 已學會的技能 id → true
     ult: 'sw_a3',                // 裝備中的大絕招（單手劍類；舊存檔用）
-    ultBy: { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3' },   // 每類武器各自裝備的大絕招
+    ultBy: { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3', magic: 'ma_a3' },   // 每類武器各自裝備的大絕招
     skillBar: ['sw_a3', null, null, null, null],   // 技能快捷欄（最多 5 格）
     trials: {},                  // 技能試煉沒通過的日子：節點 id → 第幾天
     hintDay: 0, hintUsed: 0,     // 提示之光每天次數
@@ -39,11 +39,11 @@ export class Growth {
 
   // 現在手上武器類別要用的大絕招（空手或拿工具時算單手劍類）
   ultFor(fam) {
-    const f = ['sword', 'hammer', 'bow'].includes(fam) ? fam : 'sword';
+    const f = ['sword', 'hammer', 'bow', 'magic'].includes(fam) ? fam : 'sword';
     const by = this.d.ultBy || (this.d.ultBy = {});
     if (f === 'sword' && !by.sword && this.d.ult) by.sword = this.d.ult;
     const id = by[f];
-    return id && NODES[id] && NODES[id].tree === f && this.has(id) ? id : { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3' }[f];
+    return id && NODES[id] && NODES[id].tree === f && this.has(id) ? id : { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3', magic: 'ma_a3' }[f];
   }
   equipUlt(id) {
     const n = NODES[id];
@@ -239,7 +239,7 @@ export class Growth {
     this.d.skills = {};
     this.d.skillPoints += back;
     this.d.ult = 'sw_a3';
-    this.d.ultBy = { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3' };
+    this.d.ultBy = { sword: 'sw_a3', hammer: 'ha_a3', bow: 'bo_a3', magic: 'ma_a3' };
     this.apply();
     return back;
   }

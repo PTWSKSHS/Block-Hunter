@@ -55,6 +55,16 @@
    "id": "animal_feed",
    "count": 4,
    "price": 3
+  },
+  {
+   "id": "mana_potion",
+   "count": 1,
+   "price": 4
+  },
+  {
+   "id": "wood_staff",
+   "count": 1,
+   "price": 20
   }
  ],
  "sell": {
@@ -112,6 +122,7 @@
   "charm_heal": 10,
   "charm_mine": 12,
   "charm_wise": 30,
-  "charm_wind": 8
+  "charm_wind": 8,
+  "mana_potion": 1
  }
 }

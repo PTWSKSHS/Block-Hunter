@@ -24,6 +24,7 @@ import { setupTeleport } from './teleport.js';
 import { setupSkillBar } from './skillbar.js';
 import { setupHusbandry } from './husbandry.js';
 import { setupCampfire } from './campfire.js';
+import { setupMagic } from './magic.js';
 
 export async function setupModules(game) {
   // 事件：給劇情任務、料理等模組訂閱（kill／collect／craft／answer／level／biome）
@@ -60,6 +61,7 @@ export async function setupModules(game) {
     game.input.mouseLeft = false; game.input.touch.attack = false;
     const r = await askQuestion(game, q, opts);
     if (r && game.growth) game.growth.onAnswer(r.correct, r.isReview);
+    if (r && r.correct && game.magic) game.magic.gain(20 + (game.growth && game.growth.has('ma_g4') ? 15 : 0), '答對題目');
     return r;
   };
   game.onPuzzleOre = async (hit) => {
@@ -260,6 +262,7 @@ export async function setupModules(game) {
   setupSkillBar(game);
   setupHusbandry(game);
   setupCampfire(game);
+  setupMagic(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {
     try { const m = await import(path); if (m[fn]) await m[fn](game); }

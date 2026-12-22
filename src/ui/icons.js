@@ -31,6 +31,7 @@ const SHAPES = {
   lantern: ['......dd........', '.....d..d.......', '....dddddd......', '....dggggd......', '....dgaagd......', '....dgaagd......', '....dggggd......', '....dddddd......'],
   pot: ['......g.........', '.....ggg..h.....', '......g..hh.....', '.......hhh......', '.......h........', '....aaaaaa......', '....cccccc......', '.....aaaa.......', '.....aaaa.......', '.....bbbb.......'],
   rug: ['', '', '.gggggggggggggg.', '.gaaaaaaaaaaaag.', '.gaaaaggaaaaaag.', '.gaaaaggaaaaaag.', '.gaaaaaaaaaaaag.', '.gggggggggggggg.'],
+  potion: ['......hh........', '......dd........', '.......d........', '......aaa.......', '.....acaaa......', '....aacaaaa.....', '....aaaaaaa.....', '....aaaaaab.....', '.....aaaab......', '......bbb.......'],
   rope: ['', '......aab.......', '....ab...ab.....', '...a.......a....', '...a.......a....', '....ab...ab.....', '......aab.......', '.......a........', '........a.......', '.........ab.....', '..........ab....'],
   feed: ['', '', '....c.c.c.......', '...caaaaab......', '..caaaaaaab.....', '..aabaabaab.....', '..aaaaaaaab.....', '...aaaaaab......', '....bbbbb.......'],
   shield: ['', '...dddddddd....', '..daaaaaaaad...', '..daaaccaaad...', '..daacggcaad...', '..daacggcaad...', '..daaaccaaad...', '...daaaaaad....', '....daaaad.....', '.....daad......', '......dd.......'],

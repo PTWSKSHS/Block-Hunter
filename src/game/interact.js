@@ -167,6 +167,14 @@ export class Interact {
     const s = g.inv.held;
     const it = s && ITEMS[s.id];
     if (!it) return;
+    if (it.potion) {
+      // 魔力藥水
+      if (g.player.mana >= g.player.maxMana) { g.hud.toast('魔力已經是滿的'); return; }
+      g.inv.consumeHeld(1);
+      g.magic && g.magic.gain(it.potion.mana || 40, `喝了${it.name}`);
+      g.audio && g.audio.eat && g.audio.eat();
+      return;
+    }
     if (it.type === 'food') { if (!fromTap) g.eat && g.eat(); return; }
     if (it.type !== 'block' || !hit) return;
     const x = hit.x + hit.nx, y = hit.y + hit.ny, z = hit.z + hit.nz;

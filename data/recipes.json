@@ -859,6 +859,66 @@
     "id": "lantern",
     "count": 2
    }
+  },
+  {
+   "pattern": [
+    "G",
+    "S",
+    "S"
+   ],
+   "key": {
+    "G": "wisdom_gem",
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_staff",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "S",
+    "S"
+   ],
+   "key": {
+    "C": "ice_crystal",
+    "S": "stick"
+   },
+   "result": {
+    "id": "ice_staff",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "S",
+    "S"
+   ],
+   "key": {
+    "C": "fire_crystal",
+    "S": "stick"
+   },
+   "result": {
+    "id": "fire_staff",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "C",
+    "S",
+    "S"
+   ],
+   "key": {
+    "C": "thunder_crystal",
+    "S": "stick"
+   },
+   "result": {
+    "id": "thunder_staff",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -952,6 +1012,17 @@
    "result": {
     "id": "flower_pot",
     "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "glass",
+    "apple",
+    "leaves"
+   ],
+   "result": {
+    "id": "mana_potion",
+    "count": 2
    }
   }
  ],

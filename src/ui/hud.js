@@ -14,6 +14,7 @@ export class HUD {
         <div class="bar hp"><span class="lbl">❤</span><div class="fill" id="hpFill"></div><span class="num" id="hpNum"></span></div>
         <div class="bar food"><span class="lbl">🍖</span><div class="fill" id="foodFill"></div><span class="num" id="foodNum"></span></div>
         <div class="bar sta"><span class="lbl">⚡</span><div class="fill" id="staFill"></div></div>
+        <div class="bar mana"><span class="lbl">💧</span><div class="fill" id="manaFill"></div><span class="num" id="manaNum"></span></div>
       </div>
       <div id="ultWrap" style="display:none"><div class="ult-lbl">大絕量表</div><div id="ultBar"><div id="ultFill"></div></div><div id="combo"></div></div>
       <div id="bossBar"><div class="name"></div><div class="hpb"><i></i></div></div>
@@ -101,6 +102,7 @@ export class HUD {
     set('#hpFill', p.hp / p.maxHp);
     set('#foodFill', p.food / p.maxFood);
     set('#staFill', p.stamina / p.maxStamina);
+    if (p.maxMana) { set('#manaFill', (p.mana || 0) / p.maxMana); this.el.querySelector('#manaNum').textContent = Math.floor(p.mana || 0); }
     this.el.querySelector('#hpNum').textContent = Math.ceil(p.hp);
     this.el.querySelector('#foodNum').textContent = Math.ceil(p.food);
     const gr = this.game.growth;

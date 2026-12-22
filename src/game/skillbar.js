@@ -4,6 +4,7 @@ import { NODES, TREES } from './growthData.js';
 import { WEAPON_CLASSES } from './weapons.js';
 import { keyLabel } from '../ui/keybinds.js';
 import { esc } from '../ui/panel.js';
+import { SPELLS } from './magic.js';
 
 const EXTRA = ['co_hk2', 'co_hk3', 'co_hk4', 'co_hk5'];
 
@@ -21,6 +22,7 @@ export function setupSkillBar(game) {
   function weaponNeed(id) {
     const n = NODES[id];
     if (!n || n.tree === 'common' || n.tree === 'wisdom') return null;
+    if (SPELLS[id] && SPELLS[id].any) return null;   // 治癒術：拿什麼都能用
     return n.tree;
   }
   function familyNames(fam) {
@@ -49,6 +51,7 @@ export function setupSkillBar(game) {
       game.hud.toast('點大地圖上去過的地方，就能魔法傳送過去');
       return;
     }
+    if (SPELLS[id]) { game.magic && game.magic.cast(id); return; }
     if (n.type === 'ult') {
       const c = game.combat;
       if (c.casting) return;
@@ -64,7 +67,7 @@ export function setupSkillBar(game) {
     const html = [0, 1, 2, 3, 4].map((i) => {
       const id = b[i], locked = i >= n, node = id && NODES[id];
       const off = node && !usable(id);
-      return `<div class="sb-slot ${locked ? 'locked' : ''} ${off ? 'off' : ''}" data-sb="${i}"><span class="sb-key">${locked ? '🔒' : esc(keyOf(i))}</span><span class="sb-name">${locked ? '' : node ? esc(node.name) : '空'}</span></div>`;
+      return `<div class="sb-slot ${locked ? 'locked' : ''} ${off ? 'off' : ''}" data-sb="${i}"><span class="sb-key">${locked ? '🔒' : esc(keyOf(i))}</span><span class="sb-name">${locked ? '' : node ? esc(node.name) : '空'}</span>${id && game.magic && game.magic.cds[id] > 0 ? `<span class="sb-cd">${Math.ceil(game.magic.cds[id])}</span>` : ''}</div>`;
     }).join('');
     if (html !== lastHTML) {
       lastHTML = html; el.innerHTML = html;
