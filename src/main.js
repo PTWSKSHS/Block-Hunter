@@ -301,13 +301,14 @@ class Game {
     this.input.endFrame();
 
     // 畫面
-    const dl = this.daylight();
+    const dl = this.weatherLight ? this.weatherLight(this.daylight()) : this.daylight();   // 天氣會讓天色變暗
     // 明光護符：夜晚像有月光，看得比較清楚
     this.world.uniforms.daylight.value = (this.growth && this.growth.charm('charm_light')) || this.petLight ? Math.max(dl, 0.45) : dl;
     this.sky.update(this.time, dl, p.headInWater);
     this.world.uniforms.fogColor.value.copy(this.sky.fogColor);
     if (p.headInWater) { this.world.uniforms.fogNear.value = 2; this.world.uniforms.fogFar.value = 14; }
     else this.world.setViewDist(this.world.viewDist);
+    if (this.weatherFog && !p.headInWater) this.weatherFog(this.world.uniforms);
 
     this.shake = Math.max(0, this.shake - dt * 0.8);
     p.applyToCamera(this.camera, this.shake);
@@ -318,7 +319,7 @@ class Game {
     if (this.settings.showInfo) {
       const bx = Math.floor(p.pos.x), by = Math.floor(p.pos.y), bz = Math.floor(p.pos.z);
       this.hud.setInfo(`FPS ${this.fps.toFixed(0)}  座標 ${bx}, ${by}, ${bz}\n${BIOME_NAMES[this.world.gen.biomeAt(bx, bz)]}  第 ${this.day} 天 ${this.clockText()}  chunk ${this.world.loadedCount()}`);
-    } else this.hud.setInfo(`第 ${this.day} 天 ${this.clockText()}`);
+    } else this.hud.setInfo(`第 ${this.day} 天 ${this.clockText()}${this.weatherText ? '　' + this.weatherText() : ''}`);
     if (this.extraInfo) this.hud.info.textContent += this.extraInfo();
 
     this.renderer.render(this.scene, this.camera);

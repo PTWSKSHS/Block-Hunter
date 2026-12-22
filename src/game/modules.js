@@ -28,6 +28,7 @@ import { setupMagic } from './magic.js';
 import { setupVillage } from './village.js';
 import { setupPets } from './pets.js';
 import { setupRuins } from './ruins.js';
+import { setupWeather } from './weather.js';
 
 export async function setupModules(game) {
   // 事件：給劇情任務、料理等模組訂閱（kill／collect／craft／answer／level／biome）
@@ -269,6 +270,7 @@ export async function setupModules(game) {
   setupVillage(game);
   setupPets(game);
   setupRuins(game);
+  setupWeather(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {
     try { const m = await import(path); if (m[fn]) await m[fn](game); }
