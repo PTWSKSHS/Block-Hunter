@@ -52,7 +52,12 @@ export function setupCoopBoss(game) {
         const k = Math.min(1, dt * 8);
         b.pos.x += dx * k; b.pos.y += (T.y - b.pos.y) * k; b.pos.z += dz * k;
         let dy = T.yw - b.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); b.yaw += dy * k;
-        if (b.state !== T.s) b.setState(T.s, 1);
+        if (b.state !== T.s) {
+          // 隊長畫面上的頭目剛出完招：如果我站在招式範圍內，我也會被打到
+          const prev = b.state;
+          b.setState(T.s, 1);
+          if (['wind', 'charge', 'leap', 'dive', 'breath'].includes(prev) && ['recover', 'chase'].includes(T.s)) hitMe(b, prev);
+        }
         b.walkT += dt * Math.min(dd * 8, 8);
         b.animate(dt, Math.min(dd * 8, 6));
       }
@@ -66,6 +71,16 @@ export function setupCoopBoss(game) {
       return dmg(n, part, g);
     };
     b.die = (g) => { if (b.puppet && !b.netDead) { b.hp = 1; b.alive = true; return; } return die(g); };
+  }
+
+  // 隊員被頭目的招式打到（範圍：近戰在身邊，吐息在正前方一段距離）
+  function hitMe(b, kind) {
+    const p = game.player.pos;
+    const dx = p.x - b.pos.x, dz = p.z - b.pos.z, dist = Math.hypot(dx, dz);
+    if (Math.abs(p.y - b.pos.y) > b.height + 2) return;
+    const front = (dx * Math.sin(b.yaw) + dz * Math.cos(b.yaw)) / Math.max(dist, 0.01);
+    const hit = kind === 'breath' ? dist < b.radius + 9 && front > 0.7 : kind === 'wind' ? dist < b.radius + 2.5 && front > 0.2 : dist < b.radius + 2;
+    if (hit) b.hurtPlayer((b.def.damage || 5) * (kind === 'breath' ? 0.8 : 1), kind === 'breath' ? 0 : 6);
   }
 
   // 給 online.js：多送的欄位
