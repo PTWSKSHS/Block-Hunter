@@ -6,7 +6,7 @@ import { hash2 } from './noise.js';
 // 名稱三個字；kind：village 村莊（半徑 20）、city 城鎮（半徑 28，有城牆）
 const TOWN_DEFS = [
   { id: 'spawn', name: '青苔村', kind: 'village', biome: 0, near: [36, 110],
-    lots: ['hall', 'smith', 'kitchen', 'library', 'hatchery', 'shop', 'inn', 'farm', 'farm', 'well', 'house', 'house'] },
+    lots: ['hall', 'smith', 'kitchen', 'library', 'hatchery', 'shop', 'inn', 'farm', 'farm', 'well', 'house', 'pen'] },   // pen：夥伴牧場
   { id: 'windmill', name: '風車鎮', kind: 'city', biome: 0, near: [140, 900],
     lots: ['shop', 'smith', 'inn', 'library', 'kitchen', 'hall', 'farm', 'farm', 'farm', 'well', 'well', 'pen',
       'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house'] },

@@ -5,6 +5,7 @@ import { MossBeast } from './mossbeast.js';
 import { ITEMS, registerItems } from './items.js';
 import { groundY } from './mobs.js';
 import { openPanel, esc } from '../ui/panel.js';
+import { townLayout } from '../engine/towns.js';
 
 const BAD_WORDS = ['幹', '屎', '白痴', '白癡', '智障', '靠北', '王八', '去死', 'fuck', 'shit'];
 // 探索能力（騎乘時）：speed 移動倍率
@@ -211,6 +212,52 @@ export function setupPets(game) {
     while (d.xp >= need() && d.lv < 30) { d.xp -= need(); d.lv++; game.hud.toast(`🐾 ${d.name}升到 Lv ${d.lv}！`, 'good'); }
   }
 
+  // ---------- 青苔村牧場：沒帶出門的夥伴在畜欄裡散步 ----------
+  let ranch = [], ranchKey = '';
+  function penCenter() {
+    const t = (game.towns || []).find((x) => x.id === 'spawn');
+    if (!t) return null;
+    const b = townLayout(t).find((x) => x.type === 'pen');
+    return b ? { x: t.x + b.x + 0.5, z: t.z + b.z + 0.5, y: t.y + 1 } : null;
+  }
+  function clearRanch() { for (const r of ranch) r.body.remove(); ranch = []; ranchKey = ''; }
+  function updateRanch(dt) {
+    const c = penCenter(), p = game.player;
+    const near = c && Math.hypot(c.x - p.pos.x, c.z - p.pos.z) < 70;
+    const rest = near ? P.list.filter((d) => d.uid !== P.active && (game.nests || []).some((n) => n.key === d.key)).slice(0, 6) : [];
+    const key = rest.map((d) => d.uid + d.name).join(',');
+    if (key !== ranchKey) {
+      clearRanch(); ranchKey = key;
+      for (const d of rest) {
+        const def = game.nests.find((n) => n.key === d.key).def;
+        const body = d.key === 'mossbeast' ? new MossBeast(game, def, null) : new BigMonster(game, def, d.key, null);
+        const s = 1.1 / ((def.model && def.model.height) || 3.2);
+        body.group.scale.setScalar(s);
+        body.group.position.set(c.x + (Math.random() - 0.5) * 3, c.y, c.z + (Math.random() - 0.5) * 3);
+        const tag = makeTag(); paintTag(tag, d.name, 1, false);
+        tag.position.y = 1.5 / s; tag.scale.multiplyScalar(1 / s); body.group.add(tag);
+        ranch.push({ d, body, c, tx: null, wait: Math.random() * 3 });
+      }
+    }
+    for (const r of ranch) {
+      const b = r.body, g = b.group.position;
+      b.t += dt;
+      let sp = 0;
+      if (r.wait > 0) r.wait -= dt;
+      else {
+        if (!r.tx) r.tx = [r.c.x + (Math.random() - 0.5) * 3.6, r.c.z + (Math.random() - 0.5) * 3.6];
+        const dx = r.tx[0] - g.x, dz = r.tx[1] - g.z, dd = Math.hypot(dx, dz);
+        if (dd < 0.1) { r.tx = null; r.wait = 2 + Math.random() * 4; }
+        else { sp = 1.2; const s = Math.min(dd, sp * dt); g.x += dx / dd * s; g.z += dz / dd * s; b.group.rotation.y = Math.atan2(dx, dz); }
+      }
+      if (game.world.isReady(g.x, g.z)) { const y = groundY(game.world, g.x, g.z, r.c.y + 2); g.y += (y - g.y) * Math.min(1, 10 * dt); }
+      b.walkT += dt * sp * 2;
+      b.animate(dt, sp);
+    }
+  }
+  // 牧場裡的夥伴：按 F 換牠帶出門
+  P.ranchNear = () => ranch.find((r) => r.body.group.position.distanceTo(game.player.pos) < 2.5);
+
   function activeData() { return P.list.find((x) => x.uid === P.active) || null; }
   function respawnEntity() {
     if (P.ent) { P.ent.remove(); P.ent = null; }
@@ -245,6 +292,7 @@ export function setupPets(game) {
       return orig(...a);
     };
     P.ent && P.ent.remove(); P.ent = null; P.riding = false;
+    clearRanch();
   };
 
   let nearPile = null, rideT = 0;
@@ -272,6 +320,7 @@ export function setupPets(game) {
     // 夥伴
     if (P.active && !P.ent) respawnEntity();
     if (P.ent) P.ent.update(dt);
+    updateRanch(dt);
     // 騎乘效果
     const held = game.inv.heldItem;
     if (P.riding && P.ent) {
@@ -379,7 +428,7 @@ export function setupPets(game) {
     }).join('');
     const html = `<h2>🐾 夥伴（${P.list.length}）</h2>
       ${P.list.length ? `<div class="col" style="gap:8px;max-height:55vh;overflow:auto">${rows}</div>
-        <p class="muted">一次帶 1 隻夥伴，牠會幫你打魔物；按 <b>H</b>（平板按「騎乘」）騎上去。一起戰鬥、騎乘、餵食物（對牠按 F）會提升羈絆。其他夥伴在村子的牧場休息。</p>`
+        <p class="muted">一次帶 1 隻夥伴，牠會幫你打魔物（其他夥伴在青苔村牧場，走到牠旁邊按 F 也能換）；按 <b>H</b>（平板按「騎乘」）騎上去。一起戰鬥、騎乘、餵食物（對牠按 F）會提升羈絆。</p>`
         : '<p>還沒有夥伴。到各地頭目巢穴旁的<b>蛋堆</b>拿蛋（小心母魔物！），帶回<b>青苔村孵化所</b>交給飼育員，答對 3 題就能孵化。</p>'}
       <div class="row" style="justify-content:flex-end"><button class="btn green" id="ptClose">關閉</button></div>`;
     const panel = openPanel(html, {});
@@ -426,6 +475,12 @@ export function setupPets(game) {
   const prevUse = game.tryUseEntity;
   game.tryUseEntity = () => {
     if (prevUse && prevUse()) return true;
+    const rn = P.ranchNear();
+    if (rn) {
+      P.active = rn.d.uid; setRiding(false); respawnEntity();
+      game.hud.toast(`🐾 換成「${rn.d.name}」跟你出門！其他夥伴留在牧場休息`, 'good');
+      return true;
+    }
     if (!P.ent || P.riding) return false;
     const it = game.inv.heldItem;
     if (!it || it.type !== 'food') return false;
