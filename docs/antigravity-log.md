@@ -1,5 +1,27 @@
 # Antigravity 工作紀錄
 
+## 2026-12-22（A26 第二～四章與終章劇情 ＋ A27 天氣與遺跡音效）
+
+### 完成項目
+- **A26 第二～四章與終章劇情**（`data/story/chapter2.json`、`chapter3.json`、`chapter4.json`、`finale.json`、`src/game/story.js`、`tools/check_data.py`）：
+  - `chapter2.json`（雪原冰峰）：雪松鎮商隊失蹤、開啟雪原遺跡石門、討伐 `frostfang`、淨化 `shard_english`，含 4 主線 + 4 支線（含孵化夥伴）。
+  - `chapter3.json`（幽暗洞窟）：深入洞窟、討伐 `thunderbeast`、淨化 `shard_science`，含 3 主線 + 4 支線（含遺跡寶箱與騎乘夥伴）。
+  - `chapter4.json`（熔岩荒地）：赤岩堡守衛求援、破解熔岩遺跡機關、決戰 `moltendragon`、淨化 `shard_math`，含 3 主線 + 4 支線（含孵化夥伴與熔核褲甲）。
+  - `finale.json`（晶核神殿終章）：神秘旅人揭曉晶核守護者身分、集齊 5 個遺跡寶箱、淨化 `shard_social`、榮耀凱旋青苔村，含 3 主線 + 3 支線。
+  - `src/game/story.js` 載入全部 6 章並訂閱 `ruin`、`pet`、`core`（與 `biome` 區域 reach），支援新目標類型；`check_data.py` 新增對應驗證（含碎片不可放進獎勵）。
+- **A27 天氣與遺跡音效**（`src/audio/sfx.js`、`src/game/audio.js`、`tools/sfx-test.html`）：
+  - 新增 `game.audio.thunder()`（雙段低頻滾雷）、`game.audio.gate()`（沉重石門摩擦與共振音）、`game.audio.rain(level)`（`0～1` 連續雨聲漸變，0 時停止，並遵守音效音量與答題時自動降音）。
+  - `tools/sfx-test.html` 加上 `thunder` 與 `gate` 試聽按鈕。
+
+### 測試結果
+- `python -I tools/check_data.py` 與 `node --check`（`story.js`、`audio.js`、`sfx.js`）：全部通過（`ALL DATA CHECKS PASSED`）。
+- 瀏覽器檢查（由 Claude Code 實測）：`smoke-test.html` **16 / 16 項全部通過**、音效正常、第一章能順利接到第二章；並依建議將 `core` 事件進度改為每次 `+1`。
+
+### 需轉告 Claude Code 的事項
+- A26 與 A27 已提交並推送至 `main`。
+
+---
+
 ## 2026-12-22（A25 村民對話資料與劇情任務接軌）
 
 ### 完成項目

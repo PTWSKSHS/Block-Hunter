@@ -2,11 +2,15 @@
 import { openStoryPanel } from '../ui/storyUI.js';
 
 export async function setupStory(game) {
-  const [pRes, c1Res] = await Promise.all([
+  const [pRes, c1Res, c2Res, c3Res, c4Res, fnRes] = await Promise.all([
     fetch('data/story/prologue.json').then((r) => r.json()),
     fetch('data/story/chapter1.json').then((r) => r.json()),
+    fetch('data/story/chapter2.json').then((r) => r.json()),
+    fetch('data/story/chapter3.json').then((r) => r.json()),
+    fetch('data/story/chapter4.json').then((r) => r.json()),
+    fetch('data/story/finale.json').then((r) => r.json()),
   ]);
-  const chapters = [pRes, c1Res];
+  const chapters = [pRes, c1Res, c2Res, c3Res, c4Res, fnRes];
 
   const state = {
     chapterIdx: 0,
@@ -129,13 +133,33 @@ export async function setupStory(game) {
     });
     game.on('biome', (d) => {
       if (!d) return;
-      bumpQuest('reach', (g) => (g.target === 'camp' || g.target === 'nest_moss') && d.biome === 'grass', 1);
+      bumpQuest('reach', (g) => {
+        if ((g.target === 'camp' || g.target === 'nest_moss') && d.biome === 'grass') return true;
+        if (g.target === 'nest_snow' && d.biome === 'snow') return true;
+        if (g.target === 'nest_lava' && d.biome === 'lava') return true;
+        if (g.target === 'cave' && d.biome === 'cave') return true;
+        return false;
+      }, 1);
     });
     game.on('talk', (d) => {
       if (d && d.npc) markTalked(d.npc);
     });
     game.on('town', (d) => {
       if (d && d.id === 'spawn') bumpQuest('reach', (g) => g.target === 'village', 1);
+    });
+    game.on('ruin', (d) => {
+      if (!d) return;
+      const ruin = (game.ruins || []).find((r) => r.id === d.id);
+      const bm = ruin ? ['grass', 'snow', 'lava'][ruin.biome] : null;
+      bumpQuest('ruin', (g) => g.target === d.what && (!g.biome || g.biome === 'any' || g.biome === bm), 1);
+    });
+    game.on('pet', (d) => {
+      if (!d) return;
+      bumpQuest('pet', (g) => g.target === d.what && (!g.key || g.key === 'any' || g.key === d.key), 1);
+    });
+    game.on('core', (d) => {
+      if (!d) return;
+      bumpQuest('core', (g) => g.target === d.what && (!g.id || g.id === 'any' || g.id === d.id), 1);
     });
     game.on('level', (d) => {
       const ch = currentChapter();

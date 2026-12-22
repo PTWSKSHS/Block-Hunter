@@ -1,0 +1,167 @@
+{
+  "chapter": 2,
+  "title": "第二章　雪原冰峰與失蹤商隊",
+  "npcs": [
+    { "id": "elder", "name": "林長老", "role": "青苔村長老", "where": "village", "desc": "提醒冒險者雪原寒冷，記得帶抗寒料理與夥伴。" },
+    { "id": "breeder", "name": "飼育員蛋蛋", "role": "孵化所管理員", "where": "village", "desc": "負責協助孵化頭目魔物蛋與指導夥伴騎乘。" },
+    { "id": "scholar", "name": "學者書書", "role": "圖書館學者", "where": "village", "desc": "協助淨化英語晶核碎片的圖書館學者。" },
+    { "id": "merchant", "name": "雪松商隊隊長", "role": "雪松鎮商人", "where": "snow", "desc": "在雪原遇襲脫困的商隊隊長，拜託獵人調查霜牙雪狼。" },
+    { "id": "traveler", "name": "神秘旅人", "role": "謎樣人物", "where": "snow", "desc": "在雪原遺跡外現身，留下地底洞窟雷聲的線索。" }
+  ],
+  "dialogues": {
+    "c2_q1_start": [
+      { "who": "elder", "text": "{name}，北方雪松鎮傳來求救，一支商隊在雪原遇襲失蹤了！" },
+      { "who": "elder", "text": "那裡冰天雪地，先準備好抗寒裝備，再去找商隊隊長會合吧。" }
+    ],
+    "c2_q1_done": [
+      { "who": "merchant", "text": "太好了，你終於來了！襲擊商隊的是巨大的霜牙雪狼。" },
+      { "who": "merchant", "text": "牠把部分貨物叼往雪原遺跡方向，請幫我們解開謎題！" }
+    ],
+    "c2_q2_start": [
+      { "who": "merchant", "text": "商隊逃進雪原遺跡躲避風雪，但裡面有古代機關門擋住去路。" },
+      { "who": "merchant", "text": "快去雪原遺跡答題打開機關門，救出受困的夥伴吧！" }
+    ],
+    "c2_q2_done": [
+      { "who": "merchant", "text": "機關門打開了！大家都平安無事，真的太感謝你了！" }
+    ],
+    "c2_q3_start": [
+      { "who": "merchant", "text": "霜牙雪狼就在雪原巢穴一帶出沒！牠動作敏捷，小心冰牙突襲。" }
+    ],
+    "c2_q3_done": [
+      { "who": "narrator", "text": "霜牙雪狼倒下後，閃耀著藍色微光的英語晶核碎片現身了。" },
+      { "who": "player", "text": "拿到英語晶核碎片了！趕緊帶回青苔村找學者書書淨化。" }
+    ],
+    "c2_q4_start": [
+      { "who": "scholar", "text": "這是蘊含外語力量的「英語」晶核碎片！" },
+      { "who": "scholar", "text": "在圖書館淨化它，讓雪原恢復平靜吧。" }
+    ],
+    "c2_q4_done": [
+      { "who": "scholar", "text": "英語晶核碎片淨化完成！你的力量又更上一層樓了！" },
+      { "who": "traveler", "text": "做得好……但地底洞窟深處傳來震耳的雷鳴，去查明吧。" }
+    ],
+    "c2_s1_start": [
+      { "who": "breeder", "text": "在頭目巢穴有機會拿到魔物蛋，帶回青苔村孵化所吧！" },
+      { "who": "breeder", "text": "孵化後還能騎乘牠一起奔跑，趕快試試看孵化一隻夥伴！" }
+    ],
+    "c2_s1_done": [
+      { "who": "breeder", "text": "太棒了！好好照顧牠，牠會成為你最可靠的冒險夥伴。" }
+    ],
+    "c2_s2_start": [
+      { "who": "elder", "text": "雪原的霜花與冰晶很美，但夜晚有雪球羊與冰原狼出沒。" },
+      { "who": "elder", "text": "幫雪松鎮趕走 3 隻冰原狼，讓商隊能安心運送物資。" }
+    ],
+    "c2_s2_done": [
+      { "who": "elder", "text": "商隊路線安全多了，大家都很感謝你的幫助！" }
+    ],
+    "c2_s3_start": [
+      { "who": "merchant", "text": "為了防止在雪原凍傷，請準備 1 件冰晶鎧甲或抗寒裝備吧！" }
+    ],
+    "c2_s3_done": [
+      { "who": "merchant", "text": "穿上這件鎧甲，再大的暴風雪也不怕了！" }
+    ],
+    "c2_s4_start": [
+      { "who": "scholar", "text": "雪松鎮外國商人很喜歡用英語聊天，來挑戰 3 題英語題吧！" }
+    ],
+    "c2_s4_done": [
+      { "who": "scholar", "text": "發音與單字都記得很熟，外國商人一定會對你刮目相看！" }
+    ]
+  },
+  "quests": [
+    {
+      "id": "c2-01",
+      "type": "main",
+      "title": "雪松鎮的商隊求救",
+      "giver": "elder",
+      "desc": "前往雪原雪松鎮方向，找雪松商隊隊長詢問失蹤事件。",
+      "goal": { "type": "talk", "target": "merchant", "count": 1 },
+      "reward": { "items": [ { "id": "cook_milk_tart", "count": 2 } ], "gold": 30, "xp": 50 },
+      "requires": [],
+      "start": "c2_q1_start",
+      "done": "c2_q1_done"
+    },
+    {
+      "id": "c2-02",
+      "type": "main",
+      "title": "開啟雪原遺跡石門",
+      "giver": "merchant",
+      "desc": "前往雪原遺跡，連續答對題目開啟機關門（1 座）。",
+      "goal": { "type": "ruin", "target": "gate", "biome": "snow", "count": 1 },
+      "reward": { "items": [ { "id": "ice_crystal", "count": 3 } ], "gold": 45, "xp": 75 },
+      "requires": ["c2-01"],
+      "start": "c2_q2_start",
+      "done": "c2_q2_done"
+    },
+    {
+      "id": "c2-03",
+      "type": "main",
+      "title": "討伐霜牙雪狼",
+      "giver": "merchant",
+      "desc": "在雪原巢穴擊敗大型頭目「霜牙雪狼」，奪回英語晶核碎片。",
+      "goal": { "type": "kill", "target": "frostfang", "count": 1 },
+      "reward": { "items": [ { "id": "iron_ingot", "count": 4 } ], "gold": 80, "xp": 140 },
+      "requires": ["c2-02"],
+      "start": "c2_q3_start",
+      "done": "c2_q3_done"
+    },
+    {
+      "id": "c2-04",
+      "type": "main",
+      "title": "淨化英語晶核碎片",
+      "giver": "scholar",
+      "desc": "回青苔村圖書館找學者書書，淨化英語晶核碎片。",
+      "goal": { "type": "core", "target": "purify", "id": "shard_english", "count": 1 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 2 } ], "gold": 90, "xp": 160 },
+      "requires": ["c2-03"],
+      "start": "c2_q4_start",
+      "done": "c2_q4_done"
+    },
+    {
+      "id": "c2-s1",
+      "type": "side",
+      "title": "孵化冒險夥伴",
+      "giver": "breeder",
+      "desc": "把魔物蛋帶回青苔村孵化所，成功孵化出 1 隻夥伴。",
+      "goal": { "type": "pet", "target": "hatch", "key": "any", "count": 1 },
+      "reward": { "items": [ { "id": "cook_milk_shake", "count": 2 } ], "gold": 40, "xp": 70 },
+      "requires": [],
+      "start": "c2_s1_start",
+      "done": "c2_s1_done"
+    },
+    {
+      "id": "c2-s2",
+      "type": "side",
+      "title": "守護雪原商道",
+      "giver": "elder",
+      "desc": "在雪原趕走 3 隻冰原狼，確保商隊通行安全。",
+      "goal": { "type": "kill", "target": "glintwolf", "count": 3 },
+      "reward": { "items": [ { "id": "frost_fur", "count": 4 } ], "gold": 35, "xp": 60 },
+      "requires": [],
+      "start": "c2_s2_start",
+      "done": "c2_s2_done"
+    },
+    {
+      "id": "c2-s3",
+      "type": "side",
+      "title": "鍛造防寒冰晶鎧",
+      "giver": "merchant",
+      "desc": "在鍛造台打造 1 件冰晶鎧甲，抵禦雪原刺骨寒風。",
+      "goal": { "type": "craft", "target": "frost_chest", "count": 1 },
+      "reward": { "items": [ { "id": "gold_ingot", "count": 2 } ], "gold": 45, "xp": 70 },
+      "requires": [],
+      "start": "c2_s3_start",
+      "done": "c2_s3_done"
+    },
+    {
+      "id": "c2-s4",
+      "type": "side",
+      "title": "商隊英語小測驗",
+      "giver": "scholar",
+      "desc": "連續或累計答對 3 題英語題目，練習和外國商人對話。",
+      "goal": { "type": "answer", "target": "english", "count": 3 },
+      "reward": { "items": [ { "id": "bread", "count": 3 } ], "gold": 35, "xp": 60 },
+      "requires": [],
+      "start": "c2_s4_start",
+      "done": "c2_s4_done"
+    }
+  ]
+}

@@ -326,5 +326,21 @@ export class Sfx {
       this._tone(v, { wave: 'sine', f0: 659 * pitch, start: 0.2, dur: 0.32, vol: 0.25 });
       return 0.55;
     },
+    // ---------- 天氣與遺跡音效（A27） ----------
+    thunder(v, { pitch }) {
+      // 遠方雷聲：低頻轟鳴與雙段滾雷噪音
+      this._noise(v, { dur: 1.35, vol: 0.32, filterHz: 320 * pitch, type: 'lowpass', q: 0.9 });
+      this._noise(v, { start: 0.22, dur: 1.05, vol: 0.24, filterHz: 220 * pitch, type: 'lowpass', q: 1.1 });
+      this._tone(v, { wave: 'triangle', f0: 78 * pitch, f1: 36 * pitch, dur: 1.2, vol: 0.28 });
+      return 1.45;
+    },
+    gate(v, { pitch }) {
+      // 機關石門打開：沉重石塊摩擦聲＋共振門鎖開啟音
+      this._noise(v, { dur: 0.85, vol: 0.26, filterHz: 480 * pitch, type: 'bandpass', q: 1.6 });
+      this._tone(v, { wave: 'sawtooth', f0: 110 * pitch, f1: 72 * pitch, dur: 0.78, vol: 0.2, filterHz: 420 });
+      this._tone(v, { wave: 'sine', f0: 440 * pitch, start: 0.52, dur: 0.35, vol: 0.2 });
+      this._tone(v, { wave: 'sine', f0: 660 * pitch, start: 0.65, dur: 0.42, vol: 0.22 });
+      return 1.1;
+    },
   };
 }

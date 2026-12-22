@@ -1,0 +1,143 @@
+{
+  "chapter": 3,
+  "title": "第三章　地底雷鳴與受困礦工",
+  "npcs": [
+    { "id": "smith", "name": "鐵匠阿岩", "role": "鍛造師", "where": "village", "desc": "擔心在地底洞窟採礦的礦工安危，委託獵人下洞救援。" },
+    { "id": "breeder", "name": "飼育員蛋蛋", "role": "孵化所管理員", "where": "village", "desc": "教導獵人騎乘夥伴跨越深谷與地底障礙。" },
+    { "id": "scholar", "name": "學者書書", "role": "圖書館學者", "where": "village", "desc": "研究雷電能量並協助淨化自然晶核碎片。" },
+    { "id": "traveler", "name": "神秘旅人", "role": "謎樣人物", "where": "cave", "desc": "提醒火山地帶即將噴發，下一塊碎片就在熔岩荒地。" }
+  ],
+  "dialogues": {
+    "c3_q1_start": [
+      { "who": "smith", "text": "{name}，地底洞窟一直傳來奇怪的雷聲，好幾位礦工沒回來！" },
+      { "who": "smith", "text": "那裡一定有強大的雷電魔物，先進入地底洞窟探查狀況吧。" }
+    ],
+    "c3_q1_done": [
+      { "who": "narrator", "text": "地底閃爍著紫晶與螢光菇的微光，遠處傳來低沉雷鳴。" }
+    ],
+    "c3_q2_start": [
+      { "who": "smith", "text": "雷角岩獸就躲在洞窟巢穴！牠會放出落雷與衝擊波，小心閃避。" }
+    ],
+    "c3_q2_done": [
+      { "who": "narrator", "text": "雷角岩獸化作方塊倒下，礦工們平安逃出，並拾起自然碎片。" }
+    ],
+    "c3_q3_start": [
+      { "who": "scholar", "text": "這是閃耀翠綠雷光的「自然」晶核碎片！快到圖書館淨化吧。" }
+    ],
+    "c3_q3_done": [
+      { "who": "scholar", "text": "自然晶核碎片恢復平靜了！地底的雷暴也停下來了。" },
+      { "who": "traveler", "text": "干得好……但東南方的熔岩荒地正在蠢蠢欲動，快出發吧！" }
+    ],
+    "c3_s1_start": [
+      { "who": "scholar", "text": "聽說各地遺跡裡藏著古代寶箱，開滿 5 個就能找到社會碎片線索。" },
+      { "who": "scholar", "text": "先試著在任意遺跡裡打開 2 個遺跡寶箱吧！" }
+    ],
+    "c3_s1_done": [
+      { "who": "scholar", "text": "你找到好多珍貴寶物！再多找幾個遺跡一定能湊齊線索。" }
+    ],
+    "c3_s2_start": [
+      { "who": "breeder", "text": "你孵化出夥伴了嗎？試著騎乘你的夥伴一起在世界裡冒險吧！" }
+    ],
+    "c3_s2_done": [
+      { "who": "breeder", "text": "騎乘起來是不是超帥氣！夥伴的特殊能力也能幫上大忙喔。" }
+    ],
+    "c3_s3_start": [
+      { "who": "smith", "text": "洞窟裡有很多暗影蝙蝠干擾礦工照明，幫我趕走 4 隻吧！" }
+    ],
+    "c3_s3_done": [
+      { "who": "smith", "text": "礦坑裡安靜多了，礦工們可以安心挖鐵礦跟鑽石了。" }
+    ],
+    "c3_s4_start": [
+      { "who": "scholar", "text": "雷電與磁鐵、電路都是小六自然重點，來答對 3 題自然題目吧！" }
+    ],
+    "c3_s4_done": [
+      { "who": "scholar", "text": "太厲害了！懂得科學原理，對付雷屬性魔物就更得心應手。" }
+    ]
+  },
+  "quests": [
+    {
+      "id": "c3-01",
+      "type": "main",
+      "title": "深入幽暗洞窟",
+      "giver": "smith",
+      "desc": "帶好火把與裝備，實際走進地底洞窟（cave）探查雷聲來源。",
+      "goal": { "type": "reach", "target": "cave", "count": 1 },
+      "reward": { "items": [ { "id": "torch", "count": 8 } ], "gold": 40, "xp": 70 },
+      "requires": [],
+      "start": "c3_q1_start",
+      "done": "c3_q1_done"
+    },
+    {
+      "id": "c3-02",
+      "type": "main",
+      "title": "討伐雷角岩獸",
+      "giver": "smith",
+      "desc": "擊敗超大型頭目「雷角岩獸」，救出受困礦工並取得自然碎片。",
+      "goal": { "type": "kill", "target": "thunderbeast", "count": 1 },
+      "reward": { "items": [ { "id": "thunder_crystal", "count": 3 } ], "gold": 110, "xp": 190 },
+      "requires": ["c3-01"],
+      "start": "c3_q2_start",
+      "done": "c3_q2_done"
+    },
+    {
+      "id": "c3-03",
+      "type": "main",
+      "title": "淨化自然晶核碎片",
+      "giver": "scholar",
+      "desc": "回青苔村圖書館找學者書書，淨化自然晶核碎片。",
+      "goal": { "type": "core", "target": "purify", "id": "shard_science", "count": 1 },
+      "reward": { "items": [ { "id": "diamond", "count": 1 } ], "gold": 120, "xp": 200 },
+      "requires": ["c3-02"],
+      "start": "c3_q3_start",
+      "done": "c3_q3_done"
+    },
+    {
+      "id": "c3-s1",
+      "type": "side",
+      "title": "開啟遺跡寶箱",
+      "giver": "scholar",
+      "desc": "在任意地區的遺跡中答對謎題並打開 2 個遺跡寶箱。",
+      "goal": { "type": "ruin", "target": "chest", "biome": "any", "count": 2 },
+      "reward": { "items": [ { "id": "gold_ingot", "count": 3 } ], "gold": 60, "xp": 90 },
+      "requires": [],
+      "start": "c3_s1_start",
+      "done": "c3_s1_done"
+    },
+    {
+      "id": "c3-s2",
+      "type": "side",
+      "title": "與夥伴並肩騎乘",
+      "giver": "breeder",
+      "desc": "騎乘任意一位已孵化的魔物夥伴。",
+      "goal": { "type": "pet", "target": "ride", "key": "any", "count": 1 },
+      "reward": { "items": [ { "id": "cook_steamed_egg", "count": 2 } ], "gold": 45, "xp": 80 },
+      "requires": [],
+      "start": "c3_s2_start",
+      "done": "c3_s2_done"
+    },
+    {
+      "id": "c3-s3",
+      "type": "side",
+      "title": "驅離洞窟暗影蝠",
+      "giver": "smith",
+      "desc": "擊敗 4 隻洞窟裡的暗影蝙蝠，保護礦工照明。",
+      "goal": { "type": "kill", "target": "shadebat", "count": 4 },
+      "reward": { "items": [ { "id": "iron_ingot", "count": 4 } ], "gold": 50, "xp": 85 },
+      "requires": [],
+      "start": "c3_s3_start",
+      "done": "c3_s3_done"
+    },
+    {
+      "id": "c3-s4",
+      "type": "side",
+      "title": "洞窟自然小測驗",
+      "giver": "scholar",
+      "desc": "答對 3 題自然科學題目，研究電磁與能量轉換。",
+      "goal": { "type": "answer", "target": "science", "count": 3 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 1 } ], "gold": 45, "xp": 80 },
+      "requires": [],
+      "start": "c3_s4_start",
+      "done": "c3_s4_done"
+    }
+  ]
+}

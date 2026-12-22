@@ -1,0 +1,125 @@
+{
+  "chapter": 5,
+  "title": "終章　晶核神殿與五科共鳴",
+  "npcs": [
+    { "id": "traveler", "name": "神秘旅人", "role": "晶核守護者", "where": "village", "desc": "終於揭曉身分的古代晶核守護者，引導小獵人完成最後試煉。" },
+    { "id": "scholar", "name": "學者書書", "role": "圖書館學者", "where": "village", "desc": "協助淨化最後一塊社會晶核碎片的圖書館學者。" },
+    { "id": "elder", "name": "林長老", "role": "青苔村長老", "where": "village", "desc": "代表所有村鎮居民向英雄道賀的青苔村長老。" },
+    { "id": "breeder", "name": "飼育員蛋蛋", "role": "孵化所管理員", "where": "village", "desc": "看見夥伴與獵人之間深厚羈絆的孵化所管理員。" }
+  ],
+  "dialogues": {
+    "fn_q1_start": [
+      { "who": "traveler", "text": "{name}，其實我是古代「知識晶核」的守護者。" },
+      { "who": "traveler", "text": "最後一塊「社會晶核碎片」藏在各地的遺跡寶箱之中，必須開滿 5 個！" }
+    ],
+    "fn_q1_done": [
+      { "who": "narrator", "text": "五座遺跡寶箱的力量同時共鳴，最後一塊社會晶核碎片現身了！" }
+    ],
+    "fn_q2_start": [
+      { "who": "scholar", "text": "五塊碎片終於齊全了！快把最後的「社會」晶核碎片淨化吧！" }
+    ],
+    "fn_q2_done": [
+      { "who": "scholar", "text": "國語、英語、自然、數學、社會，五塊知識晶核全部亮起來了！" },
+      { "who": "traveler", "text": "青苔村與四方世界已恢復和諧，回去見林長老吧！" }
+    ],
+    "fn_q3_start": [
+      { "who": "elder", "text": "全村的人都在廣場等著你，快回青苔村接受大家的掌聲吧！" }
+    ],
+    "fn_q3_done": [
+      { "who": "elder", "text": "感謝你，{name}！你是青苔村永遠的知識方塊獵人！" },
+      { "who": "player", "text": "只要有夥伴和知識在，不管多大的冒險我都能勇敢面對！" }
+    ],
+    "fn_s1_start": [
+      { "who": "elder", "text": "在這個自由冒險的世界裡，也別忘了多逛逛草原遺跡尋寶喔。" }
+    ],
+    "fn_s1_done": [
+      { "who": "elder", "text": "古代知識永遠值得探索，繼續把這些故事分享給村民吧！" }
+    ],
+    "fn_s2_start": [
+      { "who": "breeder", "text": "帶著你的夥伴到處騎乘散步，培養更深厚的羈絆吧！" }
+    ],
+    "fn_s2_done": [
+      { "who": "breeder", "text": "你和夥伴的默契已經達到滿分了！" }
+    ],
+    "fn_s3_start": [
+      { "who": "scholar", "text": "最後來挑戰 5 題綜合題目，證明你是全科滿級的小六學霸獵人！" }
+    ],
+    "fn_s3_done": [
+      { "who": "scholar", "text": "五科全能！無論在遊戲還是學校，你都是最棒的探索者！" }
+    ]
+  },
+  "quests": [
+    {
+      "id": "fn-01",
+      "type": "main",
+      "title": "收集遺跡社會碎片",
+      "giver": "traveler",
+      "desc": "探索世界各地遺跡並打開 5 個遺跡寶箱，取得社會晶核碎片。",
+      "goal": { "type": "ruin", "target": "chest", "biome": "any", "count": 5 },
+      "reward": { "items": [ { "id": "diamond", "count": 3 } ], "gold": 180, "xp": 280 },
+      "requires": [],
+      "start": "fn_q1_start",
+      "done": "fn_q1_done"
+    },
+    {
+      "id": "fn-02",
+      "type": "main",
+      "title": "淨化社會晶核碎片",
+      "giver": "scholar",
+      "desc": "回青苔村圖書館找學者書書，淨化最後的社會晶核碎片。",
+      "goal": { "type": "core", "target": "purify", "id": "shard_social", "count": 1 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 3 } ], "gold": 200, "xp": 320 },
+      "requires": ["fn-01"],
+      "start": "fn_q2_start",
+      "done": "fn_q2_done"
+    },
+    {
+      "id": "fn-03",
+      "type": "main",
+      "title": "榮耀凱旋青苔村",
+      "giver": "elder",
+      "desc": "與林長老交談，慶祝知識晶核完全復原。",
+      "goal": { "type": "talk", "target": "elder", "count": 1 },
+      "reward": { "items": [ { "id": "cook_milk_shake", "count": 3 } ], "gold": 300, "xp": 400 },
+      "requires": ["fn-02"],
+      "start": "fn_q3_start",
+      "done": "fn_q3_done"
+    },
+    {
+      "id": "fn-s1",
+      "type": "side",
+      "title": "草原遺跡考古",
+      "giver": "elder",
+      "desc": "解開 1 座草原遺跡的機關門，保存古代紀錄。",
+      "goal": { "type": "ruin", "target": "gate", "biome": "grass", "count": 1 },
+      "reward": { "items": [ { "id": "gold_ingot", "count": 4 } ], "gold": 90, "xp": 140 },
+      "requires": [],
+      "start": "fn_s1_start",
+      "done": "fn_s1_done"
+    },
+    {
+      "id": "fn-s2",
+      "type": "side",
+      "title": "夥伴巡遊紀念",
+      "giver": "breeder",
+      "desc": "騎乘你的夥伴巡遊村鎮與原野 1 次。",
+      "goal": { "type": "pet", "target": "ride", "key": "any", "count": 1 },
+      "reward": { "items": [ { "id": "cook_milk_tart", "count": 3 } ], "gold": 80, "xp": 120 },
+      "requires": [],
+      "start": "fn_s2_start",
+      "done": "fn_s2_done"
+    },
+    {
+      "id": "fn-s3",
+      "type": "side",
+      "title": "五科全能試煉",
+      "giver": "scholar",
+      "desc": "累計答對 5 題任意科目的題目，完成最終學力驗證。",
+      "goal": { "type": "answer", "target": "any", "count": 5 },
+      "reward": { "items": [ { "id": "diamond", "count": 2 } ], "gold": 150, "xp": 220 },
+      "requires": [],
+      "start": "fn_s3_start",
+      "done": "fn_s3_done"
+    }
+  ]
+}

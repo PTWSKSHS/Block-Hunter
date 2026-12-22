@@ -1,0 +1,144 @@
+{
+  "chapter": 4,
+  "title": "第四章　熔岩荒地與方龍甦醒",
+  "npcs": [
+    { "id": "fort", "name": "赤岩堡守衛", "role": "赤岩堡隊長", "where": "lava", "desc": "駐守火山邊緣赤岩堡的守衛，警告大家熔核方龍已甦醒。" },
+    { "id": "smith", "name": "鐵匠阿岩", "role": "鍛造師", "where": "village", "desc": "協助鍛造熔岩防具與抗熱裝備的老練鐵匠。" },
+    { "id": "scholar", "name": "學者書書", "role": "圖書館學者", "where": "village", "desc": "負責協助淨化最後幾塊晶核碎片的學者。" },
+    { "id": "breeder", "name": "飼育員蛋蛋", "role": "孵化所管理員", "where": "village", "desc": "期待看見飛行系熔岩夥伴誕生。" },
+    { "id": "traveler", "name": "神秘旅人", "role": "謎樣人物", "where": "lava", "desc": "凝望著火山口，準備揭開晶核神殿最後的秘密。" }
+  ],
+  "dialogues": {
+    "c4_q1_start": [
+      { "who": "fort", "text": "大地在搖晃！熔岩荒地的火山口冒出濃煙，熔核方龍甦醒了！" },
+      { "who": "fort", "text": "牠吞下了數學晶核碎片，先去熔岩遺跡找尋古代抗火記錄吧！" }
+    ],
+    "c4_q1_done": [
+      { "who": "fort", "text": "太好了，你成功解開熔岩遺跡機關，找到對付飛龍的線索了！" }
+    ],
+    "c4_q2_start": [
+      { "who": "fort", "text": "熔核方龍會在天上盤旋俯衝，破壞牠的翅膀就能讓牠飛不起來！" },
+      { "who": "fort", "text": "也可以用魔法杖或弓箭射牠，抓準落地時全力進攻！" }
+    ],
+    "c4_q2_done": [
+      { "who": "narrator", "text": "伴隨震天巨響，熔核方龍化為方塊消散，數學晶核碎片緩緩落下。" }
+    ],
+    "c4_q3_start": [
+      { "who": "scholar", "text": "這是閃耀金光的「數學」晶核碎片！快在圖書館完成淨化吧。" }
+    ],
+    "c4_q3_done": [
+      { "who": "scholar", "text": "數學晶核碎片也淨化成功了！現在只差最後一塊社會碎片！" },
+      { "who": "traveler", "text": "我們已經集結足夠的力量……該去晶核神殿揭曉一切真相了。" }
+    ],
+    "c4_s1_start": [
+      { "who": "breeder", "text": "聽說熔核方龍會留下龍蛋！帶回青苔村孵化出一隻夥伴吧！" }
+    ],
+    "c4_s1_done": [
+      { "who": "breeder", "text": "太不可思議了！這是會陪你飛翔的超強熔岩夥伴！" }
+    ],
+    "c4_s2_start": [
+      { "who": "smith", "text": "火山地帶溫度很高，先鍛造 1 件熔核褲甲或黑岩頭盔吧！" }
+    ],
+    "c4_s2_done": [
+      { "who": "smith", "text": "堅固又耐高溫！這可是頂級獵人的象徵。" }
+    ],
+    "c4_s3_start": [
+      { "who": "fort", "text": "最近火苗靈老是在堡壘周圍放火，幫我趕走 4 隻火苗靈！" }
+    ],
+    "c4_s3_done": [
+      { "who": "fort", "text": "堡壘周圍清淨多了，我們也能安心重建防線。" }
+    ],
+    "c4_s4_start": [
+      { "who": "scholar", "text": "火山距離與角度都需要精準計算，來答對 3 題數學題目吧！" }
+    ],
+    "c4_s4_done": [
+      { "who": "scholar", "text": "算得又快又準！任何機關謎題都難不倒你。" }
+    ]
+  },
+  "quests": [
+    {
+      "id": "c4-01",
+      "type": "main",
+      "title": "破解熔岩遺跡機關",
+      "giver": "fort",
+      "desc": "前往熔岩荒地的古代遺跡，答對謎題打開 1 座機關門。",
+      "goal": { "type": "ruin", "target": "gate", "biome": "lava", "count": 1 },
+      "reward": { "items": [ { "id": "fire_crystal", "count": 3 } ], "gold": 80, "xp": 120 },
+      "requires": [],
+      "start": "c4_q1_start",
+      "done": "c4_q1_done"
+    },
+    {
+      "id": "c4-02",
+      "type": "main",
+      "title": "決戰熔核方龍",
+      "giver": "fort",
+      "desc": "擊敗超大型飛行頭目「熔核方龍」，取回數學晶核碎片。",
+      "goal": { "type": "kill", "target": "moltendragon", "count": 1 },
+      "reward": { "items": [ { "id": "diamond", "count": 2 } ], "gold": 160, "xp": 260 },
+      "requires": ["c4-01"],
+      "start": "c4_q2_start",
+      "done": "c4_q2_done"
+    },
+    {
+      "id": "c4-03",
+      "type": "main",
+      "title": "淨化數學晶核碎片",
+      "giver": "scholar",
+      "desc": "回青苔村圖書館找學者書書，淨化數學晶核碎片。",
+      "goal": { "type": "core", "target": "purify", "id": "shard_math", "count": 1 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 2 } ], "gold": 150, "xp": 240 },
+      "requires": ["c4-02"],
+      "start": "c4_q3_start",
+      "done": "c4_q3_done"
+    },
+    {
+      "id": "c4-s1",
+      "type": "side",
+      "title": "孵化熔岩龍夥伴",
+      "giver": "breeder",
+      "desc": "在孵化所孵化出 1 隻魔物夥伴（或熔核幼龍）。",
+      "goal": { "type": "pet", "target": "hatch", "key": "any", "count": 1 },
+      "reward": { "items": [ { "id": "cook_honey_roast", "count": 2 } ], "gold": 70, "xp": 110 },
+      "requires": [],
+      "start": "c4_s1_start",
+      "done": "c4_s1_done"
+    },
+    {
+      "id": "c4-s2",
+      "type": "side",
+      "title": "鍛造熔核護腿",
+      "giver": "smith",
+      "desc": "在鍛造台製作 1 件熔核褲甲，提升火山防護力。",
+      "goal": { "type": "craft", "target": "molten_legs", "count": 1 },
+      "reward": { "items": [ { "id": "gold_ingot", "count": 3 } ], "gold": 75, "xp": 110 },
+      "requires": [],
+      "start": "c4_s2_start",
+      "done": "c4_s2_done"
+    },
+    {
+      "id": "c4-s3",
+      "type": "side",
+      "title": "守護赤岩堡外圍",
+      "giver": "fort",
+      "desc": "趕走 4 隻在赤岩堡附近騷擾的火苗靈。",
+      "goal": { "type": "kill", "target": "flame_imp", "count": 4 },
+      "reward": { "items": [ { "id": "ember_core", "count": 3 } ], "gold": 65, "xp": 100 },
+      "requires": [],
+      "start": "c4_s3_start",
+      "done": "c4_s3_done"
+    },
+    {
+      "id": "c4-s4",
+      "type": "side",
+      "title": "火山數學挑戰",
+      "giver": "scholar",
+      "desc": "答對 3 題數學題目，鍛鍊邏輯與計算能力。",
+      "goal": { "type": "answer", "target": "math", "count": 3 },
+      "reward": { "items": [ { "id": "wisdom_gem", "count": 1 } ], "gold": 60, "xp": 100 },
+      "requires": [],
+      "start": "c4_s4_start",
+      "done": "c4_s4_done"
+    }
+  ]
+}

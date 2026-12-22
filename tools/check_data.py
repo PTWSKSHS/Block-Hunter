@@ -45,6 +45,10 @@ def load_extra_story_ids():
         ck = json.load(open(cook_path, encoding='utf-8'))
         extra_items.update(r['id'] for r in ck.get('recipes', []))
         extra_items.update(ing['id'] for ing in ck.get('newIngredients', []))
+    bpath = os.path.join(ROOT, 'data', 'bosses.json')
+    if os.path.exists(bpath):
+        bd = json.load(open(bpath, encoding='utf-8'))
+        extra_monsters.update(b['id'] for b in bd.get('bosses', []))
     return extra_items, extra_monsters
 
 
@@ -52,9 +56,10 @@ def check_story(base_items, base_monsters):
     story_files = sorted(glob.glob(os.path.join(ROOT, 'data', 'story', '*.json')))
     assert story_files, '找不到 data/story/*.json'
 
-    valid_goals = {'talk', 'collect', 'craft', 'kill', 'reach', 'answer', 'level'}
-    valid_reach = {'village', 'nest_moss', 'camp'}
+    valid_goals = {'talk', 'collect', 'craft', 'kill', 'reach', 'answer', 'level', 'ruin', 'pet', 'core'}
+    valid_reach = {'village', 'nest_moss', 'nest_snow', 'nest_lava', 'cave', 'camp'}
     valid_subjects = {'chinese', 'math', 'science', 'social', 'english', 'any'}
+    valid_shards = {'shard_chinese', 'shard_english', 'shard_science', 'shard_math', 'shard_social', 'any'}
 
     all_quest_ids = set()
     for path in story_files:
@@ -104,9 +109,16 @@ def check_story(base_items, base_monsters):
         side_cnt = sum(1 for q in quests if q.get('type') == 'side')
         if data['chapter'] == 0:
             assert 3 <= main_cnt <= 4, f'{fname}: 序章主線任務數 {main_cnt} 應為 3～4 個'
+            assert side_cnt >= 4, f'{fname}: 支線委託數 {side_cnt} 應至少 4 個'
         elif data['chapter'] == 1:
             assert 4 <= main_cnt <= 5, f'{fname}: 第一章主線任務數 {main_cnt} 應為 4～5 個'
-        assert side_cnt >= 4, f'{fname}: 支線委託數 {side_cnt} 應至少 4 個'
+            assert side_cnt >= 4, f'{fname}: 支線委託數 {side_cnt} 應至少 4 個'
+        else:
+            assert 3 <= main_cnt <= 5, f'{fname}: 第 {data["chapter"]} 章主線任務數 {main_cnt} 應為 3～5 個'
+            assert side_cnt >= 3, f'{fname}: 支線委託數 {side_cnt} 應至少 3 個'
+            has_ruin = any(q.get('goal', {}).get('type') == 'ruin' for q in quests)
+            has_pet = any(q.get('goal', {}).get('type') == 'pet' for q in quests)
+            assert has_ruin and has_pet, f'{fname}: 須包含至少一個 ruin 任務與一個 pet 任務'
 
         local_qids = {q['id'] for q in quests}
         for q in quests:
@@ -134,8 +146,19 @@ def check_story(base_items, base_monsters):
                 assert target in valid_reach, f'{fname}: {qid} reach target={target} 不合法'
             elif gtype == 'answer':
                 assert target in valid_subjects, f'{fname}: {qid} answer target={target} 不合法'
+            elif gtype == 'ruin':
+                assert target in {'enter', 'gate', 'chest'}, f'{fname}: {qid} ruin target={target} 不合法'
+                assert goal.get('biome', 'any') in {'grass', 'snow', 'lava', 'any'}, f'{fname}: {qid} ruin biome 不合法'
+            elif gtype == 'pet':
+                assert target in {'egg', 'hatch', 'ride'}, f'{fname}: {qid} pet target={target} 不合法'
+                key = goal.get('key', 'any')
+                assert key == 'any' or key in known_monsters, f'{fname}: {qid} pet key={key} 不合法'
+            elif gtype == 'core':
+                assert target in {'get', 'purify'}, f'{fname}: {qid} core target={target} 不合法'
+                assert goal.get('id', 'any') in valid_shards, f'{fname}: {qid} core id 不合法'
 
             for it in q.get('reward', {}).get('items', []):
+                assert not str(it['id']).startswith('shard_'), f'{fname}: {qid} 晶核碎片不可放進獎勵'
                 assert it['id'] in known_items, f'{fname}: {qid} 獎勵物品 {it["id"]} 不存在'
 
         print(f'story OK: {fname} (main={main_cnt}, side={side_cnt}, dialogues={len(dialogues)})')
