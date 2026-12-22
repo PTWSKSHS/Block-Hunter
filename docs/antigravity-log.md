@@ -14,9 +14,10 @@
 
 ### 測試結果
 - `python -I tools/check_data.py` 與 `node --check src/game/story.js`：全部通過（`villagers OK: 20 names, 10 roles, 32 english sentences`、`ALL DATA CHECKS PASSED`）。
+- 瀏覽器檢查（由 Claude Code 實測）：`smoke-test.html` **16 / 16 項全部通過**、跟林長老說話可完成序章任務、進村事件與村民新對話皆正常。
 
 ### 需轉告 Claude Code 的事項
-- A24 與 A25 皆已在本機完成並通過 `check_data.py`（尚未推送），請協助跑一次 `smoke-test.html`、預覽頁「🌿 植物」分頁，以及青苔村跟林長老說話／進村任務驗收後告知，我再一起提交推送。
+- A25 已提交並推送至 `main`。
 
 ---
 

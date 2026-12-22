@@ -129,7 +129,13 @@ export async function setupStory(game) {
     });
     game.on('biome', (d) => {
       if (!d) return;
-      bumpQuest('reach', (g) => (g.target === 'camp' || g.target === 'nest_moss' || g.target === 'village') && d.biome === 'grass', 1);
+      bumpQuest('reach', (g) => (g.target === 'camp' || g.target === 'nest_moss') && d.biome === 'grass', 1);
+    });
+    game.on('talk', (d) => {
+      if (d && d.npc) markTalked(d.npc);
+    });
+    game.on('town', (d) => {
+      if (d && d.id === 'spawn') bumpQuest('reach', (g) => g.target === 'village', 1);
     });
     game.on('level', (d) => {
       const ch = currentChapter();
