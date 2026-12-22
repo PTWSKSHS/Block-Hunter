@@ -10,7 +10,7 @@ export const TILE_NAMES = [
   'table_side', 'puzzle_ore', 'icecrystal_ore', 'firecrystal_ore', 'thunder_ore', 'furnace_front', 'furnace_side', 'chest_side',
   'chest_top', 'bed_top', 'bed_side', 'forge_top', 'forge_side', 'snow_block', 'pine_leaves', 'ash',
   'crack0', 'crack1', 'crack2', 'crack3', 'crack4', 'crack5', 'crack6', 'crack7',
-  'crack8', 'crack9', 'brick', 'mossy', 'gravel', 'clay', 'ruin_stone', 'ruin_glyph',
+  'crack8', 'crack9', 'brick', 'mossy', 'gravel', 'clay', 'ruin_stone', 'ruin_glyph', 'ruin_gate', 'ruin_chest_top', 'ruin_chest_side',
   'shop_top', 'shop_side', 'camp_top', 'camp_side', 'camp_coal',
   'door_low', 'door_top', 'window', 'bookshelf', 'carpet', 'lantern', 'pot', 'flower',
 ];
@@ -32,6 +32,7 @@ export const B = {
   // 門：一個方塊只存編號，所以「方向（x/z）× 開關 × 上下半」各用一個編號
   DOOR_X: 40, DOOR_X_TOP: 41, DOOR_Z: 42, DOOR_Z_TOP: 43, DOOR_XO: 44, DOOR_XO_TOP: 45, DOOR_ZO: 46, DOOR_ZO_TOP: 47,
   WINDOW: 48, FENCE: 49, STOOL: 50, DINING: 51, BOOKSHELF: 52, CARPET: 53, LANTERN: 54, FLOWER_POT: 55,
+  RUIN_GATE: 56, RUIN_CHEST: 57,
 };
 
 function def(id, key, name, o) {
@@ -118,6 +119,9 @@ add(B.FLOWER_POT, 'flower_pot', '小花盆', { tex: 'pot', opaque: false, hardne
 
 add(B.RUIN, 'ruin', '遺石', { tex: 'ruin_stone', hardness: -1, drop: null });
 add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 6 });
+// 遺跡機關門（連答 3 題打開）與遺跡寶箱（答對一題打開）：都打不壞
+add(B.RUIN_GATE, 'ruin_gate', '機關門', { tex: 'ruin_gate', hardness: -1, drop: null, light: 7, special: 'ruin_gate' });
+add(B.RUIN_CHEST, 'ruin_chest', '遺跡寶箱', { tex: { top: 'ruin_chest_top', side: 'ruin_chest_side' }, hardness: -1, drop: null, light: 9, special: 'ruin_chest' });
 
 // 野外植物（交叉面片、走得過去、一下就打掉）
 export const PLANT_DEFS = [];

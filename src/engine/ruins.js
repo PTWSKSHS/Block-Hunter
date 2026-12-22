@@ -1,0 +1,145 @@
+// 遺跡：位置在主執行緒規劃（避開村鎮、巢穴、出生地與玩家蓋過東西的地方），存進存檔；
+// 地形 Worker 用 stampRuins 把遺跡「蓋」進地形（純計算，不能 import three）
+// 每座遺跡：外圍破牆與石柱、前廳，後面是有屋頂的內室，入口被「機關門」擋住，內室裡有「遺跡寶箱」
+import { B, CHUNK_W, CHUNK_H, SEA_LEVEL } from './blocks.js';
+import { hash2 } from './noise.js';
+
+const REGION = 180;      // 每 180×180 格的區域最多一座遺跡
+const SPAN = 7;          // 規劃範圍：出生地周圍 ±7 個區域
+const R = 7;             // 遺跡半寬（15×15）
+// 遺跡名稱四個字：前兩字依地形
+const NAMES = [
+  ['青苔', '古木', '風語', '綠蔭', '晨光', '石環', '花影', '翠谷'],      // 草原
+  ['霜語', '冰鏡', '雪松', '寒星', '銀峰', '白狼', '凍泉', '雪鈴'],      // 雪原
+  ['炎心', '赤砂', '灰燼', '火紋', '黑曜', '焰石', '紅岩', '燼光'],      // 熔岩
+];
+
+// 機關門與寶箱的相對位置（dy 相對遺跡地面）
+export const RUIN_GATE_CELLS = [];
+for (let x = -1; x <= 1; x++) for (let y = 1; y <= 3; y++) RUIN_GATE_CELLS.push([x, y, -1]);
+export const RUIN_CHEST_CELL = [0, 1, -4];
+
+function touchesDiffs(diffs, cx, cz, r) {
+  for (let x = Math.floor((cx - r) / CHUNK_W); x <= Math.floor((cx + r) / CHUNK_W); x++) {
+    for (let z = Math.floor((cz - r) / CHUNK_W); z <= Math.floor((cz + r) / CHUNK_W); z++) {
+      const d = diffs[x + ',' + z];
+      if (d && Object.keys(d).length) return true;
+    }
+  }
+  return false;
+}
+
+// avoid：[{x, z, r}]（村鎮、巢穴）
+export function planRuins(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 8 }) {
+  const out = [];
+  const used = [0, 0, 0];
+  const ox = Math.floor(spawn.x / REGION), oz = Math.floor(spawn.z / REGION);
+  // 由近到遠：離出生地近的區域先排，名字和數量先給近的遺跡
+  const regions = [];
+  for (let rz = oz - SPAN; rz <= oz + SPAN; rz++) for (let rx = ox - SPAN; rx <= ox + SPAN; rx++) regions.push([rx, rz]);
+  regions.sort((a, b) => Math.hypot(a[0] - ox, a[1] - oz) - Math.hypot(b[0] - ox, b[1] - oz));
+  for (const [rx, rz] of regions) {
+    {
+      if (hash2(seed + 881, rx, rz) > 0.35) continue;
+      const x = rx * REGION + 30 + Math.floor(hash2(seed + 882, rx, rz) * (REGION - 60));
+      const z = rz * REGION + 30 + Math.floor(hash2(seed + 883, rx, rz) * (REGION - 60));
+      if (Math.hypot(x - spawn.x, z - spawn.z) < 90) continue;
+      const biome = gen.biomeAt(x, z);
+      const h = gen.heightAt(x, z);
+      if (h <= SEA_LEVEL + 1 || h > CHUNK_H - 14) continue;
+      if (biome === 2 && h <= 26) continue;          // 熔岩湖
+      // 地面不能太陡
+      let lo = h, hi = h;
+      for (const [dx, dz] of [[-R, -R], [R, -R], [-R, R], [R, R], [0, R], [0, -R]]) {
+        const hh = gen.heightAt(x + dx, z + dz); lo = Math.min(lo, hh); hi = Math.max(hi, hh);
+      }
+      if (hi - lo > 7 || lo <= SEA_LEVEL) continue;
+      if (avoid.some((a) => Math.hypot(a.x - x, a.z - z) < a.r + R + 8)) continue;
+      if (touchesDiffs(diffs, x, z, R + 6)) continue;
+      const pool = NAMES[biome] || NAMES[0];
+      if (used[biome] >= pool.length) continue;          // 每種地形最多 8 座，名字不重複
+      const name = pool[used[biome]] + '遺跡';
+      used[biome]++;
+      out.push({ id: `ruin_${rx}_${rz}`, name, x, z, y: h, biome });
+    }
+  }
+  return out;
+}
+
+const cache = new Map();
+export function stampRuins(ruins, data, x0, z0, heightAt) {
+  for (const r of ruins) {
+    const RR = R + 4;
+    if (x0 + CHUNK_W <= r.x - RR || x0 > r.x + RR || z0 + CHUNK_W <= r.z - RR || z0 > r.z + RR) continue;
+    const set = (wx, y, wz, id) => {
+      const lx = wx - x0, lz = wz - z0;
+      if (lx < 0 || lz < 0 || lx >= CHUNK_W || lz >= CHUNK_W || y < 1 || y >= CHUNK_H) return;
+      data[(y * CHUNK_W + lz) * CHUNK_W + lx] = id;
+    };
+    const top = r.biome === 1 ? B.SNOW : r.biome === 2 ? B.ASH : B.GRASS;
+    const fill = r.biome === 2 ? B.BASALT : B.DIRT;
+    // 整地：遺跡範圍平的，外圍 4 格接回原地形
+    for (let lz = 0; lz < CHUNK_W; lz++) for (let lx = 0; lx < CHUNK_W; lx++) {
+      const wx = x0 + lx, wz = z0 + lz;
+      const d = Math.max(Math.abs(wx - r.x), Math.abs(wz - r.z));
+      if (d > RR) continue;
+      const h = heightAt(wx, wz);
+      const k = d <= R + 1 ? 0 : (d - R - 1) / 3;
+      const target = Math.round(r.y + (h - r.y) * Math.min(1, k * k));
+      for (let y = Math.min(h, target) - 2; y <= Math.max(h, target) + 10; y++) {
+        if (y < 1 || y >= CHUNK_H) continue;
+        if (y < target) set(wx, y, wz, y < target - 2 ? B.STONE : fill);
+        else if (y === target) set(wx, y, wz, top);
+        else set(wx, y, wz, B.AIR);
+      }
+    }
+    let list = cache.get(r.id);
+    if (!list) { list = buildRuin(r); cache.set(r.id, list); }
+    for (let i = 0; i < list.length; i += 4) set(r.x + list[i], r.y + list[i + 1], r.z + list[i + 2], list[i + 3]);
+  }
+}
+
+function buildRuin(r) {
+  const L = [];
+  const put = (x, y, z, id) => L.push(x, y, z, id);
+  const rnd = (a, b, c) => hash2(r.x * 7 + a, r.z * 13 + b, c);
+  const wallBlock = (x, y, z) => (rnd(x, y * 31 + z, 5) < 0.25 ? B.MOSSY : B.RUIN);
+  // 地板（兩層、打不壞）
+  for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { put(x, 0, z, B.RUIN); put(x, -1, z, B.RUIN); }
+  // 內室：z = -6 ～ -1，完整的牆與屋頂（只能從機關門進去）
+  for (let x = -R + 1; x <= R - 1; x++) for (let z = -R + 1; z <= -1; z++) {
+    const edge = x === -R + 1 || x === R - 1 || z === -R + 1 || z === -1;
+    for (let y = 1; y <= 4; y++) put(x, y, z, edge ? (y === 2 && z === -R + 1 && Math.abs(x) === 3 ? B.RUIN_GLYPH : B.RUIN) : B.AIR);
+    put(x, 5, z, B.RUIN);
+  }
+  // 內室地板下方再加一層，避免從下面挖進去
+  for (let x = -R + 1; x <= R - 1; x++) for (let z = -R + 1; z <= -1; z++) put(x, -2, z, B.RUIN);
+  // 機關門
+  for (const [x, y, z] of RUIN_GATE_CELLS) put(x, y, z, B.RUIN_GATE);
+  // 門兩旁的刻石
+  put(-2, 3, -1, B.RUIN_GLYPH); put(2, 3, -1, B.RUIN_GLYPH);
+  // 寶箱與內室裝飾
+  put(...RUIN_CHEST_CELL, B.RUIN_CHEST);
+  put(-4, 1, -4, B.RUIN_GLYPH); put(4, 1, -4, B.RUIN_GLYPH);
+  // 外圍破牆：高 1～3 格不等，前面（+z）留入口
+  for (let a = -R; a <= R; a++) {
+    for (const [x, z] of [[a, R], [-R, a], [R, a]]) {
+      if (z === R && Math.abs(x) <= 1) continue;
+      const hgt = 1 + Math.floor(rnd(x, z, 1) * 3);
+      for (let y = 1; y <= hgt; y++) put(x, y, z, wallBlock(x, y, z));
+    }
+  }
+  // 前廳四根石柱，頂端刻石會發光
+  for (const [x, z] of [[-4, 2], [4, 2], [-4, 5], [4, 5]]) {
+    const hgt = 3 + Math.floor(rnd(x, z, 2) * 2);
+    for (let y = 1; y <= hgt; y++) put(x, y, z, B.RUIN);
+    put(x, hgt + 1, z, B.RUIN_GLYPH);
+  }
+  // 地上散落的碎石
+  for (let i = 0; i < 6; i++) {
+    const x = Math.floor(rnd(i, 3, 3) * 11) - 5, z = Math.floor(rnd(i, 4, 3) * 5) + 1;
+    if (Math.abs(x) <= 1) continue;
+    put(x, 1, z, B.MOSSY);
+  }
+  return L;
+}

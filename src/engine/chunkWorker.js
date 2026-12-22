@@ -65,6 +65,10 @@ onmessage = (e) => {
       chunks.clear();
       queue.length = 0;
       break;
+    case 'ruins':
+      gen.ruins = m.ruins || [];
+      chunks.clear();
+      break;
     case 'towns':
       gen.towns = m.towns || [];
       chunks.clear();

@@ -130,6 +130,13 @@ export function setupMinimap(game) {
     const camps = (game.growth && game.growth.d && game.growth.d.camps) || [];
     for (const c of camps) mark(c.x + 0.5, c.z + 0.5, '🔥', big ? c.name : '');
     if (game.teleport) for (const t of game.teleport.points) mark(t.x, t.z, game.teleport.active.has(t.id) ? '🌀' : '⚪', big ? t.name : '');
+    // 遺跡：探索過、而且在畫面內才顯示
+    for (const r of game.ruins || []) {
+      if (!explored.has(Math.floor(r.x / TILE) + ',' + Math.floor(r.z / TILE))) continue;
+      const [sx, sy] = toS(r.x, r.z);
+      if (sx < 8 || sy < 8 || sx > W - 8 || sy > W - 8) continue;
+      mark(r.x + 0.5, r.z + 0.5, '🏛', big ? r.name : '');
+    }
     if (game.shopPos) mark(game.shopPos.x + 0.5, game.shopPos.z + 0.5, '🏪', big ? '雜貨攤' : '');
     // 大型魔物巢穴與重生倒數
     const lines = [];

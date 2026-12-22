@@ -26,6 +26,8 @@ export const ACHIEVEMENTS = [
   { id: 'science10', name: '自然連對 10 題', desc: '自然連續答對 10 題' },
   { id: 'social10', name: '社會連對 10 題', desc: '社會連續答對 10 題' },
   { id: 'english10', name: '英語連對 10 題', desc: '英語連續答對 10 題' },
+  { id: 'ruin', name: '遺跡探險家', desc: '連答 3 題打開遺跡的機關門' },
+  { id: 'ruin5', name: '遺跡尋寶王', desc: '打開 5 個遺跡寶箱' },
 ];
 
 const MONSTER_INFO = {

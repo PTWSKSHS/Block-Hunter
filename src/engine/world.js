@@ -81,6 +81,12 @@ export class World {
     this.towns = [];
   }
   // 村莊與城市：交給 Worker 蓋進地形（要在第一次載入地形前呼叫）
+  setRuins(ruins) {
+    this.ruins = ruins || [];
+    this.gen.ruins = this.ruins;
+    this.worker.postMessage({ type: 'ruins', ruins: this.ruins });
+  }
+
   setTowns(towns) {
     this.towns = towns || [];
     this.gen.towns = this.towns;

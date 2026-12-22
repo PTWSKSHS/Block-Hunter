@@ -6,6 +6,7 @@ import { B, CHUNK_W, CHUNK_H, SEA_LEVEL, PLANT_DEFS } from './blocks.js';
 const PLANT_GROUND = { grass: [B.GRASS], snow: [B.SNOW], lava: [B.ASH], cave: [B.STONE, B.BASALT, B.GRAVEL] };
 const BIOME_KEY = ['grass', 'snow', 'lava'];
 import { stampTowns } from './towns.js';
+import { stampRuins } from './ruins.js';
 
 export const BIOME = { GRASS: 0, SNOW: 1, LAVA: 2 };
 export const BIOME_NAMES = ['草原平野', '雪原冰峰', '熔岩荒地'];
@@ -28,6 +29,7 @@ export class WorldGen {
     this.cave = new Noise(this.seed + 303);
     this.cave2 = new Noise(this.seed + 404);
     this.towns = [];   // 村莊與城市（由主執行緒規劃後傳進來）
+    this.ruins = [];   // 遺跡（同上）
   }
 
   // 溫度：負 = 寒冷、正 = 炎熱；出生點附近固定溫和（草原）
@@ -165,6 +167,7 @@ export class WorldGen {
         if (Math.max(Math.abs(x0 + x - t.x), Math.abs(z0 + z - t.z)) <= t.r) heights[z * CHUNK_W + x] = t.y;
       }
     }
+    if (this.ruins.length) stampRuins(this.ruins, data, x0, z0, (x, z) => this.heightAt(x, z));
     return { data, heights, biomes };
   }
 

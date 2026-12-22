@@ -2,7 +2,7 @@
 import { BLOCKS, B } from '../engine/blocks.js';
 
 export const ITEMS = {};
-const NOT_ITEMS = new Set([B.AIR, B.WATER, B.LAVA, B.BEDROCK, B.RUIN, B.RUIN_GLYPH]);
+const NOT_ITEMS = new Set([B.AIR, B.WATER, B.LAVA, B.BEDROCK, B.RUIN, B.RUIN_GLYPH, B.RUIN_GATE, B.RUIN_CHEST]);
 
 export async function loadItems() {
   for (const b of BLOCKS) {

@@ -219,6 +219,14 @@ const painters = {
     const g = ['#####', '#...#', '#.#.#', '#...#', '#####'];
     g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') t.set(x + 5, y + 5, hex(0x6af0d0)); }));
   },
+  ruin_gate: (t) => {
+    t.noise(0x3a4a5a, 8);
+    for (let i = 0; i < S; i++) { t.set(i, 0, hex(0x223040)); t.set(i, S - 1, hex(0x223040)); t.set(0, i, hex(0x223040)); t.set(S - 1, i, hex(0x223040)); }
+    const g = ['..###..', '.#...#.', '.....#.', '...##..', '...#...', '.......', '...#...'];   // 問號
+    g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') t.set(x + 4, y + 4, hex(0xffd060)); }));
+  },
+  ruin_chest_side: (t) => { t.noise(0x4a6a6a, 8); t.rect(0, 0, 15, 0, 0x2a3a3a); t.rect(0, 15, 15, 15, 0x2a3a3a); t.rect(0, 5, 15, 5, 0xd8b040); t.rect(6, 4, 9, 8, 0xffe070); t.rect(7, 6, 8, 6, 0x6af0d0); },
+  ruin_chest_top: (t) => { t.noise(0x4a6a6a, 8); t.rect(1, 1, 14, 14, 0x5a7a7a, 6); t.rect(6, 6, 9, 9, 0x6af0d0); },
 };
 for (let i = 0; i < 10; i++) {
   painters['crack' + i] = (t) => {
