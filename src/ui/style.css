@@ -272,11 +272,18 @@ body.online .tb-chat { display: inline-block; }
 #minimap .mm-btns { display: flex; gap: 4px; justify-content: flex-end; margin-top: 4px; }
 #minimap .mm-btns button { width: 40px; height: 34px; font-size: 18px; border: 2px solid #6c7488; border-radius: 8px; background: #2b2f3acc; color: #fff; cursor: pointer; }
 #minimap .mm-boss { white-space: pre; font-size: 12px; margin-top: 3px; text-shadow: 1px 1px 2px #000; }
-#minimap.big { right: 50%; top: 50%; transform: translate(50%, -50%); width: auto; z-index: 30; background: #000c; padding: 10px; border-radius: 12px; }
-#minimap.big canvas { width: auto; height: auto; cursor: default; }
-#minimap.big .mm-boss { font-size: 15px; }
+/* 大地圖：鋪滿畫面，內容太多時可以上下滑動（手機橫放時清單放在地圖右邊） */
+#minimap.big { position: fixed; inset: 0; width: auto; transform: none; z-index: 30; background: #000000f0; padding: 10px; box-sizing: border-box;
+  display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; justify-content: center; gap: 10px;
+  overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; text-align: left; }
+#minimap.big canvas { width: auto; height: auto; cursor: default; flex: none; }
+#minimap.big .mm-btns { order: -1; width: 100%; justify-content: center; margin: 0; }
+#minimap.big .mm-boss { font-size: 15px; white-space: pre-wrap; max-width: 420px; margin: 0; }
+#minimap .mm-close { display: none; }
+#minimap.big .mm-close { display: inline-block; width: auto !important; padding: 0 14px; background: #a03838cc !important; }
 body.touch #minimap { top: 70px; }
 body.touch #minimap canvas { width: 140px; height: 140px; }
+body.touch #minimap.big { top: 0; }
 body.touch #minimap.big canvas { width: auto; height: auto; }
 body.touch #minimap .mm-btns button { width: 46px; height: 42px; }
 body.touch #ultWrap { top: 280px; }

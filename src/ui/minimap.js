@@ -11,7 +11,7 @@ export function setupMinimap(game) {
   const wrap = document.createElement('div');
   wrap.id = 'minimap';
   wrap.innerHTML = `<canvas width="180" height="180"></canvas>
-    <div class="mm-btns"><button data-z="-1" title="縮小">－</button><button data-z="1" title="放大">＋</button><button data-big title="大地圖（M）">⛶</button></div>
+    <div class="mm-btns"><button data-z="-1" title="縮小">－</button><button data-z="1" title="放大">＋</button><button data-big title="大地圖（M）">⛶</button><button class="mm-close" data-close>✕ 關閉地圖</button></div>
     <div class="mm-boss"></div>`;
   document.getElementById('hud').appendChild(wrap);
   const cv = wrap.querySelector('canvas');
@@ -29,6 +29,7 @@ export function setupMinimap(game) {
     e.stopPropagation(); zoomI = Math.max(0, Math.min(ZOOMS.length - 1, zoomI + Number(b.dataset.z))); draw();
   }));
   wrap.querySelector('[data-big]').addEventListener('click', (e) => { e.stopPropagation(); toggleBig(); });
+  wrap.querySelector('[data-close]').addEventListener('click', (e) => { e.stopPropagation(); if (big) toggleBig(); });
   cv.addEventListener('click', (e) => {
     if (!big) return toggleBig();
     // 大地圖：點地圖位置 → 魔法傳送
@@ -43,7 +44,9 @@ export function setupMinimap(game) {
   function toggleBig() {
     big = !big;
     wrap.classList.toggle('big', big);
-    const s = big ? Math.round(Math.min(innerWidth, innerHeight) * 0.7) : 180;
+    // 大地圖大小：扣掉上方按鈕列，手機上也要整張放得下
+    const s = big ? Math.max(200, Math.round(Math.min(innerWidth - 24, innerHeight - 80, 900))) : 180;
+    wrap.scrollTop = 0;
     cv.width = cv.height = s;
     if (big && game.input.locked) document.exitPointerLock && document.exitPointerLock();
     draw();
