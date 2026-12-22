@@ -233,6 +233,8 @@ export function setupOnline(game) {
       if (pk && game.pets) p.pet = game.pets.makeRemote(pk, pn);
     }
     p.riding = !!v.pr;
+    p.raw = v;
+    game.onNetPlayer && game.onNetPlayer(id, v);
     refreshList();
   }
   function removePlayer(id, announce) {
@@ -241,6 +243,7 @@ export function setupOnline(game) {
     if (announce) game.hud.toast(`${p.name} 下線了`);
     if (p.pet) p.pet.dispose();
     p.dispose(); on.players.delete(id);
+    game.onNetPlayerLeft && game.onNetPlayerLeft(id);
     refreshList();
   }
   function refreshList() {
@@ -257,10 +260,12 @@ export function setupOnline(game) {
   function sendPos(force) {
     const p = game.player; if (!p || !on.active) return;
     const now = performance.now();
-    const cur = { x: +p.pos.x.toFixed(2), y: +p.pos.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.yaw.toFixed(2), ...(game.pets ? game.pets.netState() : {}) };
+    const cur = { x: +p.pos.x.toFixed(2), y: +p.pos.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.yaw.toFixed(2), ...(game.pets ? game.pets.netState() : {}), ...(game.netExtra ? game.netExtra() : {}) };
     const l = on.lastSent;
     const petChanged = l && (l.pk !== cur.pk || l.pn !== cur.pn || l.pr !== cur.pr);
     if (petChanged) force = true;
+    // 合作打頭目：頭目資料有變時，每 0.25 秒送一次
+    if (game.netDirty && now - on.lastSend > 250) { force = true; game.netDirty = false; }
     const moved = !l || Math.abs(l.x - cur.x) + Math.abs(l.y - cur.y) + Math.abs(l.z - cur.z) > 0.05 || Math.abs(l.r - cur.r) > 0.05;
     if (!force && !(moved && now - on.lastSend > 200) && now - on.lastSend < 5000) return;
     on.lastSend = now; on.lastSent = cur;
