@@ -418,7 +418,12 @@
           "chance": 0.65
         }
       ],
-      "desc": "藍甲大鉗的草原螃蟹，平常很溫和，被打到才會舉起大鉗反擊。"
+      "desc": "藍甲大鉗的草原螃蟹，平常很溫和，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "crab_shell",
+        "count": 1,
+        "every": 240
+      }
     },
     {
       "id": "dewdeer",
@@ -648,7 +653,12 @@
           "chance": 0.55
         }
       ],
-      "desc": "頭頂長著嫩綠枝角的膽小小鹿，白天出沒草原，受到驚嚇會飛快逃跑。"
+      "desc": "頭頂嫩綠枝角的溫馴小鹿，產鮮奶，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "fresh_milk",
+        "count": 1,
+        "every": 180
+      }
     },
     {
       "id": "frostlynx",
@@ -1068,7 +1078,12 @@
           "chance": 0.35
         }
       ],
-      "desc": "毛茸茸像雪球的小羊，個性溫馴，被攻擊才會用冰角頂回來。"
+      "desc": "毛茸茸像雪球的小羊，長霜雪毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "frost_fur",
+        "count": 1,
+        "every": 160
+      }
     },
     {
       "id": "icehare",
@@ -1255,7 +1270,12 @@
           "chance": 0.5
         }
       ],
-      "desc": "尾巴閃耀冰晶光芒的小雪兔，膽子很小，被打就會跳進雪裡逃走。"
+      "desc": "閃耀冰晶光芒的小雪兔，產碎冰晶，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ice_shard",
+        "count": 1,
+        "every": 180
+      }
     },
     {
       "id": "emberhound",
@@ -1677,7 +1697,12 @@
           "chance": 0.7
         }
       ],
-      "desc": "背著厚實火山岩甲的慢動作烏龜，平常很安靜，被打才會猛撞反擊。"
+      "desc": "背著火山岩甲的烏龜，會生鮮鳥蛋，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "bird_egg",
+        "count": 1,
+        "every": 200
+      }
     },
     {
       "id": "magmamoth",
@@ -2802,7 +2827,8 @@
           "chance": 1
         }
       ],
-      "desc": "長著小手小腳的古樸陶罐精靈，平常晃來晃去很友善，被打才會揮拳。"
+      "desc": "長著小手小腳的古樸陶罐精靈，平常晃來晃去很友善，被打才會揮拳。",
+      "farm": false
     },
     {
       "id": "frostwing",
@@ -3206,7 +3232,8 @@
           "chance": 0.8
         }
       ],
-      "desc": "結伴在雪原巡邏的銀灰野狼，平常不主動惹事，被打才會追擊反抗。"
+      "desc": "結伴在雪原巡邏的銀灰野狼，平常不主動惹事，被打才會追擊反抗。",
+      "farm": false
     },
     {
       "id": "cinderlizard",
@@ -3543,7 +3570,8 @@
           "chance": 1
         }
       ],
-      "desc": "背著發光熔岩螺殼的小蝸牛，平時慢吞吞爬行，被打時會急速滑走逃生。"
+      "desc": "背著發光熔岩螺殼的小蝸牛，平時慢吞吞爬行，被打時會急速滑走逃生。",
+      "farm": false
     },
     {
       "id": "stoneling",
@@ -4155,7 +4183,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂青翠傘蓋的慢吞吞菇怪，被打時會撞人反擊。"
+      "desc": "頭頂青翠傘蓋的慢吞吞菇怪，被打時會撞人反擊。",
+      "farm": false
     },
     {
       "id": "petal_bud",
@@ -5342,7 +5371,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "外殼像樹皮的草原大甲蟲，被打才會舉起大顎反擊。"
+      "desc": "外殼像樹皮的草原大甲蟲，被打才會舉起大顎反擊。",
+      "farm": false
     },
     {
       "id": "leaf_fox",
@@ -5695,7 +5725,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "尾巴像大綠葉的聰明小狐狸，一被打就飛快逃走。"
+      "desc": "尾巴像大綠葉的小狐狸，換毛產葉尾毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "fox_tail",
+        "count": 1,
+        "every": 220
+      }
     },
     {
       "id": "hay_ram",
@@ -6048,7 +6083,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭長彎角的群居綿羊，平時吃草，被打同伴會一起衝撞。"
+      "desc": "溫順的草原綿羊，會定期長柔羊毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "soft_wool",
+        "count": 1,
+        "every": 160
+      }
     },
     {
       "id": "dew_toad",
@@ -6327,7 +6367,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "身上晶瑩濕潤的草原小青蛙，受到驚嚇就連跳逃開。"
+      "desc": "晶瑩濕潤的小青蛙，會凝結晨露珠，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "dew_drop",
+        "count": 1,
+        "every": 180
+      }
     },
     {
       "id": "thorn_hound",
@@ -6680,7 +6725,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "夜晚成群巡邏的野犬，打一隻附近同伴都會一起撲咬。"
+      "desc": "夜晚成群巡邏的野犬，打一隻附近同伴都會一起撲咬。",
+      "farm": false
     },
     {
       "id": "mud_turtle",
@@ -7029,7 +7075,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "背上長滿泥巴與水草的小烏龜，被打才會撞過來。"
+      "desc": "背著泥巴的小烏龜，會生鮮鳥蛋，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "bird_egg",
+        "count": 1,
+        "every": 210
+      }
     },
     {
       "id": "seed_finch",
@@ -7607,7 +7658,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "毛色像青草的小兔子，藏在草地裡，被打就飛奔。"
+      "desc": "毛色翠綠的小兔子，愛採幸運草，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "clover_leaf",
+        "count": 1,
+        "every": 170
+      }
     },
     {
       "id": "oak_imp",
@@ -8872,7 +8928,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "愛吃蜂蜜的圓胖小熊，平常悠閒散步，被打才揮掌。"
+      "desc": "愛吃蜂蜜的圓胖小熊，會帶回蜂巢蜜，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "honey_comb",
+        "count": 1,
+        "every": 240
+      }
     },
     {
       "id": "sun_sprite",
@@ -9822,7 +9883,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "細長靈活的綠色小蜥蜴，受驚嚇會迅速鑽進草叢。"
+      "desc": "細長靈活的綠色小蜥蜴，受驚嚇會迅速鑽進草叢。",
+      "farm": false
     },
     {
       "id": "meadow_guard",
@@ -10131,7 +10193,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "長滿青草的古代小石兵，平時站崗，被打才會反擊。"
+      "desc": "長滿青草的古代小石兵，平時站崗，被打才會反擊。",
+      "farm": false
     },
     {
       "id": "ice_crab",
@@ -10481,7 +10544,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "甲殼覆著厚冰的雪地螃蟹，被打才會舉起冰鉗反擊。"
+      "desc": "甲殼覆冰的雪地螃蟹，產冰甲殼，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ice_carapace",
+        "count": 1,
+        "every": 240
+      }
     },
     {
       "id": "snow_owl",
@@ -11136,7 +11204,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "嘴邊長著小冰牙的雪原群居野豬，被打會呼叫同伴衝撞。"
+      "desc": "長著小冰牙的雪原野豬，會脫落冰牙，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "frost_tusk",
+        "count": 1,
+        "every": 260
+      }
     },
     {
       "id": "glacier_bug",
@@ -11486,7 +11559,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "全身半透明像冰塊的甲蟲，一被打就飛快滑走。"
+      "desc": "全身半透明像冰塊的甲蟲，一被打就飛快滑走。",
+      "farm": false
     },
     {
       "id": "hail_slime",
@@ -12112,7 +12186,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "雪白厚毛的小熊，平常在雪地打滾，被打才會反擊。"
+      "desc": "雪白厚毛的小熊，會掉落霜雪毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "frost_fur",
+        "count": 1,
+        "every": 210
+      }
     },
     {
       "id": "frost_moth",
@@ -13028,7 +13107,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "由凍石和冰晶組成的雪原小兵，被打才會揮拳反擊。"
+      "desc": "由凍石和冰晶組成的雪原小兵，被打才會揮拳反擊。",
+      "farm": false
     },
     {
       "id": "snow_fox",
@@ -13381,7 +13461,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "蓬鬆大尾巴的白狐狸，警覺心很強，被打立刻逃走。"
+      "desc": "蓬鬆大尾巴的白狐狸，換毛產雪狐毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "snow_tail",
+        "count": 1,
+        "every": 220
+      }
     },
     {
       "id": "tundra_ram",
@@ -13734,7 +13819,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂冰藍大角的雪羊，平時溫馴，被打全群都會頂回來。"
+      "desc": "頭頂冰藍大角的雪羊，產柔羊毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "soft_wool",
+        "count": 1,
+        "every": 170
+      }
     },
     {
       "id": "aurora_wisp",
@@ -14306,7 +14396,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "冰原成群活動的小飛龍，打中一隻整群都會俯衝圍攻。"
+      "desc": "冰原成群活動的小飛龍，打中一隻整群都會俯衝圍攻。",
+      "farm": false
     },
     {
       "id": "snow_toad",
@@ -14585,7 +14676,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "圓滾滾的耐寒小雪蛙，受驚嚇會跳入雪堆躲藏。"
+      "desc": "圓滾滾的小雪蛙，會吐出雪晶珠，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "snow_pearl",
+        "count": 1,
+        "every": 220
+      }
     },
     {
       "id": "frost_sprite",
@@ -15245,7 +15341,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "躲在雪堆裡偽裝的小螃蟹，被打到才會現身反擊。"
+      "desc": "躲在雪堆裡的小螃蟹，產冰甲殼，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ice_carapace",
+        "count": 1,
+        "every": 240
+      }
     },
     {
       "id": "chill_bird",
@@ -15817,7 +15918,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "身上長滿尖冰的圓球小怪，被打會滾動撞擊反擊。"
+      "desc": "身上長滿尖冰的圓球小怪，被打會滾動撞擊反擊。",
+      "farm": false
     },
     {
       "id": "glacier_elk",
@@ -16172,7 +16274,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "鹿角如同晶瑩冰枝的雪鹿，非常溫和，被打就逃。"
+      "desc": "鹿角像冰枝的溫和雪鹿，產鮮牛奶，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "fresh_milk",
+        "count": 1,
+        "every": 190
+      }
     },
     {
       "id": "blizzard_bat",
@@ -17095,7 +17202,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "黑如木炭的火山螃蟹，平常不動如石，被打才反擊。"
+      "desc": "黑如木炭的火山螃蟹，平常很溫和，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ash_scale",
+        "count": 1,
+        "every": 240
+      }
     },
     {
       "id": "spark_bird",
@@ -17750,7 +17862,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂黑曜角的耐火野羊，平常吃灰苔，被打才猛撞。"
+      "desc": "頭頂黑曜角的耐火羊，產鮮牛奶，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "fresh_milk",
+        "count": 1,
+        "every": 190
+      }
     },
     {
       "id": "flame_imp",
@@ -18416,7 +18533,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "毛尖帶著紅熱微光的火山狐狸，受到攻擊會立刻逃跑。"
+      "desc": "毛尖帶著微光的火山狐，產灰燼毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ash_fur",
+        "count": 1,
+        "every": 220
+      }
     },
     {
       "id": "cinder_bug",
@@ -18766,7 +18888,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背殼像燒紅木炭的甲蟲，被打時會衝撞反擊。"
+      "desc": "背殼像燒紅木炭的甲蟲，被打時會衝撞反擊。",
+      "farm": false
     },
     {
       "id": "pyro_toad",
@@ -19046,7 +19169,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "鼓起亮橘喉囊的耐火小蛙，被打就會連跳逃離。"
+      "desc": "鼓起亮橘喉囊的耐火蛙，產熔漿滴，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "magma_drop",
+        "count": 1,
+        "every": 240
+      }
     },
     {
       "id": "smoke_bat",
@@ -19695,7 +19823,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "亮黃色外殼的火山甲蟲，被打才會用大顎反擊。"
+      "desc": "亮黃色外殼的火山甲蟲，被打才會用大顎反擊。",
+      "farm": false
     },
     {
       "id": "magma_boar",
@@ -20361,7 +20490,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "黑色火山岩組成的小衛兵，平常靜止，被打才反擊。"
+      "desc": "黑色火山岩組成的小衛兵，平常靜止，被打才反擊。",
+      "farm": false
     },
     {
       "id": "blaze_moth",
@@ -20913,7 +21043,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "在玄武岩間跳躍的小兔，膽子很小，被打就會飛奔逃走。"
+      "desc": "在玄武岩間跳躍的小兔，產灰燼毛，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ash_fur",
+        "count": 1,
+        "every": 180
+      }
     },
     {
       "id": "ember_drake",
@@ -21213,7 +21348,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "火山地帶成群活動的小型飛龍，打一隻同伴會一起俯衝。"
+      "desc": "火山地帶成群活動的小型飛龍，打一隻同伴會一起俯衝。",
+      "farm": false
     },
     {
       "id": "ash_ram",
@@ -21568,7 +21704,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "火山邊緣成群生活的野羊，被打時整群會一起撞回來。"
+      "desc": "火山邊緣的溫和野羊，產耐火鱗，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "ash_scale",
+        "count": 1,
+        "every": 190
+      }
     },
     {
       "id": "scorch_gecko",
@@ -21901,7 +22042,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "背上發著紅光的細小火蜥蜴，受到攻擊立刻鑽岩縫。"
+      "desc": "背上發著紅光的細小火蜥蜴，受到攻擊立刻鑽岩縫。",
+      "farm": false
     },
     {
       "id": "flare_wisp",
@@ -22523,7 +22665,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "背甲鑲著火山礦石的小烏龜，被打時才會猛力頂撞。"
+      "desc": "背甲鑲著礦石的小烏龜，會生鮮鳥蛋，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "bird_egg",
+        "count": 1,
+        "every": 210
+      }
     },
     {
       "id": "spark_hound",
@@ -22878,7 +23025,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "身上冒著金色火星的群居獵犬，被打同伴都會衝來圍攻。"
+      "desc": "身上冒著金色火星的群居獵犬，被打同伴都會衝來圍攻。",
+      "farm": false
     },
     {
       "id": "cave_slime",
@@ -30108,7 +30256,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "頭頂長著雙角的小型草食恐龍，平常溫馴，被打會猛撞。"
+      "desc": "溫馴的小草食恐龍，會脫落龍背甲，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "dino_plate",
+        "count": 1,
+        "every": 360
+      }
     },
     {
       "id": "moss_raptor",
@@ -30546,7 +30699,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "成群出沒的敏捷草原迅猛龍，打一隻同伴會一起衝過來。"
+      "desc": "成群出沒的敏捷草原迅猛龍，打一隻同伴會一起衝過來。",
+      "farm": false
     },
     {
       "id": "snow_penguin",
@@ -30845,7 +30999,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "圓滾滾的黑白雪原小企鵝，受驚嚇會搖搖晃晃飛快逃走。"
+      "desc": "圓滾滾的雪原小企鵝，會生鮮鳥蛋，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "bird_egg",
+        "count": 1,
+        "every": 150
+      }
     },
     {
       "id": "glacier_rex",
@@ -31729,7 +31888,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "成群狩獵的冰原迅猛龍，同伴受傷時整群都會包抄圍攻。"
+      "desc": "成群狩獵的冰原迅猛龍，同伴受傷時整群都會包抄圍攻。",
+      "farm": false
     },
     {
       "id": "magma_godz",
@@ -32613,7 +32773,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "火山地帶成群獵食的火紅小恐龍，被打會召喚同伴圍毆。"
+      "desc": "火山地帶成群獵食的火紅小恐龍，被打會召喚同伴圍毆。",
+      "farm": false
     },
     {
       "id": "cinder_rex",
@@ -33055,7 +33216,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "身披黑曜岩甲的強壯熔岩恐龍，平時沉穩，被打才反擊。"
+      "desc": "身披黑曜岩甲的強壯熔岩恐龍，平時沉穩，被打才反擊。",
+      "farm": false
     },
     {
       "id": "crystal_rex",
@@ -35089,7 +35251,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "灰綠毛皮搭配發光風葉尾的群居獸，被打時整群會一起圍攻。"
+      "desc": "灰綠毛皮搭配發光風葉尾的群居獸，被打時整群會一起圍攻。",
+      "farm": false
     },
     {
       "id": "gilded_horn",
@@ -35442,7 +35605,12 @@
           "chance": 0.4
         }
       ],
-      "desc": "身披厚毛與金色雙角的群居巨角獸，同伴受傷時會集體衝撞。"
+      "desc": "身披厚毛與金角的巨角獸，產鮮奶，可以用栓繩帶回家養。",
+      "produce": {
+        "id": "fresh_milk",
+        "count": 1,
+        "every": 200
+      }
     },
     {
       "id": "frost_stalker",
@@ -36152,7 +36320,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "銀白身軀鑲著冰晶微光的雪原異獸，身手極快，被打才會反擊。"
+      "desc": "銀白身軀鑲著冰晶微光的雪原異獸，身手極快，被打才會反擊。",
+      "farm": false
     },
     {
       "id": "glacier_roc",
@@ -37162,7 +37331,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "灰黑毛皮與火紅發光鬃毛的群居獸，被打會呼叫同伴圍攻。"
+      "desc": "灰黑毛皮與火紅發光鬃毛的群居獸，被打會呼叫同伴圍攻。",
+      "farm": false
     },
     {
       "id": "magma_bruiser",
@@ -37517,7 +37687,8 @@
           "chance": 0.4
         }
       ],
-      "desc": "黑曜厚實身軀搭配熾熱橘爪的火山巨獸，平時緩步，被打才揮掌。"
+      "desc": "黑曜厚實身軀搭配熾熱橘爪的火山巨獸，平時緩步，被打才揮掌。",
+      "farm": false
     },
     {
       "id": "crystal_brute",
@@ -54709,7 +54880,10 @@
         "shape": "lump",
         "color": "#cce7ff"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 6
+      }
     },
     {
       "id": "ash_chest",
@@ -54725,7 +54899,11 @@
         "shape": "scale",
         "color": "#8f4e38"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 14,
+        "vit": 8
+      }
     },
     {
       "id": "prism_sword",
@@ -54747,7 +54925,8 @@
           "variant": 2
         },
         "req": {
-          "dex": 5
+          "level": 10,
+          "dex": 7
         }
       },
       "durability": 360,
@@ -55399,6 +55578,32 @@
       "edible": false
     },
     {
+      "id": "fresh_milk",
+      "name": "鮮牛奶",
+      "type": "food",
+      "rarity": 1,
+      "desc": "溫和牧場動物產出的新鮮牛奶，可直接飲用或做料理。",
+      "icon": {
+        "shape": "apple",
+        "color": "#fff9eb"
+      },
+      "edible": true,
+      "food": 2
+    },
+    {
+      "id": "bird_egg",
+      "name": "鮮鳥蛋",
+      "type": "food",
+      "rarity": 1,
+      "desc": "溫馴動物生下的新鮮蛋，能用來製作各種營養料理。",
+      "icon": {
+        "shape": "lump",
+        "color": "#f7e6c4"
+      },
+      "edible": true,
+      "food": 2
+    },
+    {
       "id": "charm_guard",
       "name": "堅守護符",
       "type": "charm",
@@ -55456,7 +55661,10 @@
         "shape": "scale",
         "color": "#6aa6d9"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 6
+      }
     },
     {
       "id": "frost_chest",
@@ -55472,7 +55680,11 @@
         "shape": "crystal",
         "color": "#5ce1e6"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 8,
+        "vit": 6
+      }
     },
     {
       "id": "stone_helm",
@@ -55488,7 +55700,11 @@
         "shape": "gem",
         "color": "#757a82"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 10,
+        "vit": 7
+      }
     },
     {
       "id": "obsidian_helm",
@@ -55504,7 +55720,11 @@
         "shape": "scale",
         "color": "#2d2933"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 14,
+        "vit": 8
+      }
     },
     {
       "id": "amethyst_helm",
@@ -55520,7 +55740,11 @@
         "shape": "crystal",
         "color": "#c27dff"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 11,
+        "int": 7
+      }
     },
     {
       "id": "dino_chest",
@@ -55536,7 +55760,11 @@
         "shape": "scale",
         "color": "#789e54"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 7,
+        "str": 6
+      }
     },
     {
       "id": "dino_boots",
@@ -55552,7 +55780,10 @@
         "shape": "scale",
         "color": "#628544"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 6
+      }
     },
     {
       "id": "flame_helm",
@@ -55568,7 +55799,11 @@
         "shape": "scale",
         "color": "#ff5722"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 16,
+        "str": 9
+      }
     },
     {
       "id": "molten_chest",
@@ -55584,7 +55819,11 @@
         "shape": "gem",
         "color": "#ff8c2b"
       },
-      "edible": false
+      "edible": false,
+      "req": {
+        "level": 18,
+        "vit": 10
+      }
     },
     {
       "id": "frost_sword",
@@ -55606,7 +55845,8 @@
           "variant": 0
         },
         "req": {
-          "dex": 4
+          "level": 6,
+          "dex": 6
         }
       },
       "durability": 340,
@@ -55637,7 +55877,8 @@
           "variant": 1
         },
         "req": {
-          "str": 5
+          "level": 15,
+          "str": 8
         }
       },
       "durability": 420,
@@ -55668,8 +55909,9 @@
           "variant": 1
         },
         "req": {
-          "str": 5,
-          "dex": 5
+          "level": 7,
+          "str": 6,
+          "dex": 6
         }
       },
       "durability": 450,
@@ -55700,7 +55942,8 @@
           "variant": 2
         },
         "req": {
-          "dex": 5
+          "level": 7,
+          "dex": 6
         }
       },
       "durability": 420,
@@ -55731,8 +55974,9 @@
           "variant": 2
         },
         "req": {
-          "str": 6,
-          "dex": 6
+          "level": 13,
+          "str": 8,
+          "dex": 8
         },
         "model": [
           [
@@ -55885,7 +56129,8 @@
           "gem": "#4dc4ff"
         },
         "req": {
-          "dex": 5
+          "level": 7,
+          "dex": 6
         }
       },
       "durability": 380,
@@ -55915,7 +56160,8 @@
           "gem": "#ffea47"
         },
         "req": {
-          "dex": 7
+          "level": 17,
+          "dex": 9
         },
         "model": [
           [
@@ -56045,7 +56291,8 @@
           "gem": "#66f2ff"
         },
         "req": {
-          "dex": 5
+          "level": 7,
+          "dex": 6
         }
       },
       "durability": 390,
@@ -56074,7 +56321,8 @@
           "gem": "#66f2ff"
         },
         "req": {
-          "dex": 7
+          "level": 13,
+          "dex": 8
         },
         "model": [
           [
@@ -56216,7 +56464,8 @@
           "gem": "#4da6ff"
         },
         "req": {
-          "dex": 5
+          "level": 9,
+          "dex": 7
         }
       },
       "durability": 420,
@@ -56246,8 +56495,9 @@
           "gem": "#ffee44"
         },
         "req": {
-          "str": 5,
-          "dex": 7
+          "level": 17,
+          "str": 8,
+          "dex": 9
         },
         "model": [
           [
@@ -56441,7 +56691,8 @@
           "gem": "#a8ff66"
         },
         "req": {
-          "str": 4
+          "level": 7,
+          "str": 6
         }
       },
       "durability": 380,
@@ -56470,7 +56721,8 @@
           "gem": "#ff88ff"
         },
         "req": {
-          "str": 6
+          "level": 10,
+          "str": 8
         }
       },
       "durability": 480,
@@ -56499,7 +56751,8 @@
           "gem": "#ffe047"
         },
         "req": {
-          "str": 8
+          "level": 18,
+          "str": 10
         },
         "model": [
           [
@@ -56650,9 +56903,6 @@
           "handle": "#573d27",
           "guard": "#7a593d",
           "gem": "#70ba56"
-        },
-        "req": {
-          "str": 4
         }
       },
       "durability": 360,
@@ -56681,7 +56931,8 @@
           "gem": "#ff8c2b"
         },
         "req": {
-          "str": 6
+          "level": 14,
+          "str": 8
         }
       },
       "durability": 450,
@@ -56710,7 +56961,8 @@
           "gem": "#ff6a2b"
         },
         "req": {
-          "str": 8
+          "level": 17,
+          "str": 9
         },
         "model": [
           [
@@ -56821,7 +57073,8 @@
           "gem": "#5ce1e6"
         },
         "req": {
-          "str": 4
+          "level": 10,
+          "str": 7
         }
       },
       "durability": 400,
@@ -56850,7 +57103,8 @@
           "gem": "#ffffff"
         },
         "req": {
-          "str": 6
+          "level": 9,
+          "str": 7
         }
       },
       "durability": 490,
@@ -56879,7 +57133,8 @@
           "gem": "#ff6a2b"
         },
         "req": {
-          "str": 8
+          "level": 18,
+          "str": 10
         },
         "model": [
           [
@@ -57024,6 +57279,7 @@
           "gem": "#4ad0ff"
         },
         "req": {
+          "level": 7,
           "dex": 6
         }
       },
@@ -57054,8 +57310,9 @@
           "gem": "#66f2ff"
         },
         "req": {
-          "str": 6,
-          "dex": 7
+          "level": 14,
+          "str": 8,
+          "dex": 8
         },
         "model": [
           [
@@ -57153,7 +57410,8 @@
           "gem": "#ff8c33"
         },
         "req": {
-          "str": 5
+          "level": 7,
+          "str": 6
         }
       },
       "durability": 420,
@@ -57183,7 +57441,8 @@
           "gem": "#5ce1e6"
         },
         "req": {
-          "str": 6
+          "level": 8,
+          "str": 7
         }
       },
       "durability": 480,
@@ -57213,8 +57472,9 @@
           "gem": "#ffe047"
         },
         "req": {
-          "str": 7,
-          "dex": 5
+          "level": 17,
+          "str": 9,
+          "dex": 7
         },
         "model": [
           [
@@ -57316,9 +57576,6 @@
           "handle": "#523b21",
           "guard": "#9499a1",
           "gem": "#a8ff66"
-        },
-        "req": {
-          "str": 4
         }
       },
       "durability": 340,
@@ -57347,7 +57604,8 @@
           "gem": "#66d9ff"
         },
         "req": {
-          "str": 6
+          "level": 8,
+          "str": 7
         }
       },
       "durability": 440,
@@ -57376,7 +57634,8 @@
           "gem": "#66f2ff"
         },
         "req": {
-          "str": 7
+          "level": 14,
+          "str": 9
         },
         "model": [
           [
@@ -57593,7 +57852,8 @@
           "gem": "#5ce1e6"
         },
         "req": {
-          "dex": 5
+          "level": 10,
+          "dex": 7
         }
       },
       "durability": 400,
@@ -57623,8 +57883,9 @@
           "gem": "#ffee44"
         },
         "req": {
-          "str": 6,
-          "dex": 6
+          "level": 17,
+          "str": 8,
+          "dex": 8
         },
         "model": [
           [
@@ -57751,7 +58012,8 @@
           "gem": "#4da6ff"
         },
         "req": {
-          "dex": 5
+          "level": 7,
+          "dex": 6
         }
       },
       "durability": 420,
@@ -57780,6 +58042,7 @@
           "gem": "#ffe047"
         },
         "req": {
+          "level": 8,
           "dex": 7
         },
         "model": [
@@ -57951,7 +58214,8 @@
           "gem": "#66f2ff"
         },
         "req": {
-          "dex": 5
+          "level": 8,
+          "dex": 7
         }
       },
       "durability": 440,
@@ -57980,7 +58244,8 @@
           "gem": "#66f2ff"
         },
         "req": {
-          "dex": 7
+          "level": 13,
+          "dex": 8
         },
         "model": [
           [
@@ -58131,7 +58396,8 @@
           "gem": "#c27dff"
         },
         "req": {
-          "dex": 4
+          "level": 10,
+          "dex": 7
         }
       },
       "durability": 380,
@@ -58160,7 +58426,8 @@
           "gem": "#ffee44"
         },
         "req": {
-          "dex": 6
+          "level": 14,
+          "dex": 8
         },
         "model": [
           [
@@ -58284,6 +58551,1139 @@
         "color": "#ff7733"
       },
       "edible": false
+    },
+    {
+      "id": "bark_legs",
+      "name": "樹皮褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.06,
+      "set": "bark",
+      "weight": 2,
+      "rarity": 1,
+      "desc": "樹皮鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#6e4e32"
+      },
+      "edible": false
+    },
+    {
+      "id": "crab_legs",
+      "name": "蟹殼褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.08,
+      "set": "crab",
+      "weight": 3,
+      "rarity": 2,
+      "desc": "蟹殼鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#d99058"
+      },
+      "edible": false
+    },
+    {
+      "id": "grass_legs",
+      "name": "草鱗褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.08,
+      "set": "grass",
+      "weight": 3,
+      "rarity": 2,
+      "desc": "草鱗鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#4e8c4d"
+      },
+      "edible": false
+    },
+    {
+      "id": "stone_legs",
+      "name": "石像褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.09,
+      "set": "stone_guard",
+      "weight": 4,
+      "rarity": 3,
+      "desc": "石像鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#757a82"
+      },
+      "edible": false,
+      "req": {
+        "level": 10,
+        "vit": 7
+      }
+    },
+    {
+      "id": "amethyst_legs",
+      "name": "紫晶褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.09,
+      "set": "crystal",
+      "weight": 3,
+      "rarity": 3,
+      "desc": "紫晶鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#c27dff"
+      },
+      "edible": false,
+      "req": {
+        "level": 11,
+        "int": 7
+      }
+    },
+    {
+      "id": "frost_legs",
+      "name": "冰晶褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.11,
+      "set": "frost",
+      "weight": 4,
+      "rarity": 3,
+      "desc": "冰晶鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#5ce1e6"
+      },
+      "edible": false,
+      "req": {
+        "level": 7
+      }
+    },
+    {
+      "id": "ash_legs",
+      "name": "黑岩褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.11,
+      "set": "ash",
+      "weight": 4,
+      "rarity": 3,
+      "desc": "黑岩鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#4a404f"
+      },
+      "edible": false,
+      "req": {
+        "level": 14,
+        "vit": 8
+      }
+    },
+    {
+      "id": "dino_legs",
+      "name": "龍甲褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.12,
+      "set": "dino",
+      "weight": 5,
+      "rarity": 3,
+      "desc": "龍甲鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#789e54"
+      },
+      "edible": false,
+      "req": {
+        "level": 7,
+        "str": 6
+      }
+    },
+    {
+      "id": "moss_legs",
+      "name": "苔岩褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.13,
+      "set": "moss",
+      "weight": 5,
+      "rarity": 4,
+      "desc": "苔岩鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#5fa856"
+      },
+      "edible": false,
+      "req": {
+        "level": 8,
+        "vit": 6
+      }
+    },
+    {
+      "id": "molten_legs",
+      "name": "熔核褲甲",
+      "type": "armor",
+      "slot": "legs",
+      "armor": 0.13,
+      "set": "molten",
+      "weight": 6,
+      "rarity": 4,
+      "desc": "熔核鍛造的護腿褲甲，與同套裝湊滿三件可發動套裝效果。",
+      "icon": {
+        "shape": "leggings",
+        "color": "#ff6a2b"
+      },
+      "edible": false,
+      "req": {
+        "level": 17,
+        "vit": 9
+      }
+    },
+    {
+      "id": "grass_shield",
+      "name": "草鱗圓盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.02,
+      "weight": 2,
+      "shield": {
+        "block": 0.48,
+        "stamina": 18,
+        "look": {
+          "blade": "#5ea856",
+          "guard": "#8c6642",
+          "handle": "#573d27",
+          "gem": "#a8ff66",
+          "variant": 0
+        }
+      },
+      "rarity": 1,
+      "desc": "草原龍鱗包覆的輕巧圓盾，能擋下接近一半傷害。",
+      "icon": {
+        "shape": "shield",
+        "color": "#5ea856"
+      },
+      "edible": false
+    },
+    {
+      "id": "crab_shield",
+      "name": "蟹殼圓盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.02,
+      "weight": 3,
+      "shield": {
+        "block": 0.54,
+        "stamina": 16,
+        "look": {
+          "blade": "#d99058",
+          "guard": "#8c5d3c",
+          "handle": "#5c3c24",
+          "gem": "#70ba56",
+          "variant": 0
+        }
+      },
+      "rarity": 2,
+      "desc": "硬蟹殼製成的堅實圓盾，適合新手舉盾格擋。",
+      "icon": {
+        "shape": "shield",
+        "color": "#d99058"
+      },
+      "edible": false
+    },
+    {
+      "id": "frost_shield",
+      "name": "霜毛圓盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.03,
+      "weight": 3,
+      "shield": {
+        "block": 0.6,
+        "stamina": 15,
+        "look": {
+          "blade": "#b3e5fc",
+          "guard": "#6aa6d9",
+          "handle": "#3a4a66",
+          "gem": "#5ce1e6",
+          "variant": 0
+        }
+      },
+      "rarity": 2,
+      "desc": "寒地冰甲與雪毛製成的圓盾，防寒又耐打。",
+      "icon": {
+        "shape": "shield",
+        "color": "#b3e5fc"
+      },
+      "edible": false,
+      "req": {
+        "level": 6
+      }
+    },
+    {
+      "id": "stone_shield",
+      "name": "石像方盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.04,
+      "weight": 5,
+      "shield": {
+        "block": 0.66,
+        "stamina": 14,
+        "look": {
+          "blade": "#7e8691",
+          "guard": "#555c66",
+          "handle": "#4a3828",
+          "gem": "#5ce1e6",
+          "variant": 1
+        }
+      },
+      "rarity": 3,
+      "desc": "石像核鍛造的厚重方盾，能穩穩擋下重擊。",
+      "icon": {
+        "shape": "shield",
+        "color": "#7e8691"
+      },
+      "edible": false,
+      "req": {
+        "level": 10,
+        "vit": 7
+      }
+    },
+    {
+      "id": "dino_shield",
+      "name": "龍甲方盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.04,
+      "weight": 5,
+      "shield": {
+        "block": 0.72,
+        "stamina": 13,
+        "look": {
+          "blade": "#789e54",
+          "guard": "#c9b885",
+          "handle": "#543c26",
+          "gem": "#ff8c33",
+          "variant": 1
+        }
+      },
+      "rarity": 3,
+      "desc": "龍背甲層疊鍛造的大方盾，格擋效果出色。",
+      "icon": {
+        "shape": "shield",
+        "color": "#789e54"
+      },
+      "edible": false,
+      "req": {
+        "level": 7,
+        "vit": 6
+      }
+    },
+    {
+      "id": "basalt_shield",
+      "name": "玄岩方盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.05,
+      "weight": 6,
+      "shield": {
+        "block": 0.74,
+        "stamina": 12,
+        "look": {
+          "blade": "#6e6068",
+          "guard": "#ff6a2b",
+          "handle": "#423338",
+          "gem": "#ffaa33",
+          "variant": 1
+        }
+      },
+      "rarity": 3,
+      "desc": "玄岩角與黑岩片打造的火山方盾，防火又耐震。",
+      "icon": {
+        "shape": "shield",
+        "color": "#6e6068"
+      },
+      "edible": false,
+      "req": {
+        "level": 14,
+        "vit": 8
+      }
+    },
+    {
+      "id": "jade_shield",
+      "name": "翠羽風盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.04,
+      "weight": 4,
+      "shield": {
+        "block": 0.76,
+        "stamina": 11,
+        "look": {
+          "blade": "#4ca662",
+          "guard": "#265934",
+          "handle": "#304f36",
+          "gem": "#a8ff66",
+          "variant": 0
+        },
+        "model": [
+          [
+            "cyl",
+            0.68,
+            0.06,
+            0.68,
+            0,
+            0,
+            0,
+            "a",
+            1.5708,
+            0,
+            0
+          ],
+          [
+            "cyl",
+            0.74,
+            0.045,
+            0.74,
+            0,
+            0,
+            0.015,
+            "d",
+            1.5708,
+            0,
+            0
+          ],
+          [
+            "box",
+            0.16,
+            0.34,
+            0.05,
+            -0.36,
+            0.16,
+            -0.02,
+            "c",
+            0,
+            0,
+            0.45
+          ],
+          [
+            "box",
+            0.16,
+            0.34,
+            0.05,
+            0.36,
+            0.16,
+            -0.02,
+            "c",
+            0,
+            0,
+            -0.45
+          ],
+          [
+            "sphere",
+            0.2,
+            0.2,
+            0.1,
+            0,
+            0,
+            -0.05,
+            "g"
+          ],
+          [
+            "box",
+            0.06,
+            0.3,
+            0.06,
+            0,
+            0,
+            0.08,
+            "h"
+          ]
+        ]
+      },
+      "rarity": 4,
+      "desc": "翠羽飛龍素材打造的展翼圓盾，輕盈且格擋耗體低。",
+      "icon": {
+        "shape": "shield",
+        "color": "#4ca662"
+      },
+      "edible": false,
+      "req": {
+        "level": 8,
+        "dex": 7
+      }
+    },
+    {
+      "id": "ice_shield",
+      "name": "冰晶晶盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.05,
+      "weight": 5,
+      "shield": {
+        "block": 0.79,
+        "stamina": 10,
+        "look": {
+          "blade": "#7ce4ff",
+          "guard": "#d6ecff",
+          "handle": "#354966",
+          "gem": "#ffffff",
+          "variant": 1
+        },
+        "model": [
+          [
+            "box",
+            0.54,
+            0.54,
+            0.06,
+            0,
+            0,
+            0,
+            "a",
+            0,
+            0,
+            0.7854
+          ],
+          [
+            "box",
+            0.6,
+            0.6,
+            0.045,
+            0,
+            0,
+            0.015,
+            "d",
+            0,
+            0,
+            0.7854
+          ],
+          [
+            "cone",
+            0.12,
+            0.26,
+            0.06,
+            0,
+            0.42,
+            -0.02,
+            "g"
+          ],
+          [
+            "cone",
+            0.12,
+            0.26,
+            0.06,
+            0,
+            -0.42,
+            -0.02,
+            "g",
+            3.1416,
+            0,
+            0
+          ],
+          [
+            "sphere",
+            0.18,
+            0.22,
+            0.1,
+            0,
+            0,
+            -0.05,
+            "g"
+          ],
+          [
+            "box",
+            0.06,
+            0.3,
+            0.06,
+            0,
+            0,
+            0.08,
+            "h"
+          ]
+        ]
+      },
+      "rarity": 4,
+      "desc": "霜翼冰龍冰晶鑄成的菱形晶盾，防禦極高。",
+      "icon": {
+        "shape": "shield",
+        "color": "#7ce4ff"
+      },
+      "edible": false,
+      "req": {
+        "level": 10,
+        "vit": 8
+      }
+    },
+    {
+      "id": "molten_shield",
+      "name": "熔核炎盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.06,
+      "weight": 7,
+      "shield": {
+        "block": 0.83,
+        "stamina": 10,
+        "look": {
+          "blade": "#5c3438",
+          "guard": "#ff6a2b",
+          "handle": "#3b2024",
+          "gem": "#ffee44",
+          "variant": 1
+        },
+        "model": [
+          [
+            "box",
+            0.64,
+            0.82,
+            0.07,
+            0,
+            0,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.72,
+            0.08,
+            0.09,
+            0,
+            0.4,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.72,
+            0.08,
+            0.09,
+            0,
+            -0.4,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.08,
+            0.82,
+            0.09,
+            0.34,
+            0,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.08,
+            0.82,
+            0.09,
+            -0.34,
+            0,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.1,
+            0.2,
+            0.07,
+            -0.38,
+            0.22,
+            -0.02,
+            "g",
+            0,
+            0,
+            1.2
+          ],
+          [
+            "cone",
+            0.1,
+            0.2,
+            0.07,
+            0.38,
+            0.22,
+            -0.02,
+            "g",
+            0,
+            0,
+            -1.2
+          ],
+          [
+            "sphere",
+            0.22,
+            0.22,
+            0.12,
+            0,
+            0.04,
+            -0.05,
+            "g"
+          ],
+          [
+            "box",
+            0.06,
+            0.32,
+            0.06,
+            0,
+            0,
+            0.09,
+            "h"
+          ]
+        ]
+      },
+      "rarity": 4,
+      "desc": "熔核方龍素材鍛造的重裝炎盾，能擋下八成以上傷害。",
+      "icon": {
+        "shape": "shield",
+        "color": "#5c3438"
+      },
+      "edible": false,
+      "req": {
+        "level": 17,
+        "vit": 9
+      }
+    },
+    {
+      "id": "thunder_shield",
+      "name": "雷角神盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.06,
+      "weight": 6,
+      "shield": {
+        "block": 0.85,
+        "stamina": 9,
+        "look": {
+          "blade": "#6d638a",
+          "guard": "#ffe047",
+          "handle": "#38304d",
+          "gem": "#66f2ff",
+          "variant": 1
+        },
+        "model": [
+          [
+            "box",
+            0.6,
+            0.78,
+            0.065,
+            0,
+            0,
+            0,
+            "a"
+          ],
+          [
+            "box",
+            0.68,
+            0.07,
+            0.08,
+            0,
+            0.39,
+            0,
+            "d"
+          ],
+          [
+            "box",
+            0.68,
+            0.07,
+            0.08,
+            0,
+            -0.39,
+            0,
+            "d"
+          ],
+          [
+            "cone",
+            0.1,
+            0.28,
+            0.08,
+            -0.24,
+            0.48,
+            -0.02,
+            "g",
+            0,
+            0,
+            0.32
+          ],
+          [
+            "cone",
+            0.1,
+            0.28,
+            0.08,
+            0.24,
+            0.48,
+            -0.02,
+            "g",
+            0,
+            0,
+            -0.32
+          ],
+          [
+            "box",
+            0.44,
+            0.07,
+            0.05,
+            0,
+            0.02,
+            -0.04,
+            "g",
+            0,
+            0,
+            0.55
+          ],
+          [
+            "sphere",
+            0.18,
+            0.18,
+            0.1,
+            0,
+            0.02,
+            -0.05,
+            "g"
+          ],
+          [
+            "box",
+            0.06,
+            0.3,
+            0.06,
+            0,
+            0,
+            0.08,
+            "h"
+          ]
+        ]
+      },
+      "rarity": 4,
+      "desc": "雷角岩獸雙角鑲嵌的頂級神盾，舉盾體力消耗極低。",
+      "icon": {
+        "shape": "shield",
+        "color": "#6d638a"
+      },
+      "edible": false,
+      "req": {
+        "level": 14,
+        "vit": 8
+      }
+    },
+    {
+      "id": "leaf_pack",
+      "name": "葉毛背包",
+      "type": "backpack",
+      "slot": "back",
+      "bag": 9,
+      "weight": 1,
+      "rarity": 1,
+      "desc": "葉尾毛與青藤繩編織的小背包，可多帶 9 格物品。",
+      "icon": {
+        "shape": "backpack",
+        "color": "#7bc468"
+      },
+      "edible": false
+    },
+    {
+      "id": "vine_pack",
+      "name": "青藤背包",
+      "type": "backpack",
+      "slot": "back",
+      "bag": 9,
+      "weight": 1,
+      "rarity": 2,
+      "desc": "堅韌青藤編成的探索背包，可多帶 9 格物品。",
+      "icon": {
+        "shape": "backpack",
+        "color": "#5aa34d"
+      },
+      "edible": false
+    },
+    {
+      "id": "snow_pack",
+      "name": "雪狐背包",
+      "type": "backpack",
+      "slot": "back",
+      "bag": 18,
+      "weight": 2,
+      "rarity": 3,
+      "desc": "保暖厚實的雙層雪原背包，可多帶 18 格物品。",
+      "icon": {
+        "shape": "backpack",
+        "color": "#d6ecff"
+      },
+      "edible": false,
+      "req": {
+        "level": 7
+      }
+    },
+    {
+      "id": "dino_pack",
+      "name": "龍皮背包",
+      "type": "backpack",
+      "slot": "back",
+      "bag": 18,
+      "weight": 2,
+      "rarity": 3,
+      "desc": "龍背甲加固的大容量背包，可多帶 18 格物品。",
+      "icon": {
+        "shape": "backpack",
+        "color": "#8bb567"
+      },
+      "edible": false,
+      "req": {
+        "level": 8,
+        "str": 6
+      }
+    },
+    {
+      "id": "flame_pack",
+      "name": "炎龍背包",
+      "type": "backpack",
+      "slot": "back",
+      "bag": 27,
+      "weight": 3,
+      "rarity": 4,
+      "desc": "傳說級超大容量探險背包，可多帶 27 格物品！",
+      "icon": {
+        "shape": "backpack",
+        "color": "#ff6a2b"
+      },
+      "edible": false,
+      "req": {
+        "level": 16,
+        "str": 8
+      }
+    },
+    {
+      "id": "dew_necklace",
+      "name": "露珠項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "bonus": {
+        "hp": 3
+      },
+      "rarity": 1,
+      "desc": "晨露珠串成的清涼項鍊，生命上限 +3。",
+      "icon": {
+        "shape": "necklace",
+        "color": "#7ee8ff"
+      },
+      "edible": false
+    },
+    {
+      "id": "sun_necklace",
+      "name": "日光項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "bonus": {
+        "attack": 0.05
+      },
+      "rarity": 2,
+      "desc": "日光粉閃耀著暖意，攻擊力 +5%。",
+      "icon": {
+        "shape": "necklace",
+        "color": "#ffe047"
+      },
+      "edible": false
+    },
+    {
+      "id": "aurora_necklace",
+      "name": "極光項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "bonus": {
+        "attack": 0.07,
+        "hp": 4
+      },
+      "rarity": 3,
+      "desc": "極光粉打造的夢幻項鍊，攻擊 +7%、生命上限 +4。",
+      "icon": {
+        "shape": "necklace",
+        "color": "#8ce8ff"
+      },
+      "edible": false,
+      "req": {
+        "level": 9,
+        "int": 7
+      }
+    },
+    {
+      "id": "amethyst_necklace",
+      "name": "紫晶項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "bonus": {
+        "attack": 0.09,
+        "defense": 0.03
+      },
+      "rarity": 3,
+      "desc": "洞窟紫晶製成的護身項鍊，攻擊 +9%、減傷 +3%。",
+      "icon": {
+        "shape": "necklace",
+        "color": "#c27dff"
+      },
+      "edible": false,
+      "req": {
+        "level": 12,
+        "int": 8
+      }
+    },
+    {
+      "id": "flame_necklace",
+      "name": "炎龍項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "bonus": {
+        "attack": 0.13,
+        "hp": 6
+      },
+      "rarity": 4,
+      "desc": "炎龍鱗鍛造的戰士項鍊，攻擊 +13%、生命上限 +6。",
+      "icon": {
+        "shape": "necklace",
+        "color": "#ff6a2b"
+      },
+      "edible": false,
+      "req": {
+        "level": 17,
+        "str": 9
+      }
+    },
+    {
+      "id": "thunder_necklace",
+      "name": "雷獸項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "bonus": {
+        "attack": 0.14,
+        "defense": 0.05
+      },
+      "rarity": 4,
+      "desc": "雷角岩獸核心飾品，攻擊 +14%、減傷 +5%。",
+      "icon": {
+        "shape": "necklace",
+        "color": "#ffd84d"
+      },
+      "edible": false,
+      "req": {
+        "level": 14,
+        "int": 8
+      }
+    },
+    {
+      "id": "clover_ring",
+      "name": "幸運戒指",
+      "type": "accessory",
+      "slot": "ring",
+      "bonus": {
+        "hp": 4
+      },
+      "rarity": 1,
+      "desc": "幸運草鑲嵌的翠綠戒指，生命上限 +4。",
+      "icon": {
+        "shape": "ring",
+        "color": "#7be36b"
+      },
+      "edible": false
+    },
+    {
+      "id": "quartz_ring",
+      "name": "白晶戒指",
+      "type": "accessory",
+      "slot": "ring",
+      "bonus": {
+        "defense": 0.04
+      },
+      "rarity": 2,
+      "desc": "白晶碎打磨而成的戒環，受到傷害再減少 4%。",
+      "icon": {
+        "shape": "ring",
+        "color": "#e6f0ff"
+      },
+      "edible": false,
+      "req": {
+        "level": 10
+      }
+    },
+    {
+      "id": "snow_ring",
+      "name": "雪晶戒指",
+      "type": "accessory",
+      "slot": "ring",
+      "bonus": {
+        "defense": 0.05,
+        "hp": 5
+      },
+      "rarity": 3,
+      "desc": "雪晶珠打造的冰晶戒，減傷 +5%、生命上限 +5。",
+      "icon": {
+        "shape": "ring",
+        "color": "#9be2ff"
+      },
+      "edible": false,
+      "req": {
+        "level": 8,
+        "vit": 6
+      }
+    },
+    {
+      "id": "obsidian_ring",
+      "name": "黑岩戒指",
+      "type": "accessory",
+      "slot": "ring",
+      "bonus": {
+        "defense": 0.07,
+        "attack": 0.05
+      },
+      "rarity": 3,
+      "desc": "黑岩片鍛造的堅固指環，減傷 +7%、攻擊 +5%。",
+      "icon": {
+        "shape": "ring",
+        "color": "#7a6b8f"
+      },
+      "edible": false,
+      "req": {
+        "level": 15,
+        "vit": 8
+      }
+    },
+    {
+      "id": "dino_ring",
+      "name": "龍牙戒指",
+      "type": "accessory",
+      "slot": "ring",
+      "bonus": {
+        "attack": 0.1,
+        "hp": 5
+      },
+      "rarity": 3,
+      "desc": "恐龍牙雕琢的勇者指環，攻擊 +10%、生命上限 +5。",
+      "icon": {
+        "shape": "ring",
+        "color": "#f0e2c2"
+      },
+      "edible": false,
+      "req": {
+        "level": 7,
+        "str": 6
+      }
+    },
+    {
+      "id": "molten_ring",
+      "name": "熔核戒指",
+      "type": "accessory",
+      "slot": "ring",
+      "bonus": {
+        "defense": 0.09,
+        "hp": 8
+      },
+      "rarity": 4,
+      "desc": "熔核晶打造的頂級守護戒，減傷 +9%、生命上限 +8。",
+      "icon": {
+        "shape": "ring",
+        "color": "#ff5722"
+      },
+      "edible": false,
+      "req": {
+        "level": 18,
+        "vit": 10
+      }
     }
   ],
   "recipes": {
@@ -59551,6 +60951,399 @@
           "ash_fur": 2,
           "iron_ingot": 1
         }
+      },
+      {
+        "result": {
+          "id": "bark_legs",
+          "count": 1
+        },
+        "needs": {
+          "hard_bark": 4,
+          "vine_rope": 2
+        }
+      },
+      {
+        "result": {
+          "id": "crab_legs",
+          "count": 1
+        },
+        "needs": {
+          "crab_shell": 4,
+          "mud_shell": 2
+        }
+      },
+      {
+        "result": {
+          "id": "grass_legs",
+          "count": 1
+        },
+        "needs": {
+          "scale_chip": 4,
+          "vine_rope": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "stone_legs",
+          "count": 1
+        },
+        "needs": {
+          "stone_core": 2,
+          "stone_hide": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "amethyst_legs",
+          "count": 1
+        },
+        "needs": {
+          "amethyst_bit": 3,
+          "quartz_chip": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "frost_legs",
+          "count": 1
+        },
+        "needs": {
+          "ice_core": 2,
+          "frost_fur": 3,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "ash_legs",
+          "count": 1
+        },
+        "needs": {
+          "obsidian_chip": 3,
+          "ash_scale": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "dino_legs",
+          "count": 1
+        },
+        "needs": {
+          "dino_plate": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "moss_legs",
+          "count": 1
+        },
+        "needs": {
+          "moss_core": 2,
+          "moss_shell": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "molten_legs",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "flame_scale": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "grass_shield",
+          "count": 1
+        },
+        "needs": {
+          "scale_chip": 3,
+          "vine_rope": 2
+        }
+      },
+      {
+        "result": {
+          "id": "crab_shield",
+          "count": 1
+        },
+        "needs": {
+          "crab_shell": 4,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "frost_shield",
+          "count": 1
+        },
+        "needs": {
+          "frost_fur": 3,
+          "ice_carapace": 2,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "stone_shield",
+          "count": 1
+        },
+        "needs": {
+          "stone_core": 2,
+          "stone_hide": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dino_shield",
+          "count": 1
+        },
+        "needs": {
+          "dino_plate": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "basalt_shield",
+          "count": 1
+        },
+        "needs": {
+          "basalt_horn": 3,
+          "obsidian_chip": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "jade_shield",
+          "count": 1
+        },
+        "needs": {
+          "wyvern_scale": 3,
+          "oak_heart": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "ice_shield",
+          "count": 1
+        },
+        "needs": {
+          "ice_core": 2,
+          "frost_wing": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "molten_shield",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "flame_scale": 3,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "thunder_shield",
+          "count": 1
+        },
+        "needs": {
+          "thunder_horn": 2,
+          "thunder_crystal": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "leaf_pack",
+          "count": 1
+        },
+        "needs": {
+          "fox_tail": 2,
+          "vine_rope": 3
+        }
+      },
+      {
+        "result": {
+          "id": "vine_pack",
+          "count": 1
+        },
+        "needs": {
+          "vine_rope": 4,
+          "soft_wool": 3
+        }
+      },
+      {
+        "result": {
+          "id": "snow_pack",
+          "count": 1
+        },
+        "needs": {
+          "snow_tail": 4,
+          "frost_fur": 3,
+          "vine_rope": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dino_pack",
+          "count": 1
+        },
+        "needs": {
+          "dino_plate": 3,
+          "wyvern_scale": 2,
+          "vine_rope": 3
+        }
+      },
+      {
+        "result": {
+          "id": "flame_pack",
+          "count": 1
+        },
+        "needs": {
+          "flame_scale": 4,
+          "molten_core": 1,
+          "oak_heart": 2
+        }
+      },
+      {
+        "result": {
+          "id": "dew_necklace",
+          "count": 1
+        },
+        "needs": {
+          "dew_drop": 3,
+          "vine_rope": 2
+        }
+      },
+      {
+        "result": {
+          "id": "sun_necklace",
+          "count": 1
+        },
+        "needs": {
+          "sun_pollen": 3,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "aurora_necklace",
+          "count": 1
+        },
+        "needs": {
+          "aurora_dust": 2,
+          "ice_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "amethyst_necklace",
+          "count": 1
+        },
+        "needs": {
+          "amethyst_bit": 3,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "flame_necklace",
+          "count": 1
+        },
+        "needs": {
+          "flame_scale": 3,
+          "molten_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "thunder_necklace",
+          "count": 1
+        },
+        "needs": {
+          "thunder_horn": 2,
+          "thunder_crystal": 2,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "clover_ring",
+          "count": 1
+        },
+        "needs": {
+          "clover_leaf": 4,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "quartz_ring",
+          "count": 1
+        },
+        "needs": {
+          "quartz_chip": 4,
+          "iron_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "snow_ring",
+          "count": 1
+        },
+        "needs": {
+          "snow_pearl": 3,
+          "ice_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "obsidian_ring",
+          "count": 1
+        },
+        "needs": {
+          "obsidian_chip": 3,
+          "ember_core": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "dino_ring",
+          "count": 1
+        },
+        "needs": {
+          "dino_fang": 3,
+          "dino_plate": 1,
+          "gold_ingot": 1
+        }
+      },
+      {
+        "result": {
+          "id": "molten_ring",
+          "count": 1
+        },
+        "needs": {
+          "molten_core": 2,
+          "gold_ingot": 2
+        }
       }
     ]
   },
@@ -59684,7 +61477,46 @@
       "shadow_crossbow": 77,
       "dew_sling": 32,
       "glow_sling": 42,
-      "ember_sling": 52
+      "ember_sling": 52,
+      "bark_legs": 12,
+      "crab_legs": 18,
+      "grass_legs": 22,
+      "stone_legs": 32,
+      "amethyst_legs": 34,
+      "frost_legs": 38,
+      "ash_legs": 40,
+      "dino_legs": 44,
+      "moss_legs": 52,
+      "molten_legs": 60,
+      "grass_shield": 18,
+      "crab_shield": 24,
+      "frost_shield": 30,
+      "stone_shield": 38,
+      "dino_shield": 44,
+      "basalt_shield": 48,
+      "jade_shield": 58,
+      "ice_shield": 64,
+      "molten_shield": 75,
+      "thunder_shield": 80,
+      "leaf_pack": 14,
+      "vine_pack": 16,
+      "snow_pack": 32,
+      "dino_pack": 38,
+      "flame_pack": 65,
+      "dew_necklace": 15,
+      "sun_necklace": 24,
+      "aurora_necklace": 42,
+      "amethyst_necklace": 45,
+      "flame_necklace": 68,
+      "thunder_necklace": 74,
+      "clover_ring": 16,
+      "quartz_ring": 24,
+      "snow_ring": 40,
+      "obsidian_ring": 46,
+      "dino_ring": 48,
+      "molten_ring": 72,
+      "fresh_milk": 2,
+      "bird_egg": 2
     }
   }
 }

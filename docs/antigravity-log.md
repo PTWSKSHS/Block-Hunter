@@ -1,5 +1,32 @@
 # Antigravity 工作紀錄
 
+## 2026-12-22（A19 裝備細分 ＋ A20 畜養標記 ＋ A21 動物產物 ＋ A22 裝備需求）
+
+### 完成項目
+- **A19 裝備細分**（`tools/build_gear.py`、`tools/build_creatures.py`、`data/creatures.json`、`tools/creature-preview.html`）：
+  - 補齊 10 套現有防具的褲甲（`slot: "legs"`）：`樹皮褲甲`、`蟹殼褲甲`、`草鱗褲甲`、`石像褲甲`、`紫晶褲甲`、`冰晶褲甲`、`黑岩褲甲`、`龍甲褲甲`、`苔岩褲甲`、`熔核褲甲`。
+  - 新增 10 面盾牌（圓盾 `草鱗圓盾`、`蟹殼圓盾`、`霜毛圓盾`；方盾 `石像方盾`、`龍甲方盾`、`玄岩方盾`；頭目自訂造型盾 `翠羽風盾`、`冰晶晶盾`、`熔核炎盾`、`雷角神盾`），並在 `creature-preview.html` 新增「🛡️ 盾牌」預覽分頁。
+  - 新增 5 個背包（`葉毛背包` 9格、`青藤背包` 9格、`雪狐背包` 18格、`龍皮背包` 18格、`炎龍背包` 27格）。
+  - 新增 12 個飾品（6 條項鍊 + 6 枚戒指），皆含 `forge` 配方與收購價。
+- **A20 可以養的動物**（`tools/build_creatures.py`、`data/creatures.json`）：
+  - 為不適合畜養的 26 種生物（精靈、石兵、菇怪、小蟲、蝸牛、蜥蜴、野狼／獵犬、迅猛龍、小飛龍等）加上 `"farm": false`。
+  - 草原（10 種）、雪原（11 種）、熔岩（7 種）共 28 種可養動物皆於 `desc` 標註「可以用栓繩帶回家養」。
+- **A21 動物產物**（`tools/build_creatures.py`、`data/creatures.json`、`data/cooking.json`）：
+  - 為全部 28 種可養動物設定 `produce`（`every` 150～360 秒）。
+  - 新增 `鮮牛奶`（`fresh_milk`）與 `鮮鳥蛋`（`bird_egg`）於 `newItems`（與收購價），並於 `data/cooking.json` 新增 3 道蛋奶料理（`鮮奶蛋塔`、`鮮奶燉蛋`、`甜心奶昔`，共 39 道）。
+- **A22 裝備需求**（`tools/build_weapons.py`、`tools/build_gear.py`、`tools/build_creatures.py`）：
+  - 草原普通裝備不加 `req`；雪原（level 6～10）、洞窟（level 9～14）、熔岩（level 13～18）與頭目素材裝備皆已加上 `level` 與主要素質（6～10）`req`。
+- **檢查程式強化**（`tools/check_data.py`）：新增規格十二裝備檢查與 A20／A21／A22（`farm`、`produce`、`req`）驗證。
+
+### 測試結果
+- `python -I tools/check_data.py`：全部通過（`creatures=156`、`newItems=168`、`weapons=45`、`shields=10`、`packs=5`、`acc=12`、`cooking=39`、`ALL DATA CHECKS PASSED`）。
+- 瀏覽器檢查（由 Claude Code 實測）：`smoke-test.html` **16 / 16 項全部通過**、盾牌預覽頁、遊戲內畜養產物與裝備需求皆正常。
+
+### 需轉告 Claude Code 的事項
+- A19～A22 已提交並推送至 `main`。
+
+---
+
 ## 2026-12-21（A18 武器大擴充：14 類共 45 把武器與預覽）
 
 ### 完成項目

@@ -1149,6 +1149,102 @@
       "unlock": "start",
       "desc": "新鮮果實淋上金黃蜂巢蜜，滿滿維生素。",
       "dex": "水果中的維生素C能促進膠原蛋白合成，幫助傷口癒合。"
+    },
+    {
+      "id": "cook_milk_tart",
+      "name": "鮮奶蛋塔",
+      "ingredients": [
+        {
+          "id": "fresh_milk",
+          "count": 1
+        },
+        {
+          "id": "bird_egg",
+          "count": 1
+        },
+        {
+          "id": "wheat_ear",
+          "count": 1
+        }
+      ],
+      "station": "campfire",
+      "food": 6,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "stamina",
+          "value": 20,
+          "duration": 150
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "牧場鮮奶與鳥蛋烤出的金黃蛋塔，香氣四溢。",
+      "dex": "雞蛋與牛奶含有優質蛋白質和鈣質，能幫助骨骼成長。"
+    },
+    {
+      "id": "cook_steamed_egg",
+      "name": "鮮奶燉蛋",
+      "ingredients": [
+        {
+          "id": "bird_egg",
+          "count": 2
+        },
+        {
+          "id": "fresh_milk",
+          "count": 1
+        },
+        {
+          "id": "rock_salt",
+          "count": 1
+        }
+      ],
+      "station": "pot",
+      "food": 6,
+      "heal": 5,
+      "effects": [
+        {
+          "type": "regen",
+          "value": 2,
+          "duration": 60
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "滑嫩暖胃的鮮奶燉蛋，能穩定恢復體力與血量。",
+      "dex": "蒸煮方式能保留蛋奶中的維生素B群，溫和好消化。"
+    },
+    {
+      "id": "cook_milk_shake",
+      "name": "甜心奶昔",
+      "ingredients": [
+        {
+          "id": "fresh_milk",
+          "count": 2
+        },
+        {
+          "id": "berry_seed",
+          "count": 1
+        },
+        {
+          "id": "honey_comb",
+          "count": 1
+        }
+      ],
+      "station": "campfire",
+      "food": 5,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "xp",
+          "value": 20,
+          "duration": 180
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "冰涼香甜的果實奶昔，喝完精神百倍！",
+      "dex": "鮮奶中的鈣質與果實維生素C搭配，營養均衡又好喝。"
     }
   ],
   "newIngredients": [

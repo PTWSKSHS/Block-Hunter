@@ -110,7 +110,7 @@
 
   <script type="module">
     import * as THREE from '../vendor/three.module.js';
-    import { buildWeaponModel, WEAPON_CLASSES } from '../src/game/weapons.js';
+    import { buildWeaponModel, buildShieldModel, WEAPON_CLASSES } from '../src/game/weapons.js';
 
     const BIOME_ZH = { grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟' };
     const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑', pack: '群毆' };
@@ -272,7 +272,31 @@
 
       const bossList = (bRes.bosses || []).map((b) => ({ ...b, _isBoss: true, biomes: [b.biome], temper: 'hostile' }));
       const weaponList = cRes.newItems.filter((it) => it.type === 'weapon');
+      const shieldList = cRes.newItems.filter((it) => it.type === 'shield');
       const allEntries = [...cRes.creatures, ...bossList];
+
+      function buildShield(it) {
+        while (root.children.length) root.remove(root.children[0]);
+        animParts = [];
+        const grp = buildShieldModel(it);
+        root.add(grp);
+        const sh = it.shield || {};
+        const box3 = new THREE.Box3().setFromObject(grp);
+        const sz = box3.getSize(new THREE.Vector3());
+        const ctr = box3.getCenter(new THREE.Vector3());
+        grp.position.set(-ctr.x, 0.35 - box3.min.y, -ctr.z);
+        camDist = Math.max(1.8, Math.max(sz.x, sz.y, sz.z) * 2.1);
+        camTargetY = 0.35 + sz.y * 0.5;
+        const L = sh.look || {};
+        const sw = (c, label) => c ? `<span style="display:inline-block;padding:1px 6px;border-radius:4px;background:${c};color:#111;font-weight:bold;margin-right:4px;">${label}</span>` : '';
+        const shapeTag = sh.model ? `✨ 自訂造型 ${sh.model.length} 部位` : (L.variant === 1 ? '方盾模板' : '圓盾模板');
+        document.getElementById('info').innerHTML = `
+          <div><strong>${it.name}</strong>（${shapeTag}）</div>
+          <div>格擋減傷：<strong>${Math.round((sh.block || 0) * 100)}%</strong>｜格擋耗體：${sh.stamina}｜額外護甲：${Math.round((it.armor || 0) * 100)}%｜重量：${it.weight}</div>
+          <div style="margin:4px 0;">配色：${sw(L.blade, '盾面')}${sw(L.guard, '邊框')}${sw(L.handle, '把手')}${sw(L.gem, '寶石')}</div>
+          <div>說明：${it.desc}</div>
+        `;
+      }
 
       function buildWeapon(it) {
         while (root.children.length) root.remove(root.children[0]);
@@ -305,6 +329,26 @@
       let activeBiome = 'all';
       function renderList() {
         listEl.innerHTML = '';
+        if (activeBiome === 'shield') {
+          document.getElementById('count').textContent = shieldList.length;
+          shieldList.forEach((s, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'cbtn' + (idx === 0 ? ' active' : '');
+            const tag = s.shield.model ? '頭目造型' : (s.shield.look?.variant === 1 ? '方盾' : '圓盾');
+            btn.innerHTML = `
+              <span>${s.name} <small style="color:#9fb0c7;">(格擋 ${Math.round(s.shield.block * 100)}%)</small></span>
+              <span class="tag ${s.shield.model ? 'pack' : ''}">${tag}</span>
+            `;
+            btn.addEventListener('click', () => {
+              for (const b of listEl.querySelectorAll('.cbtn')) b.classList.remove('active');
+              btn.classList.add('active');
+              buildShield(s);
+            });
+            listEl.appendChild(btn);
+          });
+          if (shieldList.length) buildShield(shieldList[0]);
+          return;
+        }
         if (activeBiome === 'weapon') {
           document.getElementById('count').textContent = weaponList.length;
           weaponList.forEach((w, idx) => {
@@ -351,7 +395,7 @@
         if (shown.length) buildCreature(shown[0]);
       }
 
-      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器']]) {
+      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器'], ['shield', '🛡️ 盾牌']]) {
         const fb = document.createElement('button');
         fb.className = 'ctrl-btn' + (key === 'all' ? ' on' : '');
         fb.textContent = label;

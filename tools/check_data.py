@@ -211,7 +211,7 @@ def check_creatures(base_items, base_monsters):
 
     assert len(creatures) >= 12, f'原創生物數量 {len(creatures)} 少於 12 種'
 
-    valid_shapes = {'lump', 'ingot', 'gem', 'crystal', 'apple', 'meat', 'bread', 'coin', 'scale', 'horn', 'stick', 'charm'}
+    valid_shapes = {'lump', 'ingot', 'gem', 'crystal', 'apple', 'meat', 'bread', 'coin', 'scale', 'horn', 'stick', 'charm', 'shield', 'backpack', 'necklace', 'ring', 'leggings'}
     new_item_map = {}
     for it in new_items:
         iid = it['id']
@@ -322,6 +322,34 @@ def check_creatures(base_items, base_monsters):
         desc = c.get('desc', '')
         assert desc and len(desc) <= 40, f'{cid} desc 字數({len(desc)})須在 1~40 內'
 
+        # A20 & A21：farm 只能省略或 false；produce.id 須存在、every 在 60~600
+        if 'farm' in c:
+            assert c['farm'] is False, f'{cid} farm 只能為 false 或省略'
+        if 'produce' in c:
+            pr = c['produce']
+            assert pr.get('id') in known_items, f'{cid} produce.id 未知：{pr.get("id")}'
+            assert 60 <= pr.get('every', 0) <= 600, f'{cid} produce.every 超出 60~600'
+
+    # A20：每個可養區域（grass/snow/lava）至少 2 種可養且說明含「可以用栓繩帶回家養」
+    for fb in ('grass', 'snow', 'lava'):
+        fcnt = sum(
+            1 for c in creatures
+            if fb in c.get('biomes', []) and c.get('size') != 'medium' and not c.get('flying')
+            and c.get('temper') != 'hostile' and c.get('farm') is not False
+            and '可以用栓繩帶回家養' in c.get('desc', '')
+        )
+        assert fcnt >= 2, f'區域 {fb} 可養且標註說明的動物({fcnt})少於 2 種'
+
+    # A22：檢查所有 newItems 的 req（含 weapon.req）key 只能是 level 或素質 id、數字 1~30
+    valid_req_keys = {'level', 'vit', 'end', 'str', 'dex', 'int', 'luk'}
+    for it in new_items:
+        for req_obj in (it.get('req'), (it.get('weapon') or {}).get('req')):
+            if not req_obj:
+                continue
+            for rk, rv in req_obj.items():
+                assert rk in valid_req_keys, f'{it["id"]} req key 不合法：{rk}'
+                assert isinstance(rv, int) and 1 <= rv <= 30, f'{it["id"]} req.{rk}({rv}) 須為 1~30 整數'
+
     for b, cnt in biome_counts.items():
         assert cnt >= 3, f'區域 {b} 生物數量 {cnt} 少於 3 種'
     for t, cnt in temper_counts.items():
@@ -413,7 +441,67 @@ def check_creatures(base_items, base_monsters):
     for k, cnt in weapon_counts.items():
         assert cnt >= 3, f'武器類別 {k} 數量({cnt})少於 3 把'
 
-    print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems (weapons={total_weapons}), biomes={biome_counts}, tempers={temper_counts}')
+    # 規格十二：褲甲、盾牌、背包、飾品檢查
+    base_items_full = json.load(open(os.path.join(ROOT, 'data', 'items.json'), encoding='utf-8')).get('items', [])
+    armor_sets_all = {}
+    for ait in base_items_full + new_items:
+        if ait.get('type') == 'armor' and ait.get('set'):
+            armor_sets_all.setdefault(ait['set'], set()).add(ait.get('slot'))
+    for sname, slots in armor_sets_all.items():
+        assert 'legs' in slots, f'防具套裝 {sname} 缺少褲甲 (slot: legs)'
+
+    shield_cnt = backpack_cnt = acc_cnt = 0
+    for it in new_items:
+        iid = it['id']
+        tp = it.get('type')
+        if tp == 'armor':
+            assert it.get('slot') in {'head', 'body', 'legs', 'feet'}, f'{iid} armor slot 不合法'
+            assert 0.04 <= it.get('armor', 0) <= 0.18, f'{iid} armor 超出 0.04~0.18'
+            if it.get('slot') == 'legs':
+                assert len(it.get('name', '')) == 4, f'{iid} 褲甲名稱須四個字'
+                assert iid in forge_results or iid in sell, f'{iid} 缺少配方或價格'
+        elif tp == 'shield':
+            assert len(it.get('name', '')) == 4, f'{iid} 盾牌名稱須四個字'
+            assert it.get('slot') == 'offhand', f'{iid} shield.slot 須為 offhand'
+            assert 0 <= it.get('armor', 0) <= 0.06, f'{iid} shield armor 超出 0~0.06'
+            assert 2 <= it.get('weight', 0) <= 8, f'{iid} shield weight 超出 2~8'
+            sh = it.get('shield', {})
+            assert 0.4 <= sh.get('block', 0) <= 0.85, f'{iid} shield.block 超出 0.4~0.85'
+            assert 8 <= sh.get('stamina', 0) <= 22, f'{iid} shield.stamina 超出 8~22'
+            slook = sh.get('look', {})
+            for ck in ('blade', 'handle', 'guard'):
+                assert re.match(r'^#[0-9a-fA-F]{6}$', slook.get(ck, '')), f'{iid} shield.look.{ck} 須為 #xxxxxx'
+            if 'model' in sh:
+                assert 1 <= len(sh['model']) <= 40, f'{iid} shield.model 部位數須在 1~40 內'
+            assert iid in forge_results or iid in sell, f'{iid} 缺少配方或價格'
+            shield_cnt += 1
+        elif tp == 'backpack':
+            assert len(it.get('name', '')) == 4, f'{iid} 背包名稱須四個字'
+            assert it.get('slot') == 'back', f'{iid} backpack.slot 須為 back'
+            assert it.get('bag') in {9, 18, 27}, f'{iid} backpack.bag 須為 9/18/27'
+            assert iid in forge_results or iid in sell, f'{iid} 缺少配方或價格'
+            backpack_cnt += 1
+        elif tp == 'accessory':
+            assert len(it.get('name', '')) == 4, f'{iid} 飾品名稱須四個字'
+            assert it.get('slot') in {'neck', 'ring'}, f'{iid} accessory.slot 須為 neck/ring'
+            bonus = it.get('bonus', {})
+            assert 1 <= len(bonus) <= 2, f'{iid} bonus 最多兩種加成'
+            for bk, bv in bonus.items():
+                assert bk in {'attack', 'defense', 'hp'}, f'{iid} bonus 欄位不合法：{bk}'
+                if bk == 'attack':
+                    assert 0.03 <= bv <= 0.15, f'{iid} bonus.attack 超出 0.03~0.15'
+                elif bk == 'defense':
+                    assert 0.02 <= bv <= 0.1, f'{iid} bonus.defense 超出 0.02~0.1'
+                elif bk == 'hp':
+                    assert 2 <= bv <= 10, f'{iid} bonus.hp 超出 2~10'
+            assert iid in forge_results or iid in sell, f'{iid} 缺少配方或價格'
+            acc_cnt += 1
+
+    assert shield_cnt >= 8, f'盾牌數量({shield_cnt})少於 8 面'
+    assert backpack_cnt >= 4, f'背包數量({backpack_cnt})少於 4 個'
+    assert acc_cnt >= 10, f'飾品數量({acc_cnt})少於 10 個'
+
+    print(f'creatures OK: {len(creatures)} creatures, {len(new_items)} newItems (weapons={total_weapons}, shields={shield_cnt}, packs={backpack_cnt}, acc={acc_cnt}), biomes={biome_counts}, tempers={temper_counts}')
     return craft_targets, set(sell.keys()), new_item_map, c_ids
 
 

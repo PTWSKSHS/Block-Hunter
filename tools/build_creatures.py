@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_weapons import build_weapons_bundle
+from build_gear import build_gear_bundle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -632,6 +633,8 @@ NEW_MATERIALS = [
     ('flame_scale', '炎龍鱗', 'material', 3, 'scale', '#ff5722', '熔核方龍身上的熾熱龍鱗，可鍛造炎龍頭盔與熔核戰鎧。', False, None),
     ('molten_core', '熔核晶', 'material', 4, 'gem', '#ff8c2b', '熔核方龍體內的稀有火晶核，可鍛造熔核戰鎧與炎龍頭盔。', False, None),
     ('thunder_horn', '雷獸角', 'material', 4, 'horn', '#ffe600', '雷角岩獸頭頂的蓄電巨角，可鍛造雷角戰劍與光亮護符。', False, None),
+    ('fresh_milk', '鮮牛奶', 'food', 1, 'apple', '#fff9eb', '溫和牧場動物產出的新鮮牛奶，可直接飲用或做料理。', True, 2),
+    ('bird_egg', '鮮鳥蛋', 'food', 1, 'lump', '#f7e6c4', '溫馴動物生下的新鮮蛋，能用來製作各種營養料理。', True, 2),
 ]
 
 # 新增衍生裝備（數值皆嚴格低於或等於苔岩，遠弱於未來鑽石裝備）
@@ -886,23 +889,94 @@ def main():
                 lst.append(x)
 
     w_items, w_forge, w_sell = build_weapons_bundle()
-    w_map = {w['id']: w for w in w_items}
+    g_items, g_forge, g_sell = build_gear_bundle()
+    all_wg = w_items + g_items
+    w_map = {w['id']: w for w in all_wg}
     for idx, it in enumerate(base_new_items):
         if it['id'] in w_map:
             base_new_items[idx] = w_map[it['id']]
-    for w in w_items:
+    for w in all_wg:
         if w['id'] not in base_item_ids:
             base_item_ids.add(w['id'])
             base_new_items.append(w)
     recipes['forge'] = [r for r in recipes.get('forge', []) if r.get('result', {}).get('id') not in w_map]
     extra_forge = [r for r in extra_forge if r.get('result', {}).get('id') not in w_map]
     extra_forge.extend(w_forge)
+    extra_forge.extend(g_forge)
     sell.update(w_sell)
+    sell.update(g_sell)
 
     add_unique(recipes['shaped'], extra_shaped)
     add_unique(recipes['shapeless'], extra_shapeless)
     add_unique(recipes['smelting'], extra_smelting)
     add_unique(recipes['forge'], extra_forge)
+
+    # A20 & A21：標記不適合養的動物（farm: false），並為可養動物加上 produce 產物與牧場說明
+    no_farm_ids = {
+        'jarspirit', 'moss_shroom', 'meadow_guard', 'ice_golem', 'obsidian_golem', 'rime_pelt',
+        'bark_beetle', 'glacier_bug', 'cinder_bug', 'sulfur_beetle', 'slagsnail', 'vine_gecko', 'scorch_gecko',
+        'thorn_hound', 'glintwolf', 'spark_hound', 'moss_raptor', 'frost_raptor', 'pyro_raptor',
+        'cinder_rex', 'cinder_howl', 'magma_bruiser', 'rime_drake', 'ember_drake', 'ice_urchin', 'breeze_fang',
+    }
+    farm_produce = {
+        'clawcrab':     ('crab_shell', 1, 240, '藍甲大鉗的草原螃蟹，平常很溫和，可以用栓繩帶回家養。'),
+        'dewdeer':      ('fresh_milk', 1, 180, '頭頂嫩綠枝角的溫馴小鹿，產鮮奶，可以用栓繩帶回家養。'),
+        'leaf_fox':     ('fox_tail',   1, 220, '尾巴像大綠葉的小狐狸，換毛產葉尾毛，可以用栓繩帶回家養。'),
+        'hay_ram':      ('soft_wool',  1, 160, '溫順的草原綿羊，會定期長柔羊毛，可以用栓繩帶回家養。'),
+        'dew_toad':     ('dew_drop',   1, 180, '晶瑩濕潤的小青蛙，會凝結晨露珠，可以用栓繩帶回家養。'),
+        'mud_turtle':   ('bird_egg',   1, 210, '背著泥巴的小烏龜，會生鮮鳥蛋，可以用栓繩帶回家養。'),
+        'clover_hare':  ('clover_leaf',1, 170, '毛色翠綠的小兔子，愛採幸運草，可以用栓繩帶回家養。'),
+        'honey_bear':   ('honey_comb', 1, 240, '愛吃蜂蜜的圓胖小熊，會帶回蜂巢蜜，可以用栓繩帶回家養。'),
+        'horn_dino':    ('dino_plate', 1, 360, '溫馴的小草食恐龍，會脫落龍背甲，可以用栓繩帶回家養。'),
+        'gilded_horn':  ('fresh_milk', 1, 200, '身披厚毛與金角的巨角獸，產鮮奶，可以用栓繩帶回家養。'),
+        'snowpuff':     ('frost_fur',  1, 160, '毛茸茸像雪球的小羊，長霜雪毛，可以用栓繩帶回家養。'),
+        'icehare':      ('ice_shard',  1, 180, '閃耀冰晶光芒的小雪兔，產碎冰晶，可以用栓繩帶回家養。'),
+        'ice_crab':     ('ice_carapace',1,240, '甲殼覆冰的雪地螃蟹，產冰甲殼，可以用栓繩帶回家養。'),
+        'frost_boar':   ('frost_tusk', 1, 260, '長著小冰牙的雪原野豬，會脫落冰牙，可以用栓繩帶回家養。'),
+        'polar_cub':    ('frost_fur',  1, 210, '雪白厚毛的小熊，會掉落霜雪毛，可以用栓繩帶回家養。'),
+        'snow_fox':     ('snow_tail',  1, 220, '蓬鬆大尾巴的白狐狸，換毛產雪狐毛，可以用栓繩帶回家養。'),
+        'tundra_ram':   ('soft_wool',  1, 170, '頭頂冰藍大角的雪羊，產柔羊毛，可以用栓繩帶回家養。'),
+        'snow_toad':    ('snow_pearl', 1, 220, '圓滾滾的小雪蛙，會吐出雪晶珠，可以用栓繩帶回家養。'),
+        'drift_crab':   ('ice_carapace',1,240, '躲在雪堆裡的小螃蟹，產冰甲殼，可以用栓繩帶回家養。'),
+        'glacier_elk':  ('fresh_milk', 1, 190, '鹿角像冰枝的溫和雪鹿，產鮮牛奶，可以用栓繩帶回家養。'),
+        'snow_penguin': ('bird_egg',   1, 150, '圓滾滾的雪原小企鵝，會生鮮鳥蛋，可以用栓繩帶回家養。'),
+        'ashshell':     ('bird_egg',   1, 200, '背著火山岩甲的烏龜，會生鮮鳥蛋，可以用栓繩帶回家養。'),
+        'coal_crab':    ('ash_scale',  1, 240, '黑如木炭的火山螃蟹，平常很溫和，可以用栓繩帶回家養。'),
+        'basalt_ram':   ('fresh_milk', 1, 190, '頭頂黑曜角的耐火羊，產鮮牛奶，可以用栓繩帶回家養。'),
+        'ash_fox':      ('ash_fur',    1, 220, '毛尖帶著微光的火山狐，產灰燼毛，可以用栓繩帶回家養。'),
+        'pyro_toad':    ('magma_drop', 1, 240, '鼓起亮橘喉囊的耐火蛙，產熔漿滴，可以用栓繩帶回家養。'),
+        'lava_hare':    ('ash_fur',    1, 180, '在玄武岩間跳躍的小兔，產灰燼毛，可以用栓繩帶回家養。'),
+        'ash_ram':      ('ash_scale',  1, 190, '火山邊緣的溫和野羊，產耐火鱗，可以用栓繩帶回家養。'),
+        'crag_turtle':  ('bird_egg',   1, 210, '背甲鑲著礦石的小烏龜，會生鮮鳥蛋，可以用栓繩帶回家養。'),
+    }
+    for c in base_creatures:
+        cid = c['id']
+        c.pop('farm', None)
+        c.pop('produce', None)
+        if cid in no_farm_ids:
+            c['farm'] = False
+        elif c.get('size') != 'medium' and not c.get('flying') and c.get('temper') != 'hostile' and 'cave' not in c.get('biomes', []):
+            pid, cnt, ev, fdesc = farm_produce[cid]
+            c['produce'] = {'id': pid, 'count': cnt, 'every': ev}
+            c['desc'] = fdesc
+
+    # A22：為雪原以後的舊裝備（頭盔／鎧甲／護靴）加上 level 與頭目素質 req
+    armor_reqs = {
+        'ice_helm':      {'level': 6},
+        'frost_chest':   {'level': 8, 'vit': 6},
+        'stone_helm':    {'level': 10, 'vit': 7},
+        'amethyst_helm': {'level': 11, 'int': 7},
+        'obsidian_helm': {'level': 14, 'vit': 8},
+        'flame_helm':    {'level': 16, 'str': 9},
+        'molten_chest':  {'level': 18, 'vit': 10},
+        'dino_chest':    {'level': 7, 'str': 6},
+        'dino_boots':    {'level': 6},
+    }
+    for it in base_new_items:
+        if it['id'] in armor_reqs:
+            it['req'] = armor_reqs[it['id']]
+        elif it['id'] in ('frost_boots', 'ash_chest'):
+            it['req'] = {'level': 6} if it['id'] == 'frost_boots' else {'level': 14, 'vit': 8}
 
     data['creatures'] = base_creatures
     data['newItems'] = base_new_items
@@ -967,6 +1041,45 @@ def main():
             'unlock': 'discover',
             'desc': '塗上蜂巢蜂蜜烘烤的香甜肉排，大幅提升戰力。',
             'dex': '肉類蛋白質搭配少量糖分，能幫助運動後體力恢復。',
+        },
+        {
+            'id': 'cook_milk_tart',
+            'name': '鮮奶蛋塔',
+            'ingredients': [{'id': 'fresh_milk', 'count': 1}, {'id': 'bird_egg', 'count': 1}, {'id': 'wheat_ear', 'count': 1}],
+            'station': 'campfire',
+            'food': 6,
+            'heal': 4,
+            'effects': [{'type': 'stamina', 'value': 20, 'duration': 150}],
+            'rarity': 2,
+            'unlock': 'discover',
+            'desc': '牧場鮮奶與鳥蛋烤出的金黃蛋塔，香氣四溢。',
+            'dex': '雞蛋與牛奶含有優質蛋白質和鈣質，能幫助骨骼成長。',
+        },
+        {
+            'id': 'cook_steamed_egg',
+            'name': '鮮奶燉蛋',
+            'ingredients': [{'id': 'bird_egg', 'count': 2}, {'id': 'fresh_milk', 'count': 1}, {'id': 'rock_salt', 'count': 1}],
+            'station': 'pot',
+            'food': 6,
+            'heal': 5,
+            'effects': [{'type': 'regen', 'value': 2, 'duration': 60}],
+            'rarity': 2,
+            'unlock': 'discover',
+            'desc': '滑嫩暖胃的鮮奶燉蛋，能穩定恢復體力與血量。',
+            'dex': '蒸煮方式能保留蛋奶中的維生素B群，溫和好消化。',
+        },
+        {
+            'id': 'cook_milk_shake',
+            'name': '甜心奶昔',
+            'ingredients': [{'id': 'fresh_milk', 'count': 2}, {'id': 'berry_seed', 'count': 1}, {'id': 'honey_comb', 'count': 1}],
+            'station': 'campfire',
+            'food': 5,
+            'heal': 4,
+            'effects': [{'type': 'xp', 'value': 20, 'duration': 180}],
+            'rarity': 2,
+            'unlock': 'discover',
+            'desc': '冰涼香甜的果實奶昔，喝完精神百倍！',
+            'dex': '鮮奶中的鈣質與果實維生素C搭配，營養均衡又好喝。',
         },
     ]
     cids = {r['id'] for r in cook_data['recipes']}

@@ -358,12 +358,52 @@ WEAPONS_DEF = [
 ]
 
 
+# A22：雪原(5~8)、洞窟(9~12)、熔岩(13~16) 與頭目素材裝備(+2並加主要素質6~10)的 req 需求；草原普通裝備不加 req
+WEAPON_REQ_MAP = {
+    'frost_sword':     {'level': 6, 'dex': 6},
+    'prism_sword':     {'level': 10, 'dex': 7},
+    'obsidian_sword':  {'level': 15, 'str': 8},
+    'dino_sword':      {'level': 7, 'str': 6, 'dex': 6},
+    'wyvern_sword':    {'level': 7, 'dex': 6},
+    'thunder_sword':   {'level': 13, 'str': 8, 'dex': 8},
+    'frost_dual':      {'level': 7, 'dex': 6},
+    'molten_dual':     {'level': 17, 'dex': 9},
+    'ice_rapier':      {'level': 7, 'dex': 6},
+    'amethyst_rapier': {'level': 13, 'dex': 8},
+    'frostw_katana':   {'level': 9, 'dex': 7},
+    'flame_katana':    {'level': 17, 'str': 8, 'dex': 9},
+    'oak_greatsword':  {'level': 7, 'str': 6},
+    'aurora_gsword':   {'level': 10, 'str': 8},
+    'molten_gsword':   {'level': 18, 'str': 10},
+    'basalt_waraxe':   {'level': 14, 'str': 8},
+    'obsidian_waraxe': {'level': 17, 'str': 9},
+    'stone_hammer':    {'level': 10, 'str': 7},
+    'icecore_hammer':  {'level': 9, 'str': 7},
+    'lava_hammer':     {'level': 18, 'str': 10},
+    'frost_spear':     {'level': 7, 'dex': 6},
+    'thunder_spear':   {'level': 14, 'str': 8, 'dex': 8},
+    'dino_halberd':    {'level': 7, 'str': 6},
+    'chill_halberd':   {'level': 8, 'str': 7},
+    'flame_halberd':   {'level': 17, 'str': 9, 'dex': 7},
+    'snow_flail':      {'level': 8, 'str': 7},
+    'thunder_flail':   {'level': 14, 'str': 9},
+    'quartz_fist':     {'level': 10, 'dex': 7},
+    'flame_fist':      {'level': 17, 'str': 8, 'dex': 8},
+    'owl_bow':         {'level': 7, 'dex': 6},
+    'jade_bow':        {'level': 8, 'dex': 7},
+    'ice_crossbow':    {'level': 8, 'dex': 7},
+    'shadow_crossbow': {'level': 13, 'dex': 8},
+    'glow_sling':      {'level': 10, 'dex': 7},
+    'ember_sling':     {'level': 14, 'dex': 8},
+}
+
+
 def build_weapons_bundle():
     """產生 45 把武器的 newItems、forge 配方與 shop.sell 收購價。"""
     items = []
     forge = []
     sell = {}
-    for wid, name, kind, dmg, spd, scale, req, dur, rarity, look, needs, custom, desc in WEAPONS_DEF:
+    for wid, name, kind, dmg, spd, scale, _req, dur, rarity, look, needs, custom, desc in WEAPONS_DEF:
         spec = WEAPON_SPEC[kind]
         assert len(name) == 5 and name.endswith(spec['cname']), f'{wid} 名稱 {name} 須為五字且結尾 {spec["cname"]}'
         wobj = {
@@ -373,6 +413,7 @@ def build_weapons_bundle():
             'scale': scale,
             'look': look,
         }
+        req = WEAPON_REQ_MAP.get(wid)
         if req:
             wobj['req'] = req
         if custom:
