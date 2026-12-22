@@ -2,6 +2,9 @@
 // 規格見 HANDOFF_ANTIGRAVITY.md 規格十一。類別由 Claude Code 維護；各把武器的數值與外型由 Antigravity 填資料。
 import * as THREE from 'three';
 import { ITEMS } from './items.js';
+import { iconCanvas } from '../ui/icons.js';
+import { BLOCKS, ATLAS_COLS } from '../engine/blocks.js';
+import { buildAtlasCanvas } from '../engine/textures.js';
 const ITEMS_REF = { items: ITEMS };
 
 // 類別名稱一律三個字。family 決定大絕招與技能樹（sword／hammer／bow）
@@ -219,7 +222,52 @@ const HOLD = {
   bow:      { pos: [.14, -.22, -.85], rot: [0, -.2, .18], s: .75 },
   crossbow: { pos: [.28, -.32, -.62], rot: [.05, 0, 0], s: .8 },
   sling:    { pos: [.34, -.46, -.9], rot: [.1, 0, -.12], s: .55 },
+  tool:     { pos: [.56, -.5, -.95], rot: [-.35, -.35, .1], s: .42 },
+  block:    { pos: [.5, -.4, -.9], rot: [.15, .7, 0], s: .34 },
+  item:     { pos: [.46, -.3, -.85], rot: [-.15, -.5, .1], s: .36 },
 };
+
+// 不是武器的東西：把 16×16 圖示做成有厚度的像素模型（工具、食物、素材…）
+function buildIconModel(it, isTool) {
+  const c = iconCanvas(it.id);
+  const px = c.getContext('2d').getImageData(0, 0, 16, 16).data;
+  const cells = [];
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (px[(y * 16 + x) * 4 + 3] > 40) cells.push([x, y]);
+  const g = new THREE.Group();
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1 / 16, 1 / 16, 1 / 14), new THREE.MeshLambertMaterial(), Math.max(1, cells.length));
+  const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  cells.forEach(([x, y], i) => {
+    m4.makeTranslation((x - 7.5) / 16, (7.5 - y) / 16, 0);
+    mesh.setMatrixAt(i, m4);
+    const k = (y * 16 + x) * 4;
+    col.setRGB(px[k] / 255, px[k + 1] / 255, px[k + 2] / 255, THREE.SRGBColorSpace);
+    mesh.setColorAt(i, col);
+  });
+  mesh.count = cells.length;
+  // 工具的圖是斜的（握把在左下），轉正讓握把朝下、握在手上
+  if (isTool) { mesh.rotation.z = Math.PI / 4; mesh.position.y = .32; }
+  g.add(mesh);
+  g.userData.tags = {};
+  return g;
+}
+
+// 方塊：真的小方塊，六面用方塊貼圖
+let atlasCv = null;
+function tileTexture(tile) {
+  if (!atlasCv) atlasCv = buildAtlasCanvas();
+  const c = document.createElement('canvas'); c.width = c.height = 16;
+  c.getContext('2d').drawImage(atlasCv, (tile % ATLAS_COLS) * 16, Math.floor(tile / ATLAS_COLS) * 16, 16, 16, 0, 0, 16, 16);
+  const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function buildBlockModel(b) {
+  const mat = (tile) => new THREE.MeshLambertMaterial({ map: tileTexture(tile), transparent: b.alpha, alphaTest: b.alpha ? .3 : 0 });
+  const side = mat(b.tex.side), top = mat(b.tex.top), bottom = mat(b.tex.bottom), front = b.tex.front !== b.tex.side ? mat(b.tex.front) : side;
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [side, side, top, bottom, front, side]));
+  g.userData.tags = {};
+  return g;
+}
 
 export class HeldView {
   constructor(game) {
@@ -237,12 +285,24 @@ export class HeldView {
   }
 
   setItem(it) {
-    const id = it && it.weapon ? it.id : null;
+    const id = it ? it.id : null;
     if (id === this.itemId) return;
     this.itemId = id;
-    for (const m of [this.model, this.left]) if (m) { this.holder.remove(m); m.traverse((o) => o.material && o.material.dispose()); }
+    for (const m of [this.model, this.left]) if (m) {
+      this.holder.remove(m);
+      m.traverse((o) => { if (o.geometry) o.geometry.dispose(); for (const mt of [].concat(o.material || [])) { if (mt.map) mt.map.dispose(); mt.dispose(); } });
+    }
     this.model = this.left = null;
     if (!id) return;
+    if (!it.weapon) {
+      // 工具、方塊、食物、素材也拿在手上看得到
+      const b = it.icon && it.icon.block !== undefined ? BLOCKS[it.icon.block] : null;
+      if (b && b.shape === 'cube' && !b.alpha) { this.model = buildBlockModel(b); this.hold = HOLD.block; this.style = 'punch'; }
+      else { const tool = !!it.tool; this.model = buildIconModel(it, tool); this.hold = tool ? HOLD.tool : HOLD.item; this.style = tool ? 'smash' : 'punch'; }
+      this.holder.add(this.model);
+      this.strings = []; this.ammoParts = []; this.strings0 = [];
+      return;
+    }
     const C = weaponClass(it);
     this.hold = HOLD[C.hold] || HOLD.blade;
     this.style = C.style;

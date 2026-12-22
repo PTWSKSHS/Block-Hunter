@@ -90,6 +90,13 @@ function drawBlock(ctx, blockId) {
 
 export function iconURL(itemId) {
   if (cache[itemId]) return cache[itemId];
+  return (cache[itemId] = iconCanvas(itemId).toDataURL());
+}
+
+// 16×16 的圖示畫布（拿在手上的立體模型也用它）
+const canvasCache = {};
+export function iconCanvas(itemId) {
+  if (canvasCache[itemId]) return canvasCache[itemId];
   const it = ITEMS[itemId];
   const c = document.createElement('canvas');
   c.width = c.height = 16;
@@ -104,5 +111,5 @@ export function iconURL(itemId) {
     } else drawBlock(ctx, it.icon.block);
   } else if (it.weapon && !(it.icon && it.icon.custom)) drawWeaponIcon(ctx, it);
   else if (it.icon) drawShape(ctx, it.icon.shape, it.icon.color || '#ccc');
-  return (cache[itemId] = c.toDataURL());
+  return (canvasCache[itemId] = c);
 }

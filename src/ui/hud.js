@@ -58,9 +58,8 @@ export class HUD {
       } else { img.style.visibility = 'hidden'; cnt.textContent = ''; dur.style.display = 'none'; }
     });
     const held = inv.held;
-    if (held && ITEMS[held.id] && ITEMS[held.id].weapon) this.handImg.style.display = 'none';
-    else if (held) { this.handImg.src = iconURL(held.id); this.handImg.style.display = ''; }
-    else this.handImg.style.display = 'none';
+    // 拿在手上的東西改由 3D 手持模型（weapons.js HeldView）顯示，平板也看得到
+    this.handImg.style.display = 'none';
     if (inv.selected !== this.lastSel) {
       this.lastSel = inv.selected;
       this.heldName.textContent = held ? ITEMS[held.id].name : '';

@@ -95,7 +95,7 @@ export class Interact {
         if (!this.warned) { g.hud.toast('這個方塊太堅硬了，挖不動！'); this.warned = true; }
       } else {
         this.progress += dt / info.time;
-        if (this.swing <= 0) { this.swing = 0.25; g.hud.swing(); g.audio && g.audio.dig(BLOCKS[hit.id]); }
+        if (this.swing <= 0) { this.swing = 0.25; g.hud.swing(); g.heldView && g.heldView.swing(); g.audio && g.audio.dig(BLOCKS[hit.id]); }
         if (this.progress >= 1) this.breakBlock(hit, info.harvest);
       }
       const stage = Math.min(9, Math.floor(this.progress * 10));
