@@ -409,6 +409,33 @@ def check_creatures(base_items, base_monsters):
             assert sum(1 for c in b_cs if c.get('swim')) >= 1, 'swamp 水中生物少於 1 種'
         if b == 'desert':
             assert sum(1 for c in b_cs if c.get('time') == 'night') >= 3, 'desert 夜行生物少於 3 種'
+
+    # A33：新地形生物不可去色撞形（狼群、貓頭鷹准許共用），角沙蛇與泥蛭蟲不可有 legSwing
+    a33_biomes = {'desert'}
+    allowed_groups = {
+        'timber_wolf': 'wolf', 'jackal_pack': 'wolf', 'bog_hound': 'wolf',
+        'bark_owl': 'owl', 'cactus_owl': 'owl',
+    }
+    seen_shapes = {}
+    for c in creatures:
+        cid = c['id']
+        if not any(b in a33_biomes for b in c.get('biomes', [])):
+            continue
+        parts = c.get('model', {}).get('parts', [])
+        if cid in ('horned_viper', 'mire_leech'):
+            assert all(p.get('anim') != 'legSwing' for p in parts), f'{cid} 不可有 legSwing 動畫'
+        stripped = json.dumps({
+            'radius': c['model'].get('radius'),
+            'height': c['model'].get('height'),
+            'parts': [{k: v for k, v in p.items() if k not in ('color', 'glow')} for p in parts],
+        }, sort_keys=True, ensure_ascii=False)
+        if stripped in seen_shapes:
+            other = seen_shapes[stripped]
+            assert allowed_groups.get(cid) and allowed_groups.get(cid) == allowed_groups.get(other), (
+                f'A33 形狀重複：{cid} 與 {other} 去掉顏色與發光後完全相同'
+            )
+        else:
+            seen_shapes[stripped] = cid
     for t, cnt in temper_counts.items():
         assert cnt >= 1, f'缺少個性為 {t} 的生物'
 
