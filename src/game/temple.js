@@ -25,7 +25,7 @@ export function setupTemple(game) {
     const avoid = [...(game.nests || []).map((n) => ({ x: n.x, z: n.z, r: 40 })), ...(game.towns || []).map((t) => ({ x: t.x, z: t.z, r: t.r + 10 })),
       ...(game.ruins || []).map((r) => ({ x: r.x, z: r.z, r: 12 }))];
     const sp = game.spawn || { x: 8, z: 8 };
-    return planTemple(game.world.gen, game.seed, game.world.diffs, avoid, sp);
+    return planTemple(game.world.gen.base, game.seed, game.world.diffs, avoid, sp);
   }
   function apply(site) {
     TP.site = site;

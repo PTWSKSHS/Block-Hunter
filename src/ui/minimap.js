@@ -66,9 +66,13 @@ export function setupMinimap(game) {
       const h = gen.heightAt(wx, wz), b = gen.biomeAt(wx, wz);
       let c;
       if (b === BIOME.LAVA) c = h < 25 ? [230, 90, 30] : [96, 88, 86];
+      else if (b === BIOME.SWAMP) c = h < SEA_LEVEL ? [74, 104, 96] : [104, 122, 62];
+      else if (b === BIOME.COAST && h < SEA_LEVEL) c = h > 20 ? [84, 178, 214] : [48, 136, 206];
       else if (h < SEA_LEVEL) c = b === BIOME.SNOW ? [170, 210, 240] : [52, 104, 196];
-      else if (h <= SEA_LEVEL + 1) c = [216, 200, 138];
+      else if (h <= SEA_LEVEL + 1 || (b === BIOME.COAST && h <= SEA_LEVEL + 5)) c = [216, 200, 138];
       else if (b === BIOME.SNOW) c = [232, 238, 245];
+      else if (b === BIOME.FOREST) c = [44, 104, 46];
+      else if (b === BIOME.DESERT) c = [226, 194, 120];
       else c = [86, 150, 60];
       const shade = 0.75 + Math.min(1, Math.max(0, (h - 20) / 30)) * 0.45;
       const i = (z * TILE + x) * 4;

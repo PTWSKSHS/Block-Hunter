@@ -8,12 +8,12 @@
 // 也把新素材、配方、雜貨攤收購價、新護符併進遊戲。
 import * as THREE from 'three';
 import { Mob, groundY } from './mobs.js';
-import { SOLID } from '../engine/blocks.js';
+import { SOLID, BLOCKS, SEA_LEVEL } from '../engine/blocks.js';
 import { registerItems, ITEMS } from './items.js';
 import { addRecipes } from './crafting.js';
 import { CHARMS } from './growthData.js';
 
-const BIOME_NUM = { grass: 0, snow: 1, lava: 2 };
+import { BIOME_ID as BIOME_NUM } from '../engine/worldgen.js';
 const _v = new THREE.Vector3();
 
 // 新護符的效果（效果寫在 growth.js／modules.js，這裡只放說明）
@@ -52,7 +52,7 @@ export async function loadCreatures(game) {
       ...c,
       creature: true,
       hostile: c.temper === 'hostile',
-      biomes: c.biomes.filter((b) => b in BIOME_NUM).map((b) => BIOME_NUM[b]),
+      biomes: c.biomes.filter((b) => b in BIOME_NUM && b !== 'cave').map((b) => BIOME_NUM[b]),
       cave: c.biomes.includes('cave'),
       color: parts.length ? parts[0].color : '#888888',
       produce: c.produce && ITEMS[c.produce.id] ? c.produce : null,   // 養的動物定時產出的東西
@@ -139,6 +139,7 @@ export class Creature extends Mob {
     this.attackCd = 1; this.windup = 0;
     this.fleeT = 0; this.angryT = 0;
     this.flyH = 2 + Math.random() * 2;
+    this.swimY = SEA_LEVEL - 1 - Math.random() * 3;
     this.walkAmt = 0;
   }
 
@@ -212,7 +213,18 @@ export class Creature extends Mob {
       if (!def.flying && this.walking && this.blocked) this.wanderT = 0;
     }
 
-    if (def.flying) {
+    if (def.swim) {
+      // 水裡的生物：不會離開水，在水面下慢慢游
+      const w = g.world, bx = Math.floor(this.pos.x + Math.sign(wx) * 0.7), bz = Math.floor(this.pos.z + Math.sign(wz) * 0.7);
+      const wet = (x, y, z) => { const id = w.getBlock(x, y, z); return id > 0 && BLOCKS[id].liquid; };
+      const iy = Math.floor(this.pos.y + 0.2);
+      if (!wet(bx, iy, bz)) { wx = -wx * 0.5; wz = -wz * 0.5; this.yaw += Math.PI; this.wanderT = 1.5; }
+      let ty = chase ? Math.min(SEA_LEVEL - 0.2, p.y) : this.swimY + Math.sin(this.t * 0.8) * 0.4;
+      ty = Math.min(ty, SEA_LEVEL + 0.8 - this.height);
+      const vy = Math.max(-1.5, Math.min(1.5, (ty - this.pos.y) * 2));
+      this.vel.y = vy > 0 || wet(Math.floor(this.pos.x), Math.floor(this.pos.y - 0.2), Math.floor(this.pos.z)) ? vy : 0;
+      this.move(dt, wx, wz, true);
+    } else if (def.flying) {
       const gy = groundY(g.world, this.pos.x, this.pos.z, this.pos.y);
       let targetY = chase || this.windup > 0 ? p.y + 1.0 + Math.sin(this.t * 2) * 0.4 : gy + this.flyH;
       const ahead = g.world.getBlock(Math.floor(this.pos.x + wx * 0.25), Math.floor(this.pos.y + 0.3), Math.floor(this.pos.z + wz * 0.25));

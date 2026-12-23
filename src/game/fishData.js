@@ -1,5 +1,5 @@
 // 魚的資料
-//   where   grass 草原與一般水域、snow 雪原、cave 地底、lava 岩漿
+//   where   coast 海岸、swamp 沼澤、grass 草原與一般水域、snow 雪原、cave 地底、lava 岩漿
 //   rarity  1 普通、2 少見、3 稀有；time / rain：只在這個時候出現（day、night；下雨時）
 //   size    體長範圍（公分）
 export const FISH = [
@@ -15,7 +15,12 @@ export const FISH = [
   { id: 'lamp_fish', name: '螢燈小魚', color: '#9aff6a', where: ['cave'], rarity: 2, size: [8, 20], fact: '有些住在黑暗深海的魚會自己發光，用來引誘獵物或尋找同伴。' },
   { id: 'ember_fish', name: '火紋熱魚', color: '#ff7a3a', where: ['lava'], rarity: 1, size: [15, 40], fact: '真實世界沒有魚能住在岩漿裡；不過深海熱泉旁邊，真的住著許多特別的生物。' },
   { id: 'magma_fish', name: '熔甲巨魚', color: '#c03a2a', where: ['lava'], rarity: 3, size: [60, 120], fact: '岩漿冷卻變硬以後會形成火成岩，例如玄武岩和安山岩。' },
+  { id: 'reef_fish', name: '珊瑚小魚', color: '#ff9a4a', where: ['coast'], rarity: 1, size: [6, 16], fact: '珊瑚是動物，不是植物。許多小魚靠珊瑚礁躲避敵人、找食物。' },
+  { id: 'glide_fish', name: '藍翼飛魚', color: '#4a90e0', where: ['coast'], rarity: 2, size: [18, 35], fact: '飛魚有寬大的胸鰭，躍出水面後可以在空中滑翔，躲開追來的大魚。' },
+  { id: 'spear_fish', name: '長槍旗魚', color: '#3a5a9a', where: ['coast'], rarity: 3, size: [120, 260], fact: '旗魚的身體是流線型，可以減少水的阻力，所以游得很快。' },
+  { id: 'mud_fish', name: '泥灘跳魚', color: '#a08a5a', where: ['swamp'], rarity: 1, size: [6, 14], fact: '彈塗魚的皮膚保持濕潤時也能吸收氧氣，所以退潮後還能在泥灘上活動。' },
+  { id: 'beard_fish', name: '長鬚鯰魚', color: '#5a6a5a', where: ['swamp'], rarity: 2, time: 'night', size: [30, 70], fact: '鯰魚嘴邊的鬚可以感覺氣味和味道，在混濁的水裡也找得到食物。' },
 ];
 export const RARITY_NAME = { 1: '普通', 2: '少見', 3: '稀有' };
-export const WHERE_NAME = { grass: '草原的湖水', snow: '雪原的湖水', cave: '地底的水', lava: '熔岩荒地的岩漿' };
+export const WHERE_NAME = { coast: '海岸的海水', swamp: '沼澤的水', grass: '草原的湖水', snow: '雪原的湖水', cave: '地底的水', lava: '熔岩荒地的岩漿' };
 export const fishWhen = (f) => f.where.map((w) => WHERE_NAME[w]).join('、') + (f.time === 'night' ? '，只在晚上' : f.time === 'day' ? '，只在白天' : '') + (f.rain ? '，只在下雨時' : '');

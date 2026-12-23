@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { B, BLOCKS, SOLID, LIGHT, CHUNK_W, CHUNK_H } from './blocks.js';
 import { buildAtlasTexture } from './textures.js';
 import { WorldGen } from './worldgen.js';
+import { TerrainMask } from './terrain.js';
 
 const VERT = `
 attribute vec3 lt;
@@ -44,7 +45,8 @@ void main() {
 export const ckey = (cx, cz) => cx + ',' + cz;
 
 export class World {
-  constructor(scene, seed, diffs) {
+  constructor(scene, seed, diffs, terrain = null) {
+    this.terrain = terrain; this.sites = [];
     this.scene = scene;
     this.seed = seed;
     this.diffs = diffs || {};
@@ -80,17 +82,27 @@ export class World {
     this.worker.postMessage({ type: 'init', seed, diffs: this.diffs });
     this.towns = [];
   }
+  // 新地形要避開的地方（出生地、巢穴由 setSites 給；村鎮、遺跡、神殿自動加上）
+  setSites(sites) { this.sites = sites || []; this.syncTerrain(); }
+  syncTerrain() {
+    if (!this.terrain) return;
+    const keep = [...this.sites, ...(this.towns || []).map((t) => ({ x: t.x, z: t.z, r: t.r * 1.45 + 8 })), ...(this.ruins || []).map((r) => ({ x: r.x, z: r.z, r: (r.R || 7) * 1.45 + 8 }))];
+    this.gen.mask = new TerrainMask(this.terrain, keep);
+    this.worker.postMessage({ type: 'terrain', terrain: this.terrain, keep });
+  }
   // 村莊與城市：交給 Worker 蓋進地形（要在第一次載入地形前呼叫）
   setRuins(ruins) {
     this.ruins = ruins || [];
     this.gen.ruins = this.ruins;
     this.worker.postMessage({ type: 'ruins', ruins: this.ruins });
+    this.syncTerrain();
   }
 
   setTowns(towns) {
     this.towns = towns || [];
     this.gen.towns = this.towns;
     this.worker.postMessage({ type: 'towns', towns: this.towns });
+    this.syncTerrain();
   }
 
 

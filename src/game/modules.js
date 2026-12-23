@@ -9,6 +9,8 @@ import { askQuestion, showWrongBook } from '../quiz/quizUI.js';
 import { MobManager } from './mobs.js';
 import { MossBeast, Carcass, findNest } from './mossbeast.js';
 import { BigMonster, findBossNest, BIOME_NUM } from './bigmonster.js';
+import { BIOME_KEYS } from '../engine/worldgen.js';
+import { setupTerrains } from './terrains.js';
 import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
@@ -145,13 +147,15 @@ export async function setupModules(game) {
     game.mobs = new MobManager(game, monsters);
     game.combat = new Combat(game);
     if (!game.heldView) game.heldView = new HeldView(game);
-    game.nest = findNest(game.world.gen, game.seed);
+    game.nest = findNest(game.world.gen.base, game.seed);
     game.nests = [];
     for (const [key, def] of Object.entries(monsters.large)) {
       if (def.special) continue;   // 晶核守衛這類特殊頭目不放巢穴（在晶核神殿出現）
-      const n = key === 'mossbeast' ? game.nest : findBossNest(game.world.gen, game.seed, { ...def, biome: def.biomeKey || 'grass', id: key });
+      const n = key === 'mossbeast' ? game.nest : findBossNest(game.world.gen.base, game.seed, { ...def, biome: def.biomeKey || 'grass', id: key });
       if (n) game.nests.push({ key, name: def.name, x: n.x, z: n.z, respawnDays: def.respawnDays || 2, def });
     }
+    const sp = game.findSpawn();
+    game.world.setSites([{ x: sp.x, z: sp.z, r: 90 }, ...game.nests.map((n) => ({ x: n.x, z: n.z, r: 40 }))]);
     game.boss = null;
     game.bossHinted = false;
   };
@@ -268,7 +272,7 @@ export async function setupModules(game) {
       caveT -= dt;
       if (caveT <= 0) { caveT = 0.5; const sy = game.world.surfaceY(Math.floor(p.pos.x), Math.floor(p.pos.z)); underground = sy > 0 && p.pos.y < sy - 8; }
       const b = underground ? 3 : game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z));
-      if (b !== lastBiome) { lastBiome = b; game.emit('biome', { biome: ['grass', 'snow', 'lava', 'cave'][b] }); }
+      if (b !== lastBiome) { lastBiome = b; game.emit('biome', { biome: BIOME_KEYS[b] }); }
     }
     if (!p.staminaRegenBase || !game.world) return;
     const B = game.buff || {};
@@ -279,6 +283,7 @@ export async function setupModules(game) {
   setupGrowth(game);
   setupBgm(game);
   setupMinimap(game);
+  setupTerrains(game);
   setupTeleport(game);
   setupSkillBar(game);
   setupHusbandry(game);

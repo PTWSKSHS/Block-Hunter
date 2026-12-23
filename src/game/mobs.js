@@ -1,6 +1,13 @@
 // 魔物系統：小型魔物（絨角兔、泥團怪、暗影蝠）與魔物管理
 import * as THREE from 'three';
-import { SOLID, BLOCKS } from '../engine/blocks.js';
+import { SOLID, BLOCKS, SEA_LEVEL } from '../engine/blocks.js';
+
+// 新地形還沒有自己的生物資料時，先借草原的（只算陸地上的生物）
+function homeOf(defs, biome) {
+  if (biome < 4) return biome;
+  if (!defs.homes) defs.homes = new Set(Object.values(defs.small).filter((d) => !d.swim).flatMap((d) => d.biomes || []));
+  return defs.homes.has(biome) ? biome : 0;
+}
 import { ITEMS } from './items.js';
 
 const _box = new THREE.Box3();
@@ -340,7 +347,7 @@ export class MobManager {
     const underground = p.y < w.surfaceY(px, pz) - 8;
     const maxHostile = night || underground ? 6 : 2;
     // 地表：在玩家周圍 18～40 格；地底：在玩家附近的洞穴空間
-    let x, z, y, biome;
+    let x, z, y, biome, wet = false;
     if (underground) {
       const spot = this.game.findCaveSpot ? this.game.findCaveSpot(w, p) : null;
       if (!spot) return;
@@ -354,7 +361,10 @@ export class MobManager {
       if (y < 0) return;
       if (g.safeZone && g.safeZone(x, z)) return;   // 村莊修好圍牆後，村子裡不會生出魔物
       const top = w.getBlock(Math.floor(x), y - 1, Math.floor(z));
-      if (top < 0 || BLOCKS[top].liquid) return;
+      const wy = w.getBlock(Math.floor(x), SEA_LEVEL, Math.floor(z));
+      wet = wy > 0 && BLOCKS[wy].liquid && y < SEA_LEVEL - 1;
+      if (top < 0 || (BLOCKS[top].liquid && !wet)) return;
+      if (wet) y = y + Math.random() * (SEA_LEVEL - 1 - y);
       biome = w.gen.biomeAt(Math.floor(x), Math.floor(z));
     }
     const choices = [];
@@ -362,7 +372,8 @@ export class MobManager {
     for (const [key, d] of Object.entries(this.defs.small)) {
       // 地底只出「洞窟」生物（舊的暗影蝠也算）；地表只出該區域的生物
       const cave = d.creature ? d.cave : key === 'shadebat';
-      if (underground ? !cave : !d.biomes.includes(biome)) continue;
+      if (underground ? !cave : !d.biomes.includes(d.swim ? biome : homeOf(this.defs, biome))) continue;
+      if (!underground && !!d.swim !== wet) continue;   // 會游泳的只在水裡，其他的只在陸地
       if (!underground) {
         if (d.time === 'day' && night) continue;
         if (d.time === 'night' && !night) continue;
@@ -383,8 +394,8 @@ export class MobManager {
       const m = def.creature && this.game.CreatureClass ? new this.game.CreatureClass(g, def, key) : new SmallMob(g, def, key);
       const ox = i ? (Math.random() - 0.5) * 2 : 0, oz = i ? (Math.random() - 0.5) * 2 : 0;
       let yy = y;
-      if (key === 'shadebat' || (def.flying && underground)) yy = y + 1;
-      if (i && !underground) yy = Math.max(y, w.surfaceY(Math.floor(x + ox), Math.floor(z + oz)));
+      if (def.swim) yy = y; else if (key === 'shadebat' || (def.flying && underground)) yy = y + 1;
+      if (i && !underground && !def.swim) yy = Math.max(y, w.surfaceY(Math.floor(x + ox), Math.floor(z + oz)));
       m.pos.set(x + ox, yy, z + oz);
       this.add(m);
     }

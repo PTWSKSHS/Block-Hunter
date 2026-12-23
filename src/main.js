@@ -4,6 +4,7 @@ import { World } from './engine/world.js';
 import { Particles } from './engine/particles.js';
 import { Effects } from './engine/effects.js';
 import { BIOME_NAMES } from './engine/worldgen.js';
+import { newTerrain, terrainFromOldSave } from './engine/terrain.js';
 import { SEA_LEVEL, B } from './engine/blocks.js';
 import { Player } from './game/player.js';
 import { Inventory } from './game/inventory.js';
@@ -122,9 +123,9 @@ class Game {
   }
 
   // 建立世界
-  createWorld(seed, diffs) {
+  createWorld(seed, diffs, terrain) {
     this.seed = seed;
-    this.world = new World(this.scene, seed, diffs);
+    this.world = new World(this.scene, seed, diffs, this.online ? null : terrain);   // 線上世界維持原本三種地形
     this.world.setViewDist(this.settings.viewDist);
     this.player = new Player(this.world);
     this.player.autoJump = this.settings.autoJump;
@@ -142,7 +143,7 @@ class Game {
   }
 
   findSpawn() {
-    const g = this.world.gen;
+    const g = this.world.gen.base;
     for (let r = 0; r < 200; r += 4) {
       for (let a = 0; a < 8; a++) {
         const x = Math.round(Math.cos(a * Math.PI / 4) * r) + 8, z = Math.round(Math.sin(a * Math.PI / 4) * r) + 8;
@@ -156,7 +157,7 @@ class Game {
   startNew(seed, options = {}) {
     const { diffs: startDiffs, ...opts } = options;
     this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...opts };
-    this.createWorld(seed, startDiffs || {});
+    this.createWorld(seed, startDiffs || {}, newTerrain());
     this.spawn = this.findSpawn();
     this.player.pos.set(this.spawn.x, this.spawn.y + 0.5, this.spawn.z);
     this.needSurfaceFix = true;
@@ -170,7 +171,7 @@ class Game {
   startFromSave(d) {
     if (!d) return this.startNew(Math.floor(Math.random() * 999999));
     this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...(d.options || {}) };
-    this.createWorld(d.seed, d.diffs || {});
+    this.createWorld(d.seed, d.diffs || {}, d.terrain || terrainFromOldSave(d));
     const p = d.player || {};
     this.spawn = d.spawn || this.findSpawn();
     if (p.pos) this.player.pos.set(p.pos[0], p.pos[1], p.pos[2]); else this.player.pos.set(this.spawn.x, this.spawn.y, this.spawn.z);
@@ -199,7 +200,7 @@ class Game {
       version: 1, seed: this.seed, time: this.time, day: this.day, spawn: this.spawn, options: this.options,
       player: { pos: [p.pos.x, p.pos.y, p.pos.z], yaw: p.yaw, pitch: p.pitch, hp: p.hp, food: p.food },
       inv: this.inv.toJSON(),
-      diffs: this.world.diffs,
+      diffs: this.world.diffs, terrain: this.world.terrain,
     };
     for (const h of this.saveHandlers) h(d);
     return d;

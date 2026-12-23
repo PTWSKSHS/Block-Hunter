@@ -1,7 +1,7 @@
 // 背景音樂控制：依情境（標題、白天、夜晚、雪原、熔岩、洞窟、魔物戰）切換
 // 音樂本身由 src/audio/music.js（Antigravity 負責）程式即時合成，這裡只決定什麼時候放哪一首
 import { MusicPlayer } from '../audio/music.js';
-import { BIOME } from '../engine/worldgen.js';
+import { BIOME, BIOME_KEYS } from '../engine/worldgen.js';
 
 export function setupBgm(game) {
   let player = null;
@@ -43,6 +43,8 @@ export function setupBgm(game) {
     const biome = game.world.gen.biomeAt(x, z);
     if (biome === BIOME.SNOW) return 'snow';
     if (biome === BIOME.LAVA) return 'lava';
+    const own = BIOME_KEYS[biome];                       // 新地形：有寫自己的曲子就用
+    if (biome >= BIOME.FOREST && MusicPlayer.hasScene && MusicPlayer.hasScene(own)) return own;
     return game.isNight() ? 'night' : 'day';
   }
   game.bgmScene = pickScene;

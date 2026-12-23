@@ -45,7 +45,7 @@ export function setupWeather(game) {
     if (kind !== lastKind) {
       if (lastKind !== null) {
         const biome = game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z));
-        const what = kind === 'clear' ? '天氣放晴了 ☀️' : biome === 1 ? (kind === 'storm' ? '暴風雪來了！❄️' : '開始下雪了 ❄️') : biome === 2 ? '天空開始落下火山灰 🌋' : kind === 'storm' ? '雷雨來了！小心閃電 ⛈️' : '開始下雨了 🌧️';
+        const what = kind === 'clear' ? '天氣放晴了 ☀️' : biome === 1 ? (kind === 'storm' ? '暴風雪來了！❄️' : '開始下雪了 ❄️') : biome === 2 ? '天空開始落下火山灰 🌋' : biome === 5 ? '沙塵暴來了！🏜️' : kind === 'storm' ? '雷雨來了！小心閃電 ⛈️' : '開始下雨了 🌧️';
         game.hud.toast(what);
       }
       lastKind = kind; W.kind = kind;
@@ -64,15 +64,15 @@ export function setupWeather(game) {
     const targetDim = !wet ? 0 : kind === 'storm' ? 1 : 0.55;
     W.dim += (targetDim - W.dim) * Math.min(1, dt * 0.5);
     const show = wet && !W.cover;
-    const mode = biome === 1 ? 'snow' : biome === 2 ? 'ash' : 'rain';
+    const mode = biome === 1 ? 'snow' : biome === 2 ? 'ash' : biome === 5 ? 'sand' : 'rain';
     rain.visible = show && mode === 'rain';
     dots.visible = show && mode !== 'rain';
     if (show) {
       center.copy(p.pos);
       const fall = mode === 'rain' ? (kind === 'storm' ? 22 : 16) : mode === 'snow' ? (kind === 'storm' ? 4 : 2.2) : 1.4;
-      const wind = kind === 'storm' ? 4 : 1;
+      const wind = mode === 'sand' ? 9 : kind === 'storm' ? 4 : 1;
       const count = kind === 'storm' ? N : Math.floor(N * 0.6);
-      if (mode !== 'rain') { dotMat.color.setHex(mode === 'snow' ? 0xffffff : 0x9a8a80); dotMat.size = mode === 'snow' ? 0.16 : 0.11; }
+      if (mode !== 'rain') { dotMat.color.setHex(mode === 'snow' ? 0xffffff : mode === 'sand' ? 0xe0c078 : 0x9a8a80); dotMat.size = mode === 'snow' ? 0.16 : 0.11; }
       for (let i = 0; i < N; i++) {
         const d = drops[i];
         d.y -= fall * d.s * dt;

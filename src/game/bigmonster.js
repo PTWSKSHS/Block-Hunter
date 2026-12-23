@@ -12,7 +12,8 @@ import { buildModel } from './creatures.js';
 
 export const ATTACK_TYPES = ['bite', 'slam', 'stomp', 'tailSwipe', 'charge', 'leap', 'projectile', 'breath', 'rain', 'roar', 'summon'];
 export const ELEMENT_COLOR = { none: 0xffd080, rock: 0x8a8a80, ice: 0x9fe8ff, fire: 0xff6020, thunder: 0xffe040, poison: 0x80d040, water: 0x4aa0ff, light: 0xfff6c0 };
-export const BIOME_NUM = { grass: 0, snow: 1, lava: 2 };
+export { BIOME_ID as BIOME_NUM } from '../engine/worldgen.js';
+import { BIOME_ID as BIOME_NUM } from '../engine/worldgen.js';
 const _v = new THREE.Vector3();
 
 function ring(radius, color) {

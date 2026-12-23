@@ -10,7 +10,7 @@ import { Growth } from '../game/growth.js';
 import { STATS, TREES, NODES, CHARMS, CHARM_SLOTS, ENH_MAX, enhanceCost, xpNeed } from '../game/growthData.js';
 import { rarityOf, findNearBlock } from '../game/shop.js';
 
-const BIOME_NAME = ['草原', '雪原', '熔岩', '洞窟'];
+const BIOME_NAME = ['草原', '雪原', '熔岩', '洞窟', '森林', '沙漠', '海岸', '沼澤'];
 
 export function setupGrowth(game) {
   const gr = game.growth = new Growth(game);

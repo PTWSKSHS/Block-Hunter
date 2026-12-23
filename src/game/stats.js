@@ -29,6 +29,8 @@ export const ACHIEVEMENTS = [
   { id: 'social10', name: '社會連對 10 題', desc: '社會連續答對 10 題' },
   { id: 'english10', name: '英語連對 10 題', desc: '英語連續答對 10 題' },
   { id: 'ruin', name: '遺跡探險家', desc: '連答 3 題打開遺跡的機關門' },
+  { id: 'terrain1', name: '踏上新大地', desc: '第一次走進森林、沙漠、海岸或沼澤' },
+  { id: 'terrain4', name: '四方探險家', desc: '森林、沙漠、海岸、沼澤都去過' },
   { id: 'ruin5', name: '遺跡尋寶王', desc: '打開 5 個遺跡寶箱' },
   { id: 'farm1', name: '第一次收成', desc: '收成自己種的作物' },
   { id: 'farm5', name: '小小農夫', desc: '五種作物都收成過' },

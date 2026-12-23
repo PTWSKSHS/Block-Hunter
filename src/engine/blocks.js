@@ -22,6 +22,8 @@ for (const p of PLANT_LIST) TILE_NAMES.push('plant_' + p.id);
 // 耕地與農作物
 TILE_NAMES.push('soil', 'soil_wet', 'crop_sprout');
 for (const c of CROPS) TILE_NAMES.push(`crop_${c.key}_1`, `crop_${c.key}_2`);
+// 新地形
+TILE_NAMES.push('deep_leaves', 'palm_leaves', 'cactus_side', 'cactus_top', 'sandstone', 'mud', 'coral_pink', 'coral_blue', 'shroom_cap', 'shroom_stem');
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
 export const ATLAS_COLS = 16;
@@ -39,6 +41,8 @@ export const B = {
   RUIN_GATE: 56, RUIN_CHEST: 57,
   // 耕地（乾、濕）；作物從 60 開始，每種 3 個階段（目前用到 74，最多到 99）
   SOIL: 58, SOIL_WET: 59, CROP0: 60,
+  // 100～219 是野外植物；新地形的方塊從 220 開始（最多到 255）
+  DEEP_LEAVES: 220, PALM_LEAVES: 221, CACTUS: 222, SANDSTONE: 223, MUD: 224, CORAL_PINK: 225, CORAL_BLUE: 226, SHROOM_CAP: 227, SHROOM_STEM: 228,
 };
 
 function def(id, key, name, o) {
@@ -128,6 +132,17 @@ add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, dro
 // 遺跡機關門（連答 3 題打開）與遺跡寶箱（答對一題打開）：都打不壞
 add(B.RUIN_GATE, 'ruin_gate', '機關門', { tex: 'ruin_gate', hardness: -1, drop: null, light: 7, special: 'ruin_gate' });
 add(B.RUIN_CHEST, 'ruin_chest', '遺跡寶箱', { tex: { top: 'ruin_chest_top', side: 'ruin_chest_side' }, hardness: -1, drop: null, light: 9, special: 'ruin_chest' });
+
+// 新地形的方塊
+add(B.DEEP_LEAVES, 'deep_leaves', '密葉', { tex: 'deep_leaves', opaque: false, alpha: true, hardness: 0.2, drop: 'apple_or_none' });
+add(B.PALM_LEAVES, 'palm_leaves', '椰葉', { tex: 'palm_leaves', opaque: false, alpha: true, hardness: 0.2, drop: 'apple_or_none' });
+add(B.CACTUS, 'cactus', '仙人掌', { tex: { top: 'cactus_top', side: 'cactus_side' }, hardness: 0.4, tool: 'axe' });
+add(B.SANDSTONE, 'sandstone', '砂岩', { tex: 'sandstone', hardness: 1.2, tool: 'pickaxe', minTier: 1 });
+add(B.MUD, 'mud', '濕泥', { tex: 'mud', hardness: 0.5, tool: 'shovel' });
+add(B.CORAL_PINK, 'coral_pink', '粉珊瑚', { tex: 'coral_pink', hardness: 0.6, tool: 'pickaxe', light: 5 });
+add(B.CORAL_BLUE, 'coral_blue', '藍珊瑚', { tex: 'coral_blue', hardness: 0.6, tool: 'pickaxe', light: 5 });
+add(B.SHROOM_CAP, 'shroom_cap', '菇傘', { tex: 'shroom_cap', hardness: 0.3, tool: 'axe' });
+add(B.SHROOM_STEM, 'shroom_stem', '菇柄', { tex: 'shroom_stem', hardness: 0.4, tool: 'axe' });
 
 // 種田：耕地與作物（不是背包物品，用鋤頭和種子做出來）
 add(B.SOIL, 'soil', '耕地', { tex: { top: 'soil', side: 'dirt' }, hardness: 0.5, tool: 'shovel', drop: 'dirt', noItem: true });

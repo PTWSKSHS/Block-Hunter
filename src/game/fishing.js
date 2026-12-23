@@ -55,7 +55,7 @@ export function setupFishing(game) {
   function whereOf(h) {
     if (h.id === B.LAVA) return 'lava';
     if (game.world.surfaceY(h.x, h.z) > h.y + 7) return 'cave';
-    return game.world.gen.biomeAt(h.x, h.z) === 1 ? 'snow' : 'grass';
+    return { 1: 'snow', 6: 'coast', 7: 'swamp' }[game.world.gen.biomeAt(h.x, h.z)] || 'grass';
   }
 
   function pickFish(where) {

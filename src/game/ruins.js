@@ -18,7 +18,7 @@ export function setupRuins(game) {
   function plan() {
     const avoid = [...(game.nests || []).map((n) => ({ x: n.x, z: n.z, r: 45 })), ...(game.towns || []).map((t) => ({ x: t.x, z: t.z, r: t.r + 12 }))];
     const sp = game.findSpawn ? game.findSpawn() : { x: 8, z: 8 };
-    return planRuins(game.world.gen, game.seed, game.world.diffs, avoid, sp);
+    return planRuins(game.world.gen.base, game.seed, game.world.diffs, avoid, sp);
   }
   function apply(list) { RU.list = list; game.ruins = list; game.world.setRuins(list); }
   const prevCreated = game.onWorldCreated;

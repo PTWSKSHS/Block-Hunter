@@ -1,5 +1,6 @@
 // Chunk Worker：負責產生地形與網格，避免主執行緒卡頓
 import { WorldGen } from './worldgen.js';
+import { TerrainMask } from './terrain.js';
 import { buildMesh } from './mesher.js';
 import { CHUNK_W } from './blocks.js';
 
@@ -64,6 +65,10 @@ onmessage = (e) => {
       diffs = m.diffs || {};
       chunks.clear();
       queue.length = 0;
+      break;
+    case 'terrain':
+      gen.mask = m.terrain ? new TerrainMask(m.terrain, m.keep) : null;
+      chunks.clear();
       break;
     case 'ruins':
       gen.ruins = m.ruins || [];

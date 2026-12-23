@@ -63,7 +63,7 @@ export function setupVillage(game) {
   function plan() {
     const avoid = (game.nests || []).map((n) => ({ x: n.x, z: n.z, r: 60 }));
     const sp = game.findSpawn ? game.findSpawn() : { x: 8, z: 8 };
-    return planTowns(game.world.gen, game.seed, game.world.diffs, avoid, sp);
+    return planTowns(game.world.gen.base, game.seed, game.world.diffs, avoid, sp);
   }
   function apply(towns) {
     game.towns = towns;
@@ -202,7 +202,8 @@ export function setupVillage(game) {
       btns.push(['story', '📜 劇情與任務']);
     } else {
       const lines = CHAT[n.role] || CHAT.村民;
-      line = esc(F.line(n) || lines[Math.floor(Math.random() * lines.length)]);
+      const far = game.terrains && Math.random() < 0.35 ? game.terrains.hint() : '';
+      line = esc(far || F.line(n) || lines[Math.floor(Math.random() * lines.length)]);
     }
     if (say) { line = esc(say); extra = ''; }
     const off = F.shopOff(n), offText = off ? `（${foldName(off)}）` : '';

@@ -227,6 +227,19 @@ const painters = {
     g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') t.set(x + 4, y + 4, hex(0xffd060)); }));
   },
   ruin_chest_side: (t) => { t.noise(0x4a6a6a, 8); t.rect(0, 0, 15, 0, 0x2a3a3a); t.rect(0, 15, 15, 15, 0x2a3a3a); t.rect(0, 5, 15, 5, 0xd8b040); t.rect(6, 4, 9, 8, 0xffe070); t.rect(7, 6, 8, 6, 0x6af0d0); },
+  deep_leaves: (t) => { t.noise(0x24602a, 20).specks(0x3a7a34, 16); for (let i = 0; i < 26; i++) t.px[(Math.floor(t.r() * S) * S + Math.floor(t.r() * S)) * 4 + 3] = 0; },
+  palm_leaves: (t) => {
+    t.noise(0x6cb83c, 14);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const k = (x + y) % 4; if (k === 0) t.set(x, y, hex(0x4a9030)); if (k === 2 && t.r() < 0.5) t.px[(y * S + x) * 4 + 3] = 0; }
+  },
+  cactus_side: (t) => { t.noise(0x3f8f45, 8); for (let x = 1; x < S; x += 4) t.rect(x, 0, x, 15, 0x2f7238, 6); for (let y = 2; y < S; y += 4) for (let x = 3; x < S; x += 4) t.set(x, (y + x) % S, hex(0xf2f0c8)); },
+  cactus_top: (t) => { t.noise(0x57a858, 8); t.rect(0, 0, 15, 0, 0x2f7238); t.rect(0, 15, 15, 15, 0x2f7238); t.rect(0, 0, 0, 15, 0x2f7238); t.rect(15, 0, 15, 15, 0x2f7238); t.rect(6, 6, 9, 9, 0xf07aa0, 14); },
+  sandstone: (t) => { t.noise(0xd2b878, 8); for (const y of [0, 5, 10, 15]) t.rect(0, y, 15, y, 0xb99a5c, 8); t.specks(0xe4d09a, 14); },
+  mud: (t) => t.noise(0x5a4634, 10).specks(0x453526, 24, 2).specks(0x6e5a44, 12),
+  coral_pink: (t) => t.noise(0xf0708e, 18).specks(0xffb0c0, 24).specks(0xc84a70, 18),
+  coral_blue: (t) => t.noise(0x4a8ee8, 18).specks(0xa0d0ff, 24).specks(0x2f62b8, 18),
+  shroom_cap: (t) => { t.noise(0xc83c34, 10); for (const [x, y] of [[2, 2], [10, 1], [6, 7], [12, 9], [2, 11], [9, 13]]) t.rect(x, y, x + 2, y + 1, 0xfff4e0, 6); },
+  shroom_stem: (t) => { t.noise(0xe8dcc4, 8); for (let x = 2; x < S; x += 5) t.rect(x, 0, x, 15, 0xcfc0a2, 8); },
   ruin_chest_top: (t) => { t.noise(0x4a6a6a, 8); t.rect(1, 1, 14, 14, 0x5a7a7a, 6); t.rect(6, 6, 9, 9, 0x6af0d0); },
 };
 for (let i = 0; i < 10; i++) {
