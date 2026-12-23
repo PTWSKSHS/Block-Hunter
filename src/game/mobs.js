@@ -346,6 +346,8 @@ export class MobManager {
     if (!w.isReady(px, pz)) return;
     const underground = p.y < w.surfaceY(px, pz) - 8;
     const maxHostile = night || underground ? 6 : 2;
+    // 中型生物很強：附近最多白天 1 隻、晚上或地底 2 隻，才不會一次圍上來一群
+    const mediumFull = small.filter((m) => m.def.size === 'medium').length >= (night || underground ? 2 : 1);
     // 地表：在玩家周圍 18～40 格；地底：在玩家附近的洞穴空間
     let x, z, y, biome, wet = false;
     if (underground) {
@@ -362,7 +364,7 @@ export class MobManager {
       if (g.safeZone && g.safeZone(x, z)) return;   // 村莊修好圍牆後，村子裡不會生出魔物
       const top = w.getBlock(Math.floor(x), y - 1, Math.floor(z));
       const wy = w.getBlock(Math.floor(x), SEA_LEVEL, Math.floor(z));
-      wet = wy > 0 && BLOCKS[wy].liquid && y < SEA_LEVEL - 1;
+      wet = wy > 0 && BLOCKS[wy].liquid && y < SEA_LEVEL;      // 水深至少 2 格（沼澤就是 2 格）
       if (top < 0 || (BLOCKS[top].liquid && !wet)) return;
       if (wet) y = y + Math.random() * (SEA_LEVEL - 1 - y);
       biome = w.gen.biomeAt(Math.floor(x), Math.floor(z));
@@ -379,6 +381,7 @@ export class MobManager {
         if (d.time === 'night' && !night) continue;
         if (d.time === 'dark' && !night) continue;
       } else if (d.time === 'day') continue;
+      if (mediumFull && d.size === 'medium') continue;
       if (d.hostile && hostileCount >= maxHostile) continue;
       if (!d.hostile && passiveCount >= 6) continue;
       const wgt = d.creature ? (d.weight || 3) : 6;
