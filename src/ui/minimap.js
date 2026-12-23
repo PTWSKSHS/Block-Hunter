@@ -146,6 +146,7 @@ export function setupMinimap(game) {
     const bp = game.blueprint && game.blueprint.mapMark();
     if (bp) mark(bp.x + 0.5, bp.z + 0.5, '📐', big ? bp.name : '');
     const tm = game.treasure && game.treasure.mapMark();
+    if (game.wrongChest) for (const c of game.wrongChest.marks()) mark(c.x + 0.5, c.z + 0.5, '📕', big ? c.name : '');
     if (tm) mark(tm.x + 0.5, tm.z + 0.5, '📜', big ? '藏寶圖起點' : '');
     if (game.shopPos) mark(game.shopPos.x + 0.5, game.shopPos.z + 0.5, '🏪', big ? '雜貨攤' : '');
     // 大型魔物巢穴與重生倒數

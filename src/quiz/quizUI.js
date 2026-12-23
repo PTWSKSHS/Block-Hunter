@@ -131,7 +131,7 @@ export function showWrongBook(game) {
   const eng = game.quiz;
   let tab = 'all';
   const p = openPanel(`<h2>📕 錯題本</h2><div class="tabs" id="wbTabs"></div><div id="wbList" style="max-width:720px"></div>
-    <div class="row" style="justify-content:space-between"><span class="muted">錯題答對兩次才會從錯題本移除。</span><button class="btn green" id="wbClose">關閉</button></div>`);
+    <div class="row" style="justify-content:space-between"><span class="muted">錯題答對兩次才會從錯題本移除。到期的錯題會變成地圖上的 📕 發光寶箱！</span><button class="btn green" id="wbClose">關閉</button></div>`);
   const render = () => {
     const list = eng.wrongList();
     const tabs = ['all', 'chinese', 'math', 'science', 'social', 'english'];

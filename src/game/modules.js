@@ -27,6 +27,7 @@ import { setupCampfire } from './campfire.js';
 import { setupMagic } from './magic.js';
 import { setupVillage } from './village.js';
 import { setupFriendship } from './friendship.js';
+import { setupWrongChest } from './wrongChest.js';
 import { setupPets } from './pets.js';
 import { setupRuins } from './ruins.js';
 import { setupWeather } from './weather.js';
@@ -295,6 +296,7 @@ export async function setupModules(game) {
   setupFarming(game);
   setupFishing(game);
   setupTreasure(game);
+  setupWrongChest(game);
   setupBlueprint(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {

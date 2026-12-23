@@ -101,18 +101,22 @@ export class QuizEngine {
     return Math.max(0, (FREQ_COOLDOWN[this.settings.frequency] || 60) * 1000 - (now - this.lastAsk));
   }
 
-  pick(opts = {}) {
-    const pool = this.enabledPool();
+  // 到期、而且在出題範圍內的錯題（最早到期的在前面）
+  dueWrong(subject) {
     const rec = this.record;
-    // 1) 錯題優先（到期的）
-    const due = Object.entries(rec.wrong)
-      .filter(([id, w]) => w.due <= rec.answered && (this.byId[id] ? this.unitEnabled(unitKey(this.byId[id])) : w.q && this.unitEnabled(unitKey(w.q))))
-      .filter(([id, w]) => !opts.subject || (this.byId[id] || w.q).subject === opts.subject)
-      .sort((a, b) => a[1].due - b[1].due);
-    if (due.length && !this.recent.includes(due[0][0])) {
-      const [id, w] = due[0];
-      return this.prepare(this.byId[id] || w.q, true);
-    }
+    return Object.entries(rec.wrong).map(([id, w]) => ({ id, w, q: this.byId[id] || w.q }))
+      .filter((x) => x.q && x.w.due <= rec.answered && this.unitEnabled(unitKey(x.q)) && (!subject || x.q.subject === subject))
+      .sort((a, b) => a.w.due - b.w.due);
+  }
+
+  pick(opts = {}) {
+    // 錯題寶箱：指定要複習的那一題
+    if (opts.wrongId) { const w = this.record.wrong[opts.wrongId], q = this.byId[opts.wrongId] || (w && w.q); return q ? this.prepare(q, true) : null; }
+    const pool = this.enabledPool();
+    // 1) 錯題優先（到期的）；最近 3 題剛出過的、已經放進錯題寶箱的先跳過
+    const lately = this.recent.slice(-3);
+    const due = this.dueWrong(opts.subject).find((x) => !lately.includes(x.id) && !(this.held && this.held.has(x.id)));
+    if (due) return this.prepare(due.q, true);
     if (!pool.length) return null;
     // 2) 依科目比重抽
     const weights = this.settings.weights || {};
