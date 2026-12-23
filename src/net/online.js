@@ -12,6 +12,7 @@ import { CHUNK_W } from '../engine/blocks.js';
 
 const CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
 import { DB_URL } from './cloud.js';
+import { PLAN_KEY, encodePlan, decodePlan, makePlan } from './sharedPlan.js';
 export const ONLINE_SEED = 20261219;
 const DAY_LENGTH = 600;                       // 和 main.js 一樣：一天 10 分鐘
 const EPOCH = Date.UTC(2026, 11, 19);         // 線上世界的第 1 天
@@ -44,6 +45,7 @@ export function onlineClock() {
 function toDiffs(raw) {
   const out = {};
   for (const [ck, blocks] of Object.entries(raw || {})) {
+    if (ck === PLAN_KEY) continue;   // 共用規劃，不是方塊
     const o = {};
     for (const [k, v] of Object.entries(blocks || {})) { if (v !== null && v !== undefined) o[k.replace(/^b/, '')] = v; }
     out[ck] = o;
@@ -59,7 +61,8 @@ function idxToXYZ(ck, i) {
 // 從自己的冒險帶角色進線上世界：保留名字、背包、等級技能、成就；拿掉只屬於原本世界的東西
 function characterFrom(d) {
   const c = JSON.parse(JSON.stringify(d || {}));
-  for (const k of ['diffs', 'spawn', 'deathBag', 'furnaces', 'chests', 'bedSpawn', 'shopPos', 'bossState', 'savedAt']) delete c[k];
+  for (const k of ['diffs', 'spawn', 'deathBag', 'furnaces', 'chests', 'bedSpawn', 'shopPos', 'bossState', 'savedAt', 'towns', 'ruins', 'explored', 'terrain']) delete c[k];
+  if (c.temple) delete c.temple.site;
   if (c.player) delete c.player.pos;
   if (c.growth) { c.growth.camps = []; c.growth.campInit = false; }
   return c;
@@ -159,6 +162,20 @@ export function setupOnline(game) {
     }
   };
 
+  // 讀大家共用的規劃；還沒有就由第一個進來的人存上去（存不上去就照舊，不影響遊玩）
+  async function sharedPlan(raw, d, diffs) {
+    const got = decodePlan(raw && raw[PLAN_KEY]);
+    if (got) return got;
+    if (raw && raw[PLAN_KEY]) return null;
+    try {
+      const up = {};
+      for (const [k, v] of Object.entries(encodePlan(makePlan(game, ONLINE_SEED, d, diffs)))) up[`${PLAN_KEY}/${k}`] = v;
+      await R.update(ref('world/d'), up);
+      const s = await R.get(ref(`world/d/${PLAN_KEY}`));   // 以雲端的為準
+      return decodePlan(s.val());
+    } catch (e) { console.warn('共用規劃存不上去', e); return null; }
+  }
+
   // 進入線上世界
   game.enterOnline = async () => {
     await loadDb();
@@ -171,6 +188,7 @@ export function setupOnline(game) {
     const fresh = !d;
     if (fresh) d = characterFrom(readSave('auto') || { options: { name: cloud.user.name || cloud.user.account || '冒險者' }, inv: null });
     d.seed = ONLINE_SEED; d.diffs = diffs;
+    game.sharedPlan = await sharedPlan(snap.val(), d, diffs);
     if (!d.options) d.options = {};
     if (!d.options.name) d.options.name = cloud.user.name || cloud.user.account || '冒險者';
     on.active = true; on.uid = uid; on.joinAt = serverNow();
@@ -198,6 +216,7 @@ export function setupOnline(game) {
     // 方塊同步：別人改了哪個 chunk，就比對差異套用
     const applyChunk = (s) => {
       const ck = s.key, blocks = s.val() || {};
+      if (ck === PLAN_KEY) return;
       for (const [k, id] of Object.entries(blocks)) {
         const i = Number(k.replace(/^b/, ''));
         const cur = (game.world.diffs[ck] || {})[i];

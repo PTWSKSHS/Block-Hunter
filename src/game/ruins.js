@@ -22,10 +22,10 @@ export function setupRuins(game) {
   }
   function apply(list) { RU.list = list; game.ruins = list; game.world.setRuins(list); }
   const prevCreated = game.onWorldCreated;
-  game.onWorldCreated = () => { prevCreated && prevCreated(); apply(plan()); };
+  game.onWorldCreated = () => { prevCreated && prevCreated(); const s = game.shared(); apply(s ? s.ruins : plan()); };
   game.saveHandlers.push((d) => { d.ruins = RU.list; d.ruinOpened = RU.opened; });
   game.loadHandlers.push((d) => {
-    if (d.ruins && d.ruins.length && JSON.stringify(d.ruins.map((r) => r.id)) !== JSON.stringify(RU.list.map((r) => r.id))) apply(d.ruins);
+    if (!game.shared() && d.ruins && d.ruins.length && JSON.stringify(d.ruins.map((r) => r.id)) !== JSON.stringify(RU.list.map((r) => r.id))) apply(d.ruins);
     RU.opened = d.ruinOpened || 0;
   });
   game.newGameHandlers.push(() => { RU.opened = 0; RU.cool = {}; });

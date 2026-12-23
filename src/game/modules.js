@@ -142,18 +142,24 @@ export async function setupModules(game) {
   game.bossState = { mossbeast: { defeatedDay: null } };
   game.monsterDefs = monsters;
   game.carcasses = [];
+  game.planNests = (gen, seed) => {
+    const out = [];
+    for (const [key, def] of Object.entries(monsters.large)) {
+      if (def.special) continue;   // 晶核守衛這類特殊頭目不放巢穴（在晶核神殿出現）
+      const n = key === 'mossbeast' ? findNest(gen, seed) : findBossNest(gen, seed, { ...def, biome: def.biomeKey || 'grass', id: key });
+      if (n) out.push({ key, name: def.name, x: n.x, z: n.z, respawnDays: def.respawnDays || 2, def });
+    }
+    return out;
+  };
+  // 線上世界大家共用的規劃（村鎮、遺跡、神殿位置）；自己的冒險沒有
+  game.shared = () => (game.online && game.sharedPlan) || null;
   game.onWorldCreated = () => {
     if (game.mobs) game.mobs.clear();
     game.mobs = new MobManager(game, monsters);
     game.combat = new Combat(game);
     if (!game.heldView) game.heldView = new HeldView(game);
     game.nest = findNest(game.world.gen.base, game.seed);
-    game.nests = [];
-    for (const [key, def] of Object.entries(monsters.large)) {
-      if (def.special) continue;   // 晶核守衛這類特殊頭目不放巢穴（在晶核神殿出現）
-      const n = key === 'mossbeast' ? game.nest : findBossNest(game.world.gen.base, game.seed, { ...def, biome: def.biomeKey || 'grass', id: key });
-      if (n) game.nests.push({ key, name: def.name, x: n.x, z: n.z, respawnDays: def.respawnDays || 2, def });
-    }
+    game.nests = game.planNests(game.world.gen.base, game.seed);
     const sp = game.findSpawn();
     game.world.setSites([{ x: sp.x, z: sp.z, r: 90 }, ...game.nests.map((n) => ({ x: n.x, z: n.z, r: 40 }))]);
     game.boss = null;

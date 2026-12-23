@@ -19,6 +19,11 @@ const TOWN_DEFS = [
     lots: ['shop', 'inn', 'smith', 'farm', 'farm', 'farm', 'well', 'house', 'house', 'house', 'house', 'house'] },
 ];
 
+// 由代號還原一座村鎮（線上世界只存代號與位置）
+export function townFromDef(id, x, z, y) {
+  const d = TOWN_DEFS.find((t) => t.id === id);
+  return d ? { id, name: d.name, kind: d.kind, biome: d.biome, x, z, y, r: d.kind === 'city' ? 28 : 20, lots: d.lots } : null;
+}
 // 地塊中心（第一象限；四個象限對稱）
 const LOTS = { village: [[7, 7], [16, 7], [7, 16]], city: [[7, 7], [16, 7], [7, 16], [25, 7], [7, 25], [16, 16]] };
 const QUAD = [[1, 1], [-1, 1], [-1, -1], [1, -1]];

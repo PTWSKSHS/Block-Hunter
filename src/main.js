@@ -125,7 +125,7 @@ class Game {
   // 建立世界
   createWorld(seed, diffs, terrain) {
     this.seed = seed;
-    this.world = new World(this.scene, seed, diffs, this.online ? null : terrain);   // 線上世界維持原本三種地形
+    this.world = new World(this.scene, seed, diffs, this.online ? (this.sharedPlan ? { v: 2, old: this.sharedPlan.old } : null) : terrain);   // 線上世界用大家共用的規劃
     this.world.setViewDist(this.settings.viewDist);
     this.player = new Player(this.world);
     this.player.autoJump = this.settings.autoJump;
@@ -142,8 +142,7 @@ class Game {
     if (this.onWorldCreated) this.onWorldCreated();
   }
 
-  findSpawn() {
-    const g = this.world.gen.base;
+  findSpawn(g = this.world.gen.base) {
     for (let r = 0; r < 200; r += 4) {
       for (let a = 0; a < 8; a++) {
         const x = Math.round(Math.cos(a * Math.PI / 4) * r) + 8, z = Math.round(Math.sin(a * Math.PI / 4) * r) + 8;

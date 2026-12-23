@@ -35,11 +35,11 @@ export function setupTemple(game) {
     nest = site ? { key: KEY, name: def.name, x: site.x + 0.5, z: site.z + 0.5, respawnDays: 1, def } : null;
   }
   const prevCreated = game.onWorldCreated;
-  game.onWorldCreated = () => { prevCreated && prevCreated(); apply(plan()); };
+  game.onWorldCreated = () => { prevCreated && prevCreated(); const s = game.shared(); apply(s ? s.temple : plan()); };
   game.saveHandlers.push((d) => { d.temple = { site: TP.site, done: TP.done }; });
   game.loadHandlers.push((d) => {
     const t = d.temple || {};
-    if (t.site && (!TP.site || t.site.x !== TP.site.x || t.site.z !== TP.site.z)) apply(t.site);
+    if (!game.shared() && t.site && (!TP.site || t.site.x !== TP.site.x || t.site.z !== TP.site.z)) apply(t.site);
     else if (game.ruins) apply(TP.site);      // 遺跡清單可能被存檔換掉，神殿要一起送給地形
     TP.done = !!t.done;
   });

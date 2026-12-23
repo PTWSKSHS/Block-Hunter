@@ -71,10 +71,10 @@ export function setupVillage(game) {
     clearNpcs();
   }
   const prevCreated = game.onWorldCreated;
-  game.onWorldCreated = () => { prevCreated && prevCreated(); apply(plan()); };
+  game.onWorldCreated = () => { prevCreated && prevCreated(); const s = game.shared(); apply(s ? s.towns : plan()); };
   game.saveHandlers.push((d) => { d.towns = game.towns || []; });
   game.loadHandlers.push((d) => {
-    if (d.towns && d.towns.length) {
+    if (d.towns && d.towns.length && !game.shared()) {
       const same = JSON.stringify(d.towns.map((t) => [t.id, t.x, t.z])) === JSON.stringify((game.towns || []).map((t) => [t.id, t.x, t.z]));
       if (!same) apply(d.towns);
     }
