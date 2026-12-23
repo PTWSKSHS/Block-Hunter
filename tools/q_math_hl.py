@@ -390,3 +390,5 @@ MATH_HL = [
     (7, '第7單元 放大、縮小與比例尺', u7),
     (8, '第8單元 怎樣解題', u8),
 ]
+from q_math_hl_6b import MATH_HL_6B
+MATH_HL.extend(MATH_HL_6B)

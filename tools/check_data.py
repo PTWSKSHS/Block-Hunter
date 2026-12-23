@@ -713,6 +713,55 @@ def check_villagers():
     print(f'villagers OK: {len(names)} names, {len(req_roles)} roles, {len(english)} english sentences')
 
 
+def check_questions():
+    qdir = os.path.join(ROOT, 'data', 'questions')
+    old_6a_total = 0
+    new_6b_choice = 0
+    new_6b_longest = 0
+    by_unit_6b = {}
+
+    for fn in ('chinese.json', 'math.json', 'science.json', 'social.json', 'english.json'):
+        p = os.path.join(qdir, fn)
+        data = json.load(open(p, encoding='utf-8'))
+        qs = data.get('questions', [])
+        seen_q = set()
+        for q in qs:
+            vol = q.get('volume')
+            if vol == '6上':
+                old_6a_total += 1
+                continue
+            if vol != '6下':
+                continue
+            key = (q.get('subject'), q.get('unit'))
+            by_unit_6b.setdefault(key, []).append(q)
+            qtxt = q.get('question', '')
+            assert qtxt not in seen_q, f'{fn}: 重複題目 {qtxt}'
+            seen_q.add(qtxt)
+            if q.get('type') == 'choice':
+                opts = q.get('options', [])
+                assert len(opts) == 4 and len(set(opts)) == 4, f'{q["id"]} 選項須 4 個且不重複'
+                for o in opts:
+                    assert '以上皆是' not in o and '以上皆非' not in o, f'{q["id"]} 不可使用以上皆是/非'
+                new_6b_choice += 1
+                ans_len = len(str(opts[q['answer']]))
+                other_max = max(len(str(o)) for i, o in enumerate(opts) if i != q['answer'])
+                if ans_len > other_max:
+                    new_6b_longest += 1
+
+    assert old_6a_total == 378, f'舊 6上題數應為 378，目前 {old_6a_total}'
+    for (subj, unit), uqs in by_unit_6b.items():
+        assert len(uqs) >= 16, f'{subj} {unit} 題數({len(uqs)})少於 16 題'
+        types = {q['type'] for q in uqs}
+        assert types == {'choice', 'truefalse', 'fill', 'order', 'match'}, f'{subj} {unit} 題型不齊全：{types}'
+        c_cnt = sum(1 for q in uqs if q['type'] == 'choice')
+        assert 10 <= c_cnt <= 12, f'{subj} {unit} 選擇題數({c_cnt})須在 10~12'
+
+    if new_6b_choice:
+        ratio = new_6b_longest / new_6b_choice
+        assert ratio <= 0.30, f'六下選擇題「正確答案唯一最長」比例 {ratio:.1%} 超過 30%'
+        print(f'questions OK: 6a={old_6a_total}, 6b_units={len(by_unit_6b)}, 6b_choice={new_6b_choice}, longest_ratio={ratio:.1%}')
+
+
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     extra_items, extra_monsters = load_extra_story_ids()
@@ -723,6 +772,7 @@ if __name__ == '__main__':
     cook_ings = {x['id'] for x in json.load(open(os.path.join(ROOT, 'data', 'cooking.json'), encoding='utf-8')).get('newIngredients', [])}
     check_plants(items | set(new_item_map.keys()) | cook_ings)
     check_villagers()
+    check_questions()
     for iid, it in new_item_map.items():
         c_cnt = len(craft_targets.get(iid, set()))
         k_cnt = cook_counts.get(iid, 0)

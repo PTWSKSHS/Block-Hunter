@@ -1,5 +1,33 @@
 # Antigravity 工作紀錄
 
+## 2026-12-23（A30 六下題庫第一批：數學＋自然）
+
+### 完成項目
+- **數學（翰林 6下）6 個單元、共 96 題原創題＋6 個動態題產生器**（`tools/q_math_hl_6b.py`、`tools/q_math_hl.py`、`data/questions/math.json`、`src/quiz/generators.js`）：
+  - 第1單元 小數與分數的四則運算（16 題＋`mixedOp6b`）
+  - 第2單元 圓面積與扇形面積（16 題＋`circleArea6b`）
+  - 第3單元 速率（16 題＋`speedGen6b`）
+  - 第4單元 統計圖表（16 題＋`pieChart6b`）
+  - 第5單元 怎樣解題（16 題＋`solveProblem6b`）
+  - 第6單元 角柱與圓柱（16 題＋`prismCyl6b`）
+  - 全部數學題以 Python `Fraction` 驗算；動態題各跑 500 次無無窮小數或重複選項。
+- **自然（康軒 6下）3 個單元、共 48 題原創題**（`tools/q_sci_kh_6b.py`、`tools/q_sci_kh.py`、`data/questions/science.json`）：
+  - 第1單元 簡單機械（16 題）
+  - 第2單元 能量與生活（16 題）
+  - 第3單元 地球的生態（16 題）
+- **強化檢查程式**（`tools/check_data.py`）：新增 `check_questions()`，檢查舊 6上 378 題不變、六下各單元題數 ≥ 16 且五種題型齊全、無重複題目與重複選項、禁用以上皆是／非，以及「正確答案唯一最長」比例 ≤ 30%（實測僅 **14.4%**）。
+
+### 測試結果
+- `python -I tools/make_questions.py data/questions`：總計 522 題（6上 378 題不變＋6下 144 題）。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`（`longest_ratio=14.4%`）。
+- `node` 動態題驗算：6 個新產生器各隨機執行 500 次全部通過。
+- 第一批驗收（Claude Code 2026-12-24）：`smoke-test` 16/16 通過；已依驗收意見修正數學第 3／4／5／6 單元與自然第 1／2／3 單元共 12 題，重跑檢查通過並已推送至 `main`。
+
+### 需轉告 Claude Code 的事項
+- A30 第一批（數學＋自然 6下）已依驗收意見修正並推送至 `main`，接著進行第二批（國語＋社會 6下）。
+
+---
+
 ## 2026-12-22（A29 九種屬性資料與水屬性大型魔物／裝備）
 
 ### 完成項目

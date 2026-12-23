@@ -173,3 +173,5 @@ SCI_KH = [
     (3, '第3單元 動物大解密', u3),
     (4, '第4單元 電磁作用', u4),
 ]
+from q_sci_kh_6b import SCI_KH_6B
+SCI_KH.extend(SCI_KH_6B)

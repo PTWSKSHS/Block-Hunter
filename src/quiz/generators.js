@@ -273,6 +273,143 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---------- 翰林 6下 第1～6單元（A30） ----------
+Object.assign(GENERATORS, {
+  // 1. 小數與分數四則（確保整除與有限小數）
+  mixedOp6b() {
+    const [fn, fd, fv] = pick([[1, 2, 0.5], [1, 4, 0.25], [3, 4, 0.75], [1, 5, 0.2], [2, 5, 0.4], [3, 5, 0.6], [4, 5, 0.8]]);
+    const a = rint(1, 5) + pick([0.2, 0.4, 0.5, 0.6, 0.8]);
+    const mul = pick([2, 4, 5]);
+    const ans = +(a + fv * mul).toFixed(2);
+    return {
+      type: 'choice', difficulty: 2,
+      question: `${num(a)} ＋ ${fn}/${fd} × ${mul} = ？`,
+      options: buildOptions(num(ans), [num(+(ans + 1).toFixed(2)), num(+(Math.max(0.2, ans - 0.5)).toFixed(2)), num(+((a + fv) * mul).toFixed(2))], (k) => num(+(ans + k * 0.4).toFixed(2))),
+      answer: 0,
+      explain: `先乘除後加減：${fn}/${fd} = ${fv}，${fv} × ${mul} = ${num(fv * mul)}，再加上 ${num(a)} = ${num(ans)}。`,
+    };
+  },
+
+  // 2. 圓面積與扇形面積（圓周率用 3.14）
+  circleArea6b() {
+    const r = pick([2, 4, 5, 6, 8, 10, 12]);
+    const [ang, frac, label] = pick([[360, 1, '整圓'], [180, 0.5, '1/2 圓'], [90, 0.25, '1/4 圓'], [60, 1 / 6, '1/6 圓']]);
+    if (ang === 60 && r % 6 !== 0) {
+      const r6 = pick([6, 12]);
+      const ans6 = +(r6 * r6 * 3.14 / 6).toFixed(2);
+      return {
+        type: 'choice', difficulty: 2,
+        question: `半徑 ${r6} 公分、圓心角 60 度的扇形，面積是多少平方公分？（圓周率用 3.14）`,
+        options: buildOptions(`${num(ans6)} 平方公分`, [`${num(+(r6 * r6 * 3.14).toFixed(2))} 平方公分`, `${num(+(r6 * 2 * 3.14 / 6).toFixed(2))} 平方公分`, `${num(+(ans6 * 2).toFixed(2))} 平方公分`], (k) => `${num(+(ans6 + k * 3.14).toFixed(2))} 平方公分`),
+        answer: 0,
+        explain: `60° ÷ 360° = 1/6，面積 = ${r6} × ${r6} × 3.14 ÷ 6 = ${num(ans6)}（平方公分）。`,
+      };
+    }
+    const ans = +(r * r * 3.14 * frac).toFixed(2);
+    const title = ang === 360 ? `半徑 ${r} 公分的圓，面積是多少平方公分？（圓周率用 3.14）` : `半徑 ${r} 公分、圓心角 ${ang} 度的扇形，面積是多少平方公分？（圓周率用 3.14）`;
+    return {
+      type: 'choice', difficulty: ang === 360 ? 1 : 2,
+      question: title,
+      options: buildOptions(`${num(ans)} 平方公分`, [`${num(+(r * 2 * 3.14 * frac).toFixed(2))} 平方公分`, `${num(+(ans * 2).toFixed(2))} 平方公分`, `${num(+(ans / 2).toFixed(2))} 平方公分`], (k) => `${num(+(ans + k * 3.14).toFixed(2))} 平方公分`),
+      answer: 0,
+      explain: `面積 = ${r} × ${r} × 3.14${ang === 360 ? '' : ` × (${label})`} = ${num(ans)}（平方公分）。`,
+    };
+  },
+
+  // 3. 速率（距離 = 速率 × 時間，秒速/分速/時速）
+  speedGen6b() {
+    const mode = rint(0, 1);
+    if (mode === 0) {
+      const spd = pick([40, 50, 60, 75, 80, 90, 100]);
+      const hr = rint(2, 6);
+      const dist = spd * hr;
+      return {
+        type: 'choice', difficulty: 1,
+        question: `火車以時速 ${spd} 公里/時行駛了 ${hr} 小時，一共行駛了多少公里？`,
+        options: buildOptions(`${dist} 公里`, [`${spd + hr} 公里`, `${dist + spd} 公里`, `${Math.max(10, dist - spd)} 公里`], (k) => `${dist + k * 10} 公里`),
+        answer: 0,
+        explain: `距離 = 速率 × 時間 = ${spd} × ${hr} = ${dist}（公里）。`,
+      };
+    }
+    const mps = pick([5, 10, 15, 20, 25, 30]);
+    const kmh = mps * 3.6;
+    return {
+      type: 'choice', difficulty: 2,
+      question: `秒速 ${mps} 公尺/秒，換算成時速是多少公里/時？`,
+      options: buildOptions(`${num(kmh)} 公里/時`, [`${mps * 60} 公里/時`, `${num(kmh / 10)} 公里/時`, `${mps * 2} 公里/時`], (k) => `${num(kmh + k * 6)} 公里/時`),
+      answer: 0,
+      explain: `1 小時 = 3600 秒，${mps} × 3600 = ${mps * 3600} 公尺 = ${num(kmh)} 公里/時。`,
+    };
+  },
+
+  // 4. 統計圖表（圓形圖百分率與圓心角）
+  pieChart6b() {
+    const pct = pick([5, 10, 15, 20, 25, 30, 35, 40, 45, 50]);
+    const deg = +(360 * pct / 100).toFixed(1);
+    return {
+      type: 'choice', difficulty: 1,
+      question: `在圓形圖中，某一項目佔全部的 ${pct}%，這一部分的圓心角是多少度？`,
+      options: buildOptions(`${num(deg)} 度`, [`${pct} 度`, `${num(deg * 2)} 度`, `${num(180 - deg)} 度`], (k) => `${num(deg + k * 9)} 度`),
+      answer: 0,
+      explain: `圓周角是 360 度，360 × ${pct}% = ${num(deg)}（度）。`,
+    };
+  },
+
+  // 5. 怎樣解題（追趕與平均問題）
+  solveProblem6b() {
+    if (rint(0, 1) === 0) {
+      const vSlow = pick([40, 50, 60, 70]);
+      const diff = pick([10, 20, 25, 30]);
+      const vFast = vSlow + diff;
+      const t = rint(3, 9);
+      const gap = diff * t;
+      return {
+        type: 'choice', difficulty: 2,
+        question: `甲分速 ${vFast} 公尺、乙分速 ${vSlow} 公尺，乙先走 ${gap} 公尺後甲同向追趕，幾分鐘後甲追上乙？`,
+        options: buildOptions(`${t} 分鐘`, [`${t + 2} 分鐘`, `${Math.max(1, t - 1)} 分鐘`, `${t * 2} 分鐘`], (k) => `${t + k} 分鐘`),
+        answer: 0,
+        explain: `速率差 = ${vFast} − ${vSlow} = ${diff}（公尺/分），追上時間 = ${gap} ÷ ${diff} = ${t}（分鐘）。`,
+      };
+    }
+    const base = rint(75, 92);
+    const d1 = rint(2, 6);
+    const s1 = base - d1, s2 = base, s3 = base + d1;
+    return {
+      type: 'choice', difficulty: 1,
+      question: `三次測驗分數分別是 ${s1} 分、${s2} 分、${s3} 分，這三次的平均分數是多少分？`,
+      options: buildOptions(`${base} 分`, [`${base + 2} 分`, `${base - 2} 分`, `${base + 4} 分`], (k) => `${base + k} 分`),
+      answer: 0,
+      explain: `(${s1} ＋ ${s2} ＋ ${s3}) ÷ 3 = ${base * 3} ÷ 3 = ${base}（分）。`,
+    };
+  },
+
+  // 6. 角柱與圓柱（體積 = 底面積 × 高）
+  prismCyl6b() {
+    if (rint(0, 1) === 0) {
+      const baseArea = rint(12, 35);
+      const h = rint(4, 15);
+      const vol = baseArea * h;
+      return {
+        type: 'choice', difficulty: 1,
+        question: `一個底面積 ${baseArea} 平方公分、高 ${h} 公分的角柱，體積是多少立方公分？`,
+        options: buildOptions(`${vol} 立方公分`, [`${baseArea + h} 立方公分`, `${vol * 2} 立方公分`, `${Math.round(vol / 2)} 立方公分`], (k) => `${vol + k * 5} 立方公分`),
+        answer: 0,
+        explain: `柱體體積 = 底面積 × 高 = ${baseArea} × ${h} = ${vol}（立方公分）。`,
+      };
+    }
+    const r = pick([2, 3, 4, 5, 10]);
+    const h = pick([4, 5, 6, 8, 10]);
+    const vol = +(r * r * 3.14 * h).toFixed(2);
+    return {
+      type: 'choice', difficulty: 2,
+      question: `底面半徑 ${r} 公分、高 ${h} 公分的圓柱，體積是多少立方公分？（圓周率用 3.14）`,
+      options: buildOptions(`${num(vol)} 立方公分`, [`${num(+(r * 2 * 3.14 * h).toFixed(2))} 立方公分`, `${num(+(vol * 2).toFixed(2))} 立方公分`, `${num(+(vol / 2).toFixed(2))} 立方公分`], (k) => `${num(+(vol + k * 3.14).toFixed(2))} 立方公分`),
+      answer: 0,
+      explain: `底面積 = ${r} × ${r} × 3.14，體積 = ${r} × ${r} × 3.14 × ${h} = ${num(vol)}（立方公分）。`,
+    };
+  },
+});
+
 // 每個單元可用的產生器
 export const UNIT_GENERATORS = {
   'math|翰林|6上|第1單元 最大公因數與最小公倍數': ['gcdLcmGen'],
@@ -283,4 +420,10 @@ export const UNIT_GENERATORS = {
   'math|翰林|6上|第6單元 圓周長與扇形周長': ['circleGen'],
   'math|翰林|6上|第7單元 放大、縮小與比例尺': ['scaleGen'],
   'math|翰林|6上|第8單元 怎樣解題': ['intervalGen'],
+  'math|翰林|6下|第1單元 小數與分數的四則運算': ['mixedOp6b'],
+  'math|翰林|6下|第2單元 圓面積與扇形面積': ['circleArea6b'],
+  'math|翰林|6下|第3單元 速率': ['speedGen6b'],
+  'math|翰林|6下|第4單元 統計圖表': ['pieChart6b'],
+  'math|翰林|6下|第5單元 怎樣解題': ['solveProblem6b'],
+  'math|翰林|6下|第6單元 角柱與圓柱': ['prismCyl6b'],
 };
