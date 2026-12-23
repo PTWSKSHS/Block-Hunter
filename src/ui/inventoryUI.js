@@ -2,10 +2,14 @@
 import { openPanel, esc } from './panel.js';
 import { iconURL } from './icons.js';
 import { ITEMS } from '../game/items.js';
+import { renderCats, matchCat } from './itemFilter.js';
 import { EQUIP_SLOTS, BASE_SLOTS } from '../game/inventory.js';
 import { RECIPES, matchRecipe, recipeNeeds, recipeSize, canCraftFromInv, smeltResult } from '../game/crafting.js';
 
 const SMELT_TIME = 2.5;
+// 篩選：記住上次選的（配方書與背包分開）
+const bookFilt = { cat: 'all', ready: false };
+const bagFilt = { cat: 'all' };
 
 export class InventoryUI {
   constructor(game) {
@@ -45,7 +49,8 @@ export class InventoryUI {
           <span class="arrow">➜</span><div class="slot" data-ref="res" style="width:64px;height:64px"></div></div>
           ${mode === 'bag' ? this.armorHTML() : ''}
         </div>
-        <div><h3>配方書 <span class="muted">（亮的可以直接點來合成）</span></h3><div class="recipe-list" id="recipes"></div></div>
+        <div><h3>配方書 <span class="muted">（亮的可以直接點來合成）</span></h3><div class="cat-row" id="bookCats"></div>
+          <label class="cat-ready"><input type="checkbox" id="bookReady" ${bookFilt.ready ? 'checked' : ''}>只看現在能合成的</label><div class="recipe-list" id="recipes"></div></div>
       </div>`;
     } else if (mode === 'chest') {
       top = `<h3>箱子內容</h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(27).fill(0).map((_, i) => `<div class="slot" data-ref="chest:${i}"></div>`).join('')}</div>`;
@@ -59,7 +64,7 @@ export class InventoryUI {
         <p class="muted" style="text-align:center">可熔煉：鐵礦石→鐵錠、金礦石→金錠、生肉→熟肉、沙子→玻璃、圓石→石頭、原木→煤炭</p>`;
     }
     const html = `<h2>${title}${mode === 'bag' ? ' <button class="btn small gray" id="invChar">角色（C）</button> <button class="btn small gray" id="invSkill">技能（K）</button>' : ''}</h2>${top}
-      <h3>背包</h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(27).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + 9}"></div>`).join('')}</div>
+      <h3>背包</h3><div class="cat-row" id="bagCats"></div><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(27).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + 9}"></div>`).join('')}</div>
       ${this.game.inv.slots.length > BASE_SLOTS ? `<h3>背包擴充格 <span class="muted">（${this.game.inv.armor.back ? esc(ITEMS[this.game.inv.armor.back.id].name) : '請把東西拿出來'}）</span></h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(this.game.inv.slots.length - BASE_SLOTS).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + BASE_SLOTS}"></div>`).join('')}</div>` : ''}
       <div class="grid" style="grid-template-columns:repeat(9,54px);margin-top:8px">${new Array(9).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i}"></div>`).join('')}</div>
       <div class="tip" id="tip">${this.game.input.isTouch ? '點一下拿起，再點一下放下。' : '左鍵拿起／放下，右鍵拿一半或放一個，Shift＋點擊快速移動。'}</div>
@@ -69,6 +74,9 @@ export class InventoryUI {
     const ic = this.panel.querySelector('#invChar'), is = this.panel.querySelector('#invSkill');
     if (ic) ic.onclick = () => { this.panel.close(); this.game.openCharacter(); };
     if (is) is.onclick = () => { this.panel.close(); this.game.openSkills(); };
+    bagFilt.cat = 'all';   // 背包每次打開都先看全部，才不會以為東西不見了
+    const br = this.panel.querySelector('#bookReady');
+    if (br) br.onchange = () => { bookFilt.ready = br.checked; this.refresh(); };
     this.panel.addEventListener('contextmenu', (e) => e.preventDefault());
     this.panel.querySelectorAll('[data-ref]').forEach((el) => {
       el.addEventListener('mousedown', (e) => { e.preventDefault(); this.click(el.dataset.ref, e.button === 2, e.shiftKey); this.moveCursor(e); });
@@ -330,7 +338,11 @@ export class InventoryUI {
     this.panel.querySelectorAll('[data-ref]').forEach((el) => {
       const s = this.get(el.dataset.ref);
       renderSlot(el, s);
+      // 背包篩選：不符合的變暗，位置不動，照樣可以拿
+      if (/^(inv|chest):/.test(el.dataset.ref)) el.classList.toggle('dim', !!s && !matchCat(bagFilt.cat, s.id));
     });
+    const held = [...this.game.inv.slots, ...(this.mode === 'chest' ? this.game.chests[this.posKey] : [])].filter(Boolean).map((s) => s.id);
+    renderCats(this.panel.querySelector('#bagCats'), held, bagFilt, () => this.refresh());
     // 游標物品
     if (this.cursor) {
       this.cursorEl.style.display = 'block';
@@ -342,8 +354,10 @@ export class InventoryUI {
       const g = this.game;
       const seen = new Set();
       const all = [...RECIPES.shaped, ...RECIPES.shapeless].filter((r) => { if (seen.has(r.result.id)) return false; seen.add(r.result.id); return true; });
-      list.innerHTML = '';
-      for (const r of all) {
+      renderCats(this.panel.querySelector('#bookCats'), all.map((r) => r.result.id), bookFilt, () => this.refresh());
+      const shown = all.filter((r) => matchCat(bookFilt.cat, r.result.id) && (!bookFilt.ready || (recipeSize(r) <= this.size && canCraftFromInv(g.inv, r))));
+      list.innerHTML = shown.length ? '' : `<p class="muted">${bookFilt.ready ? '這一類現在沒有能合成的，取消「只看現在能合成的」可以看全部。' : '這一類沒有配方。'}</p>`;
+      for (const r of shown) {
         const fits = recipeSize(r) <= this.size;
         const ok = fits && canCraftFromInv(g.inv, r);
         const el = document.createElement('div');

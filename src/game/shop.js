@@ -3,6 +3,7 @@ import { ITEMS } from './items.js';
 import { B } from '../engine/blocks.js';
 import { openPanel, confirmBox, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
+import { renderCats, matchCat } from '../ui/itemFilter.js';
 
 let SHOP = { buy: [], sell: {} };
 
@@ -100,12 +101,14 @@ export async function setupShop(game) {
 
 function openShop(game) {
   let tab = 'buy';
+  const filt = { buy: { cat: 'all' }, sell: { cat: 'all' } };
   const inv = game.inv;
   const p = openPanel(`<h2>雜貨攤</h2>
     <div class="row" style="justify-content:space-between;align-items:center">
       <div class="row"><button class="btn small" id="shBuy">買東西</button><button class="btn small gray" id="shSell">賣東西</button></div>
       <div class="shop-coin"><img src="${iconURL('gold_coin')}"> <b id="shCoin"></b> 金幣</div>
     </div>
+    <div class="cat-row" id="shCats" style="margin-top:8px"></div>
     <div id="shBody" class="shop-list"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn gray" id="shClose">離開</button></div>`, { cls: 'wide' });
   const $ = (s) => p.querySelector(s);
@@ -124,7 +127,9 @@ function openShop(game) {
     $('#shSell').className = `btn small${tab === 'sell' ? '' : ' gray'}`;
     const coins = inv.count('gold_coin');
     if (tab === 'buy') {
-      $('#shBody').innerHTML = SHOP.buy.filter((b) => ITEMS[b.id]).map((b, i) => row(b.id,
+      const goods = SHOP.buy.filter((b) => ITEMS[b.id]);
+      renderCats($('#shCats'), goods.map((b) => b.id), filt.buy, render);
+      $('#shBody').innerHTML = goods.map((b, i) => !matchCat(filt.buy.cat, b.id) ? '' : row(b.id,
         `${esc(ITEMS[b.id].name)}${b.count > 1 ? ` ×${b.count}` : ''}`, esc(itemDesc(b.id)),
         `<span class="shop-price">${b.price} 金幣</span>
          <button class="btn small green" data-buy="${i}" data-q="1" ${coins < b.price ? 'disabled' : ''}>買</button>
@@ -142,7 +147,9 @@ function openShop(game) {
       }
     });
     groups.sort((a, b) => b.v - a.v);
+    renderCats($('#shCats'), groups.map((g) => g.id), filt.sell, render);
     $('#shBody').innerHTML = (groups.map((g, i) => {
+      if (!matchCat(filt.sell.cat, g.id)) return '';
       const one = quote(g.v, 1), all = quote(g.v, g.count);
       const dur = g.slot !== undefined ? `（耐久 ${Math.round(inv.slots[g.slot].dur / ITEMS[g.id].durability * 100)}%）` : '';
       const btns = g.slot !== undefined
@@ -150,7 +157,7 @@ function openShop(game) {
         : `${g.v >= 1 ? `<button class="btn small" data-sell="${i}" data-n="1">賣 1 個</button>` : ''}
            <button class="btn small" data-sell="${i}" data-n="${g.count}" ${all.coins ? '' : 'disabled'}>全部賣（${all.coins}）</button>`;
       return row(g.id, `${esc(ITEMS[g.id].name)} ×${g.count}${dur}`, `收購價：${priceText(g.v)}${!all.coins ? `，數量不夠換 1 金幣` : ''}`, btns);
-    }).join('') || '<p class="muted">背包裡沒有商人想收的東西。</p>')
+    }).join('') || `<p class="muted">${groups.length ? '這一類沒有商人想收的東西。' : '背包裡沒有商人想收的東西。'}</p>`)
       + '<p class="muted">越稀有的東西賣得越貴：普通 → 少見 → 稀有 → 珍貴。泥土、工作台這類東西商人不收；工具和裝備依剩下的耐久度打折。</p>';
     $('#shBody').querySelectorAll('[data-sell]').forEach((b) => b.onclick = () => sell(groups[b.dataset.sell], Number(b.dataset.n)));
   };

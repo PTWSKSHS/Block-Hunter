@@ -21,6 +21,7 @@ import { initCloud } from './net/cloud.js';
 import { setupSync } from './net/sync.js';
 import { Sky } from './engine/sky.js';
 import { setupModules } from './game/modules.js';
+import { updateOnStart, watchUpdate } from './game/update.js';
 
 const DAY_LENGTH = 600; // 一天 10 分鐘（白天約 7 分鐘）
 
@@ -85,6 +86,10 @@ class Game {
     else { const { setupTestApi } = await import('./game/testApi.js'); setupTestApi(this); }
     this.applySettings();
     this.resize();
+    if (!this.testMode) {
+      if (await updateOnStart((t) => { msg.textContent = t; })) return;   // 有新版本：重新載入中
+      watchUpdate(this);
+    }
     document.getElementById('loading').classList.add('hide');
     document.getElementById('hud').style.visibility = 'hidden';
     this.touch.show(false);
