@@ -1,5 +1,18 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A31 驗收修正 2 題）
+
+### 完成項目
+- 依 `HANDOFF_ANTIGRAVITY.md` 規格十四驗收表格修正 2 題誘答選項：
+  - **自然六上第 4 單元 012**（`tools/q_sci_kh.py`、`data/questions/science.json`）：「電磁鐵沒有固定的 N 與 S 極」→「電磁鐵不通電也能吸住鐵釘」。
+  - **社會六上第 3 單元 003**（`tools/q_soc_hl.py`、`data/questions/social.json`）：「容易收到較多廣告傳單」→「手機電池會比較快沒電」。
+
+### 測試結果
+- `python -I tools/make_questions.py data/questions`：總題數維持 634 題（6上 378 題、6下 256 題）。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`，`('social', '6上')` `longest=24.5%` / `shortest=15.1%`，`('science', '6上')` `longest=8.0%` / `shortest=14.0%`。
+
+---
+
 ## 2026-12-24（A31 選項品質加強：六上自然）
 
 ### 完成項目
