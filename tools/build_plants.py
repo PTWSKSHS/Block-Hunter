@@ -202,7 +202,89 @@ PLANTS_SPEC = [
     ('quartzbud',    '白晶花', 'cave', 0.012, 5, 'flower_round',  {'p': '#e6f2ff', 'c': '#7ce4ff', 's': '#5c6b7a', 'l': '#8ea2b8'}, [('quartz_chip', 1, 1, 0.5)], True),
     ('echofern',     '迴聲草', 'cave', 0.013, 5, 'vine_sprout',   {'l': '#a88eff', 's': '#4b3f73'}, [('wild_herb', 1, 1, 0.7)], True),
     ('thunderbud',   '雷鳴花', 'cave', 0.010, 8, 'flower_twin',   {'p': '#ffe047', 'c': '#66f2ff', 's': '#484066', 'l': '#7a6ea6'}, [('thunder_dust', 1, 1, 0.4)], True),
+
+    # ---------- 茂密森林 (forest，9 種，density 總和 0.210 <= 0.25) ----------
+    ('forestfern',   '林蔭蕨', 'forest', 0.060, 0, 'fern_fan',      {'a': '#5ec750', 'b': '#2e7d32'}, [('wild_herb', 1, 1, 0.18)], True),
+    ('porcini',      '牛肝菌', 'forest', 0.020, 0, 'shroom_duo',    {'c': '#9c5a2c', 's': '#f2dec0', 'd': '#6e3c1b'}, [('mushroom', 1, 2, 0.9)], True),
+    ('forestamber',  '琥珀菌', 'forest', 0.015, 4, 'shroom_duo',    {'c': '#f59f27', 's': '#ffe7b3', 'd': '#d46a15'}, [('mushroom', 1, 1, 0.85)], True),
+    ('dewmoss',      '涵水苔', 'forest', 0.040, 0, 'moss_cushion',  {'a': '#74d65c', 'b': '#3b8c3b', 'c': '#9af0ff'}, [('dew_drop', 1, 1, 0.25)], True),
+    ('orchidvine',   '樹蘭花', 'forest', 0.015, 0, 'flower_bell',   {'p': '#f29be8', 's': '#357a38', 'l': '#63b856'}, [('honey_pot', 1, 1, 0.3)], True),
+    ('shadetruffle', '松露菌', 'forest', 0.010, 0, 'moss_cushion',  {'a': '#4a3525', 'b': '#2c1e14', 'c': '#7a5c43'}, [('mushroom', 1, 2, 0.95)], True),
+    ('forestclover', '林苜蓿', 'forest', 0.025, 0, 'flower_twin',   {'p': '#6ce05a', 'c': '#b8ff9e', 's': '#2e7d32', 'l': '#4eb348'}, [('wild_herb', 1, 1, 0.4)], True),
+    ('fireflypod',   '螢光草', 'forest', 0.012, 7, 'crystal_spire', {'a': '#d9ff70', 'b': '#64b83b'}, [('glow_gel', 1, 1, 0.3)], True),
+    ('woodsorrel',   '酢漿花', 'forest', 0.013, 0, 'flower_round',  {'p': '#ffd1e8', 'c': '#ffe36e', 's': '#367d38', 'l': '#5eb555'}, [('wild_herb', 1, 1, 0.5)], True),
 ]
+
+TPL.update({
+    'fern_fan': [
+        '..a..........a..',
+        '.aab........baa.',
+        '.aabb..aa..bbaa.',
+        '..aabbabbaabaa..',
+        '...abbbabbba....',
+        '..aaabbbbbaaa...',
+        '..abbbbbbbbbb...',
+        '...bbbbbbbbbb...',
+    ],
+    'shroom_duo': [
+        '....cccccc......',
+        '...ccddddcc.....',
+        '..ccddddddcc....',
+        '....ssssss...ccc',
+        '....ssssss..ccdc',
+        '....ssssss...sss',
+        '....ssssss...sss',
+        '...ssssssss.ssss',
+    ],
+    'moss_cushion': [
+        '................',
+        '.....aaaa.......',
+        '...aaacccaa.....',
+        '..aaccccccaab...',
+        '.aaacbbbbbaabb..',
+        '.bbbbbbbbbbbbb..',
+        'bbbbbbbbbbbbbbbb',
+    ],
+    'water_lily': [
+        '......pppp......',
+        '.....ppccpp.....',
+        '......pppp......',
+        '..gggggggggggg..',
+        '.ggggggddgggggg.',
+        '..gggggggggggg..',
+    ],
+    'duckweed': [
+        '................',
+        '..aa....bb..aa..',
+        '.abba..baab.aa..',
+        '..aa..abbbba....',
+        '....aa..bb...aa.',
+        '.aabba.aa..abba.',
+    ],
+    'cactus_flower': [
+        '......pppp......',
+        '.....ppccpp.....',
+        '....g.gggg.g....',
+        '....gggggggg....',
+        '....g.gggg.g....',
+        '....g.gddg.g....',
+        '......gddg......',
+        '......gddg......',
+        '......gggg......',
+    ],
+    'sea_kelp': [
+        '....a......b....',
+        '...ab.....ba....',
+        '...ba.....ab....',
+        '..ab..a...ba....',
+        '..ba.ab...ab....',
+        '..ab.ba...ba....',
+        '..ba.ab...ab....',
+        '..bbbbbbbbbb....',
+    ],
+})
+
+WATER_PLANTS = set()
 
 
 def main():
@@ -216,6 +298,8 @@ def main():
         }
         if light:
             obj['light'] = light
+        if pid in WATER_PLANTS:
+            obj['water'] = True
         obj['pattern'] = TPL[tpl_key]
         obj['palette'] = pal
         if drops:

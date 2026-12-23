@@ -1245,5 +1245,279 @@ export const PLANTS = [
       }
     ],
     "self": true
+  },
+  {
+    "id": "forestfern",
+    "name": "林蔭蕨",
+    "biome": "forest",
+    "density": 0.06,
+    "pattern": [
+      "..a..........a..",
+      ".aab........baa.",
+      ".aabb..aa..bbaa.",
+      "..aabbabbaabaa..",
+      "...abbbabbba....",
+      "..aaabbbbbaaa...",
+      "..abbbbbbbbbb...",
+      "...bbbbbbbbbb..."
+    ],
+    "palette": {
+      "a": "#5ec750",
+      "b": "#2e7d32"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.18
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "porcini",
+    "name": "牛肝菌",
+    "biome": "forest",
+    "density": 0.02,
+    "pattern": [
+      "....cccccc......",
+      "...ccddddcc.....",
+      "..ccddddddcc....",
+      "....ssssss...ccc",
+      "....ssssss..ccdc",
+      "....ssssss...sss",
+      "....ssssss...sss",
+      "...ssssssss.ssss"
+    ],
+    "palette": {
+      "c": "#9c5a2c",
+      "s": "#f2dec0",
+      "d": "#6e3c1b"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 0.9
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "forestamber",
+    "name": "琥珀菌",
+    "biome": "forest",
+    "density": 0.015,
+    "light": 4,
+    "pattern": [
+      "....cccccc......",
+      "...ccddddcc.....",
+      "..ccddddddcc....",
+      "....ssssss...ccc",
+      "....ssssss..ccdc",
+      "....ssssss...sss",
+      "....ssssss...sss",
+      "...ssssssss.ssss"
+    ],
+    "palette": {
+      "c": "#f59f27",
+      "s": "#ffe7b3",
+      "d": "#d46a15"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 1,
+        "chance": 0.85
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "dewmoss",
+    "name": "涵水苔",
+    "biome": "forest",
+    "density": 0.04,
+    "pattern": [
+      "................",
+      ".....aaaa.......",
+      "...aaacccaa.....",
+      "..aaccccccaab...",
+      ".aaacbbbbbaabb..",
+      ".bbbbbbbbbbbbb..",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    "palette": {
+      "a": "#74d65c",
+      "b": "#3b8c3b",
+      "c": "#9af0ff"
+    },
+    "drops": [
+      {
+        "id": "dew_drop",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "orchidvine",
+    "name": "樹蘭花",
+    "biome": "forest",
+    "density": 0.015,
+    "pattern": [
+      ".......s........",
+      "......ss........",
+      ".....pps..s.....",
+      "....pppp..ss....",
+      "....p..p.pps....",
+      ".........pppp...",
+      ".......s.p..p...",
+      "......ls........",
+      ".......sl.......",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#f29be8",
+      "s": "#357a38",
+      "l": "#63b856"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "shadetruffle",
+    "name": "松露菌",
+    "biome": "forest",
+    "density": 0.01,
+    "pattern": [
+      "................",
+      ".....aaaa.......",
+      "...aaacccaa.....",
+      "..aaccccccaab...",
+      ".aaacbbbbbaabb..",
+      ".bbbbbbbbbbbbb..",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    "palette": {
+      "a": "#4a3525",
+      "b": "#2c1e14",
+      "c": "#7a5c43"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 0.95
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "forestclover",
+    "name": "林苜蓿",
+    "biome": "forest",
+    "density": 0.025,
+    "pattern": [
+      "...ppp....ppp...",
+      "..ppcpp..ppcpp..",
+      "...ppp....ppp...",
+      "....s......s....",
+      "....s..ll..s....",
+      "....sl.ss.ls....",
+      ".....ssssss.....",
+      ".......ss.......",
+      ".......ss......."
+    ],
+    "palette": {
+      "p": "#6ce05a",
+      "c": "#b8ff9e",
+      "s": "#2e7d32",
+      "l": "#4eb348"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "fireflypod",
+    "name": "螢光草",
+    "biome": "forest",
+    "density": 0.012,
+    "light": 7,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#d9ff70",
+      "b": "#64b83b"
+    },
+    "drops": [
+      {
+        "id": "glow_gel",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "woodsorrel",
+    "name": "酢漿花",
+    "biome": "forest",
+    "density": 0.013,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#ffd1e8",
+      "c": "#ffe36e",
+      "s": "#367d38",
+      "l": "#5eb555"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      }
+    ],
+    "self": true
   }
 ];

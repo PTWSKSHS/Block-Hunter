@@ -1245,6 +1245,102 @@
       "unlock": "discover",
       "desc": "冰涼香甜的果實奶昔，喝完精神百倍！",
       "dex": "鮮奶中的鈣質與果實維生素C搭配，營養均衡又好喝。"
+    },
+    {
+      "id": "cook_amber_tea",
+      "name": "琥珀花茶",
+      "ingredients": [
+        {
+          "id": "forest_sap",
+          "count": 1
+        },
+        {
+          "id": "wild_herb",
+          "count": 1
+        },
+        {
+          "id": "honey_pot",
+          "count": 1
+        }
+      ],
+      "station": "pot",
+      "food": 4,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "stamina",
+          "value": 20,
+          "duration": 150
+        }
+      ],
+      "rarity": 1,
+      "unlock": "discover",
+      "desc": "以森林琥珀汁與香草沖泡的溫潤花茶，恢復體力。",
+      "dex": "適度補充水分與天然植物多酚，能幫助消除疲勞。"
+    },
+    {
+      "id": "cook_truffle_soup",
+      "name": "松露濃湯",
+      "ingredients": [
+        {
+          "id": "truffle_chunk",
+          "count": 1
+        },
+        {
+          "id": "mushroom",
+          "count": 1
+        },
+        {
+          "id": "fresh_milk",
+          "count": 1
+        }
+      ],
+      "station": "pot",
+      "food": 7,
+      "heal": 5,
+      "effects": [
+        {
+          "type": "defense",
+          "value": 12,
+          "duration": 150
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "黑松露與鮮奶熬煮的濃郁菌湯，提升防禦力。",
+      "dex": "菌菇富含膳食纖維，搭配牛奶蛋白質讓營養更均衡。"
+    },
+    {
+      "id": "cook_truffle_toast",
+      "name": "松露烤餅",
+      "ingredients": [
+        {
+          "id": "truffle_chunk",
+          "count": 1
+        },
+        {
+          "id": "wheat_ear",
+          "count": 2
+        },
+        {
+          "id": "rock_salt",
+          "count": 1
+        }
+      ],
+      "station": "campfire",
+      "food": 6,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "attack",
+          "value": 10,
+          "duration": 150
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "將黑松露與小麥粉烤成的酥脆薄餅，香氣迷人。",
+      "dex": "全穀物碳水化合物能提供穩定熱量，適合冒險前享用。"
     }
   ],
   "newIngredients": [

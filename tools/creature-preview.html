@@ -113,7 +113,10 @@
     import { buildWeaponModel, buildShieldModel, WEAPON_CLASSES } from '../src/game/weapons.js';
     import { PLANTS } from '../data/plants.js';
 
-    const BIOME_ZH = { grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟' };
+    const BIOME_ZH = {
+      grass: '草原', snow: '雪原', lava: '熔岩', cave: '洞窟',
+      forest: '森林', coast: '海岸', desert: '沙漠', swamp: '沼澤',
+    };
     const TEMPER_ZH = { hostile: '兇猛', retaliate: '反擊', flee: '逃跑', pack: '群毆' };
     const DEG = Math.PI / 180;
     const GEO = {};
@@ -467,7 +470,7 @@
         if (shown.length) buildCreature(shown[0]);
       }
 
-      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器'], ['shield', '🛡️ 盾牌'], ['plant', '🌿 植物']]) {
+      for (const [key, label] of [['all', '全部'], ['grass', '草原'], ['snow', '雪原'], ['lava', '熔岩'], ['cave', '洞窟'], ['forest', '森林'], ['coast', '海岸'], ['desert', '沙漠'], ['swamp', '沼澤'], ['medium', '中型'], ['boss', '頭目'], ['weapon', '⚔️ 武器'], ['shield', '🛡️ 盾牌'], ['plant', '🌿 植物']]) {
         const fb = document.createElement('button');
         fb.className = 'ctrl-btn' + (key === 'all' ? ' on' : '');
         fb.textContent = label;

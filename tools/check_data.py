@@ -256,7 +256,7 @@ def check_creatures(base_items, base_monsters):
 
     known_items = base_items | set(new_item_map.keys())
     valid_tempers = {'hostile', 'retaliate', 'flee', 'pack'}
-    valid_biomes = {'grass', 'snow', 'lava', 'cave'}
+    valid_biomes = {'grass', 'snow', 'lava', 'cave', 'forest', 'coast', 'desert', 'swamp'}
     valid_times = {'day', 'night', 'dark', 'any'}
     valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
     valid_shapes_3d = {'box', 'sphere', 'cylinder', 'cone'}
@@ -356,6 +356,14 @@ def check_creatures(base_items, base_monsters):
             assert pr.get('id') in known_items, f'{cid} produce.id 未知：{pr.get("id")}'
             assert 60 <= pr.get('every', 0) <= 600, f'{cid} produce.every 超出 60~600'
 
+        # A32：swim 只能用於 coast/swamp，flying=false，身高上限 0.8（swamp 0.5）
+        if c.get('swim'):
+            assert all(b in ('coast', 'swamp') for b in bs), f'{cid} swim 只能用於 coast 或 swamp'
+            assert c.get('flying') is False, f'{cid} swim 生物 flying 須為 false'
+            mh = c.get('model', {}).get('height', 0)
+            max_h = 0.5 if 'swamp' in bs else 0.8
+            assert 0 < mh <= max_h, f'{cid} swim 身高({mh})須在 0~{max_h}'
+
     # A20：每個可養區域（grass/snow/lava）至少 2 種可養且說明含「可以用栓繩帶回家養」
     for fb in ('grass', 'snow', 'lava'):
         fcnt = sum(
@@ -376,8 +384,31 @@ def check_creatures(base_items, base_monsters):
                 assert rk in valid_req_keys, f'{it["id"]} req key 不合法：{rk}'
                 assert isinstance(rv, int) and 1 <= rv <= 30, f'{it["id"]} req.{rk}({rv}) 須為 1~30 整數'
 
-    for b, cnt in biome_counts.items():
+    for b in ('grass', 'snow', 'lava', 'cave'):
+        cnt = biome_counts[b]
         assert cnt >= 3, f'區域 {b} 生物數量 {cnt} 少於 3 種'
+    a32_creature_biomes = ['forest']
+    for b in a32_creature_biomes:
+        b_cs = [c for c in creatures if b in c.get('biomes', [])]
+        assert len(b_cs) >= 10, f'A32 區域 {b} 生物({len(b_cs)})少於 10 種'
+        h_cnt = sum(1 for c in b_cs if c.get('temper') == 'hostile')
+        assert h_cnt / len(b_cs) <= 0.30 + 1e-9, f'A32 區域 {b} 兇猛生物({h_cnt}/{len(b_cs)})超過 30%'
+        b_tempers = {c.get('temper') for c in b_cs}
+        for req_t in ('hostile', 'retaliate', 'flee'):
+            assert req_t in b_tempers, f'A32 區域 {b} 缺少個性 {req_t}'
+        f_cnt = sum(
+            1 for c in b_cs
+            if c.get('size') != 'medium' and not c.get('flying') and not c.get('swim')
+            and c.get('temper') != 'hostile' and c.get('farm') is not False
+            and '可以用栓繩帶回家養' in c.get('desc', '')
+        )
+        assert f_cnt >= 1, f'A32 區域 {b} 缺少可飼養動物'
+        if b == 'coast':
+            assert sum(1 for c in b_cs if c.get('swim')) >= 5, 'coast 水中生物少於 5 種'
+        if b == 'swamp':
+            assert sum(1 for c in b_cs if c.get('swim')) >= 1, 'swamp 水中生物少於 1 種'
+        if b == 'desert':
+            assert sum(1 for c in b_cs if c.get('time') == 'night') >= 3, 'desert 夜行生物少於 3 種'
     for t, cnt in temper_counts.items():
         assert cnt >= 1, f'缺少個性為 {t} 的生物'
 
@@ -641,8 +672,15 @@ def check_plants(known_items):
     assert 40 <= len(plants) <= 120, f'植物數量({len(plants)})須在 40~120 之間'
 
     pids = set()
-    biome_cnt = {'grass': 0, 'snow': 0, 'lava': 0, 'cave': 0}
-    biome_dens = {'grass': 0.0, 'snow': 0.0, 'lava': 0.0, 'cave': 0.0}
+    biome_cnt = {'grass': 0, 'snow': 0, 'lava': 0, 'cave': 0, 'forest': 0, 'coast': 0, 'desert': 0, 'swamp': 0}
+    biome_dens = {k: 0.0 for k in biome_cnt}
+    biome_water = {k: 0 for k in biome_cnt}
+    biome_cook = {k: 0 for k in biome_cnt}
+    cook_data = json.load(open(os.path.join(ROOT, 'data', 'cooking.json'), encoding='utf-8'))
+    cook_ings = {x['id'] for x in cook_data.get('newIngredients', [])}
+    for r in cook_data.get('recipes', []):
+        for ing in r.get('ingredients', []):
+            cook_ings.add(ing['id'])
     dropped_ids = set()
 
     for p in plants:
@@ -656,6 +694,9 @@ def check_plants(known_items):
         assert 0 < dens <= 0.12, f'{pid} density({dens}) 須在 0~0.12'
         biome_cnt[bm] += 1
         biome_dens[bm] += dens
+        if p.get('water'):
+            assert bm in ('coast', 'swamp'), f'{pid} water 只能用於 coast 或 swamp'
+            biome_water[bm] += 1
         if 'light' in p:
             assert 0 <= p['light'] <= 15, f'{pid} light 超出 0~15'
 
@@ -669,16 +710,28 @@ def check_plants(known_items):
             for ch in row:
                 assert ch == '.' or ch in pal, f'{pid} pattern 字元 {ch} 不在 palette 內'
 
+        has_cook = False
         for dr in p.get('drops', []):
             assert dr.get('id') in known_items, f'{pid} 掉落未知物品：{dr.get("id")}'
             assert 0 < dr.get('chance', 0) <= 1, f'{pid} 掉落機率錯誤'
             dropped_ids.add(dr['id'])
+            if dr['id'] in cook_ings:
+                has_cook = True
+        if has_cook:
+            biome_cook[bm] += 1
 
     for bm in ('grass', 'snow', 'lava'):
         assert biome_cnt[bm] >= 8, f'區域 {bm} 植物({biome_cnt[bm]})少於 8 種'
     assert biome_cnt['cave'] >= 6, f'洞窟植物({biome_cnt["cave"]})少於 6 種'
+    a32_plant_biomes = ['forest']
+    for bm in a32_plant_biomes:
+        assert biome_cnt[bm] >= 8, f'A32 區域 {bm} 植物({biome_cnt[bm]})少於 8 種'
+        assert biome_cook[bm] >= 2, f'A32 區域 {bm} 可採料理食材的植物({biome_cook[bm]})少於 2 種'
+        if bm == 'swamp':
+            assert biome_water[bm] >= 2, f'swamp 水面植物({biome_water[bm]})少於 2 種'
     for bm, td in biome_dens.items():
-        assert td <= 0.25 + 1e-9, f'區域 {bm} density 總和({td:.3f})超過 0.25'
+        lim = 0.08 if bm in ('desert', 'coast') else 0.25
+        assert td <= lim + 1e-9, f'區域 {bm} density 總和({td:.3f})超過 {lim}'
 
     for req_ing in ('mushroom', 'wild_herb', 'honey_pot', 'wheat_ear', 'frost_berry', 'chili_pod'):
         assert req_ing in dropped_ids, f'料理食材 {req_ing} 沒有任何植物可以採到'

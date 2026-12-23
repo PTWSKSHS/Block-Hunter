@@ -1124,6 +1124,16 @@ def main():
     for d in extra_dishes:
         if d['id'] not in cids:
             cook_data['recipes'].append(d)
+
+    from build_a32 import merge_a32
+    merge_a32(base_creatures, base_new_items, recipes, sell, cook_data)
+    data['creatures'] = base_creatures
+    data['newItems'] = base_new_items
+    data['recipes'] = recipes
+    data['shop']['sell'] = sell
+    with open(cpath, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
     with open(cook_path, 'w', encoding='utf-8') as f:
         json.dump(cook_data, f, ensure_ascii=False, indent=2)
 

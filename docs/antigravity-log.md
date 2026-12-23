@@ -1,5 +1,20 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A32 新地形動植物：茂密森林 `forest`）
+
+### 完成項目
+- **森林植物 9 種**（`tools/build_plants.py`、`data/plants.js`）：林蔭蕨、牛肝菌、琥珀菌、涵水苔、樹蘭花、松露菌、四葉草（林苜蓿）、螢光草、酢漿花，density 總和 0.210（≤ 0.25），其中 5 種可採到料理食材（`mushroom`、`wild_herb`、`honey_pot`）。
+- **森林生物 10 種**（`tools/build_a32.py`、`tools/build_creatures.py`、`data/creatures.json`）：苔角鹿（可養產鮮奶）、橡果豬（可養產黑松露）、木紋鴞、孢子鼠、葉刃螳（兇猛）、樹汁蟲、林燈蛾、巨木狼（群毆）、古樹鹿（中型）、棘蔓豹（中型兇猛）；兇猛比例 20%（≤ 30%）。
+- **新素材、裝備與料理**（`data/creatures.json`、`data/cooking.json`）：新增 7 項素材／食材（琥珀汁、林絨毛、木紋羽、翠葉刃、古木角、靈木皮、黑松露）、4 把木屬性武器（翠葉單手劍、林影雙刃刀、木羽獵人弓、古角騎士槍）、靈木防具套裝 4 件＋古木圓盾，以及 2 道料理（琥珀花茶、松露濃湯、松露烤餅共 3 道）。
+- **檢查與預覽頁**（`tools/check_data.py`、`tools/creature-preview.html`）：支援 `forest`/`coast`/`desert`/`swamp` 四種新地形檢查與分頁篩選。
+
+### 測試結果
+- `python -I tools/build_plants.py`：共 51 種植物（`forest: 9`, `density: 0.21`）。
+- `python -I tools/build_creatures.py`：共 166 種生物、202 項新物品、42 道料理。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A31 驗收修正 2 題）
 
 ### 完成項目
