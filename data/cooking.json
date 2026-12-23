@@ -1405,6 +1405,70 @@
       "unlock": "discover",
       "desc": "將鮮海魚與煎蛋捲入穀餅中的海岸便當，經驗加成！",
       "dex": "魚肉搭配雞蛋與澱粉，能同時補充蛋白質與日常活動所需能量。"
+    },
+    {
+      "id": "cook_cactus_juice",
+      "name": "沙果冰茶",
+      "ingredients": [
+        {
+          "id": "cactus_fruit",
+          "count": 2
+        },
+        {
+          "id": "honey_pot",
+          "count": 1
+        },
+        {
+          "id": "wild_herb",
+          "count": 1
+        }
+      ],
+      "station": "pot",
+      "food": 4,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "heat",
+          "value": 30,
+          "duration": 180
+        }
+      ],
+      "rarity": 1,
+      "unlock": "discover",
+      "desc": "仙人果榨汁加入蜂蜜的冰涼飲品，在沙漠對抗酷熱！",
+      "dex": "沙漠水果富含維生素C與水分，高溫流汗時補充特別有益。"
+    },
+    {
+      "id": "cook_cactus_jam",
+      "name": "沙果蜜餅",
+      "ingredients": [
+        {
+          "id": "cactus_fruit",
+          "count": 1
+        },
+        {
+          "id": "wheat_ear",
+          "count": 2
+        },
+        {
+          "id": "fresh_milk",
+          "count": 1
+        }
+      ],
+      "station": "campfire",
+      "food": 6,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "stamina",
+          "value": 22,
+          "duration": 150
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "抹上仙人果醬的香酥烤餅，補充長途旅行體力。",
+      "dex": "果糖與全麥碳水化合物結合，能快速補充運動後消耗的能量。"
     }
   ],
   "newIngredients": [

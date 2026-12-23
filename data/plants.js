@@ -1775,5 +1775,278 @@ export const PLANTS = [
       "d": "#1f705a"
     },
     "self": true
+  },
+  {
+    "id": "sandcactus",
+    "name": "沙球掌",
+    "biome": "desert",
+    "density": 0.012,
+    "pattern": [
+      "......pppp......",
+      ".....ppccpp.....",
+      "....g.gggg.g....",
+      "....gggggggg....",
+      "....g.gggg.g....",
+      "....g.gddg.g....",
+      "......gddg......",
+      "......gddg......",
+      "......gggg......"
+    ],
+    "palette": {
+      "p": "#ff7597",
+      "c": "#ffe36e",
+      "g": "#4fa84c",
+      "d": "#2c6b2d"
+    },
+    "drops": [
+      {
+        "id": "dew_drop",
+        "min": 1,
+        "max": 1,
+        "chance": 0.45
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "desertlily",
+    "name": "沙百合",
+    "biome": "desert",
+    "density": 0.008,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#fff3c4",
+      "c": "#f29f3d",
+      "s": "#6e9649",
+      "l": "#9ac26b"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "camelthorn",
+    "name": "駱駝刺",
+    "biome": "desert",
+    "density": 0.012,
+    "pattern": [
+      ".....a.......a..",
+      "..a..a...a...a..",
+      "..a..ab..a..ba..",
+      "..ab.ab..ab.ba..",
+      ".bab.ab.bab.bab.",
+      ".bab.abbbab.bab.",
+      ".babbabbbabbbab.",
+      "bbabbabbbabbbabb"
+    ],
+    "palette": {
+      "a": "#c2b26b",
+      "b": "#7d703b"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "sunaloe",
+    "name": "金蘆薈",
+    "biome": "desert",
+    "density": 0.01,
+    "pattern": [
+      "..a..........a..",
+      ".aab........baa.",
+      ".aabb..aa..bbaa.",
+      "..aabbabbaabaa..",
+      "...abbbabbba....",
+      "..aaabbbbbaaa...",
+      "..abbbbbbbbbb...",
+      "...bbbbbbbbbb..."
+    ],
+    "palette": {
+      "a": "#7dc76f",
+      "b": "#438547"
+    },
+    "drops": [
+      {
+        "id": "dew_drop",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "tumblebush",
+    "name": "風滾草",
+    "biome": "desert",
+    "density": 0.012,
+    "pattern": [
+      "................",
+      ".....aaaa.......",
+      "...aaacccaa.....",
+      "..aaccccccaab...",
+      ".aaacbbbbbaabb..",
+      ".bbbbbbbbbbbbb..",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    "palette": {
+      "a": "#d4b878",
+      "b": "#8f7440",
+      "c": "#ead6a4"
+    },
+    "drops": [
+      {
+        "id": "wheat_ear",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "oasisreed",
+    "name": "綠洲蘆",
+    "biome": "desert",
+    "density": 0.006,
+    "pattern": [
+      "..y....y....y...",
+      ".yy...yy...yy...",
+      ".yy...yy...yy...",
+      "..yy...yy...yy..",
+      "..s....s....s...",
+      "..s....s....s...",
+      "..s...s.s...s...",
+      ".s....s..s...s..",
+      ".s...s...s....s."
+    ],
+    "palette": {
+      "y": "#e8d06b",
+      "s": "#5da653"
+    },
+    "drops": [
+      {
+        "id": "wheat_ear",
+        "min": 1,
+        "max": 2,
+        "chance": 0.7
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "dunesage",
+    "name": "沙鼠尾",
+    "biome": "desert",
+    "density": 0.006,
+    "pattern": [
+      "......ll..ll....",
+      ".....lllllll....",
+      "....ll..s..ll...",
+      "........s.......",
+      "....ll..s.......",
+      "...llll.s..ll...",
+      ".....ll.s.lll...",
+      "........s......."
+    ],
+    "palette": {
+      "l": "#98b88c",
+      "s": "#566e4e"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.65
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "moonagave",
+    "name": "夜龍舌",
+    "biome": "desert",
+    "density": 0.005,
+    "light": 4,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#9ae8d8",
+      "b": "#448f88"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "miragebud",
+    "name": "幻沙花",
+    "biome": "desert",
+    "density": 0.004,
+    "light": 5,
+    "pattern": [
+      "...ppp....ppp...",
+      "..ppcpp..ppcpp..",
+      "...ppp....ppp...",
+      "....s......s....",
+      "....s..ll..s....",
+      "....sl.ss.ls....",
+      ".....ssssss.....",
+      ".......ss.......",
+      ".......ss......."
+    ],
+    "palette": {
+      "p": "#ffb36b",
+      "c": "#fff2a6",
+      "s": "#6e8c48",
+      "l": "#9dbf6b"
+    },
+    "drops": [
+      {
+        "id": "chili_pod",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
   }
 ];

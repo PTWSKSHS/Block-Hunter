@@ -60728,6 +60728,3419 @@
         }
       ],
       "desc": "棲息在海濱礁岩的半水棲巨獸，全身覆滿閃亮藍鱗。"
+    },
+    {
+      "id": "sand_camel",
+      "name": "沙峰駝",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "flee",
+      "hp": 20,
+      "damage": 0,
+      "speed": 3.1,
+      "flying": false,
+      "time": "day",
+      "spawnWeight": 7,
+      "group": [
+        1,
+        2
+      ],
+      "attack": {
+        "range": 1.2,
+        "cooldown": 1.2,
+        "windup": 0.4
+      },
+      "model": {
+        "radius": 0.45,
+        "height": 0.95,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.44,
+              0.36,
+              0.68
+            ],
+            "pos": [
+              0,
+              0.44,
+              0
+            ],
+            "color": "#d9b26f",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.36,
+              0.28,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.02,
+              0.24
+            ],
+            "color": "#8c6632",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.22,
+              0.1,
+              0.48
+            ],
+            "pos": [
+              0,
+              0.2,
+              -0.02
+            ],
+            "color": "#a67b3d",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.32,
+              0.3,
+              0.32
+            ],
+            "pos": [
+              0,
+              0.22,
+              0.42
+            ],
+            "color": "#d9b26f",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              -0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#8c6632",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#8c6632",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#8c6632",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#8c6632",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.18,
+              0.14,
+              0.16
+            ],
+            "pos": [
+              0,
+              -0.04,
+              0.2
+            ],
+            "color": "#a67b3d",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              -0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#a67b3d",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              18
+            ]
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#a67b3d",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              -18
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.44
+            ],
+            "pos": [
+              0,
+              0.04,
+              -0.48
+            ],
+            "color": "#a67b3d",
+            "anim": "tailWag",
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              75,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "desert_hide",
+          "min": 1,
+          "max": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "cactus_fruit",
+          "min": 1,
+          "max": 2,
+          "chance": 0.7
+        }
+      ],
+      "produce": {
+        "id": "fresh_milk",
+        "count": 1,
+        "every": 260
+      },
+      "desc": "駝峰能儲存養分的沙漠小駱駝，可以用栓繩帶回家養，定期產奶。"
+    },
+    {
+      "id": "oasis_jerboa",
+      "name": "沙跳鼠",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "flee",
+      "hp": 10,
+      "damage": 0,
+      "speed": 4.3,
+      "flying": false,
+      "time": "night",
+      "spawnWeight": 8,
+      "group": [
+        1,
+        3
+      ],
+      "attack": {
+        "range": 1.1,
+        "cooldown": 1.2,
+        "windup": 0.35
+      },
+      "model": {
+        "radius": 0.45,
+        "height": 0.95,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.44,
+              0.36,
+              0.68
+            ],
+            "pos": [
+              0,
+              0.44,
+              0
+            ],
+            "color": "#e0c492",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.36,
+              0.28,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.02,
+              0.24
+            ],
+            "color": "#b5925b",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.22,
+              0.1,
+              0.48
+            ],
+            "pos": [
+              0,
+              0.2,
+              -0.02
+            ],
+            "color": "#f5e1b8",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.32,
+              0.3,
+              0.32
+            ],
+            "pos": [
+              0,
+              0.22,
+              0.42
+            ],
+            "color": "#e0c492",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              -0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#b5925b",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#b5925b",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#b5925b",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#b5925b",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.18,
+              0.14,
+              0.16
+            ],
+            "pos": [
+              0,
+              -0.04,
+              0.2
+            ],
+            "color": "#f5e1b8",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              -0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#f5e1b8",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              18
+            ]
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#f5e1b8",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              -18
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.44
+            ],
+            "pos": [
+              0,
+              0.04,
+              -0.48
+            ],
+            "color": "#f5e1b8",
+            "anim": "tailWag",
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              75,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "sand_pelt",
+          "min": 1,
+          "max": 1,
+          "chance": 0.8
+        },
+        {
+          "id": "cactus_fruit",
+          "min": 1,
+          "max": 1,
+          "chance": 0.5
+        }
+      ],
+      "desc": "夜晚在沙丘間跳躍覓食的長耳小跳鼠，聽覺極為敏銳。"
+    },
+    {
+      "id": "dune_fox",
+      "name": "大耳狐",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "wind",
+      "temper": "flee",
+      "hp": 14,
+      "damage": 0,
+      "speed": 4.0,
+      "flying": false,
+      "time": "night",
+      "spawnWeight": 7,
+      "group": [
+        1,
+        2
+      ],
+      "attack": {
+        "range": 1.2,
+        "cooldown": 1.2,
+        "windup": 0.35
+      },
+      "model": {
+        "radius": 0.45,
+        "height": 0.95,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.44,
+              0.36,
+              0.68
+            ],
+            "pos": [
+              0,
+              0.44,
+              0
+            ],
+            "color": "#f0d49c",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.36,
+              0.28,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.02,
+              0.24
+            ],
+            "color": "#b88f52",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.22,
+              0.1,
+              0.48
+            ],
+            "pos": [
+              0,
+              0.2,
+              -0.02
+            ],
+            "color": "#fff0cc",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.32,
+              0.3,
+              0.32
+            ],
+            "pos": [
+              0,
+              0.22,
+              0.42
+            ],
+            "color": "#f0d49c",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              -0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#b88f52",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#b88f52",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#b88f52",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#b88f52",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.18,
+              0.14,
+              0.16
+            ],
+            "pos": [
+              0,
+              -0.04,
+              0.2
+            ],
+            "color": "#fff0cc",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              -0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#fff0cc",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              18
+            ]
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#fff0cc",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              -18
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "sphere",
+            "size": [
+              0.22,
+              0.28,
+              0.34
+            ],
+            "pos": [
+              0,
+              0.16,
+              -0.46
+            ],
+            "color": "#fff0cc",
+            "anim": "tailWag",
+            "parent": "body"
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "sand_pelt",
+          "min": 1,
+          "max": 2,
+          "chance": 0.85
+        },
+        {
+          "id": "desert_hide",
+          "min": 1,
+          "max": 1,
+          "chance": 0.4
+        }
+      ],
+      "desc": "雙耳寬大能散熱的夜行沙漠狐，夜間才出來活動。"
+    },
+    {
+      "id": "sun_scarab",
+      "name": "金甲蟲",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "retaliate",
+      "hp": 22,
+      "damage": 2,
+      "speed": 2.5,
+      "flying": false,
+      "time": "day",
+      "spawnWeight": 6,
+      "group": [
+        1,
+        2
+      ],
+      "attack": {
+        "range": 1.3,
+        "cooldown": 1.3,
+        "windup": 0.45
+      },
+      "model": {
+        "radius": 0.42,
+        "height": 0.72,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "sphere",
+            "size": [
+              0.36,
+              0.26,
+              0.56
+            ],
+            "pos": [
+              0,
+              0.32,
+              0
+            ],
+            "color": "#c9942a",
+            "anim": "bob"
+          },
+          {
+            "id": "shell",
+            "shape": "box",
+            "size": [
+              0.34,
+              0.14,
+              0.44
+            ],
+            "pos": [
+              0,
+              0.12,
+              -0.02
+            ],
+            "color": "#ffe066",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.24,
+              0.22,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.1,
+              0.34
+            ],
+            "color": "#c9942a",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.07,
+              0.07,
+              0.05
+            ],
+            "pos": [
+              -0.1,
+              0.05,
+              0.11
+            ],
+            "color": "#66f2ff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.07,
+              0.07,
+              0.05
+            ],
+            "pos": [
+              0.1,
+              0.05,
+              0.11
+            ],
+            "color": "#66f2ff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "antL",
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.22,
+              0.03
+            ],
+            "pos": [
+              -0.07,
+              0.18,
+              0.08
+            ],
+            "color": "#7a5416",
+            "anim": "none",
+            "parent": "head",
+            "top": 0.4,
+            "rot": [
+              25,
+              0,
+              15
+            ]
+          },
+          {
+            "id": "antR",
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.22,
+              0.03
+            ],
+            "pos": [
+              0.07,
+              0.18,
+              0.08
+            ],
+            "color": "#7a5416",
+            "anim": "none",
+            "parent": "head",
+            "top": 0.4,
+            "rot": [
+              25,
+              0,
+              -15
+            ]
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              -0.2,
+              0.12,
+              0.18
+            ],
+            "color": "#7a5416",
+            "anim": "legSwing",
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              20
+            ]
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              0.2,
+              0.12,
+              0.18
+            ],
+            "color": "#7a5416",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              -0.2,
+              0.12,
+              -0.18
+            ],
+            "color": "#7a5416",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              20
+            ]
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              0.2,
+              0.12,
+              -0.18
+            ],
+            "color": "#7a5416",
+            "anim": "legSwing",
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              -20
+            ]
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "amber_carapace",
+          "min": 1,
+          "max": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "stone_hide",
+          "min": 1,
+          "max": 1,
+          "chance": 0.4
+        }
+      ],
+      "desc": "外殼閃耀金色光澤的沙漠甲蟲，受驚時會用角頂撞敵人。"
+    },
+    {
+      "id": "sand_scorp",
+      "name": "沙尾蠍",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "hostile",
+      "hp": 24,
+      "damage": 3,
+      "speed": 3.3,
+      "flying": false,
+      "time": "night",
+      "spawnWeight": 5,
+      "group": [
+        1,
+        2
+      ],
+      "attack": {
+        "range": 1.6,
+        "cooldown": 1.1,
+        "windup": 0.45
+      },
+      "model": {
+        "radius": 0.42,
+        "height": 0.72,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "sphere",
+            "size": [
+              0.36,
+              0.26,
+              0.56
+            ],
+            "pos": [
+              0,
+              0.32,
+              0
+            ],
+            "color": "#8a5a32",
+            "anim": "bob"
+          },
+          {
+            "id": "shell",
+            "shape": "box",
+            "size": [
+              0.34,
+              0.14,
+              0.44
+            ],
+            "pos": [
+              0,
+              0.12,
+              -0.02
+            ],
+            "color": "#d98c3a",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.24,
+              0.22,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.1,
+              0.34
+            ],
+            "color": "#8a5a32",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.07,
+              0.07,
+              0.05
+            ],
+            "pos": [
+              -0.1,
+              0.05,
+              0.11
+            ],
+            "color": "#ff6644",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.07,
+              0.07,
+              0.05
+            ],
+            "pos": [
+              0.1,
+              0.05,
+              0.11
+            ],
+            "color": "#ff6644",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "antL",
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.22,
+              0.03
+            ],
+            "pos": [
+              -0.07,
+              0.18,
+              0.08
+            ],
+            "color": "#4d2f16",
+            "anim": "none",
+            "parent": "head",
+            "top": 0.4,
+            "rot": [
+              25,
+              0,
+              15
+            ]
+          },
+          {
+            "id": "antR",
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.22,
+              0.03
+            ],
+            "pos": [
+              0.07,
+              0.18,
+              0.08
+            ],
+            "color": "#4d2f16",
+            "anim": "none",
+            "parent": "head",
+            "top": 0.4,
+            "rot": [
+              25,
+              0,
+              -15
+            ]
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              -0.2,
+              0.12,
+              0.18
+            ],
+            "color": "#4d2f16",
+            "anim": "legSwing",
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              20
+            ]
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              0.2,
+              0.12,
+              0.18
+            ],
+            "color": "#4d2f16",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              -0.2,
+              0.12,
+              -0.18
+            ],
+            "color": "#4d2f16",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              20
+            ]
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.22,
+              0.06
+            ],
+            "pos": [
+              0.2,
+              0.12,
+              -0.18
+            ],
+            "color": "#4d2f16",
+            "anim": "legSwing",
+            "top": 0.6,
+            "rot": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "id": "bladeL",
+            "shape": "cone",
+            "size": [
+              0.06,
+              0.34,
+              0.14
+            ],
+            "pos": [
+              -0.22,
+              0.04,
+              0.32
+            ],
+            "color": "#d98c3a",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              60,
+              0,
+              10
+            ]
+          },
+          {
+            "id": "bladeR",
+            "shape": "cone",
+            "size": [
+              0.06,
+              0.34,
+              0.14
+            ],
+            "pos": [
+              0.22,
+              0.04,
+              0.32
+            ],
+            "color": "#d98c3a",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              60,
+              0,
+              -10
+            ]
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "scorp_stinger",
+          "min": 1,
+          "max": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "amber_carapace",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45
+        }
+      ],
+      "desc": "夜晚出沒沙丘的沙漠蠍子，尾針銳利會主動攻擊旅人。"
+    },
+    {
+      "id": "cactus_owl",
+      "name": "掌穴鴞",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "wind",
+      "temper": "retaliate",
+      "hp": 15,
+      "damage": 2,
+      "speed": 3.5,
+      "flying": true,
+      "time": "night",
+      "spawnWeight": 6,
+      "group": [
+        1,
+        2
+      ],
+      "attack": {
+        "range": 1.4,
+        "cooldown": 1.2,
+        "windup": 0.4
+      },
+      "model": {
+        "radius": 0.4,
+        "height": 0.85,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "sphere",
+            "size": [
+              0.34,
+              0.36,
+              0.46
+            ],
+            "pos": [
+              0,
+              0.5,
+              0
+            ],
+            "color": "#c2a16b",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.28,
+              0.24,
+              0.24
+            ],
+            "pos": [
+              0,
+              -0.04,
+              0.14
+            ],
+            "color": "#f2dfb8",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "sphere",
+            "size": [
+              0.28,
+              0.26,
+              0.28
+            ],
+            "pos": [
+              0,
+              0.22,
+              0.22
+            ],
+            "color": "#c2a16b",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "beak",
+            "shape": "cone",
+            "size": [
+              0.1,
+              0.09,
+              0.16
+            ],
+            "pos": [
+              0,
+              -0.02,
+              0.16
+            ],
+            "color": "#f2dfb8",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "tuftL",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.16,
+              0.08
+            ],
+            "pos": [
+              -0.11,
+              0.16,
+              0
+            ],
+            "color": "#8c693e",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              0,
+              0,
+              20
+            ]
+          },
+          {
+            "id": "tuftR",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.16,
+              0.08
+            ],
+            "pos": [
+              0.11,
+              0.16,
+              0
+            ],
+            "color": "#8c693e",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              0,
+              0,
+              -20
+            ]
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.07,
+              0.07,
+              0.04
+            ],
+            "pos": [
+              -0.1,
+              0.04,
+              0.13
+            ],
+            "color": "#ffd447",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.07,
+              0.07,
+              0.04
+            ],
+            "pos": [
+              0.1,
+              0.04,
+              0.13
+            ],
+            "color": "#ffd447",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "wingL",
+            "shape": "box",
+            "size": [
+              0.54,
+              0.05,
+              0.34
+            ],
+            "pos": [
+              -0.38,
+              0.06,
+              0
+            ],
+            "color": "#8c693e",
+            "anim": "wingFlap",
+            "parent": "body"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              0.54,
+              0.05,
+              0.34
+            ],
+            "pos": [
+              0.38,
+              0.06,
+              0
+            ],
+            "color": "#8c693e",
+            "anim": "wingFlap",
+            "parent": "body"
+          },
+          {
+            "id": "tail",
+            "shape": "box",
+            "size": [
+              0.24,
+              0.05,
+              0.3
+            ],
+            "pos": [
+              0,
+              0.02,
+              -0.34
+            ],
+            "color": "#8c693e",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -14,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "legL",
+            "shape": "cylinder",
+            "size": [
+              0.07,
+              0.2,
+              0.07
+            ],
+            "pos": [
+              -0.09,
+              0.14,
+              0.02
+            ],
+            "color": "#f2dfb8",
+            "anim": "legSwing",
+            "top": 0.65
+          },
+          {
+            "id": "legR",
+            "shape": "cylinder",
+            "size": [
+              0.07,
+              0.2,
+              0.07
+            ],
+            "pos": [
+              0.09,
+              0.14,
+              0.02
+            ],
+            "color": "#f2dfb8",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.65
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "sand_feather",
+          "min": 1,
+          "max": 2,
+          "chance": 0.85
+        },
+        {
+          "id": "soft_down",
+          "min": 1,
+          "max": 1,
+          "chance": 0.4
+        }
+      ],
+      "desc": "築巢在巨型仙人掌上的夜行小貓頭鷹，日出後便躲回樹洞。"
+    },
+    {
+      "id": "horned_viper",
+      "name": "角沙蛇",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "retaliate",
+      "hp": 20,
+      "damage": 3,
+      "speed": 3.4,
+      "flying": false,
+      "time": "day",
+      "spawnWeight": 5,
+      "group": [
+        1,
+        2
+      ],
+      "attack": {
+        "range": 1.5,
+        "cooldown": 1.2,
+        "windup": 0.4
+      },
+      "model": {
+        "radius": 0.45,
+        "height": 0.95,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.44,
+              0.36,
+              0.68
+            ],
+            "pos": [
+              0,
+              0.44,
+              0
+            ],
+            "color": "#ccb07a",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.36,
+              0.28,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.02,
+              0.24
+            ],
+            "color": "#755a2e",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.22,
+              0.1,
+              0.48
+            ],
+            "pos": [
+              0,
+              0.2,
+              -0.02
+            ],
+            "color": "#9e7d47",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.32,
+              0.3,
+              0.32
+            ],
+            "pos": [
+              0,
+              0.22,
+              0.42
+            ],
+            "color": "#ccb07a",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              -0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffffff",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#755a2e",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#755a2e",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#755a2e",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#755a2e",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.18,
+              0.14,
+              0.16
+            ],
+            "pos": [
+              0,
+              -0.04,
+              0.2
+            ],
+            "color": "#9e7d47",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.06,
+              0.26,
+              0.06
+            ],
+            "pos": [
+              -0.1,
+              0.26,
+              0.02
+            ],
+            "color": "#9e7d47",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              12,
+              0,
+              22
+            ]
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.06,
+              0.26,
+              0.06
+            ],
+            "pos": [
+              0.1,
+              0.26,
+              0.02
+            ],
+            "color": "#9e7d47",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              12,
+              0,
+              -22
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.44
+            ],
+            "pos": [
+              0,
+              0.04,
+              -0.48
+            ],
+            "color": "#9e7d47",
+            "anim": "tailWag",
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              75,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "desert_hide",
+          "min": 1,
+          "max": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "scorp_stinger",
+          "min": 1,
+          "max": 1,
+          "chance": 0.4
+        }
+      ],
+      "desc": "頭頂長有小角的沙地爬蟲，受到威脅時會迅速反擊。"
+    },
+    {
+      "id": "jackal_pack",
+      "name": "沙狼群",
+      "size": "small",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "pack",
+      "hp": 22,
+      "damage": 2,
+      "speed": 3.8,
+      "flying": false,
+      "time": "any",
+      "spawnWeight": 5,
+      "group": [
+        2,
+        3
+      ],
+      "attack": {
+        "range": 1.5,
+        "cooldown": 1.1,
+        "windup": 0.4
+      },
+      "model": {
+        "radius": 0.45,
+        "height": 0.95,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.44,
+              0.36,
+              0.68
+            ],
+            "pos": [
+              0,
+              0.44,
+              0
+            ],
+            "color": "#b88b4f",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.36,
+              0.28,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.02,
+              0.24
+            ],
+            "color": "#8a6434",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.22,
+              0.1,
+              0.48
+            ],
+            "pos": [
+              0,
+              0.2,
+              -0.02
+            ],
+            "color": "#6b4d27",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.32,
+              0.3,
+              0.32
+            ],
+            "pos": [
+              0,
+              0.22,
+              0.42
+            ],
+            "color": "#b88b4f",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              -0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffe066",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.06,
+              0.06,
+              0.04
+            ],
+            "pos": [
+              0.1,
+              0.06,
+              0.16
+            ],
+            "color": "#ffe066",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#8a6434",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              0.24
+            ],
+            "color": "#8a6434",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              -0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#8a6434",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.3,
+              0.12
+            ],
+            "pos": [
+              0.15,
+              0.15,
+              -0.24
+            ],
+            "color": "#8a6434",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.18,
+              0.14,
+              0.16
+            ],
+            "pos": [
+              0,
+              -0.04,
+              0.2
+            ],
+            "color": "#6b4d27",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              -0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#6b4d27",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              18
+            ]
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.08,
+              0.18,
+              0.06
+            ],
+            "pos": [
+              0.14,
+              0.18,
+              -0.02
+            ],
+            "color": "#6b4d27",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              -18
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.44
+            ],
+            "pos": [
+              0,
+              0.04,
+              -0.48
+            ],
+            "color": "#6b4d27",
+            "anim": "tailWag",
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              75,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "raw_meat",
+          "min": 1,
+          "max": 2,
+          "chance": 0.8
+        },
+        {
+          "id": "sand_pelt",
+          "min": 1,
+          "max": 2,
+          "chance": 0.7
+        }
+      ],
+      "desc": "成群在黃沙大漠巡游的沙狼，擅長包圍獵物。"
+    },
+    {
+      "id": "dune_drake",
+      "name": "沙丘龍",
+      "size": "medium",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "retaliate",
+      "hp": 115,
+      "damage": 5,
+      "speed": 3.2,
+      "flying": false,
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "attack": {
+        "range": 2.3,
+        "cooldown": 1.4,
+        "windup": 0.6
+      },
+      "model": {
+        "radius": 0.7424999999999999,
+        "height": 1.5675,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.726,
+              0.594,
+              1.122
+            ],
+            "pos": [
+              0,
+              0.726,
+              0
+            ],
+            "color": "#c99a52",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.594,
+              0.462,
+              0.39599999999999996
+            ],
+            "pos": [
+              0,
+              0.033,
+              0.39599999999999996
+            ],
+            "color": "#87602a",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.363,
+              0.165,
+              0.7919999999999999
+            ],
+            "pos": [
+              0,
+              0.33,
+              -0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.528,
+              0.49499999999999994,
+              0.528
+            ],
+            "pos": [
+              0,
+              0.363,
+              0.693
+            ],
+            "color": "#c99a52",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.09899999999999999,
+              0.09899999999999999,
+              0.066
+            ],
+            "pos": [
+              -0.165,
+              0.09899999999999999,
+              0.264
+            ],
+            "color": "#ff8833",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.09899999999999999,
+              0.09899999999999999,
+              0.066
+            ],
+            "pos": [
+              0.165,
+              0.09899999999999999,
+              0.264
+            ],
+            "color": "#ff8833",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              -0.24749999999999997,
+              0.24749999999999997,
+              0.39599999999999996
+            ],
+            "color": "#87602a",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              0.24749999999999997,
+              0.24749999999999997,
+              0.39599999999999996
+            ],
+            "color": "#87602a",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              -0.24749999999999997,
+              0.24749999999999997,
+              -0.39599999999999996
+            ],
+            "color": "#87602a",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              0.24749999999999997,
+              0.24749999999999997,
+              -0.39599999999999996
+            ],
+            "color": "#87602a",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.297,
+              0.231,
+              0.264
+            ],
+            "pos": [
+              0,
+              -0.066,
+              0.33
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.132,
+              0.297,
+              0.09899999999999999
+            ],
+            "pos": [
+              -0.231,
+              0.297,
+              -0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              18
+            ]
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.132,
+              0.297,
+              0.09899999999999999
+            ],
+            "pos": [
+              0.231,
+              0.297,
+              -0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              -18
+            ]
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.09899999999999999,
+              0.429,
+              0.09899999999999999
+            ],
+            "pos": [
+              -0.165,
+              0.429,
+              0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              12,
+              0,
+              22
+            ]
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.09899999999999999,
+              0.429,
+              0.09899999999999999
+            ],
+            "pos": [
+              0.165,
+              0.429,
+              0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              12,
+              0,
+              -22
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.165,
+              0.165,
+              0.726
+            ],
+            "pos": [
+              0,
+              0.066,
+              -0.7919999999999999
+            ],
+            "color": "#ffe08a",
+            "anim": "tailWag",
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              75,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "shldrL",
+            "shape": "box",
+            "size": [
+              0.363,
+              0.363,
+              0.39599999999999996
+            ],
+            "pos": [
+              -0.39599999999999996,
+              0.09899999999999999,
+              0.363
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "shldrR",
+            "shape": "box",
+            "size": [
+              0.363,
+              0.363,
+              0.39599999999999996
+            ],
+            "pos": [
+              0.39599999999999996,
+              0.09899999999999999,
+              0.363
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "crest1",
+            "shape": "cone",
+            "size": [
+              0.165,
+              0.297,
+              0.19799999999999998
+            ],
+            "pos": [
+              0,
+              0.39599999999999996,
+              0.264
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -15,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "crest2",
+            "shape": "cone",
+            "size": [
+              0.1485,
+              0.264,
+              0.165
+            ],
+            "pos": [
+              0,
+              0.363,
+              -0.066
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -18,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "crest3",
+            "shape": "cone",
+            "size": [
+              0.132,
+              0.231,
+              0.1485
+            ],
+            "pos": [
+              0,
+              0.33,
+              -0.363
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -22,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "hoofFL",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "legFL"
+          },
+          {
+            "id": "hoofFR",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "legFR"
+          },
+          {
+            "id": "hoofBL",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "legBL"
+          },
+          {
+            "id": "hoofBR",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#ffe08a",
+            "anim": "none",
+            "parent": "legBR"
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "dune_core",
+          "min": 1,
+          "max": 2,
+          "chance": 0.9
+        },
+        {
+          "id": "amber_carapace",
+          "min": 1,
+          "max": 2,
+          "chance": 0.75
+        }
+      ],
+      "desc": "全身覆蓋金黃砂岩甲殼的中型沙龍，平時潛伏沙丘休眠。"
+    },
+    {
+      "id": "sand_basilisk",
+      "name": "沙暴蜥",
+      "size": "medium",
+      "biomes": [
+        "desert"
+      ],
+      "element": "earth",
+      "temper": "hostile",
+      "hp": 120,
+      "damage": 6,
+      "speed": 3.7,
+      "flying": false,
+      "time": "any",
+      "spawnWeight": 2,
+      "group": [
+        1,
+        1
+      ],
+      "attack": {
+        "range": 2.2,
+        "cooldown": 1.3,
+        "windup": 0.55
+      },
+      "model": {
+        "radius": 0.7424999999999999,
+        "height": 1.5675,
+        "parts": [
+          {
+            "id": "body",
+            "shape": "box",
+            "size": [
+              0.726,
+              0.594,
+              1.122
+            ],
+            "pos": [
+              0,
+              0.726,
+              0
+            ],
+            "color": "#8a6232",
+            "anim": "bob"
+          },
+          {
+            "id": "chest",
+            "shape": "box",
+            "size": [
+              0.594,
+              0.462,
+              0.39599999999999996
+            ],
+            "pos": [
+              0,
+              0.033,
+              0.39599999999999996
+            ],
+            "color": "#523819",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "back_ridge",
+            "shape": "box",
+            "size": [
+              0.363,
+              0.165,
+              0.7919999999999999
+            ],
+            "pos": [
+              0,
+              0.33,
+              -0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "head",
+            "shape": "box",
+            "size": [
+              0.528,
+              0.49499999999999994,
+              0.528
+            ],
+            "pos": [
+              0,
+              0.363,
+              0.693
+            ],
+            "color": "#8a6232",
+            "anim": "headLook",
+            "parent": "body"
+          },
+          {
+            "id": "eyeL",
+            "shape": "sphere",
+            "size": [
+              0.09899999999999999,
+              0.09899999999999999,
+              0.066
+            ],
+            "pos": [
+              -0.165,
+              0.09899999999999999,
+              0.264
+            ],
+            "color": "#ff5533",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "eyeR",
+            "shape": "sphere",
+            "size": [
+              0.09899999999999999,
+              0.09899999999999999,
+              0.066
+            ],
+            "pos": [
+              0.165,
+              0.09899999999999999,
+              0.264
+            ],
+            "color": "#ff5533",
+            "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              -0.24749999999999997,
+              0.24749999999999997,
+              0.39599999999999996
+            ],
+            "color": "#523819",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              0.24749999999999997,
+              0.24749999999999997,
+              0.39599999999999996
+            ],
+            "color": "#523819",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              -0.24749999999999997,
+              0.24749999999999997,
+              -0.39599999999999996
+            ],
+            "color": "#523819",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.75
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.19799999999999998,
+              0.49499999999999994,
+              0.19799999999999998
+            ],
+            "pos": [
+              0.24749999999999997,
+              0.24749999999999997,
+              -0.39599999999999996
+            ],
+            "color": "#523819",
+            "anim": "legSwing",
+            "top": 0.75
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.297,
+              0.231,
+              0.264
+            ],
+            "pos": [
+              0,
+              -0.066,
+              0.33
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "earL",
+            "shape": "cone",
+            "size": [
+              0.132,
+              0.297,
+              0.09899999999999999
+            ],
+            "pos": [
+              -0.231,
+              0.297,
+              -0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              18
+            ]
+          },
+          {
+            "id": "earR",
+            "shape": "cone",
+            "size": [
+              0.132,
+              0.297,
+              0.09899999999999999
+            ],
+            "pos": [
+              0.231,
+              0.297,
+              -0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -10,
+              0,
+              -18
+            ]
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.09899999999999999,
+              0.429,
+              0.09899999999999999
+            ],
+            "pos": [
+              -0.165,
+              0.429,
+              0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              12,
+              0,
+              22
+            ]
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.09899999999999999,
+              0.429,
+              0.09899999999999999
+            ],
+            "pos": [
+              0.165,
+              0.429,
+              0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              12,
+              0,
+              -22
+            ]
+          },
+          {
+            "id": "tail",
+            "shape": "cylinder",
+            "size": [
+              0.165,
+              0.165,
+              0.726
+            ],
+            "pos": [
+              0,
+              0.066,
+              -0.7919999999999999
+            ],
+            "color": "#f2b84b",
+            "anim": "tailWag",
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              75,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "shldrL",
+            "shape": "box",
+            "size": [
+              0.363,
+              0.363,
+              0.39599999999999996
+            ],
+            "pos": [
+              -0.39599999999999996,
+              0.09899999999999999,
+              0.363
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "shldrR",
+            "shape": "box",
+            "size": [
+              0.363,
+              0.363,
+              0.39599999999999996
+            ],
+            "pos": [
+              0.39599999999999996,
+              0.09899999999999999,
+              0.363
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "crest1",
+            "shape": "cone",
+            "size": [
+              0.165,
+              0.297,
+              0.19799999999999998
+            ],
+            "pos": [
+              0,
+              0.39599999999999996,
+              0.264
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -15,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "crest2",
+            "shape": "cone",
+            "size": [
+              0.1485,
+              0.264,
+              0.165
+            ],
+            "pos": [
+              0,
+              0.363,
+              -0.066
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -18,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "crest3",
+            "shape": "cone",
+            "size": [
+              0.132,
+              0.231,
+              0.1485
+            ],
+            "pos": [
+              0,
+              0.33,
+              -0.363
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "body",
+            "rot": [
+              -22,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "hoofFL",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "legFL"
+          },
+          {
+            "id": "hoofFR",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "legFR"
+          },
+          {
+            "id": "hoofBL",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "legBL"
+          },
+          {
+            "id": "hoofBR",
+            "shape": "box",
+            "size": [
+              0.231,
+              0.132,
+              0.231
+            ],
+            "pos": [
+              0,
+              -0.231,
+              0.033
+            ],
+            "color": "#f2b84b",
+            "anim": "none",
+            "parent": "legBR"
+          }
+        ]
+      },
+      "drops": [
+        {
+          "id": "dune_core",
+          "min": 1,
+          "max": 2,
+          "chance": 0.85
+        },
+        {
+          "id": "scorp_stinger",
+          "min": 1,
+          "max": 2,
+          "chance": 0.8
+        }
+      ],
+      "desc": "在沙漠風暴中狩獵的兇猛巨蜥，速度驚人。"
     }
   ],
   "newItems": [
@@ -67453,6 +70866,283 @@
         "color": "#3585a8"
       },
       "desc": "整片厚實海龜甲製成的水屬性圓盾。"
+    },
+    {
+      "id": "sand_pelt",
+      "name": "沙絨皮",
+      "type": "material",
+      "rarity": 1,
+      "stack": 99,
+      "icon": {
+        "shape": "lump",
+        "color": "#e0c492"
+      },
+      "desc": "柔軟隔熱的沙地獸毛皮，適合製作防曬護具。"
+    },
+    {
+      "id": "sand_feather",
+      "name": "沙紋羽",
+      "type": "material",
+      "rarity": 1,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#c2a16b"
+      },
+      "desc": "耐風沙的沙漠飛禽羽毛。"
+    },
+    {
+      "id": "desert_hide",
+      "name": "駝沙皮",
+      "type": "material",
+      "rarity": 2,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#b88b4f"
+      },
+      "desc": "厚實耐旱的沙漠皮革，可鍛造防具。"
+    },
+    {
+      "id": "amber_carapace",
+      "name": "金甲殼",
+      "type": "material",
+      "rarity": 2,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#e6b83a"
+      },
+      "desc": "閃耀金色光澤的堅硬甲殼，防禦極佳。"
+    },
+    {
+      "id": "scorp_stinger",
+      "name": "沙蠍針",
+      "type": "material",
+      "rarity": 2,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#d98c3a"
+      },
+      "desc": "沙尾蠍的彎曲尖刺，適合鍛造利刃。"
+    },
+    {
+      "id": "dune_core",
+      "name": "沙晶核",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "gem",
+        "color": "#ffe066"
+      },
+      "desc": "沙丘龍體內凝聚的土屬性結晶核心。"
+    },
+    {
+      "id": "cactus_fruit",
+      "name": "仙人果",
+      "type": "food",
+      "food": 4,
+      "heal": 3,
+      "rarity": 1,
+      "stack": 32,
+      "icon": {
+        "shape": "apple",
+        "color": "#ff7597"
+      },
+      "desc": "多汁解渴的沙漠紅果，可直接吃或做成飲品。"
+    },
+    {
+      "id": "desert_sword",
+      "name": "沙晶單手劍",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "weapon": {
+        "kind": "sword",
+        "damage": 11,
+        "speed": 0.4,
+        "range": 2.6,
+        "element": "earth",
+        "look": {
+          "blade": "#e6b83a",
+          "handle": "#755a2e",
+          "guard": "#c9942a",
+          "gem": "#ffe066"
+        }
+      },
+      "icon": {
+        "color": "#e6b83a"
+      },
+      "desc": "以沙晶核與金甲殼鍛造的土屬性單手劍。"
+    },
+    {
+      "id": "desert_katana",
+      "name": "蠍針長刃刀",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "weapon": {
+        "kind": "katana",
+        "damage": 12,
+        "speed": 0.45,
+        "range": 2.8,
+        "element": "earth",
+        "look": {
+          "blade": "#d98c3a",
+          "handle": "#4d2f16",
+          "guard": "#e6b83a",
+          "gem": "#ff6644"
+        }
+      },
+      "icon": {
+        "color": "#d98c3a"
+      },
+      "desc": "弧度如蠍尾的長刃刀，出手凌厲。"
+    },
+    {
+      "id": "desert_hammer",
+      "name": "沙岩重戰錘",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "weapon": {
+        "kind": "hammer",
+        "damage": 16,
+        "speed": 0.8,
+        "range": 2.9,
+        "element": "earth",
+        "look": {
+          "blade": "#c99a52",
+          "handle": "#755a2e",
+          "guard": "#ffe066",
+          "gem": "#ff8833"
+        }
+      },
+      "icon": {
+        "color": "#c99a52"
+      },
+      "desc": "沉重厚實的砂岩戰錘，砸擊威力驚人。"
+    },
+    {
+      "id": "desert_helm",
+      "name": "金沙頭盔",
+      "type": "armor",
+      "slot": "head",
+      "set": "desert",
+      "armor": 0.1,
+      "rarity": 2,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "icon": {
+        "shape": "scale",
+        "color": "#e6b83a"
+      },
+      "desc": "隔熱防沙的金甲殼頭盔。"
+    },
+    {
+      "id": "desert_chest",
+      "name": "金沙胸甲",
+      "type": "armor",
+      "slot": "body",
+      "set": "desert",
+      "armor": 0.15,
+      "rarity": 3,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "icon": {
+        "shape": "scale",
+        "color": "#e6b83a"
+      },
+      "desc": "嵌有沙晶核的土屬性胸甲，防禦穩固。"
+    },
+    {
+      "id": "desert_legs",
+      "name": "金沙護腿",
+      "type": "armor",
+      "slot": "legs",
+      "set": "desert",
+      "armor": 0.11,
+      "rarity": 2,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "icon": {
+        "shape": "leggings",
+        "color": "#e6b83a"
+      },
+      "desc": "駝沙皮與金甲殼拼接的護腿。"
+    },
+    {
+      "id": "desert_boots",
+      "name": "金沙戰靴",
+      "type": "armor",
+      "slot": "feet",
+      "set": "desert",
+      "armor": 0.08,
+      "rarity": 2,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "icon": {
+        "shape": "scale",
+        "color": "#e6b83a"
+      },
+      "desc": "適合在軟沙行走不打滑的沙漠戰靴。"
+    },
+    {
+      "id": "desert_shield",
+      "name": "金甲圓盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.04,
+      "weight": 5,
+      "rarity": 2,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 6
+      },
+      "shield": {
+        "block": 0.68,
+        "stamina": 16,
+        "look": {
+          "blade": "#e6b83a",
+          "handle": "#755a2e",
+          "guard": "#ffe066"
+        }
+      },
+      "icon": {
+        "shape": "shield",
+        "color": "#e6b83a"
+      },
+      "desc": "厚實金甲殼鍛造的土屬性圓盾。"
     }
   ],
   "recipes": {
@@ -69466,6 +73156,90 @@
           "turtle_shell": 3,
           "sea_pearl": 1
         }
+      },
+      {
+        "result": {
+          "id": "desert_sword",
+          "count": 1
+        },
+        "needs": {
+          "dune_core": 1,
+          "amber_carapace": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_katana",
+          "count": 1
+        },
+        "needs": {
+          "scorp_stinger": 2,
+          "amber_carapace": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_hammer",
+          "count": 1
+        },
+        "needs": {
+          "dune_core": 2,
+          "sand_feather": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_helm",
+          "count": 1
+        },
+        "needs": {
+          "amber_carapace": 2,
+          "sand_pelt": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_chest",
+          "count": 1
+        },
+        "needs": {
+          "dune_core": 1,
+          "amber_carapace": 3,
+          "desert_hide": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_legs",
+          "count": 1
+        },
+        "needs": {
+          "desert_hide": 2,
+          "amber_carapace": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_boots",
+          "count": 1
+        },
+        "needs": {
+          "desert_hide": 2,
+          "sand_pelt": 2
+        }
+      },
+      {
+        "result": {
+          "id": "desert_shield",
+          "count": 1
+        },
+        "needs": {
+          "amber_carapace": 3,
+          "dune_core": 1
+        }
       }
     ]
   },
@@ -69686,7 +73460,22 @@
       "coast_chest": 40,
       "coast_legs": 28,
       "coast_boots": 24,
-      "coast_shield": 30
+      "coast_shield": 30,
+      "sand_pelt": 2,
+      "sand_feather": 2,
+      "desert_hide": 5,
+      "amber_carapace": 6,
+      "scorp_stinger": 6,
+      "dune_core": 12,
+      "cactus_fruit": 2,
+      "desert_sword": 32,
+      "desert_katana": 34,
+      "desert_hammer": 42,
+      "desert_helm": 28,
+      "desert_chest": 44,
+      "desert_legs": 30,
+      "desert_boots": 26,
+      "desert_shield": 34
     }
   }
 }

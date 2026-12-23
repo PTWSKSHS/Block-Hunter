@@ -387,7 +387,7 @@ def check_creatures(base_items, base_monsters):
     for b in ('grass', 'snow', 'lava', 'cave'):
         cnt = biome_counts[b]
         assert cnt >= 3, f'區域 {b} 生物數量 {cnt} 少於 3 種'
-    a32_creature_biomes = ['forest', 'coast']
+    a32_creature_biomes = ['forest', 'coast', 'desert']
     for b in a32_creature_biomes:
         b_cs = [c for c in creatures if b in c.get('biomes', [])]
         assert len(b_cs) >= 10, f'A32 區域 {b} 生物({len(b_cs)})少於 10 種'
@@ -723,7 +723,7 @@ def check_plants(known_items):
     for bm in ('grass', 'snow', 'lava'):
         assert biome_cnt[bm] >= 8, f'區域 {bm} 植物({biome_cnt[bm]})少於 8 種'
     assert biome_cnt['cave'] >= 6, f'洞窟植物({biome_cnt["cave"]})少於 6 種'
-    a32_plant_biomes = ['forest', 'coast']
+    a32_plant_biomes = ['forest', 'coast', 'desert']
     for bm in a32_plant_biomes:
         assert biome_cnt[bm] >= 8, f'A32 區域 {bm} 植物({biome_cnt[bm]})少於 8 種'
         assert biome_cook[bm] >= 2, f'A32 區域 {bm} 可採料理食材的植物({biome_cook[bm]})少於 2 種'

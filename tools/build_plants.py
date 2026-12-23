@@ -224,6 +224,17 @@ PLANTS_SPEC = [
     ('dunegrass',    '沙丘草', 'coast', 0.010, 0, 'grass_tuft',    {'a': '#c9d67c', 'b': '#879c4e'}, [], True),
     ('driftkelp',    '海帶葉', 'coast', 0.005, 0, 'sea_kelp',      {'a': '#3cb878', 'b': '#1d6e4a'}, [('rock_salt', 1, 1, 0.4)], True),
     ('seafoamleaf',  '海蓮葉', 'coast', 0.005, 0, 'water_lily',    {'p': '#a6f4ff', 'c': '#fff2a6', 'g': '#35a685', 'd': '#1f705a'}, [], True),
+
+    # ---------- 黃沙大漠 (desert，9 種，density 總和 0.075 <= 0.08，耐旱／儲水／夜行) ----------
+    ('sandcactus',   '沙球掌', 'desert', 0.012, 0, 'cactus_flower', {'p': '#ff7597', 'c': '#ffe36e', 'g': '#4fa84c', 'd': '#2c6b2d'}, [('dew_drop', 1, 1, 0.45)], True),
+    ('desertlily',   '沙百合', 'desert', 0.008, 0, 'flower_round',  {'p': '#fff3c4', 'c': '#f29f3d', 's': '#6e9649', 'l': '#9ac26b'}, [('honey_pot', 1, 1, 0.35)], True),
+    ('camelthorn',   '駱駝刺', 'desert', 0.012, 0, 'grass_tuft',    {'a': '#c2b26b', 'b': '#7d703b'}, [('wild_herb', 1, 1, 0.25)], True),
+    ('sunaloe',      '金蘆薈', 'desert', 0.010, 0, 'fern_fan',      {'a': '#7dc76f', 'b': '#438547'}, [('dew_drop', 1, 1, 0.5)], True),
+    ('tumblebush',   '風滾草', 'desert', 0.012, 0, 'moss_cushion',  {'a': '#d4b878', 'b': '#8f7440', 'c': '#ead6a4'}, [('wheat_ear', 1, 1, 0.3)], True),
+    ('oasisreed',    '綠洲蘆', 'desert', 0.006, 0, 'wheat',         {'y': '#e8d06b', 's': '#5da653'}, [('wheat_ear', 1, 2, 0.7)], True),
+    ('dunesage',     '沙鼠尾', 'desert', 0.006, 0, 'vine_sprout',   {'l': '#98b88c', 's': '#566e4e'}, [('wild_herb', 1, 1, 0.65)], True),
+    ('moonagave',    '夜龍舌', 'desert', 0.005, 4, 'crystal_spire', {'a': '#9ae8d8', 'b': '#448f88'}, [('honey_pot', 1, 1, 0.35)], True),
+    ('miragebud',    '幻沙花', 'desert', 0.004, 5, 'flower_twin',   {'p': '#ffb36b', 'c': '#fff2a6', 's': '#6e8c48', 'l': '#9dbf6b'}, [('chili_pod', 1, 1, 0.4)], True),
 ]
 
 TPL.update({
