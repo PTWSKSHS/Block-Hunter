@@ -281,10 +281,12 @@ body.online .tb-chat { display: inline-block; }
 #minimap.big { position: fixed; inset: 0; width: auto; transform: none; z-index: 30; background: #000000f0; padding: 10px; box-sizing: border-box;
   display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; justify-content: center; gap: 10px;
   overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; text-align: left; }
-#minimap.big canvas { width: auto; height: auto; cursor: default; flex: none; }
+#minimap.big canvas { width: auto; height: auto; cursor: grab; flex: none; touch-action: none; }
+#minimap.big canvas:active { cursor: grabbing; }
 #minimap.big .mm-btns { order: -1; width: 100%; justify-content: center; margin: 0; }
 #minimap.big .mm-boss { font-size: 15px; white-space: pre-wrap; max-width: 420px; margin: 0; }
-#minimap .mm-close { display: none; }
+#minimap .mm-close, #minimap .mm-me { display: none; }
+#minimap.big .mm-me { display: inline-block; width: auto !important; padding: 0 12px; }
 #minimap.big .mm-close { display: inline-block; width: auto !important; padding: 0 14px; background: #a03838cc !important; }
 body.touch #minimap { top: 70px; }
 body.touch #minimap canvas { width: 140px; height: 140px; }
