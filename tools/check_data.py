@@ -770,6 +770,7 @@ def check_questions():
         ('social', '6下'),
         ('chinese', '6下'),
         ('chinese', '6上'),
+        ('social', '6上'),
     ]
     for sv_key in a31_targets:
         tot, lng, sht = sv_stats[sv_key]
