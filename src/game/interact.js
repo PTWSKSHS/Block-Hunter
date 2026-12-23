@@ -191,6 +191,7 @@ export class Interact {
       if (def.special && def.special !== 'puzzle') { g.onUseBlock && g.onUseBlock(def.special, hit); return; }
     }
     if (g.fishing && g.fishing.use()) return;
+    if (g.treasure && g.treasure.use()) return;
     if (g.farming && g.farming.use(hit)) return;
     const s = g.inv.held;
     const it = s && ITEMS[s.id];

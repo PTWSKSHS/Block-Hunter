@@ -1218,6 +1218,17 @@
     "id": "river_fish",
     "count": 3
    }
+  },
+  {
+   "ingredients": [
+    "map_piece",
+    "map_piece",
+    "map_piece"
+   ],
+   "result": {
+    "id": "treasure_map",
+    "count": 1
+   }
   }
  ],
  "smelting": [

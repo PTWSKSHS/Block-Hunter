@@ -332,3 +332,11 @@ body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: colu
 #fishUI .fs-sub { font-size: 15px; color: #cdd3e0; }
 #fishUI:not(.reel) .fs-sub { display: none; }
 @media (max-height: 560px) { #fishUI { left: 44%; width: 42vw; bottom: 120px; padding: 6px 10px; font-size: 15px; } #fishUI.hot { font-size: 18px; } }
+
+/* 藏寶圖 */
+.tm-wrap { display: flex; flex-wrap: wrap; gap: 14px; max-width: 780px; }
+.tm-wrap canvas { width: 440px; max-width: 100%; flex: 0 1 440px; align-self: flex-start; border: 4px solid #7a5a30; border-radius: 6px; }
+.tm-side { flex: 1 1 240px; font-size: 17px; }
+.tm-side p { margin: 0 0 10px; }
+.tm-clue { font-size: 21px; font-weight: bold; color: #ffe08a; line-height: 1.5; }
+@media (max-height: 560px) { .tm-wrap canvas { flex-basis: 300px; width: 300px; } .tm-side { font-size: 15px; } .tm-side p { margin-bottom: 6px; } .tm-clue { font-size: 17px; } }

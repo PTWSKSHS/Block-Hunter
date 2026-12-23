@@ -137,8 +137,8 @@ export function setupFishing(game) {
       return;
     }
     if (c.chest) {
-      const r = await game.ask('fish', { title: '🧰 沉在水底的寶箱', reward: '10 金幣和一顆智慧晶石' });
-      if (r && r.correct) { for (const [id, n] of [['gold_coin', 10], ['wisdom_gem', 1]]) { game.inv.add(id, n); game.hud.pickup(id, n); } }
+      const r = await game.ask('fish', { title: '🧰 沉在水底的寶箱', reward: '10 金幣、智慧晶石和地圖碎片' });
+      if (r && r.correct) { game.treasure && game.treasure.givePiece(); for (const [id, n] of [['gold_coin', 10], ['wisdom_gem', 1]]) { game.inv.add(id, n); game.hud.pickup(id, n); } }
       else if (r) game.hud.toast('寶箱鎖得很緊，又沉回水底了');
       return;
     }

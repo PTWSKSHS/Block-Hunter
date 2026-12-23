@@ -1505,6 +1505,27 @@
     "color": "#c03a2a"
    },
    "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "map_piece",
+   "name": "地圖碎片",
+   "type": "material",
+   "icon": {
+    "shape": "scrap",
+    "color": "#e0c080"
+   },
+   "desc": "破掉的藏寶圖。集滿 3 片可以拼成一張藏寶圖"
+  },
+  {
+   "id": "treasure_map",
+   "name": "藏寶地圖",
+   "type": "material",
+   "stack": 1,
+   "icon": {
+    "shape": "scroll",
+    "color": "#ecd498"
+   },
+   "desc": "拿在手上按「使用」攤開來看線索，走到藏寶地點往下挖"
   }
  ]
 }

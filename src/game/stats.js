@@ -35,6 +35,8 @@ export const ACHIEVEMENTS = [
   { id: 'fish1', name: '第一次上鉤', desc: '釣到第一條魚' },
   { id: 'fish6', name: '湖邊的常客', desc: '釣到 6 種不同的魚' },
   { id: 'fishall', name: '釣魚大師', desc: '釣到全部種類的魚' },
+  { id: 'treasure1', name: '第一次尋寶', desc: '照著藏寶圖挖到寶藏' },
+  { id: 'treasure5', name: '尋寶獵人', desc: '挖到 5 個寶藏' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
 ];
 
