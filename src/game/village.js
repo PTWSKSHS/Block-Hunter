@@ -3,19 +3,20 @@ import * as THREE from 'three';
 import { planTowns, townLayout } from '../engine/towns.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { ITEMS } from './items.js';
+import { buildVillager, disposeVillager } from './villagerLook.js';
 
-// 各種建築裡住的人：role 角色、hat 帽子顏色、shirt 衣服顏色
+// 各種建築裡住的人（外貌在 villagerLook.js）
 const ROLE = {
-  hall: { role: '村長', shirt: 0x7a4ac8, hat: 0xe8c040 },
-  smith: { role: '鐵匠', shirt: 0x5a5a64, hat: 0x3a3a40 },
-  kitchen: { role: '廚師', shirt: 0xf0f0f0, hat: 0xffffff },
-  library: { role: '學者', shirt: 0x3a6ab8, hat: 0x2a3a6a },
-  hatchery: { role: '飼育員', shirt: 0x5ab868, hat: 0xa8e070 },
-  shop: { role: '商人', shirt: 0xc85a3a, hat: 0x8a3a2a },
-  inn: { role: '旅館老闆', shirt: 0xb88a4a, hat: 0x6a4a2a },
-  house: { role: '村民', shirt: 0x4a9ad8, hat: null },
-  farm: { role: '農夫', shirt: 0x8a6a3a, hat: 0xe0c070 },
-  pen: { role: '牧場主人', shirt: 0x6a8a3a, hat: 0xc09a50 },
+  hall: { role: '村長' },
+  smith: { role: '鐵匠' },
+  kitchen: { role: '廚師' },
+  library: { role: '學者' },
+  hatchery: { role: '飼育員' },
+  shop: { role: '商人' },
+  inn: { role: '旅館老闆' },
+  house: { role: '村民' },
+  farm: { role: '農夫' },
+  pen: { role: '牧場主人' },
 };
 // 青苔村住的是劇情角色（data/story 裡的 NPC）
 const STORY_NPC = { hall: 'elder', smith: 'smith', kitchen: 'chef', library: 'scholar', hatchery: 'keeper' };
@@ -82,7 +83,7 @@ export function setupVillage(game) {
   game.newGameHandlers.push(() => { V.doneDay = {}; });
 
   // ---------- NPC ----------
-  function clearNpcs() { for (const n of V.npcs) game.scene.remove(n.model); V.npcs = []; V.spawnedFor = null; }
+  function clearNpcs() { for (const n of V.npcs) { game.scene.remove(n.model); disposeVillager(n.model); } V.npcs = []; V.spawnedFor = null; }
 
   function spawnTown(t) {
     let i = 0;
@@ -94,10 +95,10 @@ export function setupVillage(game) {
       const sid = t.id === 'spawn' ? STORY_NPC[b.type] : (TOWN_STORY_NPC[t.id] || {})[b.type] || null;
       const sn = sid && storyNpcs[sid];
       const name = sn ? sn.name : (r.role === '村民' || r.role === '農夫' ? '' : '') + NAMES[(hashStr(t.id) + i++) % NAMES.length];
-      list.push({ t, type: b.type, role: sn ? sn.role : r.role, name, story: sid || null, home: [t.x + b.door[0] + 0.5, t.z + b.door[1] + 0.5], look: r });
+      list.push({ t, type: b.type, role: sn ? sn.role : r.role, name, story: sid || null, home: [t.x + b.door[0] + 0.5, t.z + b.door[1] + 0.5] });
     }
-    if (t.id === 'spawn') list.push({ t, type: 'plaza', role: '謎樣人物', name: (storyNpcs.traveler && storyNpcs.traveler.name) || '神秘旅人', story: 'traveler', home: [t.x - 2.5, t.z - 2.5], look: { shirt: 0x3a2a4a, hat: 0x2a1a3a } });
-    if (t.kind === 'city') list.push({ t, type: 'foreign', role: '外國商人', name: 'Tom', home: [t.x + 2.5, t.z - 2.5], look: { shirt: 0x2a8a8a, hat: 0xd8d8d8 } });
+    if (t.id === 'spawn') list.push({ t, type: 'plaza', role: '謎樣人物', name: (storyNpcs.traveler && storyNpcs.traveler.name) || '神秘旅人', story: 'traveler', home: [t.x - 2.5, t.z - 2.5] });
+    if (t.kind === 'city') list.push({ t, type: 'foreign', role: '外國商人', name: 'Tom', home: [t.x + 2.5, t.z - 2.5] });
     for (const n of list) {
       n.model = makeModel(n);
       n.pos = new THREE.Vector3(n.home[0], t.y + 1, n.home[1]);
@@ -109,18 +110,7 @@ export function setupVillage(game) {
   }
 
   function makeModel(n) {
-    const g = new THREE.Group(), L = n.look;
-    const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
-    const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); g.add(m); return m; };
-    const skin = 0xf0c8a0;
-    const legL = box(0.22, 0.6, 0.22, 0x3a3a5a, -0.13, 0.3, 0), legR = box(0.22, 0.6, 0.22, 0x3a3a5a, 0.13, 0.3, 0);
-    box(0.52, 0.66, 0.3, L.shirt, 0, 0.93, 0);
-    const armL = box(0.16, 0.6, 0.18, L.shirt, -0.36, 0.95, 0), armR = box(0.16, 0.6, 0.18, L.shirt, 0.36, 0.95, 0);
-    box(0.44, 0.44, 0.44, skin, 0, 1.5, 0);
-    box(0.08, 0.08, 0.02, 0x222222, -0.1, 1.53, 0.225); box(0.08, 0.08, 0.02, 0x222222, 0.1, 1.53, 0.225);
-    box(0.16, 0.04, 0.02, 0xc0604a, 0, 1.4, 0.225);
-    if (L.hat) { box(0.5, 0.12, 0.5, L.hat, 0, 1.78, 0); box(0.36, 0.14, 0.36, L.hat, 0, 1.9, 0); }
-    else box(0.46, 0.12, 0.46, 0x5a3a2a, 0, 1.76, 0);
+    const g = buildVillager(n, n.t.biome), u = g.userData;
     // 名牌
     const c = document.createElement('canvas'); c.width = 256; c.height = 64;
     const x = c.getContext('2d');
@@ -129,9 +119,8 @@ export function setupVillage(game) {
     x.fillText(n.name, 128, 28);
     x.fillStyle = '#9cd4ff'; x.font = '20px sans-serif'; x.fillText(n.role, 128, 54);
     const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthWrite: false }));
-    tag.scale.set(1.4, 0.35, 1); tag.position.y = 2.3;
+    tag.scale.set(1.4 / u.scale, 0.35 / u.scale, 1); tag.position.y = u.top + 0.28 / u.scale;
     g.add(tag);
-    g.userData = { legL, legR, armL, armR };
     return g;
   }
 
@@ -164,7 +153,7 @@ export function setupVillage(game) {
       const pd = Math.hypot(pp.x - n.pos.x, pp.z - n.pos.z);
       if (pd < 4 && !n.target) n.model.rotation.y = Math.atan2(pp.x - n.pos.x, pp.z - n.pos.z);
       const s = n.target ? Math.sin(n.walkT) * 0.5 : 0, u = n.model.userData;
-      u.legL.rotation.x = s; u.legR.rotation.x = -s; u.armL.rotation.x = -s; u.armR.rotation.x = s;
+      u.legL.rotation.x = s * u.legK; u.legR.rotation.x = -s * u.legK; u.armL.rotation.x = -s * u.armK; u.armR.rotation.x = s * u.armK;
       const gy = game.world.surfaceY ? game.world.surfaceY(Math.floor(n.pos.x), Math.floor(n.pos.z)) : n.t.y + 1;
       if (gy > 0 && Math.abs(gy - n.pos.y) < 3) n.pos.y = gy;
       n.model.position.copy(n.pos);
