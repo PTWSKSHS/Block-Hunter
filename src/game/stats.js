@@ -1,5 +1,5 @@
 // 冒險紀錄：圖鑑（魔物、物品）、成就
-import { keyElement, weakTo, elTag } from './elements.js';
+import { keyElement, weakTo, elTag, ELEMENTS, BEATS } from './elements.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
 import { ITEMS } from './items.js';
@@ -124,13 +124,35 @@ export class Stats {
   day(n) { if (n >= 3) this.unlock('day3'); }
 }
 
-export function openDex(game) {
-  let tab = 'monster';
+// 屬性相剋圖：九種屬性排成一圈，箭頭指向被剋的一方；點一個屬性只看它的關係
+function elementChart(sel) {
+  const ids = Object.keys(ELEMENTS), R = 118, C = 150;
+  const at = (id) => { const a = ids.indexOf(id) / ids.length * Math.PI * 2 - Math.PI / 2; return [C + Math.cos(a) * R, C + Math.sin(a) * R]; };
+  const both = (a, d) => BEATS.some(([x, y]) => x === d && y === a);
+  const lines = BEATS.map(([a, d]) => {
+    const [x0, y0] = at(a), [x1, y1] = at(d), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, o = both(a, d) ? 5 : 0;
+    const kind = !sel ? 'n' : a === sel ? 'g' : d === sel ? 'r' : 'x';
+    return `<line class="el-${kind}" x1="${x0 + ux * 25 - uy * o}" y1="${y0 + uy * 25 + ux * o}" x2="${x1 - ux * 31 - uy * o}" y2="${y1 - uy * 31 + ux * o}" marker-end="url(#elm-${kind})"/>`;
+  }).join('');
+  const color = { n: '#9fb0cc', g: '#5fe07a', r: '#ff7a6a', x: '#3c4454' };
+  const defs = Object.entries(color).map(([k, c]) => `<marker id="elm-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('');
+  const nodes = ids.map((id) => { const [x, y] = at(id), e = ELEMENTS[id]; return `<g data-el="${id}" class="el-node"><circle cx="${x}" cy="${y}" r="24" fill="#1b2330" stroke="#${e.color.toString(16).padStart(6, '0')}" stroke-width="${sel === id ? 5 : 2.5}"/><text x="${x}" y="${y - 1}" font-size="17">${e.icon}</text><text x="${x}" y="${y + 16}" font-size="13" font-weight="bold">${e.name}</text></g>`; }).join('');
+  const row = (el, why) => `<div>${elTag(el)}<span class="muted">：${esc(why)}</span></div>`;
+  const side = sel ? `<h3>${elTag(sel)}屬性</h3>
+      <p style="color:#5fe07a"><b>剋（傷害 ×1.5）</b></p>${BEATS.filter(([a]) => a === sel).map(([, d, w]) => row(d, w)).join('') || '沒有'}
+      <p style="color:#ff7a6a"><b>怕</b></p>${BEATS.filter(([, d]) => d === sel).map(([a, , w]) => row(a, w)).join('') || '沒有'}`
+    : `<h3>怎麼看</h3><p>箭頭指向<b>被剋</b>的屬性。點一個屬性，看它剋誰、怕誰。</p>
+      <p>⚔ 武器剋魔物：傷害 ×1.5<br>⚔ 武器和魔物同屬性：傷害剩一半<br>🛡 防具和大型魔物的招式同屬性：每件少受 7.5% 傷害</p>`;
+  return `<div class="el-wrap"><svg viewBox="0 0 300 300"><defs>${defs}</defs>${lines}${nodes}</svg><div class="el-side">${side}</div></div>`;
+}
+
+export function openDex(game, first) {
+  let tab = first || 'monster', el = null;
   const p = openPanel(`<h2>📖 冒險圖鑑</h2><div class="tabs" id="dxTabs"></div><div id="dxBody" style="max-width:720px;min-width:min(620px,85vw)"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="dxClose">關閉</button></div>`);
   const S = game.stats.d;
   const render = () => {
-    const tabs = { monster: '魔物', item: '物品', fish: '魚類', study: '學習成績', ach: '成就' };
+    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', study: '學習成績', ach: '成就' };
     p.querySelector('#dxTabs').innerHTML = Object.entries(tabs).map(([k, v]) => `<button class="btn small ${tab === k ? 'on' : 'gray'}" data-t="${k}">${v}</button>`).join('');
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
     const body = p.querySelector('#dxBody');
@@ -142,6 +164,9 @@ export function openDex(game) {
         return `<div class="book-item"><b style="font-size:19px">${seen ? esc(d.name) : '？？？'}</b> <span class="muted">${defs.large[k] ? '大型魔物' : d.temper ? ({ hostile: '兇猛', retaliate: '被打會反擊', flee: '被打會逃跑', pack: '群毆' }[d.temper]) : '小型魔物'}．打倒 ${S.kills[k] || 0} 次</span>
           <div class="e">${seen ? esc(MONSTER_INFO[k] || d.desc || '') : '還沒有遇到過。'}</div>${seen && keyElement(k, d) ? `<div style="font-size:15px;margin-top:2px">屬性 ${elTag(keyElement(k, d))}．<span style="color:#ffd84a">弱點 ${weakTo(keyElement(k, d)).map(elTag).join('、') || '沒有'}</span></div>` : ''}</div>`;
       }).join('');
+    } else if (tab === 'element') {
+      body.innerHTML = elementChart(el);
+      body.querySelectorAll('[data-el]').forEach((n) => { n.onclick = () => { el = el === n.dataset.el ? null : n.dataset.el; render(); }; });
     } else if (tab === 'item') {
       const ids = Object.keys(ITEMS);
       const got = ids.filter((id) => S.items[id]).length;

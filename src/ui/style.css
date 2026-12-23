@@ -354,3 +354,12 @@ body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: colu
 .bp-mat img { width: 24px; height: 24px; image-rendering: pixelated; }
 .bp-act { justify-content: flex-end; }
 @media (max-height: 560px) { .bp-head { display: none; } .bp-list { gap: 2px; flex-wrap: nowrap; } .bp-list .btn { font-size: 13px; padding: 4px 7px; margin: 2px; min-height: 38px; white-space: nowrap; } .bp-wrap { gap: 10px; } .bp-wrap canvas { width: 222px; } .bp-ly .btn { min-height: 34px; padding: 2px 14px; margin: 2px; } .bp-side { font-size: 14px; } .bp-side p { margin-bottom: 4px; } .bp-mat img { width: 18px; height: 18px; } .bp-act { margin-top: -10px; } .bp-act .btn { min-height: 40px; padding: 6px 14px; font-size: 16px; margin: 2px 4px; } }
+
+/* 屬性相剋圖 */
+.el-wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.el-wrap svg { width: min(380px, 100%); flex: 0 1 380px; user-select: none; }
+.el-wrap line { stroke-width: 2.5; }
+.el-n { stroke: #9fb0cc; } .el-g { stroke: #5fe07a; } .el-r { stroke: #ff7a6a; } .el-x { stroke: #3c4454; }
+.el-node { cursor: pointer; } .el-node text { fill: #fff; text-anchor: middle; }
+.el-side { flex: 1 1 240px; font-size: 17px; line-height: 1.6; } .el-side p { margin: 8px 0 2px; }
+@media (max-height: 560px) { .el-wrap svg { width: 235px; flex-basis: 235px; } .el-side { font-size: 14px; line-height: 1.45; } .el-side h3 { margin-top: 0; } }

@@ -8,7 +8,7 @@ export const ELEMENTS = {
   fire: { name: '火', icon: '🔥', color: 0xff6020 },
   water: { name: '水', icon: '💧', color: 0x4aa0ff },
   wood: { name: '木', icon: '🌿', color: 0x5cc048 },
-  earth: { name: '土', icon: '🪨', color: 0xa07a50 },
+  earth: { name: '土', icon: '⛰', color: 0xa07a50 },
   wind: { name: '風', icon: '🌪', color: 0xb8f0e0 },
   thunder: { name: '雷', icon: '⚡', color: 0xffe040 },
   ice: { name: '冰', icon: '❄', color: 0x9fe8ff },
