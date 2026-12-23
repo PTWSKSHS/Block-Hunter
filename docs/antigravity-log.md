@@ -1,5 +1,25 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A32 新地形背景音樂與總驗證）
+
+### 完成項目
+- **背景音樂擴充**（`src/audio/music.js`、`tools/music-test.html`）：
+  - 新增四種新地形情境旋律：`forest`（茂密森林）、`coast`（蔚藍海岸）、`desert`（黃沙大漠）、`swamp`（沼澤濕地）。
+  - 新增靜態方法 `MusicPlayer.hasScene(name)` 供遊戲判斷是否切換對應地形音樂。
+  - 試聽頁 `tools/music-test.html` 同步擴充為 13 種情境按鈕。
+
+### 測試結果
+- `node` 檢查：`MusicPlayer.hasScene` 對全部 13 種情境回傳 `true`、未知情境回傳 `false`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`（植物 78 種、生物 196 種、新物品 244 項、料理 46 道）。
+- `http://localhost:8000/tools/smoke-test.html`：**16 / 16 項全部通過**，遊戲與管理介面主控台 0 錯誤。
+- `http://localhost:8000/tools/creature-preview.html`：森林／海岸／沙漠／沼澤各 10 隻生物與 78 種植物預覽正常，主控台 0 錯誤。
+- `http://localhost:8000/tools/music-test.html`：13 種情境按鈕顯示正常，主控台 0 錯誤。
+
+### 需轉告 Claude Code 的事項
+- A32（四種新地形植物、生物、素材裝備料理與背景音樂）已全部完成並推送至 `main`。
+
+---
+
 ## 2026-12-24（A32 新地形動植物：沼澤濕地 `swamp`）
 
 ### 完成項目

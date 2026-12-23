@@ -134,12 +134,70 @@ const SCENES = {
     release: 0.7,
     echo: 0.15,
   },
+  forest: {
+    label: '茂密森林',
+    tempo: 96,
+    scale: [67, 69, 71, 74, 76, 79, 81], // G 大調五聲音階（清新林間木笛感）
+    chords: [[55, 62, 67], [52, 59, 64], [48, 55, 60], [50, 57, 62]],
+    wave: 'triangle',
+    bassWave: 'sine',
+    gain: 0.64,
+    density: 0.68,
+    stepBeats: 0.5,
+    release: 0.75,
+    echo: 0.2,
+  },
+  coast: {
+    label: '蔚藍海岸',
+    tempo: 102,
+    scale: [60, 64, 66, 67, 71, 72, 76, 79], // C 利底亞音階（開闊海風浪花感）
+    chords: [[48, 55, 60], [50, 57, 62], [45, 52, 57], [43, 50, 55]],
+    wave: 'sine',
+    bassWave: 'triangle',
+    gain: 0.66,
+    density: 0.7,
+    stepBeats: 0.5,
+    release: 0.9,
+    echo: 0.24,
+  },
+  desert: {
+    label: '黃沙大漠',
+    tempo: 84,
+    scale: [62, 63, 66, 67, 69, 70, 73, 74], // D 雙重和聲小調（異域沙丘感）
+    chords: [[50, 57, 62], [51, 58, 63], [48, 55, 60], [50, 57, 62]],
+    wave: 'triangle',
+    bassWave: 'sawtooth',
+    gain: 0.58,
+    density: 0.62,
+    stepBeats: 0.5,
+    release: 0.65,
+    cutoff: 1100,
+    echo: 0.22,
+  },
+  swamp: {
+    label: '沼澤濕地',
+    tempo: 74,
+    scale: [59, 62, 64, 66, 67, 71, 74], // E 小調迷霧水滴感
+    chords: [[47, 54, 59], [48, 55, 60], [45, 52, 57], [47, 54, 59]],
+    wave: 'sine',
+    bassWave: 'sine',
+    gain: 0.56,
+    density: 0.52,
+    stepBeats: 0.75,
+    release: 1.2,
+    echo: 0.34,
+  },
 };
 
 const MAX_VOICES = 8;
 const FADE_SEC = 1.4;
 
 export class MusicPlayer {
+  /** 檢查是否支援指定的情境音樂名稱 */
+  static hasScene(name) {
+    return Object.prototype.hasOwnProperty.call(SCENES, name);
+  }
+
   constructor(audioContext) {
     this.ctx = audioContext;
     this.masterGain = this.ctx.createGain();
