@@ -349,6 +349,191 @@ def _sand_basilisk_m(c1, c2, c3, eye='#ff5533'):
     }
 
 
+def _carp(c1, c2, c3):
+    return {
+        'radius': 0.36, 'height': 0.42,
+        'parts': [
+            part('body', [0.22, 0.24, 0.48], [0, 0.21, 0], c1, shape='sphere', anim='bob'),
+            part('belly', [0.18, 0.1, 0.38], [0, -0.08, 0], c2, shape='box', parent='body'),
+            part('barbelL', [0.03, 0.09, 0.03], [-0.08, -0.04, 0.24], c2, shape='cylinder', top=0.4, rot=[55, 0, 15], parent='body'),
+            part('barbelR', [0.03, 0.09, 0.03], [0.08, -0.04, 0.24], c2, shape='cylinder', top=0.4, rot=[55, 0, -15], parent='body'),
+            part('finL', [0.18, 0.04, 0.14], [-0.16, -0.03, 0.06], c2, shape='box', anim='wingFlap', parent='body'),
+            part('finR', [0.18, 0.04, 0.14], [0.16, -0.03, 0.06], c2, shape='box', anim='wingFlap', parent='body'),
+            part('tail', [0.05, 0.24, 0.22], [0, 0, -0.32], c3, shape='box', anim='tailWag', parent='body'),
+            part('eyeL', [0.05, 0.05, 0.04], [-0.09, 0.05, 0.17], '#ffffff', shape='sphere', parent='body'),
+            part('eyeR', [0.05, 0.05, 0.04], [0.09, 0.05, 0.17], '#ffffff', shape='sphere', parent='body'),
+        ],
+    }
+
+
+def _newt(c1, c2, c3):
+    return {
+        'radius': 0.38, 'height': 0.45,
+        'parts': [
+            part('body', [0.22, 0.14, 0.56], [0, 0.2, 0], c1, shape='box', anim='bob'),
+            part('dorsal_fin', [0.04, 0.12, 0.46], [0, 0.12, -0.04], c2, shape='box', glow=True, parent='body'),
+            part('head', [0.2, 0.13, 0.2], [0, 0.02, 0.34], c1, shape='sphere', anim='headLook', parent='body'),
+            part('eyeL', [0.05, 0.05, 0.04], [-0.08, 0.04, 0.07], '#ffee55', shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.05, 0.05, 0.04], [0.08, 0.04, 0.07], '#ffee55', shape='sphere', glow=True, parent='head'),
+            part('tail1', [0.14, 0.12, 0.34], [0, 0, -0.4], c1, shape='box', anim='tailWag', parent='body'),
+            part('tail_fin', [0.04, 0.18, 0.26], [0, 0.03, -0.62], c2, shape='box', glow=True, anim='tailWag', parent='body'),
+            part('legFL', [0.06, 0.14, 0.06], [-0.14, 0.08, 0.16], c3, shape='cylinder', top=0.7, rot=[0, 0, 35], anim='legSwing', phase=0),
+            part('legFR', [0.06, 0.14, 0.06], [0.14, 0.08, 0.16], c3, shape='cylinder', top=0.7, rot=[0, 0, -35], anim='legSwing', phase=0.5),
+            part('legBL', [0.06, 0.14, 0.06], [-0.14, 0.08, -0.16], c3, shape='cylinder', top=0.7, rot=[0, 0, 35], anim='legSwing', phase=0.5),
+            part('legBR', [0.06, 0.14, 0.06], [0.14, 0.08, -0.16], c3, shape='cylinder', top=0.7, rot=[0, 0, -35], anim='legSwing', phase=0),
+        ],
+    }
+
+
+def _duck(c1, c2, c3):
+    return {
+        'radius': 0.36, 'height': 0.65,
+        'parts': [
+            part('body', [0.32, 0.26, 0.44], [0, 0.26, 0], c1, shape='sphere', anim='bob'),
+            part('wingL', [0.05, 0.16, 0.3], [-0.17, 0.02, -0.02], c2, shape='box', parent='body'),
+            part('wingR', [0.05, 0.16, 0.3], [0.17, 0.02, -0.02], c2, shape='box', parent='body'),
+            part('head', [0.22, 0.2, 0.22], [0, 0.18, 0.22], c2, shape='sphere', anim='headLook', parent='body'),
+            part('bill', [0.16, 0.06, 0.18], [0, -0.03, 0.16], c3, shape='box', parent='head'),
+            part('eyeL', [0.05, 0.05, 0.04], [-0.08, 0.04, 0.09], '#ffffff', shape='sphere', parent='head'),
+            part('eyeR', [0.05, 0.05, 0.04], [0.08, 0.04, 0.09], '#ffffff', shape='sphere', parent='head'),
+            part('tail', [0.14, 0.08, 0.14], [0, 0.08, -0.24], c2, shape='cone', rot=[-45, 0, 0], parent='body'),
+            part('legL', [0.06, 0.14, 0.06], [-0.09, 0.07, 0.02], c3, shape='cylinder', top=0.7, anim='legSwing', phase=0),
+            part('legR', [0.06, 0.14, 0.06], [0.09, 0.07, 0.02], c3, shape='cylinder', top=0.7, anim='legSwing', phase=0.5),
+        ],
+    }
+
+
+def _heron(c1, c2, c3):
+    return {
+        'radius': 0.4, 'height': 1.15,
+        'parts': [
+            part('body', [0.28, 0.24, 0.44], [0, 0.54, 0], c1, shape='sphere', anim='bob'),
+            part('neck', [0.09, 0.36, 0.09], [0, 0.24, 0.2], c1, shape='cylinder', top=0.85, rot=[18, 0, 0], parent='body'),
+            part('head', [0.18, 0.16, 0.2], [0, 0.2, 0.05], c1, shape='sphere', anim='headLook', parent='neck'),
+            part('plume', [0.06, 0.18, 0.14], [0, 0.1, -0.1], c2, shape='cone', rot=[-65, 0, 0], parent='head'),
+            part('beak', [0.06, 0.06, 0.28], [0, -0.01, 0.22], c3, shape='cone', rot=[90, 0, 0], parent='head'),
+            part('eyeL', [0.05, 0.05, 0.04], [-0.07, 0.03, 0.08], '#333333', shape='sphere', parent='head'),
+            part('eyeR', [0.05, 0.05, 0.04], [0.07, 0.03, 0.08], '#333333', shape='sphere', parent='head'),
+            part('wingL', [0.48, 0.04, 0.28], [-0.34, 0.06, 0], c2, shape='box', anim='wingFlap', parent='body'),
+            part('wingR', [0.48, 0.04, 0.28], [0.34, 0.06, 0], c2, shape='box', anim='wingFlap', parent='body'),
+            part('legL', [0.05, 0.44, 0.05], [-0.08, 0.22, 0], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0),
+            part('legR', [0.05, 0.44, 0.05], [0.08, 0.22, 0], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0.5),
+        ],
+    }
+
+
+def _buffalo(c1, c2, c3):
+    return {
+        'radius': 0.5, 'height': 0.92,
+        'parts': [
+            part('body', [0.58, 0.44, 0.74], [0, 0.44, 0], c1, shape='box', anim='bob'),
+            part('hump', [0.44, 0.16, 0.3], [0, 0.24, 0.18], c2, shape='box', parent='body'),
+            part('head', [0.38, 0.32, 0.32], [0, 0.08, 0.48], c1, shape='box', anim='headLook', parent='body'),
+            part('snout', [0.28, 0.16, 0.14], [0, -0.06, 0.18], c3, shape='box', parent='head'),
+            part('hornL', [0.32, 0.1, 0.1], [-0.28, 0.14, 0.04], c2, shape='cone', rot=[0, 25, 70], parent='head'),
+            part('hornR', [0.32, 0.1, 0.1], [0.28, 0.14, 0.04], c2, shape='cone', rot=[0, -25, -70], parent='head'),
+            part('eyeL', [0.06, 0.06, 0.04], [-0.14, 0.05, 0.15], '#ffffff', shape='sphere', parent='head'),
+            part('eyeR', [0.06, 0.06, 0.04], [0.14, 0.05, 0.15], '#ffffff', shape='sphere', parent='head'),
+            part('tail', [0.06, 0.24, 0.06], [0, 0.04, -0.4], c3, shape='cylinder', top=0.5, rot=[-25, 0, 0], anim='tailWag', parent='body'),
+            part('legFL', [0.14, 0.26, 0.14], [-0.2, 0.13, 0.24], c3, shape='box', anim='legSwing', phase=0),
+            part('legFR', [0.14, 0.26, 0.14], [0.2, 0.13, 0.24], c3, shape='box', anim='legSwing', phase=0.5),
+            part('legBL', [0.14, 0.26, 0.14], [-0.2, 0.13, -0.24], c3, shape='box', anim='legSwing', phase=0.5),
+            part('legBR', [0.14, 0.26, 0.14], [0.2, 0.13, -0.24], c3, shape='box', anim='legSwing', phase=0),
+        ],
+    }
+
+
+def _moth_round(c1, c2, c3, eye='#ffffaa'):
+    return {
+        'radius': 0.44, 'height': 0.78,
+        'parts': [
+            part('body', [0.18, 0.18, 0.44], [0, 0.46, 0], c1, shape='sphere', anim='bob'),
+            part('head', [0.18, 0.16, 0.16], [0, 0.06, 0.24], c1, shape='sphere', anim='headLook', parent='body'),
+            part('antL', [0.1, 0.22, 0.04], [-0.1, 0.16, 0.08], c2, shape='box', rot=[25, 0, 22], parent='head'),
+            part('antR', [0.1, 0.22, 0.04], [0.1, 0.16, 0.08], c2, shape='box', rot=[25, 0, -22], parent='head'),
+            part('eyeL', [0.06, 0.06, 0.04], [-0.07, 0.02, 0.07], eye, shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.06, 0.06, 0.04], [0.07, 0.02, 0.07], eye, shape='sphere', glow=True, parent='head'),
+            part('wingUL', [0.42, 0.03, 0.34], [-0.28, 0.04, 0.08], c2, shape='sphere', glow=True, anim='wingFlap', parent='body'),
+            part('wingUR', [0.42, 0.03, 0.34], [0.28, 0.04, 0.08], c2, shape='sphere', glow=True, anim='wingFlap', parent='body'),
+            part('wingDL', [0.3, 0.03, 0.28], [-0.22, 0.02, -0.18], c3, shape='sphere', glow=True, anim='wingFlap', parent='body'),
+            part('wingDR', [0.3, 0.03, 0.28], [0.22, 0.02, -0.18], c3, shape='sphere', glow=True, anim='wingFlap', parent='body'),
+        ],
+    }
+
+
+def _leech(c1, c2, c3, eye='#ff55aa'):
+    return {
+        'radius': 0.36, 'height': 0.3,
+        'parts': [
+            part('head', [0.18, 0.14, 0.18], [0, 0.08, 0.36], c1, shape='sphere', anim='headLook'),
+            part('sucker', [0.14, 0.12, 0.08], [0, -0.02, 0.1], c2, shape='cylinder', top=0.7, rot=[90, 0, 0], parent='head'),
+            part('eyeL', [0.04, 0.04, 0.04], [-0.07, 0.04, 0.07], eye, shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.04, 0.04, 0.04], [0.07, 0.04, 0.07], eye, shape='sphere', glow=True, parent='head'),
+            part('seg1', [0.24, 0.16, 0.2], [0, 0.09, 0.18], c1, shape='sphere', anim='bob'),
+            part('seg2', [0.28, 0.18, 0.22], [0, 0.1, 0], c2, shape='sphere', anim='bob', phase=0.2),
+            part('seg3', [0.26, 0.16, 0.2], [0, 0.09, -0.18], c1, shape='sphere', anim='tailWag'),
+            part('seg4', [0.2, 0.14, 0.18], [0, 0.08, -0.34], c3, shape='sphere', anim='tailWag'),
+            part('seg5', [0.14, 0.1, 0.16], [0, 0.06, -0.48], c2, shape='sphere', anim='tailWag'),
+        ],
+    }
+
+
+def _croc_m(c1, c2, c3, eye='#ffee44'):
+    return {
+        'radius': 0.72, 'height': 0.85,
+        'parts': [
+            part('body', [0.64, 0.34, 1.32], [0, 0.32, 0], c1, shape='box', anim='bob'),
+            part('scute1', [0.34, 0.1, 0.2], [-0.14, 0.2, 0.4], c2, shape='cone', parent='body'),
+            part('scute2', [0.34, 0.1, 0.2], [0.14, 0.2, 0.4], c2, shape='cone', parent='body'),
+            part('scute3', [0.34, 0.1, 0.2], [-0.14, 0.2, 0.05], c2, shape='cone', parent='body'),
+            part('scute4', [0.34, 0.1, 0.2], [0.14, 0.2, 0.05], c2, shape='cone', parent='body'),
+            part('scute5', [0.34, 0.1, 0.2], [-0.14, 0.2, -0.3], c2, shape='cone', parent='body'),
+            part('scute6', [0.34, 0.1, 0.2], [0.14, 0.2, -0.3], c2, shape='cone', parent='body'),
+            part('head', [0.44, 0.24, 0.36], [0, 0.04, 0.78], c1, shape='box', anim='headLook', parent='body'),
+            part('snout', [0.3, 0.12, 0.52], [0, 0.02, 0.38], c1, shape='box', parent='head'),
+            part('jaw', [0.28, 0.08, 0.48], [0, -0.09, 0.36], c3, shape='box', parent='head'),
+            part('eyeL', [0.08, 0.08, 0.06], [-0.16, 0.12, 0.1], eye, shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.08, 0.08, 0.06], [0.16, 0.12, 0.1], eye, shape='sphere', glow=True, parent='head'),
+            part('tail1', [0.42, 0.24, 0.54], [0, -0.02, -0.88], c1, shape='box', anim='tailWag', parent='body'),
+            part('tail2', [0.28, 0.18, 0.5], [0, -0.03, -1.32], c2, shape='box', anim='tailWag', parent='body'),
+            part('tail3', [0.16, 0.12, 0.42], [0, -0.04, -1.68], c3, shape='cone', rot=[-90, 0, 0], anim='tailWag', parent='body'),
+            part('legFL', [0.2, 0.26, 0.2], [-0.38, 0.13, 0.42], c3, shape='box', rot=[0, 0, 22], anim='legSwing', phase=0),
+            part('legFR', [0.2, 0.26, 0.2], [0.38, 0.13, 0.42], c3, shape='box', rot=[0, 0, -22], anim='legSwing', phase=0.5),
+            part('legBL', [0.2, 0.26, 0.2], [-0.38, 0.13, -0.42], c3, shape='box', rot=[0, 0, 22], anim='legSwing', phase=0.5),
+            part('legBR', [0.2, 0.26, 0.2], [0.38, 0.13, -0.42], c3, shape='box', rot=[0, 0, -22], anim='legSwing', phase=0),
+            part('clawFL', [0.22, 0.08, 0.24], [-0.06, -0.1, 0.06], c2, shape='box', parent='legFL'),
+        ],
+    }
+
+
+def _fen_hydra_m(c1, c2, c3, eye='#66ffd9'):
+    return {
+        'radius': 0.78, 'height': 1.65,
+        'parts': [
+            part('body', [0.68, 0.54, 0.92], [0, 0.66, 0], c1, shape='sphere', anim='bob'),
+            part('neck', [0.28, 0.52, 0.28], [0, 0.36, 0.38], c1, shape='cylinder', top=0.8, rot=[20, 0, 0], parent='body'),
+            part('head', [0.42, 0.36, 0.46], [0, 0.28, 0.1], c1, shape='sphere', anim='headLook', parent='neck'),
+            part('crestL', [0.1, 0.36, 0.18], [-0.18, 0.22, -0.06], c2, shape='cone', rot=[-25, 0, 24], glow=True, parent='head'),
+            part('crestR', [0.1, 0.36, 0.18], [0.18, 0.22, -0.06], c2, shape='cone', rot=[-25, 0, -24], glow=True, parent='head'),
+            part('eyeL', [0.09, 0.09, 0.06], [-0.16, 0.04, 0.2], eye, shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.09, 0.09, 0.06], [0.16, 0.04, 0.2], eye, shape='sphere', glow=True, parent='head'),
+            part('finL', [0.58, 0.08, 0.48], [-0.52, 0.12, 0.04], c2, shape='box', rot=[0, 0, 16], glow=True, anim='wingFlap', parent='body'),
+            part('finR', [0.58, 0.08, 0.48], [0.52, 0.12, 0.04], c2, shape='box', rot=[0, 0, -16], glow=True, anim='wingFlap', parent='body'),
+            part('mist1', [0.24, 0.24, 0.24], [0, 0.32, -0.18], c2, shape='sphere', glow=True, parent='body'),
+            part('tailL', [0.16, 0.16, 0.62], [-0.16, -0.04, -0.68], c2, shape='cone', rot=[-85, -18, 0], anim='tailWag', parent='body'),
+            part('tailR', [0.16, 0.16, 0.62], [0.16, -0.04, -0.68], c2, shape='cone', rot=[-85, 18, 0], anim='tailWag', parent='body'),
+            part('legFL', [0.22, 0.44, 0.22], [-0.28, 0.22, 0.32], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0),
+            part('legFR', [0.22, 0.44, 0.22], [0.28, 0.22, 0.32], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0.5),
+            part('legBL', [0.22, 0.44, 0.22], [-0.28, 0.22, -0.32], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0.5),
+            part('legBR', [0.22, 0.44, 0.22], [0.28, 0.22, -0.32], c3, shape='cylinder', top=0.75, anim='legSwing', phase=0),
+            part('padFL', [0.26, 0.08, 0.28], [0, -0.2, 0.04], c2, shape='box', parent='legFL'),
+            part('padFR', [0.26, 0.08, 0.28], [0, -0.2, 0.04], c2, shape='box', parent='legFR'),
+            part('padBL', [0.26, 0.08, 0.28], [0, -0.2, 0.04], c2, shape='box', parent='legBL'),
+            part('padBR', [0.26, 0.08, 0.28], [0, -0.2, 0.04], c2, shape='box', parent='legBR'),
+        ],
+    }
+
+
 A32_CREATURES = [
     # ---------- 茂密森林 (forest，10 種：2 hostile / 4 retaliate / 3 flee / 1 pack；2 可飼養) ----------
     {
@@ -605,7 +790,7 @@ A32_CREATURES = [
         'id': 'mud_carp', 'name': '泥沼鯉', 'size': 'small', 'biomes': ['swamp'], 'element': 'water',
         'swim': True, 'temper': 'flee', 'hp': 12, 'damage': 0, 'speed': 3.2, 'flying': False, 'time': 'any',
         'spawnWeight': 7, 'group': [2, 3], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
-        'model': _swim_fish('#6b5e40', '#9e8b5c', '#4a402b', h=0.42),
+        'model': _carp('#6b5e40', '#9e8b5c', '#4a402b'),
         'drops': [{'id': 'sea_fillet', 'min': 1, 'max': 1, 'chance': 0.8}, {'id': 'swamp_mud', 'min': 1, 'max': 1, 'chance': 0.5}],
         'desc': '棲息在淺沼水窪的耐汙泥鯉，受驚會鑽入泥底躲藏。',
     },
@@ -613,7 +798,7 @@ A32_CREATURES = [
         'id': 'bog_newt', 'name': '水澤蠑', 'size': 'small', 'biomes': ['swamp'], 'element': 'water',
         'swim': True, 'temper': 'retaliate', 'hp': 16, 'damage': 2, 'speed': 2.8, 'flying': False, 'time': 'any',
         'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.3, 'cooldown': 1.3, 'windup': 0.4},
-        'model': _swim_fish('#3b735c', '#66d9b8', '#254a3b', eye='#ffee55', h=0.45, glow=True),
+        'model': _newt('#3b735c', '#66d9b8', '#254a3b'),
         'drops': [{'id': 'swamp_mud', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'glow_gel', 'min': 1, 'max': 1, 'chance': 0.4}],
         'desc': '背鰭發著微光的兩生小蠑螈，在沼澤淺水中淨化水質。',
     },
@@ -621,7 +806,7 @@ A32_CREATURES = [
         'id': 'marsh_duck', 'name': '沼澤鴨', 'size': 'small', 'biomes': ['swamp'], 'element': 'water',
         'temper': 'flee', 'hp': 12, 'damage': 0, 'speed': 3.3, 'flying': False, 'time': 'day',
         'spawnWeight': 8, 'group': [1, 3], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
-        'model': _flyer('#6b5239', '#498055', '#e8b83a', eye='#ffffff'),
+        'model': _duck('#6b5239', '#498055', '#e8b83a'),
         'drops': [{'id': 'marsh_feather', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'raw_meat', 'min': 1, 'max': 1, 'chance': 0.6}],
         'produce': {'id': 'bird_egg', 'count': 1, 'every': 200},
         'desc': '在濕地岸邊覓食的水鴨，可以用栓繩帶回家養，定期生蛋。',
@@ -630,7 +815,7 @@ A32_CREATURES = [
         'id': 'mire_buffalo', 'name': '泥澤牛', 'size': 'small', 'biomes': ['swamp'], 'element': 'earth',
         'temper': 'retaliate', 'hp': 24, 'damage': 3, 'speed': 2.7, 'flying': False, 'time': 'day',
         'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.4, 'cooldown': 1.3, 'windup': 0.45},
-        'model': _quadruped('#4f463d', '#736557', '#332d27', horn=True),
+        'model': _buffalo('#4f463d', '#736557', '#332d27'),
         'drops': [{'id': 'raw_meat', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'mire_hide', 'min': 1, 'max': 1, 'chance': 0.65}],
         'produce': {'id': 'fresh_milk', 'count': 1, 'every': 260},
         'desc': '喜歡泡在泥沼降溫的水牛，可以用栓繩帶回家養，定期產奶。',
@@ -639,7 +824,7 @@ A32_CREATURES = [
         'id': 'bog_heron', 'name': '蘆葦鷺', 'size': 'small', 'biomes': ['swamp'], 'element': 'wind',
         'temper': 'flee', 'hp': 13, 'damage': 0, 'speed': 3.7, 'flying': True, 'time': 'day',
         'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.3, 'cooldown': 1.2, 'windup': 0.4},
-        'model': _flyer('#dce6e8', '#8aa3ad', '#f0a848', eye='#333333'),
+        'model': _heron('#dce6e8', '#8aa3ad', '#f0a848'),
         'drops': [{'id': 'marsh_feather', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'soft_down', 'min': 1, 'max': 1, 'chance': 0.4}],
         'desc': '每年飛來濕地過冬的潔白候鳥，優雅地在蘆葦間盤旋。',
     },
@@ -647,7 +832,7 @@ A32_CREATURES = [
         'id': 'mist_firefly', 'name': '沼光蛾', 'size': 'small', 'biomes': ['swamp'], 'element': 'light',
         'temper': 'flee', 'hp': 10, 'damage': 0, 'speed': 3.5, 'flying': True, 'time': 'night',
         'spawnWeight': 6, 'group': [1, 3], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
-        'model': _flyer('#3b5949', '#a8ff9e', '#263b30', eye='#ffffaa', glow=True),
+        'model': _moth_round('#3b5949', '#a8ff9e', '#263b30', eye='#ffffaa'),
         'drops': [{'id': 'glow_gel', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'marsh_feather', 'min': 1, 'max': 1, 'chance': 0.45}],
         'desc': '夜晚照亮沼澤霧氣的發光飛蛾，為迷途旅人指引方向。',
     },
@@ -655,7 +840,7 @@ A32_CREATURES = [
         'id': 'mire_leech', 'name': '泥蛭蟲', 'size': 'small', 'biomes': ['swamp'], 'element': 'dark',
         'temper': 'hostile', 'hp': 20, 'damage': 3, 'speed': 3.1, 'flying': False, 'time': 'any',
         'spawnWeight': 5, 'group': [1, 2], 'attack': {'range': 1.5, 'cooldown': 1.2, 'windup': 0.4},
-        'model': _insect('#3e2d4a', '#7c4d9e', '#24192b', eye='#ff55aa', blades=True),
+        'model': _leech('#3e2d4a', '#7c4d9e', '#24192b', eye='#ff55aa'),
         'drops': [{'id': 'venom_sac', 'min': 1, 'max': 1, 'chance': 0.7}, {'id': 'swamp_mud', 'min': 1, 'max': 1, 'chance': 0.5}],
         'desc': '潛伏在濕泥裡的暗屬性蟲類，會主動撲向靠近的生物。',
     },
@@ -671,7 +856,7 @@ A32_CREATURES = [
         'id': 'swamp_croc', 'name': '沼澤鱷', 'size': 'medium', 'biomes': ['swamp'], 'element': 'dark',
         'temper': 'hostile', 'hp': 120, 'damage': 6, 'speed': 3.3, 'flying': False, 'time': 'any',
         'spawnWeight': 2, 'group': [1, 1], 'attack': {'range': 2.3, 'cooldown': 1.3, 'windup': 0.55},
-        'model': _quadruped('#364d38', '#5b8248', '#223023', eye='#ffee44', ear=False, tail='long', med=True),
+        'model': _croc_m('#364d38', '#5b8248', '#223023', eye='#ffee44'),
         'drops': [{'id': 'swamp_gem', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'venom_sac', 'min': 1, 'max': 2, 'chance': 0.75}],
         'desc': '披著厚重鱗甲的沼澤大型掠食者，潛伏泥水邊發動突襲。',
     },
@@ -679,7 +864,7 @@ A32_CREATURES = [
         'id': 'fen_hydra_m', 'name': '泥霧獸', 'size': 'medium', 'biomes': ['swamp'], 'element': 'dark',
         'temper': 'retaliate', 'hp': 115, 'damage': 5, 'speed': 3.1, 'flying': False, 'time': 'any',
         'spawnWeight': 2, 'group': [1, 1], 'attack': {'range': 2.2, 'cooldown': 1.4, 'windup': 0.6},
-        'model': _quadruped('#423b52', '#7c6aa3', '#272233', eye='#66ffd9', horn=True, tail='long', med=True),
+        'model': _fen_hydra_m('#423b52', '#7c6aa3', '#272233', eye='#66ffd9'),
         'drops': [{'id': 'swamp_gem', 'min': 1, 'max': 2, 'chance': 0.9}, {'id': 'mire_hide', 'min': 1, 'max': 2, 'chance': 0.8}],
         'desc': '全身散發幽藍薄霧的濕地巨獸，被激怒後會強力反擊。',
     },
@@ -748,8 +933,8 @@ A32_ITEMS = [
      'icon': {'shape': 'scale', 'color': '#62a4d9'}, 'desc': '流線型的寬大魚鰭，可減少水中阻力。'},
     {'id': 'shark_tooth', 'name': '浪鯊牙', 'type': 'material', 'rarity': 3, 'stack': 99,
      'icon': {'shape': 'horn', 'color': '#dce8f2'}, 'desc': '鋸齒狀的銳利鯊齒，鍛造水屬性武器的上等材料。'},
-    {'id': 'sea_fillet', 'name': '鮮海魚', 'type': 'food', 'food': 4, 'heal': 3, 'rarity': 1, 'stack': 32,
-     'icon': {'shape': 'meat', 'color': '#ff8a6b'}, 'desc': '剛捕撈上岸的新鮮海魚肉，適合煮湯或做壽司。'},
+    {'id': 'sea_fillet', 'name': '新鮮魚', 'type': 'food', 'food': 4, 'heal': 3, 'rarity': 1, 'stack': 32,
+     'icon': {'shape': 'meat', 'color': '#ff8a6b'}, 'desc': '剛捕撈上岸的新鮮魚肉，適合煮湯或做壽司。'},
     # 海岸武器（element: water）
     {'id': 'coast_sword', 'name': '浪鯊單手劍', 'type': 'weapon', 'slot': 'hand', 'rarity': 3, 'stack': 1, 'element': 'water',
      'req': {'level': 5},

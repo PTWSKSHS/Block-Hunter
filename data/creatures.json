@@ -64019,47 +64019,93 @@
             "id": "body",
             "shape": "sphere",
             "size": [
+              0.22,
               0.24,
-              0.28,
-              0.54
+              0.48
             ],
             "pos": [
               0,
-              0.231,
+              0.21,
               0
             ],
             "color": "#6b5e40",
             "anim": "bob"
           },
           {
-            "id": "dorsal",
+            "id": "belly",
             "shape": "box",
             "size": [
-              0.05,
-              0.16,
-              0.26
+              0.18,
+              0.1,
+              0.38
             ],
             "pos": [
               0,
-              0.147,
-              -0.04
+              -0.08,
+              0
             ],
             "color": "#9e8b5c",
             "anim": "none",
             "parent": "body"
           },
           {
+            "id": "barbelL",
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.09,
+              0.03
+            ],
+            "pos": [
+              -0.08,
+              -0.04,
+              0.24
+            ],
+            "color": "#9e8b5c",
+            "anim": "none",
+            "parent": "body",
+            "top": 0.4,
+            "rot": [
+              55,
+              0,
+              15
+            ]
+          },
+          {
+            "id": "barbelR",
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.09,
+              0.03
+            ],
+            "pos": [
+              0.08,
+              -0.04,
+              0.24
+            ],
+            "color": "#9e8b5c",
+            "anim": "none",
+            "parent": "body",
+            "top": 0.4,
+            "rot": [
+              55,
+              0,
+              -15
+            ]
+          },
+          {
             "id": "finL",
             "shape": "box",
             "size": [
-              0.22,
+              0.18,
               0.04,
-              0.16
+              0.14
             ],
             "pos": [
-              -0.2,
-              -0.02,
-              0.04
+              -0.16,
+              -0.03,
+              0.06
             ],
             "color": "#9e8b5c",
             "anim": "wingFlap",
@@ -64069,14 +64115,14 @@
             "id": "finR",
             "shape": "box",
             "size": [
-              0.22,
+              0.18,
               0.04,
-              0.16
+              0.14
             ],
             "pos": [
-              0.2,
-              -0.02,
-              0.04
+              0.16,
+              -0.03,
+              0.06
             ],
             "color": "#9e8b5c",
             "anim": "wingFlap",
@@ -64084,38 +64130,33 @@
           },
           {
             "id": "tail",
-            "shape": "cone",
+            "shape": "box",
             "size": [
               0.05,
               0.24,
-              0.24
+              0.22
             ],
             "pos": [
               0,
               0,
-              -0.34
+              -0.32
             ],
             "color": "#4a402b",
             "anim": "tailWag",
-            "parent": "body",
-            "rot": [
-              -90,
-              0,
-              0
-            ]
+            "parent": "body"
           },
           {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.06,
-              0.06,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              -0.11,
-              0.06,
-              0.18
+              -0.09,
+              0.05,
+              0.17
             ],
             "color": "#ffffff",
             "anim": "none",
@@ -64125,14 +64166,14 @@
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.06,
-              0.06,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              0.11,
-              0.06,
-              0.18
+              0.09,
+              0.05,
+              0.17
             ],
             "color": "#ffffff",
             "anim": "none",
@@ -64182,133 +64223,220 @@
         "windup": 0.4
       },
       "model": {
-        "radius": 0.36,
+        "radius": 0.38,
         "height": 0.45,
         "parts": [
           {
             "id": "body",
-            "shape": "sphere",
+            "shape": "box",
             "size": [
-              0.24,
-              0.28,
-              0.54
+              0.22,
+              0.14,
+              0.56
             ],
             "pos": [
               0,
-              0.24750000000000003,
+              0.2,
               0
             ],
             "color": "#3b735c",
             "anim": "bob"
           },
           {
-            "id": "dorsal",
+            "id": "dorsal_fin",
             "shape": "box",
             "size": [
-              0.05,
-              0.16,
-              0.26
+              0.04,
+              0.12,
+              0.46
             ],
             "pos": [
               0,
-              0.1575,
+              0.12,
               -0.04
             ],
             "color": "#66d9b8",
             "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "finL",
-            "shape": "box",
-            "size": [
-              0.22,
-              0.04,
-              0.16
-            ],
-            "pos": [
-              -0.2,
-              -0.02,
-              0.04
-            ],
-            "color": "#66d9b8",
-            "anim": "wingFlap",
-            "parent": "body"
-          },
-          {
-            "id": "finR",
-            "shape": "box",
-            "size": [
-              0.22,
-              0.04,
-              0.16
-            ],
-            "pos": [
-              0.2,
-              -0.02,
-              0.04
-            ],
-            "color": "#66d9b8",
-            "anim": "wingFlap",
-            "parent": "body"
-          },
-          {
-            "id": "tail",
-            "shape": "cone",
-            "size": [
-              0.05,
-              0.24,
-              0.24
-            ],
-            "pos": [
-              0,
-              0,
-              -0.34
-            ],
-            "color": "#254a3b",
-            "anim": "tailWag",
             "parent": "body",
-            "rot": [
-              -90,
+            "glow": true
+          },
+          {
+            "id": "head",
+            "shape": "sphere",
+            "size": [
+              0.2,
+              0.13,
+              0.2
+            ],
+            "pos": [
               0,
-              0
-            ]
+              0.02,
+              0.34
+            ],
+            "color": "#3b735c",
+            "anim": "headLook",
+            "parent": "body"
           },
           {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.06,
-              0.06,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              -0.11,
-              0.06,
-              0.18
+              -0.08,
+              0.04,
+              0.07
             ],
             "color": "#ffee55",
             "anim": "none",
-            "parent": "body",
+            "parent": "head",
             "glow": true
           },
           {
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.06,
-              0.06,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              0.11,
-              0.06,
-              0.18
+              0.08,
+              0.04,
+              0.07
             ],
             "color": "#ffee55",
             "anim": "none",
+            "parent": "head",
+            "glow": true
+          },
+          {
+            "id": "tail1",
+            "shape": "box",
+            "size": [
+              0.14,
+              0.12,
+              0.34
+            ],
+            "pos": [
+              0,
+              0,
+              -0.4
+            ],
+            "color": "#3b735c",
+            "anim": "tailWag",
+            "parent": "body"
+          },
+          {
+            "id": "tail_fin",
+            "shape": "box",
+            "size": [
+              0.04,
+              0.18,
+              0.26
+            ],
+            "pos": [
+              0,
+              0.03,
+              -0.62
+            ],
+            "color": "#66d9b8",
+            "anim": "tailWag",
             "parent": "body",
             "glow": true
+          },
+          {
+            "id": "legFL",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.14,
+              0.06
+            ],
+            "pos": [
+              -0.14,
+              0.08,
+              0.16
+            ],
+            "color": "#254a3b",
+            "anim": "legSwing",
+            "top": 0.7,
+            "rot": [
+              0,
+              0,
+              35
+            ]
+          },
+          {
+            "id": "legFR",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.14,
+              0.06
+            ],
+            "pos": [
+              0.14,
+              0.08,
+              0.16
+            ],
+            "color": "#254a3b",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.7,
+            "rot": [
+              0,
+              0,
+              -35
+            ]
+          },
+          {
+            "id": "legBL",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.14,
+              0.06
+            ],
+            "pos": [
+              -0.14,
+              0.08,
+              -0.16
+            ],
+            "color": "#254a3b",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "top": 0.7,
+            "rot": [
+              0,
+              0,
+              35
+            ]
+          },
+          {
+            "id": "legBR",
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.14,
+              0.06
+            ],
+            "pos": [
+              0.14,
+              0.08,
+              -0.16
+            ],
+            "color": "#254a3b",
+            "anim": "legSwing",
+            "top": 0.7,
+            "rot": [
+              0,
+              0,
+              -35
+            ]
           }
         ]
       },
@@ -64353,39 +64481,56 @@
         "windup": 0.35
       },
       "model": {
-        "radius": 0.4,
-        "height": 0.85,
+        "radius": 0.36,
+        "height": 0.65,
         "parts": [
           {
             "id": "body",
             "shape": "sphere",
             "size": [
-              0.34,
-              0.36,
-              0.46
+              0.32,
+              0.26,
+              0.44
             ],
             "pos": [
               0,
-              0.5,
+              0.26,
               0
             ],
             "color": "#6b5239",
             "anim": "bob"
           },
           {
-            "id": "chest",
+            "id": "wingL",
             "shape": "box",
             "size": [
-              0.28,
-              0.24,
-              0.24
+              0.05,
+              0.16,
+              0.3
             ],
             "pos": [
-              0,
-              -0.04,
-              0.14
+              -0.17,
+              0.02,
+              -0.02
             ],
-            "color": "#e8b83a",
+            "color": "#498055",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "wingR",
+            "shape": "box",
+            "size": [
+              0.05,
+              0.16,
+              0.3
+            ],
+            "pos": [
+              0.17,
+              0.02,
+              -0.02
+            ],
+            "color": "#498055",
             "anim": "none",
             "parent": "body"
           },
@@ -64393,173 +64538,88 @@
             "id": "head",
             "shape": "sphere",
             "size": [
-              0.28,
-              0.26,
-              0.28
+              0.22,
+              0.2,
+              0.22
             ],
             "pos": [
               0,
-              0.22,
+              0.18,
               0.22
             ],
-            "color": "#6b5239",
+            "color": "#498055",
             "anim": "headLook",
             "parent": "body"
           },
           {
-            "id": "beak",
-            "shape": "cone",
+            "id": "bill",
+            "shape": "box",
             "size": [
-              0.1,
-              0.09,
-              0.16
+              0.16,
+              0.06,
+              0.18
             ],
             "pos": [
               0,
-              -0.02,
+              -0.03,
               0.16
             ],
             "color": "#e8b83a",
             "anim": "none",
-            "parent": "head",
-            "rot": [
-              90,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "tuftL",
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.16,
-              0.08
-            ],
-            "pos": [
-              -0.11,
-              0.16,
-              0
-            ],
-            "color": "#498055",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              0,
-              0,
-              20
-            ]
-          },
-          {
-            "id": "tuftR",
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.16,
-              0.08
-            ],
-            "pos": [
-              0.11,
-              0.16,
-              0
-            ],
-            "color": "#498055",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              0,
-              0,
-              -20
-            ]
+            "parent": "head"
           },
           {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              -0.1,
+              -0.08,
               0.04,
-              0.13
+              0.09
             ],
             "color": "#ffffff",
             "anim": "none",
-            "parent": "head",
-            "glow": true
+            "parent": "head"
           },
           {
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              0.1,
+              0.08,
               0.04,
-              0.13
+              0.09
             ],
             "color": "#ffffff",
             "anim": "none",
-            "parent": "head",
-            "glow": true
-          },
-          {
-            "id": "wingL",
-            "shape": "box",
-            "size": [
-              0.54,
-              0.05,
-              0.34
-            ],
-            "pos": [
-              -0.38,
-              0.06,
-              0
-            ],
-            "color": "#498055",
-            "anim": "wingFlap",
-            "parent": "body"
-          },
-          {
-            "id": "wingR",
-            "shape": "box",
-            "size": [
-              0.54,
-              0.05,
-              0.34
-            ],
-            "pos": [
-              0.38,
-              0.06,
-              0
-            ],
-            "color": "#498055",
-            "anim": "wingFlap",
-            "parent": "body"
+            "parent": "head"
           },
           {
             "id": "tail",
-            "shape": "box",
+            "shape": "cone",
             "size": [
-              0.24,
-              0.05,
-              0.3
+              0.14,
+              0.08,
+              0.14
             ],
             "pos": [
               0,
-              0.02,
-              -0.34
+              0.08,
+              -0.24
             ],
             "color": "#498055",
             "anim": "none",
             "parent": "body",
             "rot": [
-              -14,
+              -45,
               0,
               0
             ]
@@ -64568,36 +64628,36 @@
             "id": "legL",
             "shape": "cylinder",
             "size": [
-              0.07,
-              0.2,
-              0.07
+              0.06,
+              0.14,
+              0.06
             ],
             "pos": [
               -0.09,
-              0.14,
+              0.07,
               0.02
             ],
             "color": "#e8b83a",
             "anim": "legSwing",
-            "top": 0.65
+            "top": 0.7
           },
           {
             "id": "legR",
             "shape": "cylinder",
             "size": [
-              0.07,
-              0.2,
-              0.07
+              0.06,
+              0.14,
+              0.06
             ],
             "pos": [
               0.09,
-              0.14,
+              0.07,
               0.02
             ],
             "color": "#e8b83a",
             "anim": "legSwing",
             "phase": 0.5,
-            "top": 0.65
+            "top": 0.7
           }
         ]
       },
@@ -64647,16 +64707,16 @@
         "windup": 0.45
       },
       "model": {
-        "radius": 0.45,
-        "height": 0.95,
+        "radius": 0.5,
+        "height": 0.92,
         "parts": [
           {
             "id": "body",
             "shape": "box",
             "size": [
+              0.58,
               0.44,
-              0.36,
-              0.68
+              0.74
             ],
             "pos": [
               0,
@@ -64667,34 +64727,17 @@
             "anim": "bob"
           },
           {
-            "id": "chest",
+            "id": "hump",
             "shape": "box",
             "size": [
-              0.36,
-              0.28,
-              0.24
+              0.44,
+              0.16,
+              0.3
             ],
             "pos": [
               0,
-              0.02,
-              0.24
-            ],
-            "color": "#332d27",
-            "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "back_ridge",
-            "shape": "box",
-            "size": [
-              0.22,
-              0.1,
-              0.48
-            ],
-            "pos": [
-              0,
-              0.2,
-              -0.02
+              0.24,
+              0.18
             ],
             "color": "#736557",
             "anim": "none",
@@ -64704,18 +64747,79 @@
             "id": "head",
             "shape": "box",
             "size": [
+              0.38,
               0.32,
-              0.3,
               0.32
             ],
             "pos": [
               0,
-              0.22,
-              0.42
+              0.08,
+              0.48
             ],
             "color": "#4f463d",
             "anim": "headLook",
             "parent": "body"
+          },
+          {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.28,
+              0.16,
+              0.14
+            ],
+            "pos": [
+              0,
+              -0.06,
+              0.18
+            ],
+            "color": "#332d27",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "hornL",
+            "shape": "cone",
+            "size": [
+              0.32,
+              0.1,
+              0.1
+            ],
+            "pos": [
+              -0.28,
+              0.14,
+              0.04
+            ],
+            "color": "#736557",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              0,
+              25,
+              70
+            ]
+          },
+          {
+            "id": "hornR",
+            "shape": "cone",
+            "size": [
+              0.32,
+              0.1,
+              0.1
+            ],
+            "pos": [
+              0.28,
+              0.14,
+              0.04
+            ],
+            "color": "#736557",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              0,
+              -25,
+              -70
+            ]
           },
           {
             "id": "eyeL",
@@ -64726,14 +64830,13 @@
               0.04
             ],
             "pos": [
-              -0.1,
-              0.06,
-              0.16
+              -0.14,
+              0.05,
+              0.15
             ],
             "color": "#ffffff",
             "anim": "none",
-            "parent": "head",
-            "glow": true
+            "parent": "head"
           },
           {
             "id": "eyeR",
@@ -64744,206 +64847,102 @@
               0.04
             ],
             "pos": [
-              0.1,
-              0.06,
-              0.16
+              0.14,
+              0.05,
+              0.15
             ],
             "color": "#ffffff",
-            "anim": "none",
-            "parent": "head",
-            "glow": true
-          },
-          {
-            "id": "legFL",
-            "shape": "cylinder",
-            "size": [
-              0.12,
-              0.3,
-              0.12
-            ],
-            "pos": [
-              -0.15,
-              0.15,
-              0.24
-            ],
-            "color": "#332d27",
-            "anim": "legSwing",
-            "top": 0.75
-          },
-          {
-            "id": "legFR",
-            "shape": "cylinder",
-            "size": [
-              0.12,
-              0.3,
-              0.12
-            ],
-            "pos": [
-              0.15,
-              0.15,
-              0.24
-            ],
-            "color": "#332d27",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.75
-          },
-          {
-            "id": "legBL",
-            "shape": "cylinder",
-            "size": [
-              0.12,
-              0.3,
-              0.12
-            ],
-            "pos": [
-              -0.15,
-              0.15,
-              -0.24
-            ],
-            "color": "#332d27",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.75
-          },
-          {
-            "id": "legBR",
-            "shape": "cylinder",
-            "size": [
-              0.12,
-              0.3,
-              0.12
-            ],
-            "pos": [
-              0.15,
-              0.15,
-              -0.24
-            ],
-            "color": "#332d27",
-            "anim": "legSwing",
-            "top": 0.75
-          },
-          {
-            "id": "snout",
-            "shape": "box",
-            "size": [
-              0.18,
-              0.14,
-              0.16
-            ],
-            "pos": [
-              0,
-              -0.04,
-              0.2
-            ],
-            "color": "#736557",
             "anim": "none",
             "parent": "head"
           },
           {
-            "id": "earL",
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.18,
-              0.06
-            ],
-            "pos": [
-              -0.14,
-              0.18,
-              -0.02
-            ],
-            "color": "#736557",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              -10,
-              0,
-              18
-            ]
-          },
-          {
-            "id": "earR",
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.18,
-              0.06
-            ],
-            "pos": [
-              0.14,
-              0.18,
-              -0.02
-            ],
-            "color": "#736557",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              -10,
-              0,
-              -18
-            ]
-          },
-          {
-            "id": "hornL",
-            "shape": "cone",
-            "size": [
-              0.06,
-              0.26,
-              0.06
-            ],
-            "pos": [
-              -0.1,
-              0.26,
-              0.02
-            ],
-            "color": "#736557",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              12,
-              0,
-              22
-            ]
-          },
-          {
-            "id": "hornR",
-            "shape": "cone",
-            "size": [
-              0.06,
-              0.26,
-              0.06
-            ],
-            "pos": [
-              0.1,
-              0.26,
-              0.02
-            ],
-            "color": "#736557",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              12,
-              0,
-              -22
-            ]
-          },
-          {
             "id": "tail",
-            "shape": "sphere",
+            "shape": "cylinder",
             "size": [
-              0.12,
-              0.12,
-              0.18
+              0.06,
+              0.24,
+              0.06
             ],
             "pos": [
               0,
-              0.08,
-              -0.38
+              0.04,
+              -0.4
             ],
-            "color": "#736557",
+            "color": "#332d27",
             "anim": "tailWag",
-            "parent": "body"
+            "parent": "body",
+            "top": 0.5,
+            "rot": [
+              -25,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "legFL",
+            "shape": "box",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              -0.2,
+              0.13,
+              0.24
+            ],
+            "color": "#332d27",
+            "anim": "legSwing"
+          },
+          {
+            "id": "legFR",
+            "shape": "box",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              0.2,
+              0.13,
+              0.24
+            ],
+            "color": "#332d27",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBL",
+            "shape": "box",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              -0.2,
+              0.13,
+              -0.24
+            ],
+            "color": "#332d27",
+            "anim": "legSwing",
+            "phase": 0.5
+          },
+          {
+            "id": "legBR",
+            "shape": "box",
+            "size": [
+              0.14,
+              0.26,
+              0.14
+            ],
+            "pos": [
+              0.2,
+              0.13,
+              -0.24
+            ],
+            "color": "#332d27",
+            "anim": "legSwing"
           }
         ]
       },
@@ -64994,70 +64993,98 @@
       },
       "model": {
         "radius": 0.4,
-        "height": 0.85,
+        "height": 1.15,
         "parts": [
           {
             "id": "body",
             "shape": "sphere",
             "size": [
-              0.34,
-              0.36,
-              0.46
+              0.28,
+              0.24,
+              0.44
             ],
             "pos": [
               0,
-              0.5,
+              0.54,
               0
             ],
             "color": "#dce6e8",
             "anim": "bob"
           },
           {
-            "id": "chest",
-            "shape": "box",
+            "id": "neck",
+            "shape": "cylinder",
             "size": [
-              0.28,
-              0.24,
-              0.24
+              0.09,
+              0.36,
+              0.09
             ],
             "pos": [
               0,
-              -0.04,
-              0.14
+              0.24,
+              0.2
             ],
-            "color": "#f0a848",
+            "color": "#dce6e8",
             "anim": "none",
-            "parent": "body"
+            "parent": "body",
+            "top": 0.85,
+            "rot": [
+              18,
+              0,
+              0
+            ]
           },
           {
             "id": "head",
             "shape": "sphere",
             "size": [
-              0.28,
-              0.26,
-              0.28
+              0.18,
+              0.16,
+              0.2
             ],
             "pos": [
               0,
-              0.22,
-              0.22
+              0.2,
+              0.05
             ],
             "color": "#dce6e8",
             "anim": "headLook",
-            "parent": "body"
+            "parent": "neck"
+          },
+          {
+            "id": "plume",
+            "shape": "cone",
+            "size": [
+              0.06,
+              0.18,
+              0.14
+            ],
+            "pos": [
+              0,
+              0.1,
+              -0.1
+            ],
+            "color": "#8aa3ad",
+            "anim": "none",
+            "parent": "head",
+            "rot": [
+              -65,
+              0,
+              0
+            ]
           },
           {
             "id": "beak",
             "shape": "cone",
             "size": [
-              0.1,
-              0.09,
-              0.16
+              0.06,
+              0.06,
+              0.28
             ],
             "pos": [
               0,
-              -0.02,
-              0.16
+              -0.01,
+              0.22
             ],
             "color": "#f0a848",
             "anim": "none",
@@ -65069,95 +65096,49 @@
             ]
           },
           {
-            "id": "tuftL",
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.16,
-              0.08
-            ],
-            "pos": [
-              -0.11,
-              0.16,
-              0
-            ],
-            "color": "#8aa3ad",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              0,
-              0,
-              20
-            ]
-          },
-          {
-            "id": "tuftR",
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.16,
-              0.08
-            ],
-            "pos": [
-              0.11,
-              0.16,
-              0
-            ],
-            "color": "#8aa3ad",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              0,
-              0,
-              -20
-            ]
-          },
-          {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              -0.1,
-              0.04,
-              0.13
+              -0.07,
+              0.03,
+              0.08
             ],
             "color": "#333333",
             "anim": "none",
-            "parent": "head",
-            "glow": true
+            "parent": "head"
           },
           {
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
+              0.05,
+              0.05,
               0.04
             ],
             "pos": [
-              0.1,
-              0.04,
-              0.13
+              0.07,
+              0.03,
+              0.08
             ],
             "color": "#333333",
             "anim": "none",
-            "parent": "head",
-            "glow": true
+            "parent": "head"
           },
           {
             "id": "wingL",
             "shape": "box",
             "size": [
-              0.54,
-              0.05,
-              0.34
+              0.48,
+              0.04,
+              0.28
             ],
             "pos": [
-              -0.38,
+              -0.34,
               0.06,
               0
             ],
@@ -65169,12 +65150,12 @@
             "id": "wingR",
             "shape": "box",
             "size": [
-              0.54,
-              0.05,
-              0.34
+              0.48,
+              0.04,
+              0.28
             ],
             "pos": [
-              0.38,
+              0.34,
               0.06,
               0
             ],
@@ -65183,61 +65164,39 @@
             "parent": "body"
           },
           {
-            "id": "tail",
-            "shape": "box",
-            "size": [
-              0.24,
-              0.05,
-              0.3
-            ],
-            "pos": [
-              0,
-              0.02,
-              -0.34
-            ],
-            "color": "#8aa3ad",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              -14,
-              0,
-              0
-            ]
-          },
-          {
             "id": "legL",
             "shape": "cylinder",
             "size": [
-              0.07,
-              0.2,
-              0.07
+              0.05,
+              0.44,
+              0.05
             ],
             "pos": [
-              -0.09,
-              0.14,
-              0.02
+              -0.08,
+              0.22,
+              0
             ],
             "color": "#f0a848",
             "anim": "legSwing",
-            "top": 0.65
+            "top": 0.75
           },
           {
             "id": "legR",
             "shape": "cylinder",
             "size": [
-              0.07,
-              0.2,
-              0.07
+              0.05,
+              0.44,
+              0.05
             ],
             "pos": [
-              0.09,
-              0.14,
-              0.02
+              0.08,
+              0.22,
+              0
             ],
             "color": "#f0a848",
             "anim": "legSwing",
             "phase": 0.5,
-            "top": 0.65
+            "top": 0.75
           }
         ]
       },
@@ -65282,137 +65241,98 @@
         "windup": 0.35
       },
       "model": {
-        "radius": 0.4,
-        "height": 0.85,
+        "radius": 0.44,
+        "height": 0.78,
         "parts": [
           {
             "id": "body",
             "shape": "sphere",
             "size": [
-              0.34,
-              0.36,
-              0.46
+              0.18,
+              0.18,
+              0.44
             ],
             "pos": [
               0,
-              0.5,
+              0.46,
               0
             ],
             "color": "#3b5949",
             "anim": "bob"
           },
           {
-            "id": "chest",
-            "shape": "box",
-            "size": [
-              0.28,
-              0.24,
-              0.24
-            ],
-            "pos": [
-              0,
-              -0.04,
-              0.14
-            ],
-            "color": "#263b30",
-            "anim": "none",
-            "parent": "body"
-          },
-          {
             "id": "head",
             "shape": "sphere",
             "size": [
-              0.28,
-              0.26,
-              0.28
+              0.18,
+              0.16,
+              0.16
             ],
             "pos": [
               0,
-              0.22,
-              0.22
+              0.06,
+              0.24
             ],
             "color": "#3b5949",
             "anim": "headLook",
             "parent": "body"
           },
           {
-            "id": "beak",
-            "shape": "cone",
+            "id": "antL",
+            "shape": "box",
             "size": [
               0.1,
-              0.09,
-              0.16
+              0.22,
+              0.04
             ],
             "pos": [
-              0,
-              -0.02,
-              0.16
-            ],
-            "color": "#263b30",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              90,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "tuftL",
-            "shape": "cone",
-            "size": [
-              0.08,
+              -0.1,
               0.16,
               0.08
-            ],
-            "pos": [
-              -0.11,
-              0.16,
-              0
             ],
             "color": "#a8ff9e",
             "anim": "none",
             "parent": "head",
             "rot": [
+              25,
               0,
-              0,
-              20
+              22
             ]
           },
           {
-            "id": "tuftR",
-            "shape": "cone",
+            "id": "antR",
+            "shape": "box",
             "size": [
-              0.08,
-              0.16,
-              0.08
+              0.1,
+              0.22,
+              0.04
             ],
             "pos": [
-              0.11,
+              0.1,
               0.16,
-              0
+              0.08
             ],
             "color": "#a8ff9e",
             "anim": "none",
             "parent": "head",
             "rot": [
+              25,
               0,
-              0,
-              -20
+              -22
             ]
           },
           {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
+              0.06,
+              0.06,
               0.04
             ],
             "pos": [
-              -0.1,
-              0.04,
-              0.13
+              -0.07,
+              0.02,
+              0.07
             ],
             "color": "#ffffaa",
             "anim": "none",
@@ -65423,14 +65343,14 @@
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
+              0.06,
+              0.06,
               0.04
             ],
             "pos": [
-              0.1,
-              0.04,
-              0.13
+              0.07,
+              0.02,
+              0.07
             ],
             "color": "#ffffaa",
             "anim": "none",
@@ -65438,17 +65358,17 @@
             "glow": true
           },
           {
-            "id": "wingL",
-            "shape": "box",
+            "id": "wingUL",
+            "shape": "sphere",
             "size": [
-              0.54,
-              0.05,
+              0.42,
+              0.03,
               0.34
             ],
             "pos": [
-              -0.38,
-              0.06,
-              0
+              -0.28,
+              0.04,
+              0.08
             ],
             "color": "#a8ff9e",
             "anim": "wingFlap",
@@ -65456,17 +65376,17 @@
             "glow": true
           },
           {
-            "id": "wingR",
-            "shape": "box",
+            "id": "wingUR",
+            "shape": "sphere",
             "size": [
-              0.54,
-              0.05,
+              0.42,
+              0.03,
               0.34
             ],
             "pos": [
-              0.38,
-              0.06,
-              0
+              0.28,
+              0.04,
+              0.08
             ],
             "color": "#a8ff9e",
             "anim": "wingFlap",
@@ -65474,61 +65394,40 @@
             "glow": true
           },
           {
-            "id": "tail",
-            "shape": "box",
+            "id": "wingDL",
+            "shape": "sphere",
             "size": [
-              0.24,
-              0.05,
-              0.3
+              0.3,
+              0.03,
+              0.28
             ],
             "pos": [
-              0,
+              -0.22,
               0.02,
-              -0.34
+              -0.18
             ],
-            "color": "#a8ff9e",
-            "anim": "none",
+            "color": "#263b30",
+            "anim": "wingFlap",
             "parent": "body",
-            "rot": [
-              -14,
-              0,
-              0
-            ]
+            "glow": true
           },
           {
-            "id": "legL",
-            "shape": "cylinder",
+            "id": "wingDR",
+            "shape": "sphere",
             "size": [
-              0.07,
-              0.2,
-              0.07
+              0.3,
+              0.03,
+              0.28
             ],
             "pos": [
-              -0.09,
-              0.14,
-              0.02
+              0.22,
+              0.02,
+              -0.18
             ],
             "color": "#263b30",
-            "anim": "legSwing",
-            "top": 0.65
-          },
-          {
-            "id": "legR",
-            "shape": "cylinder",
-            "size": [
-              0.07,
-              0.2,
-              0.07
-            ],
-            "pos": [
-              0.09,
-              0.14,
-              0.02
-            ],
-            "color": "#263b30",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.65
+            "anim": "wingFlap",
+            "parent": "body",
+            "glow": true
           }
         ]
       },
@@ -65573,71 +65472,60 @@
         "windup": 0.4
       },
       "model": {
-        "radius": 0.42,
-        "height": 0.72,
+        "radius": 0.36,
+        "height": 0.3,
         "parts": [
           {
-            "id": "body",
+            "id": "head",
             "shape": "sphere",
             "size": [
-              0.36,
-              0.26,
-              0.56
+              0.18,
+              0.14,
+              0.18
             ],
             "pos": [
               0,
-              0.32,
-              0
+              0.08,
+              0.36
             ],
             "color": "#3e2d4a",
-            "anim": "bob"
+            "anim": "headLook"
           },
           {
-            "id": "shell",
-            "shape": "box",
+            "id": "sucker",
+            "shape": "cylinder",
             "size": [
-              0.34,
               0.14,
-              0.44
+              0.12,
+              0.08
             ],
             "pos": [
               0,
-              0.12,
-              -0.02
+              -0.02,
+              0.1
             ],
             "color": "#7c4d9e",
             "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "head",
-            "shape": "box",
-            "size": [
-              0.24,
-              0.22,
-              0.24
-            ],
-            "pos": [
+            "parent": "head",
+            "top": 0.7,
+            "rot": [
+              90,
               0,
-              0.1,
-              0.34
-            ],
-            "color": "#3e2d4a",
-            "anim": "headLook",
-            "parent": "body"
+              0
+            ]
           },
           {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
-              0.05
+              0.04,
+              0.04,
+              0.04
             ],
             "pos": [
-              -0.1,
-              0.05,
-              0.11
+              -0.07,
+              0.04,
+              0.07
             ],
             "color": "#ff55aa",
             "anim": "none",
@@ -65648,14 +65536,14 @@
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.07,
-              0.07,
-              0.05
+              0.04,
+              0.04,
+              0.04
             ],
             "pos": [
-              0.1,
-              0.05,
-              0.11
+              0.07,
+              0.04,
+              0.07
             ],
             "color": "#ff55aa",
             "anim": "none",
@@ -65663,184 +65551,85 @@
             "glow": true
           },
           {
-            "id": "antL",
-            "shape": "cylinder",
+            "id": "seg1",
+            "shape": "sphere",
             "size": [
-              0.03,
-              0.22,
-              0.03
+              0.24,
+              0.16,
+              0.2
             ],
             "pos": [
-              -0.07,
-              0.18,
-              0.08
-            ],
-            "color": "#24192b",
-            "anim": "none",
-            "parent": "head",
-            "top": 0.4,
-            "rot": [
-              25,
               0,
-              15
-            ]
-          },
-          {
-            "id": "antR",
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.22,
-              0.03
-            ],
-            "pos": [
-              0.07,
-              0.18,
-              0.08
-            ],
-            "color": "#24192b",
-            "anim": "none",
-            "parent": "head",
-            "top": 0.4,
-            "rot": [
-              25,
-              0,
-              -15
-            ]
-          },
-          {
-            "id": "legFL",
-            "shape": "cylinder",
-            "size": [
-              0.06,
-              0.22,
-              0.06
-            ],
-            "pos": [
-              -0.2,
-              0.12,
+              0.09,
               0.18
             ],
-            "color": "#24192b",
-            "anim": "legSwing",
-            "top": 0.6,
-            "rot": [
-              0,
-              0,
-              20
-            ]
+            "color": "#3e2d4a",
+            "anim": "bob"
           },
           {
-            "id": "legFR",
-            "shape": "cylinder",
+            "id": "seg2",
+            "shape": "sphere",
             "size": [
-              0.06,
-              0.22,
-              0.06
+              0.28,
+              0.18,
+              0.22
             ],
             "pos": [
+              0,
+              0.1,
+              0
+            ],
+            "color": "#7c4d9e",
+            "anim": "bob",
+            "phase": 0.2
+          },
+          {
+            "id": "seg3",
+            "shape": "sphere",
+            "size": [
+              0.26,
+              0.16,
+              0.2
+            ],
+            "pos": [
+              0,
+              0.09,
+              -0.18
+            ],
+            "color": "#3e2d4a",
+            "anim": "tailWag"
+          },
+          {
+            "id": "seg4",
+            "shape": "sphere",
+            "size": [
               0.2,
-              0.12,
+              0.14,
               0.18
             ],
-            "color": "#24192b",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.6,
-            "rot": [
-              0,
-              0,
-              -20
-            ]
-          },
-          {
-            "id": "legBL",
-            "shape": "cylinder",
-            "size": [
-              0.06,
-              0.22,
-              0.06
-            ],
             "pos": [
-              -0.2,
-              0.12,
-              -0.18
+              0,
+              0.08,
+              -0.34
             ],
             "color": "#24192b",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.6,
-            "rot": [
-              0,
-              0,
-              20
-            ]
+            "anim": "tailWag"
           },
           {
-            "id": "legBR",
-            "shape": "cylinder",
+            "id": "seg5",
+            "shape": "sphere",
             "size": [
-              0.06,
-              0.22,
-              0.06
+              0.14,
+              0.1,
+              0.16
             ],
             "pos": [
-              0.2,
-              0.12,
-              -0.18
-            ],
-            "color": "#24192b",
-            "anim": "legSwing",
-            "top": 0.6,
-            "rot": [
               0,
-              0,
-              -20
-            ]
-          },
-          {
-            "id": "bladeL",
-            "shape": "cone",
-            "size": [
               0.06,
-              0.34,
-              0.14
-            ],
-            "pos": [
-              -0.22,
-              0.04,
-              0.32
+              -0.48
             ],
             "color": "#7c4d9e",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              60,
-              0,
-              10
-            ]
-          },
-          {
-            "id": "bladeR",
-            "shape": "cone",
-            "size": [
-              0.06,
-              0.34,
-              0.14
-            ],
-            "pos": [
-              0.22,
-              0.04,
-              0.32
-            ],
-            "color": "#7c4d9e",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              60,
-              0,
-              -10
-            ]
+            "anim": "tailWag"
           }
         ]
       },
@@ -66188,54 +65977,122 @@
         "windup": 0.55
       },
       "model": {
-        "radius": 0.7424999999999999,
-        "height": 1.5675,
+        "radius": 0.72,
+        "height": 0.85,
         "parts": [
           {
             "id": "body",
             "shape": "box",
             "size": [
-              0.726,
-              0.594,
-              1.122
+              0.64,
+              0.34,
+              1.32
             ],
             "pos": [
               0,
-              0.726,
+              0.32,
               0
             ],
             "color": "#364d38",
             "anim": "bob"
           },
           {
-            "id": "chest",
-            "shape": "box",
+            "id": "scute1",
+            "shape": "cone",
             "size": [
-              0.594,
-              0.462,
-              0.39599999999999996
+              0.34,
+              0.1,
+              0.2
             ],
             "pos": [
-              0,
-              0.033,
-              0.39599999999999996
+              -0.14,
+              0.2,
+              0.4
             ],
-            "color": "#223023",
+            "color": "#5b8248",
             "anim": "none",
             "parent": "body"
           },
           {
-            "id": "back_ridge",
-            "shape": "box",
+            "id": "scute2",
+            "shape": "cone",
             "size": [
-              0.363,
-              0.165,
-              0.7919999999999999
+              0.34,
+              0.1,
+              0.2
             ],
             "pos": [
-              0,
-              0.33,
-              -0.033
+              0.14,
+              0.2,
+              0.4
+            ],
+            "color": "#5b8248",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "scute3",
+            "shape": "cone",
+            "size": [
+              0.34,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              -0.14,
+              0.2,
+              0.05
+            ],
+            "color": "#5b8248",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "scute4",
+            "shape": "cone",
+            "size": [
+              0.34,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              0.14,
+              0.2,
+              0.05
+            ],
+            "color": "#5b8248",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "scute5",
+            "shape": "cone",
+            "size": [
+              0.34,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              -0.14,
+              0.2,
+              -0.3
+            ],
+            "color": "#5b8248",
+            "anim": "none",
+            "parent": "body"
+          },
+          {
+            "id": "scute6",
+            "shape": "cone",
+            "size": [
+              0.34,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              0.14,
+              0.2,
+              -0.3
             ],
             "color": "#5b8248",
             "anim": "none",
@@ -66245,31 +66102,65 @@
             "id": "head",
             "shape": "box",
             "size": [
-              0.528,
-              0.49499999999999994,
-              0.528
+              0.44,
+              0.24,
+              0.36
             ],
             "pos": [
               0,
-              0.363,
-              0.693
+              0.04,
+              0.78
             ],
             "color": "#364d38",
             "anim": "headLook",
             "parent": "body"
           },
           {
+            "id": "snout",
+            "shape": "box",
+            "size": [
+              0.3,
+              0.12,
+              0.52
+            ],
+            "pos": [
+              0,
+              0.02,
+              0.38
+            ],
+            "color": "#364d38",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
+            "id": "jaw",
+            "shape": "box",
+            "size": [
+              0.28,
+              0.08,
+              0.48
+            ],
+            "pos": [
+              0,
+              -0.09,
+              0.36
+            ],
+            "color": "#223023",
+            "anim": "none",
+            "parent": "head"
+          },
+          {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.09899999999999999,
-              0.09899999999999999,
-              0.066
+              0.08,
+              0.08,
+              0.06
             ],
             "pos": [
-              -0.165,
-              0.09899999999999999,
-              0.264
+              -0.16,
+              0.12,
+              0.1
             ],
             "color": "#ffee44",
             "anim": "none",
@@ -66280,14 +66171,14 @@
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.09899999999999999,
-              0.09899999999999999,
-              0.066
+              0.08,
+              0.08,
+              0.06
             ],
             "pos": [
-              0.165,
-              0.09899999999999999,
-              0.264
+              0.16,
+              0.12,
+              0.1
             ],
             "color": "#ffee44",
             "anim": "none",
@@ -66295,282 +66186,163 @@
             "glow": true
           },
           {
-            "id": "legFL",
-            "shape": "cylinder",
-            "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
-            ],
-            "pos": [
-              -0.24749999999999997,
-              0.24749999999999997,
-              0.39599999999999996
-            ],
-            "color": "#223023",
-            "anim": "legSwing",
-            "top": 0.75
-          },
-          {
-            "id": "legFR",
-            "shape": "cylinder",
-            "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
-            ],
-            "pos": [
-              0.24749999999999997,
-              0.24749999999999997,
-              0.39599999999999996
-            ],
-            "color": "#223023",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.75
-          },
-          {
-            "id": "legBL",
-            "shape": "cylinder",
-            "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
-            ],
-            "pos": [
-              -0.24749999999999997,
-              0.24749999999999997,
-              -0.39599999999999996
-            ],
-            "color": "#223023",
-            "anim": "legSwing",
-            "phase": 0.5,
-            "top": 0.75
-          },
-          {
-            "id": "legBR",
-            "shape": "cylinder",
-            "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
-            ],
-            "pos": [
-              0.24749999999999997,
-              0.24749999999999997,
-              -0.39599999999999996
-            ],
-            "color": "#223023",
-            "anim": "legSwing",
-            "top": 0.75
-          },
-          {
-            "id": "snout",
+            "id": "tail1",
             "shape": "box",
             "size": [
-              0.297,
-              0.231,
-              0.264
+              0.42,
+              0.24,
+              0.54
             ],
             "pos": [
               0,
-              -0.066,
-              0.33
+              -0.02,
+              -0.88
             ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "head"
+            "color": "#364d38",
+            "anim": "tailWag",
+            "parent": "body"
           },
           {
-            "id": "tail",
-            "shape": "cylinder",
+            "id": "tail2",
+            "shape": "box",
             "size": [
-              0.165,
-              0.165,
-              0.726
+              0.28,
+              0.18,
+              0.5
             ],
             "pos": [
               0,
-              0.066,
-              -0.7919999999999999
+              -0.03,
+              -1.32
             ],
             "color": "#5b8248",
             "anim": "tailWag",
-            "parent": "body",
-            "top": 0.5,
-            "rot": [
-              75,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "shldrL",
-            "shape": "box",
-            "size": [
-              0.363,
-              0.363,
-              0.39599999999999996
-            ],
-            "pos": [
-              -0.39599999999999996,
-              0.09899999999999999,
-              0.363
-            ],
-            "color": "#5b8248",
-            "anim": "none",
             "parent": "body"
           },
           {
-            "id": "shldrR",
+            "id": "tail3",
+            "shape": "cone",
+            "size": [
+              0.16,
+              0.12,
+              0.42
+            ],
+            "pos": [
+              0,
+              -0.04,
+              -1.68
+            ],
+            "color": "#223023",
+            "anim": "tailWag",
+            "parent": "body",
+            "rot": [
+              -90,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "legFL",
             "shape": "box",
             "size": [
-              0.363,
-              0.363,
-              0.39599999999999996
+              0.2,
+              0.26,
+              0.2
             ],
             "pos": [
-              0.39599999999999996,
-              0.09899999999999999,
-              0.363
+              -0.38,
+              0.13,
+              0.42
             ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "crest1",
-            "shape": "cone",
-            "size": [
-              0.165,
-              0.297,
-              0.19799999999999998
-            ],
-            "pos": [
-              0,
-              0.39599999999999996,
-              0.264
-            ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "body",
+            "color": "#223023",
+            "anim": "legSwing",
             "rot": [
-              -15,
               0,
-              0
+              0,
+              22
             ]
           },
           {
-            "id": "crest2",
-            "shape": "cone",
-            "size": [
-              0.1485,
-              0.264,
-              0.165
-            ],
-            "pos": [
-              0,
-              0.363,
-              -0.066
-            ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              -18,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "crest3",
-            "shape": "cone",
-            "size": [
-              0.132,
-              0.231,
-              0.1485
-            ],
-            "pos": [
-              0,
-              0.33,
-              -0.363
-            ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              -22,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "hoofFL",
+            "id": "legFR",
             "shape": "box",
             "size": [
-              0.231,
-              0.132,
-              0.231
+              0.2,
+              0.26,
+              0.2
             ],
             "pos": [
+              0.38,
+              0.13,
+              0.42
+            ],
+            "color": "#223023",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "rot": [
               0,
-              -0.231,
-              0.033
+              0,
+              -22
+            ]
+          },
+          {
+            "id": "legBL",
+            "shape": "box",
+            "size": [
+              0.2,
+              0.26,
+              0.2
+            ],
+            "pos": [
+              -0.38,
+              0.13,
+              -0.42
+            ],
+            "color": "#223023",
+            "anim": "legSwing",
+            "phase": 0.5,
+            "rot": [
+              0,
+              0,
+              22
+            ]
+          },
+          {
+            "id": "legBR",
+            "shape": "box",
+            "size": [
+              0.2,
+              0.26,
+              0.2
+            ],
+            "pos": [
+              0.38,
+              0.13,
+              -0.42
+            ],
+            "color": "#223023",
+            "anim": "legSwing",
+            "rot": [
+              0,
+              0,
+              -22
+            ]
+          },
+          {
+            "id": "clawFL",
+            "shape": "box",
+            "size": [
+              0.22,
+              0.08,
+              0.24
+            ],
+            "pos": [
+              -0.06,
+              -0.1,
+              0.06
             ],
             "color": "#5b8248",
             "anim": "none",
             "parent": "legFL"
-          },
-          {
-            "id": "hoofFR",
-            "shape": "box",
-            "size": [
-              0.231,
-              0.132,
-              0.231
-            ],
-            "pos": [
-              0,
-              -0.231,
-              0.033
-            ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "legFR"
-          },
-          {
-            "id": "hoofBL",
-            "shape": "box",
-            "size": [
-              0.231,
-              0.132,
-              0.231
-            ],
-            "pos": [
-              0,
-              -0.231,
-              0.033
-            ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "legBL"
-          },
-          {
-            "id": "hoofBR",
-            "shape": "box",
-            "size": [
-              0.231,
-              0.132,
-              0.231
-            ],
-            "pos": [
-              0,
-              -0.231,
-              0.033
-            ],
-            "color": "#5b8248",
-            "anim": "none",
-            "parent": "legBR"
           }
         ]
       },
@@ -66615,88 +66387,123 @@
         "windup": 0.6
       },
       "model": {
-        "radius": 0.7424999999999999,
-        "height": 1.5675,
+        "radius": 0.78,
+        "height": 1.65,
         "parts": [
           {
             "id": "body",
-            "shape": "box",
+            "shape": "sphere",
             "size": [
-              0.726,
-              0.594,
-              1.122
+              0.68,
+              0.54,
+              0.92
             ],
             "pos": [
               0,
-              0.726,
+              0.66,
               0
             ],
             "color": "#423b52",
             "anim": "bob"
           },
           {
-            "id": "chest",
-            "shape": "box",
+            "id": "neck",
+            "shape": "cylinder",
             "size": [
-              0.594,
-              0.462,
-              0.39599999999999996
+              0.28,
+              0.52,
+              0.28
             ],
             "pos": [
               0,
-              0.033,
-              0.39599999999999996
+              0.36,
+              0.38
             ],
-            "color": "#272233",
+            "color": "#423b52",
             "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "back_ridge",
-            "shape": "box",
-            "size": [
-              0.363,
-              0.165,
-              0.7919999999999999
-            ],
-            "pos": [
+            "parent": "body",
+            "top": 0.8,
+            "rot": [
+              20,
               0,
-              0.33,
-              -0.033
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "body"
+              0
+            ]
           },
           {
             "id": "head",
-            "shape": "box",
+            "shape": "sphere",
             "size": [
-              0.528,
-              0.49499999999999994,
-              0.528
+              0.42,
+              0.36,
+              0.46
             ],
             "pos": [
               0,
-              0.363,
-              0.693
+              0.28,
+              0.1
             ],
             "color": "#423b52",
             "anim": "headLook",
-            "parent": "body"
+            "parent": "neck"
+          },
+          {
+            "id": "crestL",
+            "shape": "cone",
+            "size": [
+              0.1,
+              0.36,
+              0.18
+            ],
+            "pos": [
+              -0.18,
+              0.22,
+              -0.06
+            ],
+            "color": "#7c6aa3",
+            "anim": "none",
+            "parent": "head",
+            "glow": true,
+            "rot": [
+              -25,
+              0,
+              24
+            ]
+          },
+          {
+            "id": "crestR",
+            "shape": "cone",
+            "size": [
+              0.1,
+              0.36,
+              0.18
+            ],
+            "pos": [
+              0.18,
+              0.22,
+              -0.06
+            ],
+            "color": "#7c6aa3",
+            "anim": "none",
+            "parent": "head",
+            "glow": true,
+            "rot": [
+              -25,
+              0,
+              -24
+            ]
           },
           {
             "id": "eyeL",
             "shape": "sphere",
             "size": [
-              0.09899999999999999,
-              0.09899999999999999,
-              0.066
+              0.09,
+              0.09,
+              0.06
             ],
             "pos": [
-              -0.165,
-              0.09899999999999999,
-              0.264
+              -0.16,
+              0.04,
+              0.2
             ],
             "color": "#66ffd9",
             "anim": "none",
@@ -66707,14 +66514,14 @@
             "id": "eyeR",
             "shape": "sphere",
             "size": [
-              0.09899999999999999,
-              0.09899999999999999,
-              0.066
+              0.09,
+              0.09,
+              0.06
             ],
             "pos": [
-              0.165,
-              0.09899999999999999,
-              0.264
+              0.16,
+              0.04,
+              0.2
             ],
             "color": "#66ffd9",
             "anim": "none",
@@ -66722,17 +66529,125 @@
             "glow": true
           },
           {
+            "id": "finL",
+            "shape": "box",
+            "size": [
+              0.58,
+              0.08,
+              0.48
+            ],
+            "pos": [
+              -0.52,
+              0.12,
+              0.04
+            ],
+            "color": "#7c6aa3",
+            "anim": "wingFlap",
+            "parent": "body",
+            "glow": true,
+            "rot": [
+              0,
+              0,
+              16
+            ]
+          },
+          {
+            "id": "finR",
+            "shape": "box",
+            "size": [
+              0.58,
+              0.08,
+              0.48
+            ],
+            "pos": [
+              0.52,
+              0.12,
+              0.04
+            ],
+            "color": "#7c6aa3",
+            "anim": "wingFlap",
+            "parent": "body",
+            "glow": true,
+            "rot": [
+              0,
+              0,
+              -16
+            ]
+          },
+          {
+            "id": "mist1",
+            "shape": "sphere",
+            "size": [
+              0.24,
+              0.24,
+              0.24
+            ],
+            "pos": [
+              0,
+              0.32,
+              -0.18
+            ],
+            "color": "#7c6aa3",
+            "anim": "none",
+            "parent": "body",
+            "glow": true
+          },
+          {
+            "id": "tailL",
+            "shape": "cone",
+            "size": [
+              0.16,
+              0.16,
+              0.62
+            ],
+            "pos": [
+              -0.16,
+              -0.04,
+              -0.68
+            ],
+            "color": "#7c6aa3",
+            "anim": "tailWag",
+            "parent": "body",
+            "rot": [
+              -85,
+              -18,
+              0
+            ]
+          },
+          {
+            "id": "tailR",
+            "shape": "cone",
+            "size": [
+              0.16,
+              0.16,
+              0.62
+            ],
+            "pos": [
+              0.16,
+              -0.04,
+              -0.68
+            ],
+            "color": "#7c6aa3",
+            "anim": "tailWag",
+            "parent": "body",
+            "rot": [
+              -85,
+              18,
+              0
+            ]
+          },
+          {
             "id": "legFL",
             "shape": "cylinder",
             "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
+              0.22,
+              0.44,
+              0.22
             ],
             "pos": [
-              -0.24749999999999997,
-              0.24749999999999997,
-              0.39599999999999996
+              -0.28,
+              0.22,
+              0.32
             ],
             "color": "#272233",
             "anim": "legSwing",
@@ -66742,14 +66657,14 @@
             "id": "legFR",
             "shape": "cylinder",
             "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
+              0.22,
+              0.44,
+              0.22
             ],
             "pos": [
-              0.24749999999999997,
-              0.24749999999999997,
-              0.39599999999999996
+              0.28,
+              0.22,
+              0.32
             ],
             "color": "#272233",
             "anim": "legSwing",
@@ -66760,14 +66675,14 @@
             "id": "legBL",
             "shape": "cylinder",
             "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
+              0.22,
+              0.44,
+              0.22
             ],
             "pos": [
-              -0.24749999999999997,
-              0.24749999999999997,
-              -0.39599999999999996
+              -0.28,
+              0.22,
+              -0.32
             ],
             "color": "#272233",
             "anim": "legSwing",
@@ -66778,310 +66693,82 @@
             "id": "legBR",
             "shape": "cylinder",
             "size": [
-              0.19799999999999998,
-              0.49499999999999994,
-              0.19799999999999998
+              0.22,
+              0.44,
+              0.22
             ],
             "pos": [
-              0.24749999999999997,
-              0.24749999999999997,
-              -0.39599999999999996
+              0.28,
+              0.22,
+              -0.32
             ],
             "color": "#272233",
             "anim": "legSwing",
             "top": 0.75
           },
           {
-            "id": "snout",
+            "id": "padFL",
             "shape": "box",
             "size": [
-              0.297,
-              0.231,
-              0.264
+              0.26,
+              0.08,
+              0.28
             ],
             "pos": [
               0,
-              -0.066,
-              0.33
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "head"
-          },
-          {
-            "id": "earL",
-            "shape": "cone",
-            "size": [
-              0.132,
-              0.297,
-              0.09899999999999999
-            ],
-            "pos": [
-              -0.231,
-              0.297,
-              -0.033
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              -10,
-              0,
-              18
-            ]
-          },
-          {
-            "id": "earR",
-            "shape": "cone",
-            "size": [
-              0.132,
-              0.297,
-              0.09899999999999999
-            ],
-            "pos": [
-              0.231,
-              0.297,
-              -0.033
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              -10,
-              0,
-              -18
-            ]
-          },
-          {
-            "id": "hornL",
-            "shape": "cone",
-            "size": [
-              0.09899999999999999,
-              0.429,
-              0.09899999999999999
-            ],
-            "pos": [
-              -0.165,
-              0.429,
-              0.033
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              12,
-              0,
-              22
-            ]
-          },
-          {
-            "id": "hornR",
-            "shape": "cone",
-            "size": [
-              0.09899999999999999,
-              0.429,
-              0.09899999999999999
-            ],
-            "pos": [
-              0.165,
-              0.429,
-              0.033
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "head",
-            "rot": [
-              12,
-              0,
-              -22
-            ]
-          },
-          {
-            "id": "tail",
-            "shape": "cylinder",
-            "size": [
-              0.165,
-              0.165,
-              0.726
-            ],
-            "pos": [
-              0,
-              0.066,
-              -0.7919999999999999
-            ],
-            "color": "#7c6aa3",
-            "anim": "tailWag",
-            "parent": "body",
-            "top": 0.5,
-            "rot": [
-              75,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "shldrL",
-            "shape": "box",
-            "size": [
-              0.363,
-              0.363,
-              0.39599999999999996
-            ],
-            "pos": [
-              -0.39599999999999996,
-              0.09899999999999999,
-              0.363
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "shldrR",
-            "shape": "box",
-            "size": [
-              0.363,
-              0.363,
-              0.39599999999999996
-            ],
-            "pos": [
-              0.39599999999999996,
-              0.09899999999999999,
-              0.363
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "body"
-          },
-          {
-            "id": "crest1",
-            "shape": "cone",
-            "size": [
-              0.165,
-              0.297,
-              0.19799999999999998
-            ],
-            "pos": [
-              0,
-              0.39599999999999996,
-              0.264
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              -15,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "crest2",
-            "shape": "cone",
-            "size": [
-              0.1485,
-              0.264,
-              0.165
-            ],
-            "pos": [
-              0,
-              0.363,
-              -0.066
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              -18,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "crest3",
-            "shape": "cone",
-            "size": [
-              0.132,
-              0.231,
-              0.1485
-            ],
-            "pos": [
-              0,
-              0.33,
-              -0.363
-            ],
-            "color": "#7c6aa3",
-            "anim": "none",
-            "parent": "body",
-            "rot": [
-              -22,
-              0,
-              0
-            ]
-          },
-          {
-            "id": "hoofFL",
-            "shape": "box",
-            "size": [
-              0.231,
-              0.132,
-              0.231
-            ],
-            "pos": [
-              0,
-              -0.231,
-              0.033
+              -0.2,
+              0.04
             ],
             "color": "#7c6aa3",
             "anim": "none",
             "parent": "legFL"
           },
           {
-            "id": "hoofFR",
+            "id": "padFR",
             "shape": "box",
             "size": [
-              0.231,
-              0.132,
-              0.231
+              0.26,
+              0.08,
+              0.28
             ],
             "pos": [
               0,
-              -0.231,
-              0.033
+              -0.2,
+              0.04
             ],
             "color": "#7c6aa3",
             "anim": "none",
             "parent": "legFR"
           },
           {
-            "id": "hoofBL",
+            "id": "padBL",
             "shape": "box",
             "size": [
-              0.231,
-              0.132,
-              0.231
+              0.26,
+              0.08,
+              0.28
             ],
             "pos": [
               0,
-              -0.231,
-              0.033
+              -0.2,
+              0.04
             ],
             "color": "#7c6aa3",
             "anim": "none",
             "parent": "legBL"
           },
           {
-            "id": "hoofBR",
+            "id": "padBR",
             "shape": "box",
             "size": [
-              0.231,
-              0.132,
-              0.231
+              0.26,
+              0.08,
+              0.28
             ],
             "pos": [
               0,
-              -0.231,
-              0.033
+              -0.2,
+              0.04
             ],
             "color": "#7c6aa3",
             "anim": "none",
@@ -73627,7 +73314,7 @@
     },
     {
       "id": "sea_fillet",
-      "name": "鮮海魚",
+      "name": "新鮮魚",
       "type": "food",
       "food": 4,
       "heal": 3,
@@ -73637,7 +73324,7 @@
         "shape": "meat",
         "color": "#ff8a6b"
       },
-      "desc": "剛捕撈上岸的新鮮海魚肉，適合煮湯或做壽司。"
+      "desc": "剛捕撈上岸的新鮮魚肉，適合煮湯或做壽司。"
     },
     {
       "id": "coast_sword",
