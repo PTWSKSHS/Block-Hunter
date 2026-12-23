@@ -719,6 +719,7 @@ def check_questions():
     new_6b_choice = 0
     new_6b_longest = 0
     by_unit_6b = {}
+    sv_stats = {}
 
     for fn in ('chinese.json', 'math.json', 'science.json', 'social.json', 'english.json'):
         p = os.path.join(qdir, fn)
@@ -727,6 +728,21 @@ def check_questions():
         seen_q = set()
         for q in qs:
             vol = q.get('volume')
+            if q.get('type') == 'choice':
+                opts = q.get('options', [])
+                assert len(opts) == 4 and len(set(opts)) == 4, f'{q["id"]} 選項須 4 個且不重複'
+                for o in opts:
+                    assert '以上皆是' not in o and '以上皆非' not in o, f'{q["id"]} 不可使用以上皆是/非'
+                ans_len = len(str(opts[q['answer']]))
+                other_lens = [len(str(o)) for i, o in enumerate(opts) if i != q['answer']]
+                sv_key = (q.get('subject'), vol)
+                st = sv_stats.setdefault(sv_key, [0, 0, 0])
+                st[0] += 1
+                if ans_len > max(other_lens):
+                    st[1] += 1
+                if ans_len < min(other_lens):
+                    st[2] += 1
+
             if vol == '6上':
                 old_6a_total += 1
                 continue
@@ -738,14 +754,8 @@ def check_questions():
             assert qtxt not in seen_q, f'{fn}: 重複題目 {qtxt}'
             seen_q.add(qtxt)
             if q.get('type') == 'choice':
-                opts = q.get('options', [])
-                assert len(opts) == 4 and len(set(opts)) == 4, f'{q["id"]} 選項須 4 個且不重複'
-                for o in opts:
-                    assert '以上皆是' not in o and '以上皆非' not in o, f'{q["id"]} 不可使用以上皆是/非'
                 new_6b_choice += 1
-                ans_len = len(str(opts[q['answer']]))
-                other_max = max(len(str(o)) for i, o in enumerate(opts) if i != q['answer'])
-                if ans_len > other_max:
+                if ans_len > max(other_lens):
                     new_6b_longest += 1
 
     assert old_6a_total == 378, f'舊 6上題數應為 378，目前 {old_6a_total}'
@@ -755,6 +765,15 @@ def check_questions():
         assert types == {'choice', 'truefalse', 'fill', 'order', 'match'}, f'{subj} {unit} 題型不齊全：{types}'
         c_cnt = sum(1 for q in uqs if q['type'] == 'choice')
         assert 10 <= c_cnt <= 12, f'{subj} {unit} 選擇題數({c_cnt})須在 10~12'
+
+    a31_targets = [
+        ('social', '6下'),
+    ]
+    for sv_key in a31_targets:
+        tot, lng, sht = sv_stats[sv_key]
+        assert lng / tot <= 0.30, f'{sv_key} 選擇題「正確答案唯一最長」比例 {lng/tot:.1%} 超過 30%'
+        assert sht / tot <= 0.30, f'{sv_key} 選擇題「正確答案唯一最短」比例 {sht/tot:.1%} 超過 30%'
+        print(f'  A31 {sv_key}: choice={tot}, longest={lng} ({lng/tot:.1%}), shortest={sht} ({sht/tot:.1%})')
 
     if new_6b_choice:
         ratio = new_6b_longest / new_6b_choice
