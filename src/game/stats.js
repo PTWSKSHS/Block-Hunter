@@ -3,6 +3,7 @@ import { keyElement, weakTo, elTag } from './elements.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
 import { ITEMS } from './items.js';
+import { FISH, RARITY_NAME, fishWhen } from './fishData.js';
 import { SUBJECTS, SUBJECT_NAMES } from '../quiz/quizEngine.js';
 
 export const ACHIEVEMENTS = [
@@ -31,6 +32,9 @@ export const ACHIEVEMENTS = [
   { id: 'ruin5', name: '遺跡尋寶王', desc: '打開 5 個遺跡寶箱' },
   { id: 'farm1', name: '第一次收成', desc: '收成自己種的作物' },
   { id: 'farm5', name: '小小農夫', desc: '五種作物都收成過' },
+  { id: 'fish1', name: '第一次上鉤', desc: '釣到第一條魚' },
+  { id: 'fish6', name: '湖邊的常客', desc: '釣到 6 種不同的魚' },
+  { id: 'fishall', name: '釣魚大師', desc: '釣到全部種類的魚' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
 ];
 
@@ -70,6 +74,16 @@ export class Stats {
     h[key] = (h[key] || 0) + 1;
     this.unlock('farm1');
     if (Object.keys(h).length >= 5) this.unlock('farm5');
+  }
+  // 釣到魚：記錄數量與最大的一條；回傳是不是第一次、有沒有破紀錄
+  fished(f, cm) {
+    const all = (this.d.fish ||= {}), r = all[f.id];
+    all[f.id] = { n: (r ? r.n : 0) + 1, max: Math.max(r ? r.max : 0, cm) };
+    const kinds = Object.keys(all).length;
+    this.unlock('fish1');
+    if (kinds >= 6) this.unlock('fish6');
+    if (kinds >= FISH.length) this.unlock('fishall');
+    return { first: !r, record: !!r && cm > r.max };
   }
   placed() { if (++this.d.placed >= 100) this.unlock('builder'); }
   crafted(id) {
@@ -112,7 +126,7 @@ export function openDex(game) {
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="dxClose">關閉</button></div>`);
   const S = game.stats.d;
   const render = () => {
-    const tabs = { monster: '魔物', item: '物品', study: '學習成績', ach: '成就' };
+    const tabs = { monster: '魔物', item: '物品', fish: '魚類', study: '學習成績', ach: '成就' };
     p.querySelector('#dxTabs').innerHTML = Object.entries(tabs).map(([k, v]) => `<button class="btn small ${tab === k ? 'on' : 'gray'}" data-t="${k}">${v}</button>`).join('');
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
     const body = p.querySelector('#dxBody');
@@ -130,6 +144,14 @@ export function openDex(game) {
       body.innerHTML = `<p>已蒐集 ${got} / ${ids.length} 種物品</p><div class="recipe-list" style="max-width:none">${ids.map((id) => S.items[id]
         ? `<div class="slot" title="${esc(ITEMS[id].name)}"><img src="${iconURL(id)}"></div>`
         : '<div class="slot" style="opacity:.3;display:flex;align-items:center;justify-content:center">？</div>').join('')}</div><div class="tip" id="dxTip">把滑鼠移到圖示上可以看名稱。</div>`;
+    } else if (tab === 'fish') {
+      const got = S.fish || {};
+      body.innerHTML = `<p>已釣到 ${Object.keys(got).length} / ${FISH.length} 種魚。拿釣魚竿對著水面按「使用」就能釣魚。</p>` + FISH.map((f) => {
+        const r = got[f.id];
+        return `<div class="book-item" style="display:flex;gap:10px;align-items:center"><div class="slot" style="flex:none;${r ? '' : 'filter:brightness(0) opacity(.5)'}"><img src="${iconURL(f.id)}"></div>
+          <div><b style="font-size:19px">${r ? esc(f.name) : '？？？'}</b> <span class="muted">${RARITY_NAME[f.rarity]}．${esc(fishWhen(f))}</span>
+          <div class="e">${r ? `釣到 ${r.n} 條，最大 ${r.max} 公分。${esc(f.fact)}` : '還沒有釣到過。'}</div></div></div>`;
+      }).join('');
     } else if (tab === 'study') {
       const st = game.quiz.stats();
       const rec = game.quiz.record;

@@ -977,6 +977,21 @@
     "id": "watering_can",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "  S",
+    " SF",
+    "S F"
+   ],
+   "key": {
+    "S": "stick",
+    "F": "bun_fur"
+   },
+   "result": {
+    "id": "fishing_rod",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -1103,6 +1118,105 @@
    "result": {
     "id": "compost",
     "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "silver_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "spot_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "gold_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "moon_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "frost_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "fluff_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "aurora_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "blind_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "lamp_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "ember_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "magma_fish"
+   ],
+   "result": {
+    "id": "river_fish",
+    "count": 3
    }
   }
  ],

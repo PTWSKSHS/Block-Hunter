@@ -63,6 +63,8 @@ export class Interact {
 
   update(dt, st) {
     const g = this.game;
+    // 釣魚中：左右鍵都用來收線
+    if (g.fishing && g.fishing.handle(dt, st)) { this.resetBreak(); this.outline.visible = false; this.placeCooldown = 0.3; return; }
     const cam = g.camera;
     const dir = new THREE.Vector3();
     if (st.aim) {
@@ -188,6 +190,7 @@ export class Interact {
       if (def.door) { this.toggleDoor(hit.x, hit.y, hit.z, def); return; }
       if (def.special && def.special !== 'puzzle') { g.onUseBlock && g.onUseBlock(def.special, hit); return; }
     }
+    if (g.fishing && g.fishing.use()) return;
     if (g.farming && g.farming.use(hit)) return;
     const s = g.inv.held;
     const it = s && ITEMS[s.id];

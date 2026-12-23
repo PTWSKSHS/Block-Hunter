@@ -307,7 +307,7 @@ export class HeldView {
       // 工具、方塊、食物、素材也拿在手上看得到
       const b = it.icon && it.icon.block !== undefined ? BLOCKS[it.icon.block] : null;
       if (b && b.shape === 'cube' && !b.alpha) { this.model = buildBlockModel(b); this.hold = HOLD.block; this.style = 'punch'; }
-      else { const tool = !!it.tool; this.model = buildIconModel(it, tool); this.hold = tool ? HOLD.tool : HOLD.item; this.style = tool ? 'smash' : 'punch'; }
+      else { const tool = !!(it.tool || it.rod); this.model = buildIconModel(it, tool); this.hold = tool ? HOLD.tool : HOLD.item; this.style = tool ? 'smash' : 'punch'; }
       this.holder.add(this.model);
       this.strings = []; this.ammoParts = []; this.strings0 = [];
       return;

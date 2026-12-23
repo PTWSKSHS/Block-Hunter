@@ -1372,6 +1372,139 @@
     "color": "#c8a888"
    },
    "desc": "種在陰暗的耕地上，例如洞窟或屋子裡"
+  },
+  {
+   "id": "fishing_rod",
+   "name": "釣魚竿",
+   "type": "tool",
+   "icon": {
+    "shape": "rod",
+    "color": "#e83a3a"
+   },
+   "desc": "對著湖水按「使用」甩竿，浮標沉下去時再按一次，指針到綠色時收線",
+   "durability": 60,
+   "rod": 1
+  },
+  {
+   "id": "silver_fish",
+   "name": "銀鱗鯽魚",
+   "type": "food",
+   "food": 1,
+   "icon": {
+    "shape": "fish",
+    "color": "#c8d4e0"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "spot_fish",
+   "name": "花斑鱸魚",
+   "type": "food",
+   "food": 2,
+   "icon": {
+    "shape": "fish",
+    "color": "#7a9a4a"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "gold_fish",
+   "name": "金冠鯉魚",
+   "type": "food",
+   "food": 3,
+   "icon": {
+    "shape": "fish",
+    "color": "#ffb83a"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "moon_fish",
+   "name": "月光銀魚",
+   "type": "food",
+   "food": 3,
+   "icon": {
+    "shape": "fish",
+    "color": "#b8c8ff"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "frost_fish",
+   "name": "冰晶鱒魚",
+   "type": "food",
+   "food": 1,
+   "icon": {
+    "shape": "fish",
+    "color": "#8ae0f0"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "fluff_fish",
+   "name": "雪絨胖魚",
+   "type": "food",
+   "food": 2,
+   "icon": {
+    "shape": "fish",
+    "color": "#f0f4ff"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "aurora_fish",
+   "name": "極光彩魚",
+   "type": "food",
+   "food": 3,
+   "icon": {
+    "shape": "fish",
+    "color": "#7affc0"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "blind_fish",
+   "name": "洞穴盲魚",
+   "type": "food",
+   "food": 1,
+   "icon": {
+    "shape": "fish",
+    "color": "#e8c0c0"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "lamp_fish",
+   "name": "螢燈小魚",
+   "type": "food",
+   "food": 2,
+   "icon": {
+    "shape": "fish",
+    "color": "#9aff6a"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "ember_fish",
+   "name": "火紋熱魚",
+   "type": "food",
+   "food": 1,
+   "icon": {
+    "shape": "fish",
+    "color": "#ff7a3a"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
+  },
+  {
+   "id": "magma_fish",
+   "name": "熔甲巨魚",
+   "type": "food",
+   "food": 3,
+   "icon": {
+    "shape": "fish",
+    "color": "#c03a2a"
+   },
+   "desc": "釣魚釣到的魚。可以在背包處理成料理用的鮮魚，也能賣錢"
   }
  ]
 }

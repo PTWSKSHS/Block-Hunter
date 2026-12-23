@@ -320,3 +320,15 @@ body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: colu
 .bar.mana .fill { background: linear-gradient(#6ab8ff, #3a6ad8); }
 .sb-cd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #000a; color: #fff; font-size: 20px; font-weight: bold; border-radius: inherit; }
 .sb-slot { position: relative; }
+
+/* 釣魚 */
+#fishUI { display: none; position: absolute; left: 50%; bottom: 190px; transform: translateX(-50%); width: min(420px, 74vw); padding: 10px 14px; background: #000a; border: 2px solid #555b6a; border-radius: 10px; text-align: center; font-size: 18px; pointer-events: auto; }
+#fishUI.on { display: block; }
+#fishUI.hot { border-color: #ffd84a; background: #7a2a10e0; font-size: 24px; font-weight: bold; }
+#fishUI .fs-bar { display: none; position: relative; height: 26px; margin: 8px 0; background: #1a1d24; border: 2px solid #000; border-radius: 6px; overflow: hidden; }
+#fishUI.reel .fs-bar { display: block; }
+#fishUI .fs-zone { position: absolute; top: 0; bottom: 0; background: #3ac05a; }
+#fishUI .fs-mark { position: absolute; top: -2px; bottom: -2px; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 0 2px #000; }
+#fishUI .fs-sub { font-size: 15px; color: #cdd3e0; }
+#fishUI:not(.reel) .fs-sub { display: none; }
+@media (max-height: 560px) { #fishUI { left: 44%; width: 42vw; bottom: 120px; padding: 6px 10px; font-size: 15px; } #fishUI.hot { font-size: 18px; } }

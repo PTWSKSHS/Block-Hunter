@@ -95,6 +95,11 @@
    "id": "watering_can",
    "count": 1,
    "price": 18
+  },
+  {
+   "id": "fishing_rod",
+   "count": 1,
+   "price": 12
   }
  ],
  "sell": {
@@ -158,6 +163,18 @@
   "wild_herb": 0.5,
   "mushroom": 0.5,
   "frost_berry": 1,
-  "chili_pod": 1
+  "chili_pod": 1,
+  "river_fish": 1,
+  "silver_fish": 1.5,
+  "spot_fish": 5,
+  "gold_fish": 15,
+  "moon_fish": 15,
+  "frost_fish": 1.5,
+  "fluff_fish": 5,
+  "aurora_fish": 15,
+  "blind_fish": 1.5,
+  "lamp_fish": 5,
+  "ember_fish": 1.5,
+  "magma_fish": 15
  }
 }
