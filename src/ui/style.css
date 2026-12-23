@@ -363,3 +363,20 @@ body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: colu
 .el-node { cursor: pointer; } .el-node text { fill: #fff; text-anchor: middle; }
 .el-side { flex: 1 1 240px; font-size: 17px; line-height: 1.6; } .el-side p { margin: 8px 0 2px; }
 @media (max-height: 560px) { .el-wrap svg { width: 235px; flex-basis: 235px; } .el-side { font-size: 14px; line-height: 1.45; } .el-side h3 { margin-top: 0; } }
+
+/* 村民好感度 */
+.vl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vl-btns .btn { margin: 0; }
+.fr-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; margin: 4px 0; }
+.fr-hearts { letter-spacing: 2px; font-size: 22px; line-height: 1; color: #f06a8a; }
+.fr-hearts i { font-style: normal; color: #4a4f5c; }
+.fr-prog { flex: 1; min-width: 70px; max-width: 180px; height: 9px; background: #1a1d24; border-radius: 5px; overflow: hidden; }
+.fr-prog i { display: block; height: 100%; background: #f06a8a; }
+.fr-hint { font-size: 15px; color: #ccd; margin: 4px 0; max-width: 560px; }
+.fr-gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; max-width: 640px; min-width: min(520px, 80vw); margin-bottom: 8px; }
+.fr-gift { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px; background: #1a1d24; color: #fff; border: 2px solid #555b6a; border-radius: 6px; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.fr-gift:hover { border-color: #ffc94a; }
+.fr-gift img { width: 34px; height: 34px; image-rendering: pixelated; }
+.fr-gift i { margin-left: auto; font-style: normal; }
+.fr-need { display: flex; gap: 10px; align-items: center; }
+.fr-need .slot { flex: none; }

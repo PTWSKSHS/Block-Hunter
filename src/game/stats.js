@@ -39,6 +39,9 @@ export const ACHIEVEMENTS = [
   { id: 'treasure5', name: '尋寶獵人', desc: '挖到 5 個寶藏' },
   { id: 'build1', name: '照圖施工', desc: '照著藍圖蓋好一座建築' },
   { id: 'buildall', name: '建築大師', desc: '六張藍圖都蓋好過' },
+  { id: 'friend1', name: '第一個朋友', desc: '和一位村民漸漸熟悉' },
+  { id: 'friend5', name: '人緣超級好', desc: '和 5 位村民成為要好朋友' },
+  { id: 'friendmax', name: '一輩子的朋友', desc: '和一位村民成為最佳摯友' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
 ];
 
@@ -152,7 +155,7 @@ export function openDex(game, first) {
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="dxClose">關閉</button></div>`);
   const S = game.stats.d;
   const render = () => {
-    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', study: '學習成績', ach: '成就' };
+    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', friend: '村民', study: '學習成績', ach: '成就' };
     p.querySelector('#dxTabs').innerHTML = Object.entries(tabs).map(([k, v]) => `<button class="btn small ${tab === k ? 'on' : 'gray'}" data-t="${k}">${v}</button>`).join('');
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
     const body = p.querySelector('#dxBody');
@@ -181,6 +184,8 @@ export function openDex(game, first) {
           <div><b style="font-size:19px">${r ? esc(f.name) : '？？？'}</b> <span class="muted">${RARITY_NAME[f.rarity]}．${esc(fishWhen(f))}</span>
           <div class="e">${r ? `釣到 ${r.n} 條，最大 ${r.max} 公分。${esc(f.fact)}` : '還沒有釣到過。'}</div></div></div>`;
       }).join('');
+    } else if (tab === 'friend') {
+      body.innerHTML = game.friends.dexHTML();
     } else if (tab === 'study') {
       const st = game.quiz.stats();
       const rec = game.quiz.record;

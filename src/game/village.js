@@ -4,6 +4,7 @@ import { planTowns, townLayout } from '../engine/towns.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { ITEMS } from './items.js';
 import { buildVillager, disposeVillager } from './villagerLook.js';
+import { foldName } from './friendship.js';
 
 // 各種建築裡住的人（外貌在 villagerLook.js）
 const ROLE = {
@@ -99,7 +100,12 @@ export function setupVillage(game) {
     }
     if (t.id === 'spawn') list.push({ t, type: 'plaza', role: '謎樣人物', name: (storyNpcs.traveler && storyNpcs.traveler.name) || '神秘旅人', story: 'traveler', home: [t.x - 2.5, t.z - 2.5] });
     if (t.kind === 'city') list.push({ t, type: 'foreign', role: '外國商人', name: 'Tom', home: [t.x + 2.5, t.z - 2.5] });
+    const nth = {};
     for (const n of list) {
+      // 好感度用的代號：不含名字，名單以後增加也不會認錯人
+      nth[n.type] = (nth[n.type] || 0) + 1;
+      n.fid = `${t.id}:${n.type}:${nth[n.type]}`;
+      n.job = n.type === 'plaza' ? '旅人' : n.type === 'foreign' ? '商人' : (ROLE[n.type] || ROLE.house).role;
       n.model = makeModel(n);
       n.pos = new THREE.Vector3(n.home[0], t.y + 1, n.home[1]);
       n.target = null; n.wait = Math.random() * 3; n.walkT = 0;
@@ -178,7 +184,9 @@ export function setupVillage(game) {
   };
 
   // ---------- 對話 ----------
-  function talk(n) {
+  function talk(n, say) {
+    const F = game.friends;
+    F.greet(n);
     game.emit && game.emit('talk', { npc: n.story || n.role, town: n.t.id });
     const name = game.options && game.options.name || '冒險者';
     let line, extra = '';
@@ -190,38 +198,45 @@ export function setupVillage(game) {
       btns.push(['shop', '🛒 Shop（逛商店）']);
     } else if (n.story) {
       const sn = storyNpcs[n.story];
-      line = `${esc(name)}，${esc(sn ? sn.desc : '你好！')}`;
+      line = `${esc(name)}，${esc(F.line(n) || (sn ? sn.desc : '你好！'))}`;
       btns.push(['story', '📜 劇情與任務']);
     } else {
       const lines = CHAT[n.role] || CHAT.村民;
-      line = esc(lines[Math.floor(Math.random() * lines.length)]);
+      line = esc(F.line(n) || lines[Math.floor(Math.random() * lines.length)]);
     }
-    if (n.type === 'shop') btns.push(['shop', '🛒 買賣東西']);
+    if (say) { line = esc(say); extra = ''; }
+    const off = F.shopOff(n), offText = off ? `（${foldName(off)}）` : '';
+    if (n.type === 'shop') btns.push(['shop', '🛒 買賣東西' + offText]);
     if (n.type === 'smith') btns.push(['forge', '⚒ 鍛造裝備']);
     if (n.type === 'kitchen' && game.openCooking) btns.push(['cook', '🍳 料理']);
     if (n.type === 'hall' && n.t.id === 'spawn') btns.push(['build', '🏗 村莊建設']);
     if (n.type === 'farm' && n.t.id === 'spawn' && game.villageBuild && game.villageBuild.done.garden) btns.push(['harvest', '🥕 拿今天的收成']);
     if (n.type === 'library') { btns.push(['wrong', '📕 錯題本']); btns.push(['core', '💎 淨化晶核']); }
     if (n.type === 'hatchery' || n.type === 'pen') { btns.push(['hatch', '🥚 孵蛋']); btns.push(['pets', '🐾 夥伴']); }
-    if (n.type === 'inn') btns.push(['rest', game.villageBuild && game.villageBuild.freeInn() ? '🛏 休息（免費）' : '🛏 休息（2 金幣）']);
+    if (n.type === 'inn') btns.push(['rest', game.villageBuild && game.villageBuild.freeInn() || F.freeInn(n) ? '🛏 休息（免費）' : '🛏 休息（2 金幣）']);
     if (['house', 'farm', 'pen', 'hall', 'library'].includes(n.type)) {
       const done = V.doneDay[n.id] === game.day;
       btns.push(done ? ['', '✔ 今天的委託完成了'] : ['quest', '❓ 村民委託（答題）']);
     }
-    const html = `<h2>${esc(n.name)} <span class="muted" style="font-size:15px">${esc(n.role)}</span></h2>
+    if (n.type === 'foreign' && offText) btns[0][1] += offText;
+    btns.push(...F.buttons(n));
+    const html = `<h2>${esc(n.name)} <span class="muted" style="font-size:15px">${esc(n.role)}</span></h2>${F.bar(n)}
       <p style="font-size:17px">${line}</p>${extra}
-      <div class="col">${btns.map(([k, l]) => `<button class="btn ${k ? '' : 'gray'}" ${k ? `data-act="${k}"` : 'disabled'}>${l}</button>`).join('')}</div>
+      <div class="vl-btns">${btns.map(([k, l]) => `<button class="btn ${k ? '' : 'gray'}" ${k ? `data-act="${k}"` : 'disabled'}>${l}</button>`).join('')}</div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn green" data-act="close">再見</button></div>`;
     const panel = openPanel(html, {});
     panel.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => {
       const a = b.dataset.act;
       panel.close();
-      if (a === 'shop') game.openShop && game.openShop();
+      if (a === 'shop') game.openShop && game.openShop(off, n.name);
       else if (a === 'story') game.openStory && game.openStory();
       else if (a === 'forge') game.onUseSpecial && game.onUseSpecial('forge');
       else if (a === 'cook') game.openCooking();
       else if (a === 'wrong') game.openWrongBook && game.openWrongBook();
-      else if (a === 'rest') rest();
+      else if (a === 'rest') rest(n);
+      else if (a === 'gift') F.openGift(n, (s) => talk(n, s));
+      else if (a === 'special') F.openSpecial(n, (s) => talk(n, s));
+      else if (a === 'back') talk(n, F.takeBack(n));
       else if (a === 'build') game.villageBuild && game.villageBuild.open();
       else if (a === 'harvest') game.villageBuild && game.villageBuild.harvest();
       else if (a === 'core') game.cores && game.cores.open();
@@ -231,9 +246,9 @@ export function setupVillage(game) {
     });
   }
 
-  function rest() {
+  function rest(n) {
     const inv = game.inv;
-    const free = game.villageBuild && game.villageBuild.freeInn();
+    const free = (game.villageBuild && game.villageBuild.freeInn()) || game.friends.freeInn(n);
     if (!free && inv.count('gold_coin') < 2) { game.hud.toast('金幣不夠（需要 2 枚）'); return; }
     if (!free) inv.remove('gold_coin', 2);
     const p = game.player;
@@ -251,6 +266,7 @@ export function setupVillage(game) {
     const r = await game.ask('villager', { title: `${n.name}的委託`, reward: `${gold} 金幣＋${ITEMS[food] ? ITEMS[food].name : '食物'}` });
     if (!r) return;
     V.doneDay[n.id] = game.day;
+    game.friends.quest(n, r.correct);
     if (r.correct) {
       game.inv.add('gold_coin', gold); game.hud.pickup && game.hud.pickup('gold_coin', gold);
       if (food) { game.inv.add(food, 1); game.hud.pickup && game.hud.pickup(food, 1); }

@@ -4,6 +4,7 @@ import { B } from '../engine/blocks.js';
 import { openPanel, confirmBox, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
 import { renderCats, matchCat } from '../ui/itemFilter.js';
+import { foldName } from './friendship.js';
 
 let SHOP = { buy: [], sell: {} };
 
@@ -96,10 +97,12 @@ export async function setupShop(game) {
   game.loadHandlers.push((d) => { game.shopPos = d.shopPos || null; });
   game.newGameHandlers.push(() => { game.shopPos = null; game.inv.add('gold_coin', 10); });
 
-  game.openShop = () => openShop(game);
+  game.openShop = (off, who) => openShop(game, off, who);
 }
 
-function openShop(game) {
+// off：村民好感折扣（便宜百分之幾），who：是哪位商人；買越多份越省，總價不足 1 金幣的部分進位
+function openShop(game, off = 0, who = '') {
+  const cost = (price, q) => Math.max(1, Math.ceil(price * q * (100 - off) / 100 - 1e-9));
   let tab = 'buy';
   const filt = { buy: { cat: 'all' }, sell: { cat: 'all' } };
   const inv = game.inv;
@@ -108,6 +111,7 @@ function openShop(game) {
       <div class="row"><button class="btn small" id="shBuy">買東西</button><button class="btn small gray" id="shSell">賣東西</button></div>
       <div class="shop-coin"><img src="${iconURL('gold_coin')}"> <b id="shCoin"></b> 金幣</div>
     </div>
+    ${off ? `<p class="fr-hint">💖 ${esc(who)}給你${foldName(off)}：原價 × ${100 - off}%，不滿 1 金幣的部分算 1 金幣，一次買 5 份更划算！</p>` : ''}
     <div class="cat-row" id="shCats" style="margin-top:8px"></div>
     <div id="shBody" class="shop-list"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn gray" id="shClose">離開</button></div>`, { cls: 'wide' });
@@ -131,9 +135,9 @@ function openShop(game) {
       renderCats($('#shCats'), goods.map((b) => b.id), filt.buy, render);
       $('#shBody').innerHTML = goods.map((b, i) => !matchCat(filt.buy.cat, b.id) ? '' : row(b.id,
         `${esc(ITEMS[b.id].name)}${b.count > 1 ? ` ×${b.count}` : ''}`, esc(itemDesc(b.id)),
-        `<span class="shop-price">${b.price} 金幣</span>
-         <button class="btn small green" data-buy="${i}" data-q="1" ${coins < b.price ? 'disabled' : ''}>買</button>
-         <button class="btn small" data-buy="${i}" data-q="5" ${coins < b.price * 5 ? 'disabled' : ''}>買 5 份</button>`)).join('');
+        `<span class="shop-price">${cost(b.price, 1) < b.price ? `<s class="muted">${b.price}</s> ` : ''}${cost(b.price, 1)} 金幣</span>
+         <button class="btn small green" data-buy="${i}" data-q="1" ${coins < cost(b.price, 1) ? 'disabled' : ''}>買</button>
+         <button class="btn small" data-buy="${i}" data-q="5" ${coins < cost(b.price, 5) ? 'disabled' : ''}>買 5 份${off ? `（${cost(b.price, 5)}）` : ''}</button>`)).join('');
       return;
     }
     // 賣東西：可疊的同物品合在一起，工具一件一件列
@@ -163,7 +167,7 @@ function openShop(game) {
   };
 
   const buy = (b, q) => {
-    const total = b.price * q, n = b.count * q;
+    const total = cost(b.price, q), n = b.count * q;
     if (inv.count('gold_coin') < total) return toast('金幣不夠', 'warn');
     if (!canFit(inv, b.id, n)) return toast('背包滿了，先整理一下', 'warn');
     inv.remove('gold_coin', total);

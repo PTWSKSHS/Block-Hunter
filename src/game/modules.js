@@ -26,6 +26,7 @@ import { setupHusbandry } from './husbandry.js';
 import { setupCampfire } from './campfire.js';
 import { setupMagic } from './magic.js';
 import { setupVillage } from './village.js';
+import { setupFriendship } from './friendship.js';
 import { setupPets } from './pets.js';
 import { setupRuins } from './ruins.js';
 import { setupWeather } from './weather.js';
@@ -282,6 +283,7 @@ export async function setupModules(game) {
   setupHusbandry(game);
   setupCampfire(game);
   setupMagic(game);
+  setupFriendship(game);
   setupVillage(game);
   setupPets(game);
   setupRuins(game);
