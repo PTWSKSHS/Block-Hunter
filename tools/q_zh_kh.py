@@ -170,3 +170,5 @@ ZH_KH = [
     (3, '第3單元 展現思辨的智慧', u3),
     (4, '第4單元 擁抱經典的真情', u4),
 ]
+from q_zh_kh_6b import ZH_KH_6B
+ZH_KH.extend(ZH_KH_6B)

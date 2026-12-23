@@ -185,3 +185,5 @@ SOC_HL = [
     (4, '第4單元 生活中的規範與運作', u4),
     (5, '第5單元 四角辯論會', u5),
 ]
+from q_soc_hl_6b import SOC_HL_6B
+SOC_HL.extend(SOC_HL_6B)
