@@ -411,7 +411,7 @@ def check_creatures(base_items, base_monsters):
             assert sum(1 for c in b_cs if c.get('time') == 'night') >= 3, 'desert 夜行生物少於 3 種'
 
     # A33：新地形生物不可去色撞形（狼群、貓頭鷹准許共用），角沙蛇與泥蛭蟲不可有 legSwing
-    a33_biomes = {'desert', 'swamp'}
+    a33_biomes = {'desert', 'swamp', 'coast', 'forest'}
     allowed_groups = {
         'timber_wolf': 'wolf', 'jackal_pack': 'wolf', 'bog_hound': 'wolf',
         'bark_owl': 'owl', 'cactus_owl': 'owl',
