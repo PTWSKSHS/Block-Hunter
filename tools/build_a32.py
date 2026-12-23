@@ -414,6 +414,90 @@ A32_CREATURES = [
         'drops': [{'id': 'dune_core', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'scorp_stinger', 'min': 1, 'max': 2, 'chance': 0.8}],
         'desc': '在沙漠風暴中狩獵的兇猛巨蜥，速度驚人。',
     },
+
+    # ---------- 沼澤濕地 (swamp，10 種：2 swim=true 且身高 <= 0.5 / 2 hostile / 4 retaliate / 4 flee / 1 pack；2 可飼養) ----------
+    {
+        'id': 'mud_carp', 'name': '泥沼鯉', 'size': 'small', 'biomes': ['swamp'], 'element': 'water',
+        'swim': True, 'temper': 'flee', 'hp': 12, 'damage': 0, 'speed': 3.2, 'flying': False, 'time': 'any',
+        'spawnWeight': 7, 'group': [2, 3], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
+        'model': _swim_fish('#6b5e40', '#9e8b5c', '#4a402b', h=0.42),
+        'drops': [{'id': 'sea_fillet', 'min': 1, 'max': 1, 'chance': 0.8}, {'id': 'swamp_mud', 'min': 1, 'max': 1, 'chance': 0.5}],
+        'desc': '棲息在淺沼水窪的耐汙泥鯉，受驚會鑽入泥底躲藏。',
+    },
+    {
+        'id': 'bog_newt', 'name': '水澤蠑', 'size': 'small', 'biomes': ['swamp'], 'element': 'water',
+        'swim': True, 'temper': 'retaliate', 'hp': 16, 'damage': 2, 'speed': 2.8, 'flying': False, 'time': 'any',
+        'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.3, 'cooldown': 1.3, 'windup': 0.4},
+        'model': _swim_fish('#3b735c', '#66d9b8', '#254a3b', eye='#ffee55', h=0.45, glow=True),
+        'drops': [{'id': 'swamp_mud', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'glow_gel', 'min': 1, 'max': 1, 'chance': 0.4}],
+        'desc': '背鰭發著微光的兩生小蠑螈，在沼澤淺水中淨化水質。',
+    },
+    {
+        'id': 'marsh_duck', 'name': '沼澤鴨', 'size': 'small', 'biomes': ['swamp'], 'element': 'water',
+        'temper': 'flee', 'hp': 12, 'damage': 0, 'speed': 3.3, 'flying': False, 'time': 'day',
+        'spawnWeight': 8, 'group': [1, 3], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
+        'model': _flyer('#6b5239', '#498055', '#e8b83a', eye='#ffffff'),
+        'drops': [{'id': 'marsh_feather', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'raw_meat', 'min': 1, 'max': 1, 'chance': 0.6}],
+        'produce': {'id': 'bird_egg', 'count': 1, 'every': 200},
+        'desc': '在濕地岸邊覓食的水鴨，可以用栓繩帶回家養，定期生蛋。',
+    },
+    {
+        'id': 'mire_buffalo', 'name': '泥澤牛', 'size': 'small', 'biomes': ['swamp'], 'element': 'earth',
+        'temper': 'retaliate', 'hp': 24, 'damage': 3, 'speed': 2.7, 'flying': False, 'time': 'day',
+        'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.4, 'cooldown': 1.3, 'windup': 0.45},
+        'model': _quadruped('#4f463d', '#736557', '#332d27', horn=True),
+        'drops': [{'id': 'raw_meat', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'mire_hide', 'min': 1, 'max': 1, 'chance': 0.65}],
+        'produce': {'id': 'fresh_milk', 'count': 1, 'every': 260},
+        'desc': '喜歡泡在泥沼降溫的水牛，可以用栓繩帶回家養，定期產奶。',
+    },
+    {
+        'id': 'bog_heron', 'name': '蘆葦鷺', 'size': 'small', 'biomes': ['swamp'], 'element': 'wind',
+        'temper': 'flee', 'hp': 13, 'damage': 0, 'speed': 3.7, 'flying': True, 'time': 'day',
+        'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.3, 'cooldown': 1.2, 'windup': 0.4},
+        'model': _flyer('#dce6e8', '#8aa3ad', '#f0a848', eye='#333333'),
+        'drops': [{'id': 'marsh_feather', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'soft_down', 'min': 1, 'max': 1, 'chance': 0.4}],
+        'desc': '每年飛來濕地過冬的潔白候鳥，優雅地在蘆葦間盤旋。',
+    },
+    {
+        'id': 'mist_firefly', 'name': '沼光蛾', 'size': 'small', 'biomes': ['swamp'], 'element': 'light',
+        'temper': 'flee', 'hp': 10, 'damage': 0, 'speed': 3.5, 'flying': True, 'time': 'night',
+        'spawnWeight': 6, 'group': [1, 3], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
+        'model': _flyer('#3b5949', '#a8ff9e', '#263b30', eye='#ffffaa', glow=True),
+        'drops': [{'id': 'glow_gel', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'marsh_feather', 'min': 1, 'max': 1, 'chance': 0.45}],
+        'desc': '夜晚照亮沼澤霧氣的發光飛蛾，為迷途旅人指引方向。',
+    },
+    {
+        'id': 'mire_leech', 'name': '泥蛭蟲', 'size': 'small', 'biomes': ['swamp'], 'element': 'dark',
+        'temper': 'hostile', 'hp': 20, 'damage': 3, 'speed': 3.1, 'flying': False, 'time': 'any',
+        'spawnWeight': 5, 'group': [1, 2], 'attack': {'range': 1.5, 'cooldown': 1.2, 'windup': 0.4},
+        'model': _insect('#3e2d4a', '#7c4d9e', '#24192b', eye='#ff55aa', blades=True),
+        'drops': [{'id': 'venom_sac', 'min': 1, 'max': 1, 'chance': 0.7}, {'id': 'swamp_mud', 'min': 1, 'max': 1, 'chance': 0.5}],
+        'desc': '潛伏在濕泥裡的暗屬性蟲類，會主動撲向靠近的生物。',
+    },
+    {
+        'id': 'bog_hound', 'name': '濕地狼', 'size': 'small', 'biomes': ['swamp'], 'element': 'dark',
+        'temper': 'pack', 'hp': 22, 'damage': 2, 'speed': 3.7, 'flying': False, 'time': 'any',
+        'spawnWeight': 5, 'group': [2, 3], 'attack': {'range': 1.5, 'cooldown': 1.1, 'windup': 0.4},
+        'model': _quadruped('#3d4a42', '#5b7565', '#252e28', eye='#a8ff9e', tail='long'),
+        'drops': [{'id': 'raw_meat', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'mire_hide', 'min': 1, 'max': 1, 'chance': 0.65}],
+        'desc': '適應泥濘地形的野狼，成群在紅樹林邊緣巡邏狩獵。',
+    },
+    {
+        'id': 'swamp_croc', 'name': '沼澤鱷', 'size': 'medium', 'biomes': ['swamp'], 'element': 'dark',
+        'temper': 'hostile', 'hp': 120, 'damage': 6, 'speed': 3.3, 'flying': False, 'time': 'any',
+        'spawnWeight': 2, 'group': [1, 1], 'attack': {'range': 2.3, 'cooldown': 1.3, 'windup': 0.55},
+        'model': _quadruped('#364d38', '#5b8248', '#223023', eye='#ffee44', ear=False, tail='long', med=True),
+        'drops': [{'id': 'swamp_gem', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'venom_sac', 'min': 1, 'max': 2, 'chance': 0.75}],
+        'desc': '披著厚重鱗甲的沼澤大型掠食者，潛伏泥水邊發動突襲。',
+    },
+    {
+        'id': 'fen_hydra_m', 'name': '泥霧獸', 'size': 'medium', 'biomes': ['swamp'], 'element': 'dark',
+        'temper': 'retaliate', 'hp': 115, 'damage': 5, 'speed': 3.1, 'flying': False, 'time': 'any',
+        'spawnWeight': 2, 'group': [1, 1], 'attack': {'range': 2.2, 'cooldown': 1.4, 'windup': 0.6},
+        'model': _quadruped('#423b52', '#7c6aa3', '#272233', eye='#66ffd9', horn=True, tail='long', med=True),
+        'drops': [{'id': 'swamp_gem', 'min': 1, 'max': 2, 'chance': 0.9}, {'id': 'mire_hide', 'min': 1, 'max': 2, 'chance': 0.8}],
+        'desc': '全身散發幽藍薄霧的濕地巨獸，被激怒後會強力反擊。',
+    },
 ]
 
 A32_ITEMS = [
@@ -563,6 +647,51 @@ A32_ITEMS = [
      'element': 'earth', 'req': {'level': 6},
      'shield': {'block': 0.68, 'stamina': 16, 'look': {'blade': '#e6b83a', 'handle': '#755a2e', 'guard': '#ffe066'}},
      'icon': {'shape': 'shield', 'color': '#e6b83a'}, 'desc': '厚實金甲殼鍛造的土屬性圓盾。'},
+
+    # 沼澤素材
+    {'id': 'swamp_mud', 'name': '淨化泥', 'type': 'material', 'rarity': 1, 'stack': 99,
+     'icon': {'shape': 'lump', 'color': '#524938'}, 'desc': '富含礦物質的濕地泥塊，可提煉塗料與強化盾牌。'},
+    {'id': 'marsh_feather', 'name': '蘆葦羽', 'type': 'material', 'rarity': 1, 'stack': 99,
+     'icon': {'shape': 'scale', 'color': '#dce6e8'}, 'desc': '防水輕盈的濕地水鳥羽毛，適合做彈弓與箭矢。'},
+    {'id': 'mire_hide', 'name': '沼獸皮', 'type': 'material', 'rarity': 2, 'stack': 99,
+     'icon': {'shape': 'scale', 'color': '#4f5e4d'}, 'desc': '防水防潮的堅韌獸皮，適合縫製沼澤護具。'},
+    {'id': 'venom_sac', 'name': '沼毒囊', 'type': 'material', 'rarity': 2, 'stack': 99,
+     'icon': {'shape': 'gem', 'color': '#9452c7'}, 'desc': '凝聚暗屬性能量的紫色囊袋，可強化兵器鋒芒。'},
+    {'id': 'swamp_gem', 'name': '幽沼晶', 'type': 'material', 'rarity': 3, 'stack': 99,
+     'icon': {'shape': 'gem', 'color': '#66ffd9'}, 'desc': '沼澤深處凝聚的稀有結晶，散發幽綠光芒。'},
+    # 沼澤武器（element: dark）
+    {'id': 'swamp_sword', 'name': '幽沼單手劍', 'type': 'weapon', 'slot': 'hand', 'rarity': 3, 'stack': 1, 'element': 'dark',
+     'req': {'level': 7},
+     'weapon': {'kind': 'sword', 'damage': 12, 'speed': 0.40, 'range': 2.6, 'element': 'dark',
+                'look': {'blade': '#7c4d9e', 'handle': '#272233', 'guard': '#66ffd9', 'gem': '#a8ff9e'}},
+     'icon': {'color': '#7c4d9e'}, 'desc': '嵌有幽沼晶的暗屬性單手劍。'},
+    {'id': 'swamp_halberd', 'name': '沼泥長柄戟', 'type': 'weapon', 'slot': 'hand', 'rarity': 3, 'stack': 1, 'element': 'dark',
+     'req': {'level': 7},
+     'weapon': {'kind': 'halberd', 'damage': 16, 'speed': 0.70, 'range': 3.3, 'element': 'dark',
+                'look': {'blade': '#5b7565', 'handle': '#332d27', 'guard': '#9452c7', 'gem': '#66ffd9'}},
+     'icon': {'color': '#5b7565'}, 'desc': '厚重有力的沼澤長柄戟，橫掃範圍寬廣。'},
+    {'id': 'swamp_sling', 'name': '蘆羽大彈弓', 'type': 'weapon', 'slot': 'hand', 'rarity': 2, 'stack': 1, 'element': 'dark',
+     'req': {'level': 7},
+     'weapon': {'kind': 'sling', 'damage': 8, 'speed': 0.28, 'range': 14, 'element': 'dark',
+                'look': {'blade': '#8aa3ad', 'handle': '#4f463d', 'guard': '#7c4d9e', 'gem': '#a8ff9e'}},
+     'icon': {'color': '#8aa3ad'}, 'desc': '用蘆葦羽與沼獸皮筋製成的高速彈弓。'},
+    # 沼澤防具套裝（4 件 + 盾牌，element: dark）
+    {'id': 'swamp_helm', 'name': '幽沼頭盔', 'type': 'armor', 'slot': 'head', 'set': 'swamp', 'armor': 0.11, 'rarity': 2, 'stack': 1,
+     'element': 'dark', 'req': {'level': 7},
+     'icon': {'shape': 'scale', 'color': '#4f5e4d'}, 'desc': '防潮防霧的沼澤頭盔，具暗屬性抗性。'},
+    {'id': 'swamp_chest', 'name': '幽沼胸甲', 'type': 'armor', 'slot': 'body', 'set': 'swamp', 'armor': 0.16, 'rarity': 3, 'stack': 1,
+     'element': 'dark', 'req': {'level': 7},
+     'icon': {'shape': 'scale', 'color': '#4f5e4d'}, 'desc': '幽沼晶強化的暗屬性胸甲。'},
+    {'id': 'swamp_legs', 'name': '幽沼護腿', 'type': 'armor', 'slot': 'legs', 'set': 'swamp', 'armor': 0.12, 'rarity': 2, 'stack': 1,
+     'element': 'dark', 'req': {'level': 7},
+     'icon': {'shape': 'leggings', 'color': '#4f5e4d'}, 'desc': '沼獸皮縫製的防水護腿。'},
+    {'id': 'swamp_boots', 'name': '幽沼戰靴', 'type': 'armor', 'slot': 'feet', 'set': 'swamp', 'armor': 0.09, 'rarity': 2, 'stack': 1,
+     'element': 'dark', 'req': {'level': 7},
+     'icon': {'shape': 'scale', 'color': '#4f5e4d'}, 'desc': '在泥濘濕地也能穩健踏步的戰靴。'},
+    {'id': 'swamp_shield', 'name': '沼獸圓盾', 'type': 'shield', 'slot': 'offhand', 'armor': 0.05, 'weight': 6, 'rarity': 3, 'stack': 1,
+     'element': 'dark', 'req': {'level': 7},
+     'shield': {'block': 0.72, 'stamina': 17, 'look': {'blade': '#4f5e4d', 'handle': '#332d27', 'guard': '#66ffd9'}},
+     'icon': {'shape': 'shield', 'color': '#4f5e4d'}, 'desc': '沼獸皮與淨化泥燒製的暗屬性圓盾。'},
 ]
 
 A32_FORGE = [
@@ -595,6 +724,16 @@ A32_FORGE = [
     {'result': {'id': 'desert_legs', 'count': 1}, 'needs': {'desert_hide': 2, 'amber_carapace': 2}},
     {'result': {'id': 'desert_boots', 'count': 1}, 'needs': {'desert_hide': 2, 'sand_pelt': 2}},
     {'result': {'id': 'desert_shield', 'count': 1}, 'needs': {'amber_carapace': 3, 'dune_core': 1}},
+
+    # 沼澤鍛造
+    {'result': {'id': 'swamp_sword', 'count': 1}, 'needs': {'swamp_gem': 1, 'venom_sac': 2, 'stick': 2}},
+    {'result': {'id': 'swamp_halberd', 'count': 1}, 'needs': {'swamp_gem': 2, 'mire_hide': 2, 'stick': 2}},
+    {'result': {'id': 'swamp_sling', 'count': 1}, 'needs': {'marsh_feather': 3, 'mire_hide': 1, 'stick': 2}},
+    {'result': {'id': 'swamp_helm', 'count': 1}, 'needs': {'mire_hide': 2, 'swamp_mud': 2}},
+    {'result': {'id': 'swamp_chest', 'count': 1}, 'needs': {'swamp_gem': 1, 'mire_hide': 3, 'venom_sac': 1}},
+    {'result': {'id': 'swamp_legs', 'count': 1}, 'needs': {'mire_hide': 2, 'swamp_mud': 2}},
+    {'result': {'id': 'swamp_boots', 'count': 1}, 'needs': {'mire_hide': 2, 'marsh_feather': 2}},
+    {'result': {'id': 'swamp_shield', 'count': 1}, 'needs': {'mire_hide': 2, 'swamp_mud': 2, 'swamp_gem': 1}},
 ]
 
 A32_SELL = {
@@ -608,6 +747,9 @@ A32_SELL = {
     'sand_pelt': 2, 'sand_feather': 2, 'desert_hide': 5, 'amber_carapace': 6, 'scorp_stinger': 6, 'dune_core': 12, 'cactus_fruit': 2,
     'desert_sword': 32, 'desert_katana': 34, 'desert_hammer': 42,
     'desert_helm': 28, 'desert_chest': 44, 'desert_legs': 30, 'desert_boots': 26, 'desert_shield': 34,
+    'swamp_mud': 2, 'marsh_feather': 2, 'mire_hide': 5, 'venom_sac': 6, 'swamp_gem': 12,
+    'swamp_sword': 34, 'swamp_halberd': 44, 'swamp_sling': 26,
+    'swamp_helm': 30, 'swamp_chest': 46, 'swamp_legs': 32, 'swamp_boots': 28, 'swamp_shield': 36,
 }
 
 A32_COOKING = [

@@ -235,6 +235,17 @@ PLANTS_SPEC = [
     ('dunesage',     '沙鼠尾', 'desert', 0.006, 0, 'vine_sprout',   {'l': '#98b88c', 's': '#566e4e'}, [('wild_herb', 1, 1, 0.65)], True),
     ('moonagave',    '夜龍舌', 'desert', 0.005, 4, 'crystal_spire', {'a': '#9ae8d8', 'b': '#448f88'}, [('honey_pot', 1, 1, 0.35)], True),
     ('miragebud',    '幻沙花', 'desert', 0.004, 5, 'flower_twin',   {'p': '#ffb36b', 'c': '#fff2a6', 's': '#6e8c48', 'l': '#9dbf6b'}, [('chili_pod', 1, 1, 0.4)], True),
+
+    # ---------- 沼澤濕地 (swamp，9 種，density 總和 0.205 <= 0.25，含 3 種水面植物) ----------
+    ('swamplily',    '濕地蓮', 'swamp', 0.025, 0, 'water_lily',    {'p': '#ffaad4', 'c': '#fff280', 'g': '#3b8c4e', 'd': '#235c31'}, [('honey_pot', 1, 1, 0.35)], True),
+    ('duckweedmat',  '青浮萍', 'swamp', 0.035, 0, 'duckweed',      {'a': '#8ee05c', 'b': '#4fa33b'}, [('wild_herb', 1, 1, 0.25)], True),
+    ('wateriris',    '沼澤鳶', 'swamp', 0.020, 0, 'flower_twin',   {'p': '#b48cff', 'c': '#ffe873', 's': '#357a49', 'l': '#5fb86d'}, [('dew_drop', 1, 1, 0.4)], True),
+    ('cattailreed',  '香蒲蘆', 'swamp', 0.035, 0, 'wheat',         {'y': '#7d4e2d', 's': '#4c9442'}, [('wheat_ear', 1, 2, 0.5)], True),
+    ('mudfern',      '濕地蕨', 'swamp', 0.030, 0, 'fern_fan',      {'a': '#65bd59', 'b': '#2e6e36'}, [('wild_herb', 1, 1, 0.35)], True),
+    ('bogmoss',      '泥炭苔', 'swamp', 0.025, 0, 'moss_cushion',  {'a': '#5fa84c', 'b': '#356132', 'c': '#8ae06e'}, [('dew_drop', 1, 1, 0.35)], True),
+    ('swampcap',     '幽沼菇', 'swamp', 0.015, 5, 'shroom_duo',    {'c': '#5ce6c8', 's': '#d4fff5', 'd': '#2ea38c'}, [('mushroom', 1, 2, 0.85)], True),
+    ('willowherb',   '柳葉蘭', 'swamp', 0.012, 0, 'flower_bell',   {'p': '#e882c8', 's': '#3d8247', 'l': '#6ab868'}, [('honey_pot', 1, 1, 0.35)], True),
+    ('mistlantern',  '霧燈草', 'swamp', 0.008, 7, 'crystal_spire', {'a': '#a8ff9e', 'b': '#3da663'}, [('glow_gel', 1, 1, 0.35)], True),
 ]
 
 TPL.update({
@@ -306,7 +317,7 @@ TPL.update({
     ],
 })
 
-WATER_PLANTS = {'driftkelp', 'seafoamleaf'}
+WATER_PLANTS = {'driftkelp', 'seafoamleaf', 'swamplily', 'duckweedmat', 'wateriris'}
 
 
 def main():

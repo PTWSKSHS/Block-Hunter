@@ -1,5 +1,21 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A32 新地形動植物：沼澤濕地 `swamp`）
+
+### 完成項目
+- **沼澤植物 9 種**（`tools/build_plants.py`、`data/plants.js`）：包含 3 種水面植物（濕地蓮、青浮萍、沼澤鳶，`water: true`）與 6 種陸地／沼岸植物（香蒲蘆、濕地蕨、泥炭苔、幽沼菇、柳葉蘭、霧燈草），density 總和 0.205（≤ 0.25），其中 8 種可採到料理食材。
+- **沼澤生物 10 種**（`tools/build_a32.py`、`tools/build_creatures.py`、`data/creatures.json`）：
+  - 水中生物 2 種（`swim: true`、`flying: false`、身高 ≤ 0.45）：泥沼鯉、水澤蠑。
+  - 陸地／飛禽 8 種：沼澤鴨（可養產鳥蛋）、泥澤牛（可養產鮮奶）、蘆葦鷺、沼光蛾、泥蛭蟲（兇猛）、濕地狼（群毆）、沼澤鱷（中型兇猛）、泥霧獸（中型）。兇猛比例 20%（≤ 30%）。
+- **新素材與裝備**：新增 5 項素材（淨化泥、蘆葦羽、沼獸皮、沼毒囊、幽沼晶）、3 把暗屬性武器（幽沼單手劍、沼泥長柄戟、蘆羽大彈弓）、幽沼防具套裝 4 件＋沼獸圓盾。
+
+### 測試結果
+- `python -I tools/build_plants.py`：共 78 種植物（`swamp: 9`, `density: 0.205`）。
+- `python -I tools/build_creatures.py`：共 196 種生物、244 項新物品、46 道料理。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A32 新地形動植物：黃沙大漠 `desert`）
 
 ### 完成項目

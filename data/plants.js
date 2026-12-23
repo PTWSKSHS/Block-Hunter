@@ -2048,5 +2048,276 @@ export const PLANTS = [
       }
     ],
     "self": true
+  },
+  {
+    "id": "swamplily",
+    "name": "濕地蓮",
+    "biome": "swamp",
+    "density": 0.025,
+    "water": true,
+    "pattern": [
+      "......pppp......",
+      ".....ppccpp.....",
+      "......pppp......",
+      "..gggggggggggg..",
+      ".ggggggddgggggg.",
+      "..gggggggggggg.."
+    ],
+    "palette": {
+      "p": "#ffaad4",
+      "c": "#fff280",
+      "g": "#3b8c4e",
+      "d": "#235c31"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "duckweedmat",
+    "name": "青浮萍",
+    "biome": "swamp",
+    "density": 0.035,
+    "water": true,
+    "pattern": [
+      "................",
+      "..aa....bb..aa..",
+      ".abba..baab.aa..",
+      "..aa..abbbba....",
+      "....aa..bb...aa.",
+      ".aabba.aa..abba."
+    ],
+    "palette": {
+      "a": "#8ee05c",
+      "b": "#4fa33b"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "wateriris",
+    "name": "沼澤鳶",
+    "biome": "swamp",
+    "density": 0.02,
+    "water": true,
+    "pattern": [
+      "...ppp....ppp...",
+      "..ppcpp..ppcpp..",
+      "...ppp....ppp...",
+      "....s......s....",
+      "....s..ll..s....",
+      "....sl.ss.ls....",
+      ".....ssssss.....",
+      ".......ss.......",
+      ".......ss......."
+    ],
+    "palette": {
+      "p": "#b48cff",
+      "c": "#ffe873",
+      "s": "#357a49",
+      "l": "#5fb86d"
+    },
+    "drops": [
+      {
+        "id": "dew_drop",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "cattailreed",
+    "name": "香蒲蘆",
+    "biome": "swamp",
+    "density": 0.035,
+    "pattern": [
+      "..y....y....y...",
+      ".yy...yy...yy...",
+      ".yy...yy...yy...",
+      "..yy...yy...yy..",
+      "..s....s....s...",
+      "..s....s....s...",
+      "..s...s.s...s...",
+      ".s....s..s...s..",
+      ".s...s...s....s."
+    ],
+    "palette": {
+      "y": "#7d4e2d",
+      "s": "#4c9442"
+    },
+    "drops": [
+      {
+        "id": "wheat_ear",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "mudfern",
+    "name": "濕地蕨",
+    "biome": "swamp",
+    "density": 0.03,
+    "pattern": [
+      "..a..........a..",
+      ".aab........baa.",
+      ".aabb..aa..bbaa.",
+      "..aabbabbaabaa..",
+      "...abbbabbba....",
+      "..aaabbbbbaaa...",
+      "..abbbbbbbbbb...",
+      "...bbbbbbbbbb..."
+    ],
+    "palette": {
+      "a": "#65bd59",
+      "b": "#2e6e36"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "bogmoss",
+    "name": "泥炭苔",
+    "biome": "swamp",
+    "density": 0.025,
+    "pattern": [
+      "................",
+      ".....aaaa.......",
+      "...aaacccaa.....",
+      "..aaccccccaab...",
+      ".aaacbbbbbaabb..",
+      ".bbbbbbbbbbbbb..",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    "palette": {
+      "a": "#5fa84c",
+      "b": "#356132",
+      "c": "#8ae06e"
+    },
+    "drops": [
+      {
+        "id": "dew_drop",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "swampcap",
+    "name": "幽沼菇",
+    "biome": "swamp",
+    "density": 0.015,
+    "light": 5,
+    "pattern": [
+      "....cccccc......",
+      "...ccddddcc.....",
+      "..ccddddddcc....",
+      "....ssssss...ccc",
+      "....ssssss..ccdc",
+      "....ssssss...sss",
+      "....ssssss...sss",
+      "...ssssssss.ssss"
+    ],
+    "palette": {
+      "c": "#5ce6c8",
+      "s": "#d4fff5",
+      "d": "#2ea38c"
+    },
+    "drops": [
+      {
+        "id": "mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 0.85
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "willowherb",
+    "name": "柳葉蘭",
+    "biome": "swamp",
+    "density": 0.012,
+    "pattern": [
+      ".......s........",
+      "......ss........",
+      ".....pps..s.....",
+      "....pppp..ss....",
+      "....p..p.pps....",
+      ".........pppp...",
+      ".......s.p..p...",
+      "......ls........",
+      ".......sl.......",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#e882c8",
+      "s": "#3d8247",
+      "l": "#6ab868"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "mistlantern",
+    "name": "霧燈草",
+    "biome": "swamp",
+    "density": 0.008,
+    "light": 7,
+    "pattern": [
+      ".......a........",
+      "...a...a...a....",
+      "...ab.aba.ab....",
+      "..aab.aba.abb...",
+      "..abb.abb.abb...",
+      ".aabbaabbaabb...",
+      ".abbbabbbabbb..."
+    ],
+    "palette": {
+      "a": "#a8ff9e",
+      "b": "#3da663"
+    },
+    "drops": [
+      {
+        "id": "glow_gel",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      }
+    ],
+    "self": true
   }
 ];
