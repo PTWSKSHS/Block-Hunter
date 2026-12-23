@@ -100,6 +100,70 @@ def _insect(c1, c2, c3, eye='#ffee44', blades=False):
     return {'radius': 0.42, 'height': 0.72, 'parts': parts}
 
 
+def _swim_fish(c1, c2, c3, eye='#ffffff', h=0.45, glow=False):
+    return {
+        'radius': 0.36, 'height': h,
+        'parts': [
+            part('body', [0.24, 0.28, 0.54], [0, h*0.55, 0], c1, shape='sphere', anim='bob'),
+            part('dorsal', [0.05, 0.16, 0.26], [0, h*0.35, -0.04], c2, shape='box', parent='body'),
+            part('finL', [0.22, 0.04, 0.16], [-0.2, -0.02, 0.04], c2, shape='box', anim='wingFlap', parent='body'),
+            part('finR', [0.22, 0.04, 0.16], [0.2, -0.02, 0.04], c2, shape='box', anim='wingFlap', parent='body'),
+            part('tail', [0.05, 0.24, 0.24], [0, 0, -0.34], c3, shape='cone', rot=[-90, 0, 0], anim='tailWag', parent='body'),
+            part('eyeL', [0.06, 0.06, 0.04], [-0.11, 0.06, 0.18], eye, shape='sphere', glow=glow, parent='body'),
+            part('eyeR', [0.06, 0.06, 0.04], [0.11, 0.06, 0.18], eye, shape='sphere', glow=glow, parent='body'),
+        ],
+    }
+
+
+def _swim_turtle(c1, c2, c3, h=0.55):
+    return {
+        'radius': 0.44, 'height': h,
+        'parts': [
+            part('shell', [0.5, 0.22, 0.58], [0, h*0.52, 0], c1, shape='sphere', anim='bob'),
+            part('rim', [0.54, 0.08, 0.62], [0, -0.04, 0], c2, shape='box', parent='shell'),
+            part('head', [0.2, 0.18, 0.24], [0, 0.02, 0.36], c3, shape='box', anim='headLook', parent='shell'),
+            part('eyeL', [0.05, 0.05, 0.04], [-0.08, 0.04, 0.11], '#ffffff', shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.05, 0.05, 0.04], [0.08, 0.04, 0.11], '#ffffff', shape='sphere', glow=True, parent='head'),
+            part('flipFL', [0.3, 0.05, 0.14], [-0.34, -0.04, 0.18], c3, shape='box', anim='wingFlap', parent='shell'),
+            part('flipFR', [0.3, 0.05, 0.14], [0.34, -0.04, 0.18], c3, shape='box', anim='wingFlap', parent='shell'),
+            part('flipBL', [0.2, 0.04, 0.14], [-0.22, -0.05, -0.26], c3, shape='box', anim='tailWag', parent='shell'),
+            part('flipBR', [0.2, 0.04, 0.14], [0.22, -0.05, -0.26], c3, shape='box', anim='tailWag', parent='shell'),
+        ],
+    }
+
+
+def _swim_jelly(c1, c2, h=0.6):
+    return {
+        'radius': 0.38, 'height': h,
+        'parts': [
+            part('bell', [0.44, 0.26, 0.44], [0, h*0.65, 0], c1, shape='sphere', glow=True, anim='bob'),
+            part('core', [0.24, 0.16, 0.24], [0, 0.02, 0], c2, shape='sphere', glow=True, parent='bell'),
+            part('tent1', [0.05, 0.28, 0.05], [-0.12, -0.2, 0.1], c2, shape='cylinder', top=0.5, anim='tailWag', parent='bell'),
+            part('tent2', [0.05, 0.28, 0.05], [0.12, -0.2, 0.1], c2, shape='cylinder', top=0.5, anim='tailWag', parent='bell'),
+            part('tent3', [0.05, 0.28, 0.05], [-0.12, -0.2, -0.1], c2, shape='cylinder', top=0.5, anim='wingFlap', parent='bell'),
+            part('tent4', [0.05, 0.28, 0.05], [0.12, -0.2, -0.1], c2, shape='cylinder', top=0.5, anim='wingFlap', parent='bell'),
+            part('eyeL', [0.05, 0.05, 0.04], [-0.1, 0.02, 0.2], '#ffffff', shape='sphere', glow=True, parent='bell'),
+            part('eyeR', [0.05, 0.05, 0.04], [0.1, 0.02, 0.2], '#ffffff', shape='sphere', glow=True, parent='bell'),
+        ],
+    }
+
+
+def _swim_octo(c1, c2, h=0.65):
+    return {
+        'radius': 0.42, 'height': h,
+        'parts': [
+            part('head', [0.38, 0.34, 0.38], [0, h*0.62, 0], c1, shape='sphere', anim='bob'),
+            part('crown', [0.22, 0.12, 0.22], [0, 0.16, 0], c2, shape='cone', parent='head'),
+            part('eyeL', [0.07, 0.07, 0.05], [-0.12, -0.02, 0.18], '#ffee66', shape='sphere', glow=True, parent='head'),
+            part('eyeR', [0.07, 0.07, 0.05], [0.12, -0.02, 0.18], '#ffee66', shape='sphere', glow=True, parent='head'),
+            part('armFL', [0.1, 0.1, 0.3], [-0.18, -0.14, 0.18], c2, shape='cylinder', top=0.5, rot=[70, 0, 15], anim='wingFlap', parent='head'),
+            part('armFR', [0.1, 0.1, 0.3], [0.18, -0.14, 0.18], c2, shape='cylinder', top=0.5, rot=[70, 0, -15], anim='wingFlap', parent='head'),
+            part('armBL', [0.1, 0.1, 0.32], [-0.18, -0.14, -0.18], c2, shape='cylinder', top=0.5, rot=[-70, 0, 15], anim='tailWag', parent='head'),
+            part('armBR', [0.1, 0.1, 0.32], [0.18, -0.14, -0.18], c2, shape='cylinder', top=0.5, rot=[-70, 0, -15], anim='tailWag', parent='head'),
+        ],
+    }
+
+
 A32_CREATURES = [
     # ---------- 茂密森林 (forest，10 種：2 hostile / 4 retaliate / 3 flee / 1 pack；2 可飼養) ----------
     {
@@ -184,6 +248,89 @@ A32_CREATURES = [
         'drops': [{'id': 'ancient_bark', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'mantis_blade', 'min': 1, 'max': 2, 'chance': 0.75}],
         'desc': '披滿帶刺藤蔓的森林掠食者，潛伏在濃密樹蔭下。',
     },
+
+    # ---------- 蔚藍海岸 (coast，10 種：6 swim=true / 2 hostile / 5 retaliate / 3 flee / 1 pack；1 可飼養) ----------
+    {
+        'id': 'coral_fish', 'name': '珊瑚魚', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'swim': True, 'temper': 'flee', 'hp': 10, 'damage': 0, 'speed': 3.8, 'flying': False, 'time': 'day',
+        'spawnWeight': 8, 'group': [2, 4], 'attack': {'range': 1.1, 'cooldown': 1.2, 'windup': 0.35},
+        'model': _swim_fish('#ff785a', '#ffe066', '#ff5238', h=0.45),
+        'drops': [{'id': 'sea_fillet', 'min': 1, 'max': 2, 'chance': 0.9}],
+        'desc': '成群穿梭在淺海珊瑚間的繽紛小魚，遇到危險會快速游開。',
+    },
+    {
+        'id': 'azure_turtle', 'name': '蔚藍龜', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'swim': True, 'temper': 'retaliate', 'hp': 24, 'damage': 2, 'speed': 2.2, 'flying': False, 'time': 'any',
+        'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.3, 'cooldown': 1.4, 'windup': 0.45},
+        'model': _swim_turtle('#2a7aa8', '#78c7e0', '#4fa38c', h=0.55),
+        'drops': [{'id': 'turtle_shell', 'min': 1, 'max': 1, 'chance': 0.8}, {'id': 'sea_pearl', 'min': 1, 'max': 1, 'chance': 0.3}],
+        'desc': '背甲映著海浪光澤的淺海海龜，個性溫和但被攻擊會衝撞反擊。',
+    },
+    {
+        'id': 'moon_jelly', 'name': '月光母', 'size': 'small', 'biomes': ['coast'], 'element': 'light',
+        'swim': True, 'temper': 'flee', 'hp': 12, 'damage': 0, 'speed': 2.0, 'flying': False, 'time': 'night',
+        'spawnWeight': 6, 'group': [1, 3], 'attack': {'range': 1.2, 'cooldown': 1.3, 'windup': 0.4},
+        'model': _swim_jelly('#73e6ff', '#d4fbff', h=0.6),
+        'drops': [{'id': 'glow_gel', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'sea_pearl', 'min': 1, 'max': 1, 'chance': 0.35}],
+        'desc': '夜晚在海岸淺水區發光漂浮的水母，傘蓋閃耀藍白柔光。',
+    },
+    {
+        'id': 'reef_octo', 'name': '礁岩蛸', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'swim': True, 'temper': 'retaliate', 'hp': 20, 'damage': 2, 'speed': 2.9, 'flying': False, 'time': 'any',
+        'spawnWeight': 5, 'group': [1, 2], 'attack': {'range': 1.5, 'cooldown': 1.2, 'windup': 0.4},
+        'model': _swim_octo('#c94a5e', '#f28090', h=0.65),
+        'drops': [{'id': 'octo_ink', 'min': 1, 'max': 2, 'chance': 0.85}, {'id': 'sea_fillet', 'min': 1, 'max': 1, 'chance': 0.5}],
+        'desc': '聰明的礁岩章魚，受驚時會噴出墨汁並揮動觸手反擊。',
+    },
+    {
+        'id': 'tide_ray', 'name': '浪翼鰩', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'swim': True, 'temper': 'hostile', 'hp': 24, 'damage': 3, 'speed': 3.4, 'flying': False, 'time': 'any',
+        'spawnWeight': 5, 'group': [1, 2], 'attack': {'range': 1.6, 'cooldown': 1.2, 'windup': 0.45},
+        'model': _swim_fish('#36689e', '#62a4d9', '#254a73', eye='#ffe666', h=0.45, glow=True),
+        'drops': [{'id': 'ray_fin', 'min': 1, 'max': 1, 'chance': 0.75}, {'id': 'sea_fillet', 'min': 1, 'max': 1, 'chance': 0.5}],
+        'desc': '在淺海貼著沙底滑行的鰩魚，領域性強會主動擺尾攻擊。',
+    },
+    {
+        'id': 'surge_shark', 'name': '浪尖鯊', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'swim': True, 'temper': 'hostile', 'hp': 32, 'damage': 4, 'speed': 4.0, 'flying': False, 'time': 'any',
+        'spawnWeight': 4, 'group': [1, 1], 'attack': {'range': 1.8, 'cooldown': 1.1, 'windup': 0.45},
+        'model': _swim_fish('#4c6b8a', '#9bb8d4', '#30465c', eye='#ff7755', h=0.75, glow=True),
+        'drops': [{'id': 'shark_tooth', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'sea_fillet', 'min': 1, 'max': 2, 'chance': 0.6}],
+        'desc': '淺海巡游的小型掠食鯊，背鰭劃破海浪並主動追擊。',
+    },
+    {
+        'id': 'coast_goat', 'name': '海崖羊', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'temper': 'flee', 'hp': 16, 'damage': 0, 'speed': 3.5, 'flying': False, 'time': 'day',
+        'spawnWeight': 7, 'group': [1, 2], 'attack': {'range': 1.2, 'cooldown': 1.2, 'windup': 0.4},
+        'model': _quadruped('#e3dfd5', '#879cb0', '#a69f92', horn=True),
+        'drops': [{'id': 'raw_meat', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'soft_wool', 'min': 1, 'max': 1, 'chance': 0.6}],
+        'produce': {'id': 'fresh_milk', 'count': 1, 'every': 240},
+        'desc': '喜歡在海風沙岸吃草的山羊，可以用栓繩帶回家養，定期產奶。',
+    },
+    {
+        'id': 'dune_lizard', 'name': '沙灘蜥', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'temper': 'retaliate', 'hp': 16, 'damage': 2, 'speed': 3.2, 'flying': False, 'time': 'day',
+        'spawnWeight': 6, 'group': [1, 2], 'attack': {'range': 1.3, 'cooldown': 1.2, 'windup': 0.4},
+        'model': _quadruped('#d9c28b', '#52b8b8', '#a38d5b', snout=True, ear=False, tail='long'),
+        'drops': [{'id': 'raw_meat', 'min': 1, 'max': 1, 'chance': 0.7}, {'id': 'turtle_shell', 'min': 1, 'max': 1, 'chance': 0.45}],
+        'desc': '在沙灘曬太陽的藍尾蜥蜴，被打到會甩尾反擊。',
+    },
+    {
+        'id': 'shell_hound', 'name': '貝甲狼', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
+        'temper': 'pack', 'hp': 22, 'damage': 2, 'speed': 3.7, 'flying': False, 'time': 'any',
+        'spawnWeight': 5, 'group': [2, 3], 'attack': {'range': 1.5, 'cooldown': 1.1, 'windup': 0.4},
+        'model': _quadruped('#527a96', '#b8d9e8', '#355063', eye='#73f2ff', tail='long'),
+        'drops': [{'id': 'raw_meat', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'turtle_shell', 'min': 1, 'max': 1, 'chance': 0.5}],
+        'desc': '背披貝殼護甲的海岸野狼，成群在沙岸巡邏狩獵。',
+    },
+    {
+        'id': 'tidal_wyrm_m', 'name': '潮汐獸', 'size': 'medium', 'biomes': ['coast'], 'element': 'water',
+        'temper': 'retaliate', 'hp': 110, 'damage': 5, 'speed': 3.3, 'flying': False, 'time': 'any',
+        'spawnWeight': 2, 'group': [1, 1], 'attack': {'range': 2.2, 'cooldown': 1.4, 'windup': 0.6},
+        'model': _quadruped('#2e729e', '#7ee0ff', '#1b4763', eye='#fff080', horn=True, tail='long', med=True),
+        'drops': [{'id': 'sea_pearl', 'min': 1, 'max': 2, 'chance': 0.9}, {'id': 'shark_tooth', 'min': 1, 'max': 2, 'chance': 0.75}],
+        'desc': '棲息在海濱礁岩的半水棲巨獸，全身覆滿閃亮藍鱗。',
+    },
 ]
 
 A32_ITEMS = [
@@ -237,6 +384,53 @@ A32_ITEMS = [
      'element': 'wood', 'req': {'level': 4},
      'shield': {'block': 0.62, 'stamina': 14, 'look': {'blade': '#49733d', 'handle': '#6b4728', 'guard': '#785a3a'}},
      'icon': {'shape': 'shield', 'color': '#49733d'}, 'desc': '古木角強化邊框的木屬性圓盾。'},
+
+    # 海岸素材與食材
+    {'id': 'sea_pearl', 'name': '海明珠', 'type': 'material', 'rarity': 2, 'stack': 99,
+     'icon': {'shape': 'gem', 'color': '#b8f4ff'}, 'desc': '海岸生物孕育的潤澤珍珠，可鍛造水屬性裝備。'},
+    {'id': 'turtle_shell', 'name': '海龜甲', 'type': 'material', 'rarity': 2, 'stack': 99,
+     'icon': {'shape': 'scale', 'color': '#3585a8'}, 'desc': '堅硬輕盈的藍色龜甲，適合製作防具與盾牌。'},
+    {'id': 'octo_ink', 'name': '海墨囊', 'type': 'material', 'rarity': 1, 'stack': 99,
+     'icon': {'shape': 'lump', 'color': '#2b3042'}, 'desc': '章魚的濃黑墨囊，可用於製作深色塗料與弩具。'},
+    {'id': 'ray_fin', 'name': '海鰩鰭', 'type': 'material', 'rarity': 2, 'stack': 99,
+     'icon': {'shape': 'scale', 'color': '#62a4d9'}, 'desc': '流線型的寬大魚鰭，可減少水中阻力。'},
+    {'id': 'shark_tooth', 'name': '浪鯊牙', 'type': 'material', 'rarity': 3, 'stack': 99,
+     'icon': {'shape': 'horn', 'color': '#dce8f2'}, 'desc': '鋸齒狀的銳利鯊齒，鍛造水屬性武器的上等材料。'},
+    {'id': 'sea_fillet', 'name': '鮮海魚', 'type': 'food', 'food': 4, 'heal': 3, 'rarity': 1, 'stack': 32,
+     'icon': {'shape': 'meat', 'color': '#ff8a6b'}, 'desc': '剛捕撈上岸的新鮮海魚肉，適合煮湯或做壽司。'},
+    # 海岸武器（element: water）
+    {'id': 'coast_sword', 'name': '浪鯊單手劍', 'type': 'weapon', 'slot': 'hand', 'rarity': 3, 'stack': 1, 'element': 'water',
+     'req': {'level': 5},
+     'weapon': {'kind': 'sword', 'damage': 10, 'speed': 0.40, 'range': 2.6, 'element': 'water',
+                'look': {'blade': '#62c4ff', 'handle': '#254a73', 'guard': '#dce8f2', 'gem': '#b8f4ff'}},
+     'icon': {'color': '#62c4ff'}, 'desc': '鑲嵌浪鯊牙的水屬性單手劍，揮舞時帶起水花。'},
+    {'id': 'coast_trident', 'name': '海珠騎士槍', 'type': 'weapon', 'slot': 'hand', 'rarity': 3, 'stack': 1, 'element': 'water',
+     'req': {'level': 5},
+     'weapon': {'kind': 'spear', 'damage': 13, 'speed': 0.55, 'range': 3.3, 'element': 'water',
+                'look': {'blade': '#7ee0ff', 'handle': '#2a7aa8', 'guard': '#dce8f2', 'gem': '#ffe066'}},
+     'icon': {'color': '#7ee0ff'}, 'desc': '鑲著海明珠的海岸長槍，突刺威力強勁。'},
+    {'id': 'coast_crossbow', 'name': '龜甲十字弩', 'type': 'weapon', 'slot': 'hand', 'rarity': 2, 'stack': 1, 'element': 'water',
+     'req': {'level': 5},
+     'weapon': {'kind': 'crossbow', 'damage': 13, 'speed': 0.90, 'range': 16, 'element': 'water',
+                'look': {'blade': '#3585a8', 'handle': '#2b3042', 'guard': '#62a4d9', 'gem': '#b8f4ff'}},
+     'icon': {'color': '#3585a8'}, 'desc': '以海龜甲與海墨囊強化的強弓十字弩。'},
+    # 海岸防具套裝（4 件 + 盾牌，element: water）
+    {'id': 'coast_helm', 'name': '海珠頭盔', 'type': 'armor', 'slot': 'head', 'set': 'coast', 'armor': 0.09, 'rarity': 2, 'stack': 1,
+     'element': 'water', 'req': {'level': 5},
+     'icon': {'shape': 'scale', 'color': '#3585a8'}, 'desc': '海龜甲與海明珠打造的頭盔，清涼透氣。'},
+    {'id': 'coast_chest', 'name': '海珠胸甲', 'type': 'armor', 'slot': 'body', 'set': 'coast', 'armor': 0.14, 'rarity': 3, 'stack': 1,
+     'element': 'water', 'req': {'level': 5},
+     'icon': {'shape': 'scale', 'color': '#3585a8'}, 'desc': '防水抗衝擊的海岸胸甲，具水屬性防護。'},
+    {'id': 'coast_legs', 'name': '海珠護腿', 'type': 'armor', 'slot': 'legs', 'set': 'coast', 'armor': 0.11, 'rarity': 2, 'stack': 1,
+     'element': 'water', 'req': {'level': 5},
+     'icon': {'shape': 'leggings', 'color': '#3585a8'}, 'desc': '以海鰩鰭強化靈活度的水屬性護腿。'},
+    {'id': 'coast_boots', 'name': '海珠戰靴', 'type': 'armor', 'slot': 'feet', 'set': 'coast', 'armor': 0.08, 'rarity': 2, 'stack': 1,
+     'element': 'water', 'req': {'level': 5},
+     'icon': {'shape': 'scale', 'color': '#3585a8'}, 'desc': '適合踏浪與礁岩攀爬的海岸戰靴。'},
+    {'id': 'coast_shield', 'name': '海龜圓盾', 'type': 'shield', 'slot': 'offhand', 'armor': 0.04, 'weight': 5, 'rarity': 2, 'stack': 1,
+     'element': 'water', 'req': {'level': 5},
+     'shield': {'block': 0.66, 'stamina': 15, 'look': {'blade': '#3585a8', 'handle': '#254a73', 'guard': '#b8f4ff'}},
+     'icon': {'shape': 'shield', 'color': '#3585a8'}, 'desc': '整片厚實海龜甲製成的水屬性圓盾。'},
 ]
 
 A32_FORGE = [
@@ -249,6 +443,16 @@ A32_FORGE = [
     {'result': {'id': 'forest_legs', 'count': 1}, 'needs': {'ancient_bark': 2, 'forest_fur': 2}},
     {'result': {'id': 'forest_boots', 'count': 1}, 'needs': {'forest_fur': 3, 'forest_sap': 2}},
     {'result': {'id': 'forest_shield', 'count': 1}, 'needs': {'ancient_bark': 2, 'forest_antler': 2}},
+
+    # 海岸鍛造
+    {'result': {'id': 'coast_sword', 'count': 1}, 'needs': {'shark_tooth': 2, 'sea_pearl': 1, 'stick': 2}},
+    {'result': {'id': 'coast_trident', 'count': 1}, 'needs': {'shark_tooth': 2, 'sea_pearl': 2, 'stick': 2}},
+    {'result': {'id': 'coast_crossbow', 'count': 1}, 'needs': {'turtle_shell': 2, 'octo_ink': 2, 'stick': 2}},
+    {'result': {'id': 'coast_helm', 'count': 1}, 'needs': {'turtle_shell': 2, 'sea_pearl': 1}},
+    {'result': {'id': 'coast_chest', 'count': 1}, 'needs': {'turtle_shell': 3, 'sea_pearl': 2, 'ray_fin': 1}},
+    {'result': {'id': 'coast_legs', 'count': 1}, 'needs': {'turtle_shell': 2, 'ray_fin': 2}},
+    {'result': {'id': 'coast_boots', 'count': 1}, 'needs': {'ray_fin': 2, 'octo_ink': 2}},
+    {'result': {'id': 'coast_shield', 'count': 1}, 'needs': {'turtle_shell': 3, 'sea_pearl': 1}},
 ]
 
 A32_SELL = {
@@ -256,6 +460,9 @@ A32_SELL = {
     'mantis_blade': 5, 'forest_antler': 6, 'ancient_bark': 12, 'truffle_chunk': 6,
     'forest_sword': 22, 'forest_dual': 20, 'forest_bow': 24, 'forest_spear': 34,
     'forest_helm': 24, 'forest_chest': 36, 'forest_legs': 26, 'forest_boots': 20, 'forest_shield': 28,
+    'sea_pearl': 6, 'turtle_shell': 5, 'octo_ink': 2, 'ray_fin': 5, 'shark_tooth': 12, 'sea_fillet': 2,
+    'coast_sword': 28, 'coast_trident': 36, 'coast_crossbow': 28,
+    'coast_helm': 26, 'coast_chest': 40, 'coast_legs': 28, 'coast_boots': 24, 'coast_shield': 30,
 }
 
 A32_COOKING = [
@@ -285,6 +492,24 @@ A32_COOKING = [
         'rarity': 2, 'unlock': 'discover',
         'desc': '將黑松露與小麥粉烤成的酥脆薄餅，香氣迷人。',
         'dex': '全穀物碳水化合物能提供穩定熱量，適合冒險前享用。',
+    },
+    {
+        'id': 'cook_sea_stew', 'name': '鮮魚海湯',
+        'ingredients': [{'id': 'sea_fillet', 'count': 2}, {'id': 'rock_salt', 'count': 1}, {'id': 'wild_herb', 'count': 1}],
+        'station': 'pot', 'food': 6, 'heal': 5,
+        'effects': [{'type': 'regen', 'value': 2, 'duration': 60}],
+        'rarity': 1, 'unlock': 'discover',
+        'desc': '用新鮮海魚與海鹽熬煮的清甜魚湯，暖身補血。',
+        'dex': '魚肉富含優質蛋白質與 Omega-3 脂肪酸，有助腦部與視力發展。',
+    },
+    {
+        'id': 'cook_pearl_roll', 'name': '海味壽司',
+        'ingredients': [{'id': 'sea_fillet', 'count': 1}, {'id': 'wheat_ear', 'count': 1}, {'id': 'fresh_egg', 'count': 1}],
+        'station': 'campfire', 'food': 6, 'heal': 4,
+        'effects': [{'type': 'xp', 'value': 20, 'duration': 180}],
+        'rarity': 2, 'unlock': 'discover',
+        'desc': '將鮮海魚與煎蛋捲入穀餅中的海岸便當，經驗加成！',
+        'dex': '魚肉搭配雞蛋與澱粉，能同時補充蛋白質與日常活動所需能量。',
     },
 ]
 

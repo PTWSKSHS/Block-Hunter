@@ -1,5 +1,21 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A32 新地形動植物：蔚藍海岸 `coast`）
+
+### 完成項目
+- **海岸植物 9 種**（`tools/build_plants.py`、`data/plants.js`）：海燕麥、海濱花、鹽角草、椰蕨叢、珊瑚藤、潮間草、沙丘草，以及水面植物海帶葉、海蓮葉（`water: true`），density 總和 0.078（≤ 0.08），其中 6 種可採到料理食材。
+- **海岸生物 10 種**（`tools/build_a32.py`、`tools/build_creatures.py`、`data/creatures.json`）：
+  - 水中生物 6 種（`swim: true`、`flying: false`、身高 ≤ 0.75）：珊瑚魚、蔚藍龜、月光母、礁岩蛸、浪翼鰩（兇猛）、浪尖鯊（兇猛）。
+  - 陸地生物 4 種：海崖羊（可養產鮮奶）、沙灘蜥、貝甲狼（群毆）、潮汐獸（中型）。兇猛比例 20%（≤ 30%）。
+- **新素材、裝備與料理**：新增 6 項素材／食材（海明珠、海龜甲、海墨囊、海鰩鰭、浪鯊牙、鮮海魚）、3 把水屬性武器（浪鯊單手劍、海珠騎士槍、龜甲十字弩）、海珠防具套裝 4 件＋海龜圓盾，以及 2 道料理（鮮魚海湯、海味壽司）。
+
+### 測試結果
+- `python -I tools/build_plants.py`：共 60 種植物（`coast: 9`, `density: 0.078`）。
+- `python -I tools/build_creatures.py`：共 176 種生物、216 項新物品、44 道料理。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A32 新地形動植物：茂密森林 `forest`）
 
 ### 完成項目

@@ -1341,6 +1341,70 @@
       "unlock": "discover",
       "desc": "將黑松露與小麥粉烤成的酥脆薄餅，香氣迷人。",
       "dex": "全穀物碳水化合物能提供穩定熱量，適合冒險前享用。"
+    },
+    {
+      "id": "cook_sea_stew",
+      "name": "鮮魚海湯",
+      "ingredients": [
+        {
+          "id": "sea_fillet",
+          "count": 2
+        },
+        {
+          "id": "rock_salt",
+          "count": 1
+        },
+        {
+          "id": "wild_herb",
+          "count": 1
+        }
+      ],
+      "station": "pot",
+      "food": 6,
+      "heal": 5,
+      "effects": [
+        {
+          "type": "regen",
+          "value": 2,
+          "duration": 60
+        }
+      ],
+      "rarity": 1,
+      "unlock": "discover",
+      "desc": "用新鮮海魚與海鹽熬煮的清甜魚湯，暖身補血。",
+      "dex": "魚肉富含優質蛋白質與 Omega-3 脂肪酸，有助腦部與視力發展。"
+    },
+    {
+      "id": "cook_pearl_roll",
+      "name": "海味壽司",
+      "ingredients": [
+        {
+          "id": "sea_fillet",
+          "count": 1
+        },
+        {
+          "id": "wheat_ear",
+          "count": 1
+        },
+        {
+          "id": "fresh_egg",
+          "count": 1
+        }
+      ],
+      "station": "campfire",
+      "food": 6,
+      "heal": 4,
+      "effects": [
+        {
+          "type": "xp",
+          "value": 20,
+          "duration": 180
+        }
+      ],
+      "rarity": 2,
+      "unlock": "discover",
+      "desc": "將鮮海魚與煎蛋捲入穀餅中的海岸便當，經驗加成！",
+      "dex": "魚肉搭配雞蛋與澱粉，能同時補充蛋白質與日常活動所需能量。"
     }
   ],
   "newIngredients": [

@@ -1519,5 +1519,261 @@ export const PLANTS = [
       }
     ],
     "self": true
+  },
+  {
+    "id": "seaoats",
+    "name": "海燕麥",
+    "biome": "coast",
+    "density": 0.015,
+    "pattern": [
+      "..y....y....y...",
+      ".yy...yy...yy...",
+      ".yy...yy...yy...",
+      "..yy...yy...yy..",
+      "..s....s....s...",
+      "..s....s....s...",
+      "..s...s.s...s...",
+      ".s....s..s...s..",
+      ".s...s...s....s."
+    ],
+    "palette": {
+      "y": "#e8d284",
+      "s": "#78a65a"
+    },
+    "drops": [
+      {
+        "id": "wheat_ear",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "beachrose",
+    "name": "海濱花",
+    "biome": "coast",
+    "density": 0.008,
+    "pattern": [
+      ".....pppp.......",
+      "....ppccpp......",
+      "....ppccpp......",
+      ".....pppp.......",
+      ".......s........",
+      ".......s..l.....",
+      ".....l.s.ll.....",
+      ".....llsll......",
+      ".......s........",
+      ".......s........"
+    ],
+    "palette": {
+      "p": "#ff85a8",
+      "c": "#ffe066",
+      "s": "#3a8c4c",
+      "l": "#66c276"
+    },
+    "drops": [
+      {
+        "id": "honey_pot",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "saltglass",
+    "name": "鹽角草",
+    "biome": "coast",
+    "density": 0.01,
+    "pattern": [
+      ".....a.......a..",
+      "..a..a...a...a..",
+      "..a..ab..a..ba..",
+      "..ab.ab..ab.ba..",
+      ".bab.ab.bab.bab.",
+      ".bab.abbbab.bab.",
+      ".babbabbbabbbab.",
+      "bbabbabbbabbbabb"
+    ],
+    "palette": {
+      "a": "#8ee0a8",
+      "b": "#4d9e70"
+    },
+    "drops": [
+      {
+        "id": "rock_salt",
+        "min": 1,
+        "max": 1,
+        "chance": 0.65
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "palmfern",
+    "name": "椰蕨叢",
+    "biome": "coast",
+    "density": 0.01,
+    "pattern": [
+      "..a..........a..",
+      ".aab........baa.",
+      ".aabb..aa..bbaa.",
+      "..aabbabbaabaa..",
+      "...abbbabbba....",
+      "..aaabbbbbaaa...",
+      "..abbbbbbbbbb...",
+      "...bbbbbbbbbb..."
+    ],
+    "palette": {
+      "a": "#70d663",
+      "b": "#358c3b"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "coralvine",
+    "name": "珊瑚藤",
+    "biome": "coast",
+    "density": 0.007,
+    "light": 4,
+    "pattern": [
+      "...ppp....ppp...",
+      "..ppcpp..ppcpp..",
+      "...ppp....ppp...",
+      "....s......s....",
+      "....s..ll..s....",
+      "....sl.ss.ls....",
+      ".....ssssss.....",
+      ".......ss.......",
+      ".......ss......."
+    ],
+    "palette": {
+      "p": "#ff7b6b",
+      "c": "#ffd1b3",
+      "s": "#3d8f68",
+      "l": "#6ec79b"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "tidalherb",
+    "name": "潮間草",
+    "biome": "coast",
+    "density": 0.008,
+    "pattern": [
+      "......ll..ll....",
+      ".....lllllll....",
+      "....ll..s..ll...",
+      "........s.......",
+      "....ll..s.......",
+      "...llll.s..ll...",
+      ".....ll.s.lll...",
+      "........s......."
+    ],
+    "palette": {
+      "l": "#5cd6b4",
+      "s": "#2e7d6c"
+    },
+    "drops": [
+      {
+        "id": "wild_herb",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "dunegrass",
+    "name": "沙丘草",
+    "biome": "coast",
+    "density": 0.01,
+    "pattern": [
+      ".....a.......a..",
+      "..a..a...a...a..",
+      "..a..ab..a..ba..",
+      "..ab.ab..ab.ba..",
+      ".bab.ab.bab.bab.",
+      ".bab.abbbab.bab.",
+      ".babbabbbabbbab.",
+      "bbabbabbbabbbabb"
+    ],
+    "palette": {
+      "a": "#c9d67c",
+      "b": "#879c4e"
+    },
+    "self": true
+  },
+  {
+    "id": "driftkelp",
+    "name": "海帶葉",
+    "biome": "coast",
+    "density": 0.005,
+    "water": true,
+    "pattern": [
+      "....a......b....",
+      "...ab.....ba....",
+      "...ba.....ab....",
+      "..ab..a...ba....",
+      "..ba.ab...ab....",
+      "..ab.ba...ba....",
+      "..ba.ab...ab....",
+      "..bbbbbbbbbb...."
+    ],
+    "palette": {
+      "a": "#3cb878",
+      "b": "#1d6e4a"
+    },
+    "drops": [
+      {
+        "id": "rock_salt",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ],
+    "self": true
+  },
+  {
+    "id": "seafoamleaf",
+    "name": "海蓮葉",
+    "biome": "coast",
+    "density": 0.005,
+    "water": true,
+    "pattern": [
+      "......pppp......",
+      ".....ppccpp.....",
+      "......pppp......",
+      "..gggggggggggg..",
+      ".ggggggddgggggg.",
+      "..gggggggggggg.."
+    ],
+    "palette": {
+      "p": "#a6f4ff",
+      "c": "#fff2a6",
+      "g": "#35a685",
+      "d": "#1f705a"
+    },
+    "self": true
   }
 ];

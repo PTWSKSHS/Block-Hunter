@@ -213,6 +213,17 @@ PLANTS_SPEC = [
     ('forestclover', '林苜蓿', 'forest', 0.025, 0, 'flower_twin',   {'p': '#6ce05a', 'c': '#b8ff9e', 's': '#2e7d32', 'l': '#4eb348'}, [('wild_herb', 1, 1, 0.4)], True),
     ('fireflypod',   '螢光草', 'forest', 0.012, 7, 'crystal_spire', {'a': '#d9ff70', 'b': '#64b83b'}, [('glow_gel', 1, 1, 0.3)], True),
     ('woodsorrel',   '酢漿花', 'forest', 0.013, 0, 'flower_round',  {'p': '#ffd1e8', 'c': '#ffe36e', 's': '#367d38', 'l': '#5eb555'}, [('wild_herb', 1, 1, 0.5)], True),
+
+    # ---------- 蔚藍海岸 (coast，9 種，density 總和 0.078 <= 0.08，含水面植物) ----------
+    ('seaoats',      '海燕麥', 'coast', 0.015, 0, 'wheat',         {'y': '#e8d284', 's': '#78a65a'}, [('wheat_ear', 1, 2, 0.8)], True),
+    ('beachrose',    '海濱花', 'coast', 0.008, 0, 'flower_round',  {'p': '#ff85a8', 'c': '#ffe066', 's': '#3a8c4c', 'l': '#66c276'}, [('honey_pot', 1, 1, 0.3)], True),
+    ('saltglass',    '鹽角草', 'coast', 0.010, 0, 'grass_tuft',    {'a': '#8ee0a8', 'b': '#4d9e70'}, [('rock_salt', 1, 1, 0.65)], True),
+    ('palmfern',     '椰蕨叢', 'coast', 0.010, 0, 'fern_fan',      {'a': '#70d663', 'b': '#358c3b'}, [('wild_herb', 1, 1, 0.3)], True),
+    ('coralvine',    '珊瑚藤', 'coast', 0.007, 4, 'flower_twin',   {'p': '#ff7b6b', 'c': '#ffd1b3', 's': '#3d8f68', 'l': '#6ec79b'}, [('wild_herb', 1, 1, 0.4)], True),
+    ('tidalherb',    '潮間草', 'coast', 0.008, 0, 'vine_sprout',   {'l': '#5cd6b4', 's': '#2e7d6c'}, [('wild_herb', 1, 1, 0.6)], True),
+    ('dunegrass',    '沙丘草', 'coast', 0.010, 0, 'grass_tuft',    {'a': '#c9d67c', 'b': '#879c4e'}, [], True),
+    ('driftkelp',    '海帶葉', 'coast', 0.005, 0, 'sea_kelp',      {'a': '#3cb878', 'b': '#1d6e4a'}, [('rock_salt', 1, 1, 0.4)], True),
+    ('seafoamleaf',  '海蓮葉', 'coast', 0.005, 0, 'water_lily',    {'p': '#a6f4ff', 'c': '#fff2a6', 'g': '#35a685', 'd': '#1f705a'}, [], True),
 ]
 
 TPL.update({
@@ -284,7 +295,7 @@ TPL.update({
     ],
 })
 
-WATER_PLANTS = set()
+WATER_PLANTS = {'driftkelp', 'seafoamleaf'}
 
 
 def main():
