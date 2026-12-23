@@ -75,6 +75,7 @@ export class Interact {
     } else cam.getWorldDirection(dir);
     const hit = g.world.raycast(cam.position, dir, REACH);
     this.target = hit;
+    this.ray = [cam.position, dir];
     if (this.swing > 0) this.swing -= dt;
     if (this.placeCooldown > 0) this.placeCooldown -= dt;
 
@@ -111,6 +112,8 @@ export class Interact {
 
     const wantUse = st.pressed.has('place') || st.pressed.has('tap') || st.pressed.has('use');
     if (wantUse && this.placeCooldown <= 0) { this.use(hit, st.pressed.has('tap')); this.placeCooldown = 0.15; }
+    // 拿著藍圖按住右鍵（平板按住「放置」）：照著影子連續放
+    else if (st.guard && this.placeCooldown <= 0 && g.blueprint && g.blueprint.use(cam.position, dir, hit, true)) this.placeCooldown = 0.18;
   }
 
   resetBreak() {
@@ -184,6 +187,7 @@ export class Interact {
   use(hit, fromTap = false) {
     const g = this.game;
     if (g.tryUseEntity && g.tryUseEntity()) return;
+    if (g.blueprint && g.blueprint.use(this.ray[0], this.ray[1], hit)) return;
     // 先處理家具
     if (hit) {
       const def = BLOCKS[hit.id];

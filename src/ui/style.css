@@ -340,3 +340,17 @@ body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: colu
 .tm-side p { margin: 0 0 10px; }
 .tm-clue { font-size: 21px; font-weight: bold; color: #ffe08a; line-height: 1.5; }
 @media (max-height: 560px) { .tm-wrap canvas { flex-basis: 300px; width: 300px; } .tm-side { font-size: 15px; } .tm-side p { margin-bottom: 6px; } .tm-clue { font-size: 17px; } }
+
+/* 建築藍圖 */
+#bpTag { display: none; position: absolute; left: 50%; top: calc(50% + 22px); transform: translateX(-50%); padding: 3px 10px; background: #000a; border-radius: 6px; font-size: 16px; white-space: nowrap; }
+.bp-list { flex-wrap: wrap; max-width: 760px; }
+.bp-wrap { display: flex; flex-wrap: wrap; gap: 14px; max-width: 760px; }
+.bp-wrap canvas { width: 340px; max-width: 100%; border: 3px solid #cfe0ff; border-radius: 6px; display: block; }
+.bp-ly { justify-content: center; align-items: center; }
+.bp-side { flex: 1 1 280px; font-size: 17px; }
+.bp-side p { margin: 0 0 8px; }
+.bp-mat { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 8px; }
+.bp-mat span { display: inline-flex; align-items: center; gap: 4px; }
+.bp-mat img { width: 24px; height: 24px; image-rendering: pixelated; }
+.bp-act { justify-content: flex-end; }
+@media (max-height: 560px) { .bp-head { display: none; } .bp-list { gap: 2px; flex-wrap: nowrap; } .bp-list .btn { font-size: 13px; padding: 4px 7px; margin: 2px; min-height: 38px; white-space: nowrap; } .bp-wrap { gap: 10px; } .bp-wrap canvas { width: 222px; } .bp-ly .btn { min-height: 34px; padding: 2px 14px; margin: 2px; } .bp-side { font-size: 14px; } .bp-side p { margin-bottom: 4px; } .bp-mat img { width: 18px; height: 18px; } .bp-act { margin-top: -10px; } .bp-act .btn { min-height: 40px; padding: 6px 14px; font-size: 16px; margin: 2px 4px; } }

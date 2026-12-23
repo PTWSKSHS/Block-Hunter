@@ -35,6 +35,7 @@ import { setupVillageBuild } from './villageBuild.js';
 import { setupTemple } from './temple.js';
 import { setupFishing } from './fishing.js';
 import { setupTreasure } from './treasure.js';
+import { setupBlueprint } from './blueprint.js';
 import { setupFarming } from './farming.js';
 import { buildMaterialElements } from './elements.js';
 
@@ -292,6 +293,7 @@ export async function setupModules(game) {
   setupFarming(game);
   setupFishing(game);
   setupTreasure(game);
+  setupBlueprint(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {
     try { const m = await import(path); if (m[fn]) await m[fn](game); }

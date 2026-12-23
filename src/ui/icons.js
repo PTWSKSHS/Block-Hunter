@@ -47,6 +47,7 @@ const SHAPES = {
   can: ['', '......dddd......', '.....d....d.....', '.c..aaaaaaa.d...', '.ca.acaaaab..d..', '..caaaaaaab..d..', '...caaaaaab.d...', '....aaaaaabd....', '....aaaaaab.....', '....bbbbbbb.....'],
   scrap: ['', '', '....aaaa........', '...accaaa.......', '...acaabaaa.....', '...aabaaaaaa....', '....abaabaaa....', '....aaabbaa.....', '...aaaaaba......', '....aaabaa......', '.....aaaa.......', '......aa........'],
   scroll: ['', '', '..bbbbbbbbbbbb..', '..cccccccccccc..', '...aaaaaaaaba...', '...abaaaaaaaa...', '...aabaaababa...', '...aaabbaaba....', '...aaaaaababa...', '...aaaaaaaaaa...', '..cccccccccccc..', '..bbbbbbbbbbbb..'],
+  plan: ['', '', '.bbbbbbbbbbbbb..', '.baaaaaaaaaaab..', '.baaaaacaaaaab..', '.baaaacccaaaab..', '.baaacacacaaab..', '.baacccccccaab..', '.baacaaaaacaab..', '.baacacccacaab..', '.baacacacacaab..', '.baacccccccaab..', '.baaaaaaaaaaab..', '.bbbbbbbbbbbbb..'],
   rod: ['............hd..', '...........h.d..', '..........h..d..', '.........h...d..', '........h....d..', '.......h.....d..', '......h......a..', '.....h......a...', '....hd...a.a....', '...hdd....a.....', '..h.............', '.h..............'],
   fish: ['', '', '......bb........', '....aaaaab...b..', '..ccaaaaaab.ab..', '.cdcaaaaaaaaab..', '.caaaaaaaaaaab..', '..aaaaaaaab.ab..', '....aabbb....b..', '......bb........'],
   shovel: ['..........cab...', '.........caab...', '.........aab....', '........hbb.....', '.......h........', '......h.........', '.....h..........', '....h...........', '...h............', '..h.............'],

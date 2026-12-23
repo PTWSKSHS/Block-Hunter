@@ -1229,6 +1229,17 @@
     "id": "treasure_map",
     "count": 1
    }
+  },
+  {
+   "ingredients": [
+    "planks",
+    "planks",
+    "coal"
+   ],
+   "result": {
+    "id": "blueprint",
+    "count": 1
+   }
   }
  ],
  "smelting": [
