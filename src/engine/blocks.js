@@ -1,5 +1,6 @@
 // 方塊定義（主執行緒與 Worker 共用，不能 import three）
 import { PLANTS } from '../../data/plants.js';
+import { CROPS } from './crops.js';
 // 命名規則：基本方塊兩個字、礦石三個字、家具三個字
 
 // 貼圖圖塊清單（順序 = 圖集中的位置）
@@ -18,6 +19,9 @@ export const TILE_NAMES = [
 export const PLANT_BASE = 100;
 const PLANT_LIST = PLANTS.slice(0, 120);
 for (const p of PLANT_LIST) TILE_NAMES.push('plant_' + p.id);
+// 耕地與農作物
+TILE_NAMES.push('soil', 'soil_wet', 'crop_sprout');
+for (const c of CROPS) TILE_NAMES.push(`crop_${c.key}_1`, `crop_${c.key}_2`);
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
 export const ATLAS_COLS = 16;
@@ -33,6 +37,8 @@ export const B = {
   DOOR_X: 40, DOOR_X_TOP: 41, DOOR_Z: 42, DOOR_Z_TOP: 43, DOOR_XO: 44, DOOR_XO_TOP: 45, DOOR_ZO: 46, DOOR_ZO_TOP: 47,
   WINDOW: 48, FENCE: 49, STOOL: 50, DINING: 51, BOOKSHELF: 52, CARPET: 53, LANTERN: 54, FLOWER_POT: 55,
   RUIN_GATE: 56, RUIN_CHEST: 57,
+  // 耕地（乾、濕）；作物從 60 開始，每種 3 個階段（目前用到 74，最多到 99）
+  SOIL: 58, SOIL_WET: 59, CROP0: 60,
 };
 
 function def(id, key, name, o) {
@@ -122,6 +128,17 @@ add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, dro
 // 遺跡機關門（連答 3 題打開）與遺跡寶箱（答對一題打開）：都打不壞
 add(B.RUIN_GATE, 'ruin_gate', '機關門', { tex: 'ruin_gate', hardness: -1, drop: null, light: 7, special: 'ruin_gate' });
 add(B.RUIN_CHEST, 'ruin_chest', '遺跡寶箱', { tex: { top: 'ruin_chest_top', side: 'ruin_chest_side' }, hardness: -1, drop: null, light: 9, special: 'ruin_chest' });
+
+// 種田：耕地與作物（不是背包物品，用鋤頭和種子做出來）
+add(B.SOIL, 'soil', '耕地', { tex: { top: 'soil', side: 'dirt' }, hardness: 0.5, tool: 'shovel', drop: 'dirt', noItem: true });
+add(B.SOIL_WET, 'soil_wet', '耕地', { tex: { top: 'soil_wet', side: 'dirt' }, hardness: 0.5, tool: 'shovel', drop: 'dirt', noItem: true });
+CROPS.forEach((c, i) => {
+  for (let s = 0; s < 3; s++) {
+    const id = B.CROP0 + i * 3 + s;
+    add(id, `crop_${c.key}_${s}`, c.name, { tex: s ? `crop_${c.key}_${s}` : 'crop_sprout', solid: false, opaque: false, alpha: true, hardness: 0.05, shape: 'cross', drop: null, noItem: true });
+    BLOCKS[id].crop = { key: c.key, stage: s };
+  }
+});
 
 // 野外植物（交叉面片、走得過去、一下就打掉）
 export const PLANT_DEFS = [];

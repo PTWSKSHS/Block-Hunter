@@ -352,8 +352,13 @@ export class InventoryUI {
     const list = this.panel.querySelector('#recipes');
     if (list) {
       const g = this.game;
-      const seen = new Set();
-      const all = [...RECIPES.shaped, ...RECIPES.shapeless].filter((r) => { if (seen.has(r.result.id)) return false; seen.add(r.result.id); return true; });
+      // 同一個成品有好幾種做法時，優先顯示現在做得出來的那一種
+      const byId = new Map();
+      for (const r of [...RECIPES.shaped, ...RECIPES.shapeless]) {
+        const old = byId.get(r.result.id);
+        if (!old || (!canCraftFromInv(g.inv, old) && canCraftFromInv(g.inv, r))) byId.set(r.result.id, r);
+      }
+      const all = [...byId.values()];
       renderCats(this.panel.querySelector('#bookCats'), all.map((r) => r.result.id), bookFilt, () => this.refresh());
       const shown = all.filter((r) => matchCat(bookFilt.cat, r.result.id) && (!bookFilt.ready || (recipeSize(r) <= this.size && canCraftFromInv(g.inv, r))));
       list.innerHTML = shown.length ? '' : `<p class="muted">${bookFilt.ready ? '這一類現在沒有能合成的，取消「只看現在能合成的」可以看全部。' : '這一類沒有配方。'}</p>`;

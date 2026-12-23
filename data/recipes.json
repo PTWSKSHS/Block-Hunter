@@ -919,6 +919,64 @@
     "id": "thunder_staff",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "MM",
+    " S",
+    " S"
+   ],
+   "key": {
+    "M": "planks",
+    "S": "stick"
+   },
+   "result": {
+    "id": "wood_hoe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "MM",
+    " S",
+    " S"
+   ],
+   "key": {
+    "M": "cobble",
+    "S": "stick"
+   },
+   "result": {
+    "id": "stone_hoe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "MM",
+    " S",
+    " S"
+   ],
+   "key": {
+    "M": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "iron_hoe",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "I I",
+    " I "
+   ],
+   "key": {
+    "I": "iron_ingot"
+   },
+   "result": {
+    "id": "watering_can",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -1022,6 +1080,28 @@
    ],
    "result": {
     "id": "mana_potion",
+    "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "wheat_ear",
+    "wheat_ear",
+    "wheat_ear"
+   ],
+   "result": {
+    "id": "bread",
+    "count": 2
+   }
+  },
+  {
+   "ingredients": [
+    "dirt",
+    "dirt",
+    "apple"
+   ],
+   "result": {
+    "id": "compost",
     "count": 2
    }
   }

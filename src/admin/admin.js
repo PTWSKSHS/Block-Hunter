@@ -335,7 +335,7 @@ function renderReport(body) {
   const bar = (c, n) => { const p = n ? Math.round(c / n * 100) : 0; return `<div class="row" style="gap:8px"><div class="bar-bg" style="flex:1"><i class="${p < 60 ? 'low' : ''}" style="width:${p}%"></i></div><b>${p}%</b></div>`; };
   const days = {};
   for (const x of h) { const d = new Date(x.t); const k = `${d.getMonth() + 1}/${d.getDate()}`; (days[k] ||= { n: 0, c: 0 }); days[k].n++; days[k].c += x.c; }
-  const entryName = { ore: '謎題礦', ult: '大絕招', chest: '寶箱', ruin: '遺跡', villager: '村民', other: '其他' };
+  const entryName = { ore: '謎題礦', ult: '大絕招', chest: '寶箱', ruin: '遺跡', villager: '村民', farm: '種田', forge: '鍛造', other: '其他' };
   const entries = {}; for (const x of h) entries[x.e] = (entries[x.e] || 0) + 1;
   html += `<div class="card"><h2>總覽</h2><p style="font-size:18px">總共答了 <b>${h.length}</b> 題，答對 <b>${h.filter((x) => x.c).length}</b> 題。錯題本裡還有 <b>${Object.keys(rec.wrong || {}).length}</b> 題。</p>
     <p class="muted">答題來源：${Object.entries(entries).map(([k, v]) => `${entryName[k] || k} ${v} 題`).join('、')}</p>

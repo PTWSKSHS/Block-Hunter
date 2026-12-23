@@ -29,6 +29,8 @@ export const ACHIEVEMENTS = [
   { id: 'english10', name: '英語連對 10 題', desc: '英語連續答對 10 題' },
   { id: 'ruin', name: '遺跡探險家', desc: '連答 3 題打開遺跡的機關門' },
   { id: 'ruin5', name: '遺跡尋寶王', desc: '打開 5 個遺跡寶箱' },
+  { id: 'farm1', name: '第一次收成', desc: '收成自己種的作物' },
+  { id: 'farm5', name: '小小農夫', desc: '五種作物都收成過' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
 ];
 
@@ -62,6 +64,12 @@ export class Stats {
     this.d.broken++;
     if (def.key === 'log') this.unlock('first_log');
     if (def.key === 'diamond_ore') this.unlock('diamond');
+  }
+  harvested(key) {
+    const h = (this.d.crops ||= {});
+    h[key] = (h[key] || 0) + 1;
+    this.unlock('farm1');
+    if (Object.keys(h).length >= 5) this.unlock('farm5');
   }
   placed() { if (++this.d.placed >= 100) this.unlock('builder'); }
   crafted(id) {

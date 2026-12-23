@@ -132,7 +132,9 @@ export class Interact {
     g.onBlockBroken && g.onBlockBroken(hit, def);
     // 底下的方塊被挖掉，上面的植物也一起掉下來
     const up = g.world.getBlock(hit.x, hit.y + 1, hit.z);
+    if (up > 0 && BLOCKS[up].crop) { g.world.setBlock(hit.x, hit.y + 1, hit.z, B.AIR); g.farming && g.farming.broken(hit.x, hit.y + 1, hit.z, BLOCKS[up].crop); }
     if (up > 0 && BLOCKS[up].plant) { g.world.setBlock(hit.x, hit.y + 1, hit.z, B.AIR); this.dropPlant(BLOCKS[up]); }
+    if (def.crop) { g.farming && g.farming.broken(hit.x, hit.y, hit.z, def.crop); return; }
     if (def.plant) { this.dropPlant(def); return; }
     if (def.special === 'puzzle') { g.onPuzzleOre && g.onPuzzleOre(hit); return; }
     if (!harvest) { if (def.minTier > 0) g.hud.toast(`需要更好的工具才能取得「${def.name}」`); return; }
@@ -154,6 +156,7 @@ export class Interact {
       if (left < n) g.hud.pickup(id, n - left);
       if (left > 0) g.hud.toast('背包滿了！');
     };
+    g.farming && g.farming.wildDrop(p);
     if (!p.drops || p.self) give(def.key, 1);
     for (const d of p.drops || []) {
       if (Math.random() > (d.chance ?? 1)) continue;
@@ -185,6 +188,7 @@ export class Interact {
       if (def.door) { this.toggleDoor(hit.x, hit.y, hit.z, def); return; }
       if (def.special && def.special !== 'puzzle') { g.onUseBlock && g.onUseBlock(def.special, hit); return; }
     }
+    if (g.farming && g.farming.use(hit)) return;
     const s = g.inv.held;
     const it = s && ITEMS[s.id];
     if (!it) return;

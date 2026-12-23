@@ -65,6 +65,36 @@
    "id": "wood_staff",
    "count": 1,
    "price": 20
+  },
+  {
+   "id": "wheat_seed",
+   "count": 4,
+   "price": 2
+  },
+  {
+   "id": "herb_seed",
+   "count": 4,
+   "price": 2
+  },
+  {
+   "id": "berry_shoot",
+   "count": 3,
+   "price": 3
+  },
+  {
+   "id": "chili_seed",
+   "count": 3,
+   "price": 3
+  },
+  {
+   "id": "shroom_spore",
+   "count": 3,
+   "price": 2
+  },
+  {
+   "id": "watering_can",
+   "count": 1,
+   "price": 18
   }
  ],
  "sell": {
@@ -123,6 +153,11 @@
   "charm_mine": 12,
   "charm_wise": 30,
   "charm_wind": 8,
-  "mana_potion": 1
+  "mana_potion": 1,
+  "wheat_ear": 0.5,
+  "wild_herb": 0.5,
+  "mushroom": 0.5,
+  "frost_berry": 1,
+  "chili_pod": 1
  }
 }

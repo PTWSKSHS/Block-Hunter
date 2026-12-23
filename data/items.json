@@ -545,7 +545,8 @@
    "weight": 2
   },
   {
-   "id": "moss_helmet", "element": "earth",
+   "id": "moss_helmet",
+   "element": "earth",
    "name": "苔岩頭盔",
    "type": "armor",
    "slot": "head",
@@ -558,7 +559,8 @@
    "weight": 4
   },
   {
-   "id": "moss_chest", "element": "earth",
+   "id": "moss_chest",
+   "element": "earth",
    "name": "苔岩鎧甲",
    "type": "armor",
    "slot": "body",
@@ -571,7 +573,8 @@
    "weight": 7
   },
   {
-   "id": "moss_boots", "element": "earth",
+   "id": "moss_boots",
+   "element": "earth",
    "name": "苔岩護靴",
    "type": "armor",
    "slot": "feet",
@@ -584,7 +587,8 @@
    "weight": 3
   },
   {
-   "id": "moss_sword", "element": "earth",
+   "id": "moss_sword",
+   "element": "earth",
    "name": "苔岩單手劍",
    "type": "weapon",
    "weapon": {
@@ -1244,6 +1248,130 @@
     "color": "#4a8aff"
    },
    "desc": "右鍵（平板點畫面）喝下，魔力 +40"
+  },
+  {
+   "id": "wood_hoe",
+   "name": "木鋤",
+   "type": "tool",
+   "icon": {
+    "shape": "hoe",
+    "color": "#a8743e"
+   },
+   "desc": "對著草地、泥土按「使用」可以開墾成耕地",
+   "durability": 60,
+   "tool": {
+    "kind": "hoe",
+    "tier": 1,
+    "speed": 1,
+    "damage": 2
+   }
+  },
+  {
+   "id": "stone_hoe",
+   "name": "石鋤",
+   "type": "tool",
+   "icon": {
+    "shape": "hoe",
+    "color": "#8a8a8a"
+   },
+   "desc": "對著草地、泥土按「使用」可以開墾成耕地",
+   "durability": 130,
+   "tool": {
+    "kind": "hoe",
+    "tier": 2,
+    "speed": 1,
+    "damage": 3
+   }
+  },
+  {
+   "id": "iron_hoe",
+   "name": "鐵鋤",
+   "type": "tool",
+   "icon": {
+    "shape": "hoe",
+    "color": "#d8d8e0"
+   },
+   "desc": "對著草地、泥土按「使用」可以開墾成耕地，一次 3×3 格",
+   "durability": 250,
+   "tool": {
+    "kind": "hoe",
+    "tier": 3,
+    "speed": 1,
+    "damage": 4
+   }
+  },
+  {
+   "id": "watering_can",
+   "name": "澆水壺",
+   "type": "tool",
+   "icon": {
+    "shape": "can",
+    "color": "#7a9ab8"
+   },
+   "desc": "對著耕地或作物按「使用」澆水，一次 3×3 格；沒水時到水邊按「使用」裝水",
+   "durability": 20,
+   "can": 1
+  },
+  {
+   "id": "compost",
+   "name": "有機堆肥",
+   "type": "material",
+   "icon": {
+    "shape": "feed",
+    "color": "#6a4a2a"
+   },
+   "desc": "對著作物按「使用」，馬上長大一截",
+   "compost": 1
+  },
+  {
+   "id": "wheat_seed",
+   "name": "小麥種子",
+   "type": "material",
+   "icon": {
+    "shape": "seeds",
+    "color": "#e6c860"
+   },
+   "desc": "種在耕地上，要曬太陽。在草原長得快"
+  },
+  {
+   "id": "herb_seed",
+   "name": "香草種子",
+   "type": "material",
+   "icon": {
+    "shape": "seeds",
+    "color": "#7ac86a"
+   },
+   "desc": "種在耕地上，要曬太陽。在草原長得快"
+  },
+  {
+   "id": "berry_shoot",
+   "name": "冰莓種子",
+   "type": "material",
+   "icon": {
+    "shape": "seeds",
+    "color": "#7ce4ff"
+   },
+   "desc": "種在耕地上，要曬太陽。在雪原長得快"
+  },
+  {
+   "id": "chili_seed",
+   "name": "辣椒種子",
+   "type": "material",
+   "icon": {
+    "shape": "seeds",
+    "color": "#e87850"
+   },
+   "desc": "種在耕地上，要曬太陽。在熔岩荒地長得快"
+  },
+  {
+   "id": "shroom_spore",
+   "name": "菇菇菌種",
+   "type": "material",
+   "icon": {
+    "shape": "seeds",
+    "color": "#c8a888"
+   },
+   "desc": "種在陰暗的耕地上，例如洞窟或屋子裡"
   }
  ]
 }

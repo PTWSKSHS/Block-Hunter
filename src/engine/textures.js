@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { TILE_NAMES, ATLAS_COLS } from './blocks.js';
 import { PLANTS } from '../../data/plants.js';
 import { mulberry32 } from './noise.js';
+import { CROPS } from './crops.js';
 
 const S = 16;
 
@@ -253,6 +254,20 @@ for (const p of PLANTS) {
       }
     });
   };
+}
+
+// 耕地：一條一條的田畦；濕的顏色比較深
+for (const [name, base, dark] of [['soil', 0x9a6a42, 0x7a5030], ['soil_wet', 0x5a3a24, 0x40281a]]) {
+  painters[name] = (t) => { t.noise(base, 10); for (let y = 0; y < S; y += 4) { t.rect(0, y, 15, y, dark, 8); t.rect(0, y + 1, 15, y + 1, dark, 14); } };
+}
+// 作物：幼苗共用一張；長大中＝成熟圖的下半部、果實還是葉子的顏色
+const drawRows = (t, rows, pal) => rows.forEach((row, y) => {
+  for (let x = 0; x < Math.min(16, row.length); x++) if (pal[row[x]]) t.set(x, y + 16 - rows.length, hex(parseInt(pal[row[x]].slice(1), 16)));
+});
+painters.crop_sprout = (t) => { t.clear(); drawRows(t, ['..l.l......l.l..', '...l...l.l..l...', '...s....l...s...', '...s....s...s...'], { l: '#8ae060', s: '#4a9a3a' }); };
+for (const c of CROPS) {
+  painters[`crop_${c.key}_1`] = (t) => { t.clear(); drawRows(t, c.art.slice(Math.ceil(c.art.length * 0.4)), { ...c.pal, f: c.pal.l }); };
+  painters[`crop_${c.key}_2`] = (t) => { t.clear(); drawRows(t, c.art, c.pal); };
 }
 
 let atlasCanvas = null;
