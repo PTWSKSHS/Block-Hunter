@@ -3,15 +3,21 @@
 // 每座遺跡：外圍破牆與石柱、前廳，後面是有屋頂的內室，入口被「機關門」擋住，內室裡有「遺跡寶箱」
 import { B, CHUNK_W, CHUNK_H, SEA_LEVEL } from './blocks.js';
 import { hash2 } from './noise.js';
+import { buildWonder } from './wonders.js';
 
 const REGION = 180;      // 每 180×180 格的區域最多一座遺跡
 const SPAN = 7;          // 規劃範圍：出生地周圍 ±7 個區域
 const R = 7;             // 遺跡半寬（15×15）
 // 遺跡名稱四個字：前兩字依地形
 const NAMES = [
-  ['青苔', '古木', '風語', '綠蔭', '晨光', '石環', '花影', '翠谷'],      // 草原
-  ['霜語', '冰鏡', '雪松', '寒星', '銀峰', '白狼', '凍泉', '雪鈴'],      // 雪原
-  ['炎心', '赤砂', '灰燼', '火紋', '黑曜', '焰石', '紅岩', '燼光'],      // 熔岩
+  ['青苔', '古木', '風語', '綠蔭', '晨光', '石環', '花影', '翠谷', '麥浪', '銀鈴', '遠丘', '清溪'],      // 草原
+  ['霜語', '冰鏡', '雪松', '寒星', '銀峰', '白狼', '凍泉', '雪鈴', '冰河', '極光', '冬眠', '霧凇'],      // 雪原
+  ['炎心', '赤砂', '灰燼', '火紋', '黑曜', '焰石', '紅岩', '燼光', '熔心', '焦土', '硫煙', '火山'],      // 熔岩
+  [],                                                                  // 洞窟（地面上沒有）
+  ['蒼林', '松影', '菇環', '深根', '葉隱', '鹿鳴', '苔階', '樹心', '松果', '藤蔓', '獸徑', '靜林'],      // 森林
+  ['沙海', '落日', '駝鈴', '金塔', '風蝕', '流砂', '旱星', '蜃樓', '烈陽', '沙丘', '石窟', '綠洲'],      // 沙漠
+  ['潮聲', '珊瑚', '貝光', '浪花', '燈塔', '鯨歌', '帆影', '海霧', '礁石', '海星', '潮汐', '白沙'],      // 海岸
+  ['蓮影', '蛙鳴', '泥塘', '螢火', '蘆葦', '水鏡', '霧澤', '紅樹', '浮萍', '香蒲', '蜻蜓', '泥岸'],      // 沼澤
 ];
 
 // 機關門與寶箱的相對位置（dy 相對遺跡地面）
@@ -30,6 +36,37 @@ function touchesDiffs(diffs, cx, cz, r) {
 }
 
 // avoid：[{x, z, r}]（村鎮、巢穴）
+// 放大的世界：每 320 格的區域最多一座，範圍到出生地周圍約 3400 格；kept 是已經去過、要留在原地的遺跡
+const REGION3 = 320, SPAN3 = 10;
+export function planRuins3(gen, seed, diffs, avoid, spawn, kept = []) {
+  const out = [...kept], names = new Set(kept.map((r) => r.name)), used = {};
+  const ox = Math.floor(spawn.x / REGION3), oz = Math.floor(spawn.z / REGION3), regions = [];
+  for (let rz = oz - SPAN3; rz <= oz + SPAN3; rz++) for (let rx = ox - SPAN3; rx <= ox + SPAN3; rx++) regions.push([rx, rz]);
+  regions.sort((a, b) => Math.hypot(a[0] - ox, a[1] - oz) - Math.hypot(b[0] - ox, b[1] - oz));
+  for (const [rx, rz] of regions) {
+    if (hash2(seed + 881, rx, rz) > 0.32) continue;
+    for (let k = 0; k < 6; k++) {
+      const x = rx * REGION3 + 40 + Math.floor(hash2(seed + 882 + k * 10, rx, rz) * (REGION3 - 80)), z = rz * REGION3 + 40 + Math.floor(hash2(seed + 883 + k * 10, rx, rz) * (REGION3 - 80));
+      if (Math.hypot(x - spawn.x, z - spawn.z) < 90) continue;
+      const { biome, h } = gen.sample(x, z);
+      if (h <= SEA_LEVEL + 1 || h > CHUNK_H - 14 || (biome === 2 && h <= 26)) continue;
+      let lo = h, hi = h;
+      for (const [dx, dz] of [[-R, -R], [R, -R], [-R, R], [R, R], [0, R], [0, -R]]) { const hh = gen.heightAt(x + dx, z + dz); lo = Math.min(lo, hh); hi = Math.max(hi, hh); }
+      if (hi - lo > 7 || lo <= SEA_LEVEL) continue;
+      if (avoid.some((a) => Math.hypot(a.x - x, a.z - z) < a.r + R + 8) || kept.some((r) => Math.hypot(r.x - x, r.z - z) < 160)) continue;
+      if (touchesDiffs(diffs, x, z, R + 6)) continue;
+      const pool = NAMES[biome] || NAMES[0];
+      let i = used[biome] || 0;
+      while (i < pool.length && names.has(pool[i] + '遺跡')) i++;
+      if (i >= pool.length) break;
+      used[biome] = i + 1; names.add(pool[i] + '遺跡');
+      out.push({ id: `r3_${rx}_${rz}`, name: pool[i] + '遺跡', x, z, y: h, biome });
+      break;
+    }
+  }
+  return out;
+}
+
 export function planRuins(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 8 }) {
   const out = [];
   const used = [0, 0, 0];
@@ -57,7 +94,7 @@ export function planRuins(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 
       if (avoid.some((a) => Math.hypot(a.x - x, a.z - z) < a.r + R + 8)) continue;
       if (touchesDiffs(diffs, x, z, R + 6)) continue;
       const pool = NAMES[biome] || NAMES[0];
-      if (used[biome] >= pool.length) continue;          // 每種地形最多 8 座，名字不重複
+      if (used[biome] >= 8) continue;          // 每種地形最多 8 座，名字不重複
       const name = pool[used[biome]] + '遺跡';
       used[biome]++;
       out.push({ id: `ruin_${rx}_${rz}`, name, x, z, y: h, biome });
@@ -77,8 +114,8 @@ export function stampRuins(ruins, data, x0, z0, heightAt) {
       if (lx < 0 || lz < 0 || lx >= CHUNK_W || lz >= CHUNK_W || y < 1 || y >= CHUNK_H) return;
       data[(y * CHUNK_W + lz) * CHUNK_W + lx] = id;
     };
-    const top = r.biome === 1 ? B.SNOW : r.biome === 2 ? B.ASH : B.GRASS;
-    const fill = r.biome === 2 ? B.BASALT : B.DIRT;
+    const top = r.biome === 1 ? B.SNOW : r.biome === 2 ? B.ASH : r.biome === 5 || r.biome === 6 ? B.SAND : B.GRASS;
+    const fill = r.biome === 2 ? B.BASALT : r.biome === 5 ? B.SANDSTONE : r.biome === 6 ? B.SAND : B.DIRT;
     // 整地：遺跡範圍平的，外圍 4 格接回原地形
     for (let lz = 0; lz < CHUNK_W; lz++) for (let lx = 0; lx < CHUNK_W; lx++) {
       const wx = x0 + lx, wz = z0 + lz;
@@ -91,11 +128,11 @@ export function stampRuins(ruins, data, x0, z0, heightAt) {
         if (y < 1 || y >= CHUNK_H) continue;
         if (y < target) set(wx, y, wz, y < target - 2 ? B.STONE : fill);
         else if (y === target) set(wx, y, wz, top);
-        else set(wx, y, wz, B.AIR);
+        else set(wx, y, wz, y <= SEA_LEVEL && h < SEA_LEVEL && r.biome !== 2 ? B.WATER : B.AIR);
       }
     }
     let list = cache.get(r.id);
-    if (!list) { list = r.temple ? buildTemple(r) : buildRuin(r); cache.set(r.id, list); }
+    if (!list) { list = r.temple ? buildTemple(r) : r.wonder ? buildWonder(r) : buildRuin(r); cache.set(r.id, list); }
     for (let i = 0; i < list.length; i += 4) set(r.x + list[i], r.y + list[i + 1], r.z + list[i + 2], list[i + 3]);
   }
 }
@@ -151,9 +188,9 @@ export const TEMPLE_GATE_CELLS = [];
 for (let x = -2; x <= 2; x++) for (let y = 1; y <= 4; y++) TEMPLE_GATE_CELLS.push([x, y, TEMPLE_R]);
 
 // 離出生地 140～320 格的草原平地
-export function planTemple(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 8 }) {
+export function planTemple(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 8 }, [dmin, dmax] = [140, 320]) {
   for (let i = 0; i < 600; i++) {
-    const a = hash2(seed + 991, i, 1) * Math.PI * 2, d = 140 + hash2(seed + 992, i, 2) * 180;
+    const a = hash2(seed + 991, i, 1) * Math.PI * 2, d = dmin + hash2(seed + 992, i, 2) * (dmax - dmin);
     const x = Math.round(spawn.x + Math.cos(a) * d), z = Math.round(spawn.z + Math.sin(a) * d);
     if (gen.biomeAt(x, z) !== 0) continue;
     const h = gen.heightAt(x, z);

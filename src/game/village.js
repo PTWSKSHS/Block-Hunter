@@ -202,7 +202,8 @@ export function setupVillage(game) {
       btns.push(['story', '📜 劇情與任務']);
     } else {
       const lines = CHAT[n.role] || CHAT.村民;
-      const far = game.terrains && Math.random() < 0.35 ? game.terrains.hint() : '';
+      const dice = Math.random();
+      const far = dice < 0.3 && game.wonders ? game.wonders.hint(n.pos) : dice < 0.55 && game.terrains ? game.terrains.hint() : '';
       line = esc(far || F.line(n) || lines[Math.floor(Math.random() * lines.length)]);
     }
     if (say) { line = esc(say); extra = ''; }

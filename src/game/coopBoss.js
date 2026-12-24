@@ -56,7 +56,7 @@ export function setupCoopBoss(game) {
           // 隊長畫面上的頭目剛出完招：如果我站在招式範圍內，我也會被打到
           const prev = b.state;
           b.setState(T.s, 1);
-          if (['wind', 'charge', 'leap', 'dive', 'breath'].includes(prev) && ['recover', 'chase'].includes(T.s)) hitMe(b, prev);
+          if (['wind', 'charge', 'leap', 'dive', 'lunge', 'breath'].includes(prev) && ['recover', 'chase'].includes(T.s)) hitMe(b, prev);
         }
         b.walkT += dt * Math.min(dd * 8, 8);
         b.animate(dt, Math.min(dd * 8, 6));

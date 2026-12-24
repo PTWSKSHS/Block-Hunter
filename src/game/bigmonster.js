@@ -7,7 +7,7 @@ import { norm, mobElement, itemElement } from './elements.js';
 import { Mob, box, groundY } from './mobs.js';
 import { ITEMS } from './items.js';
 import { hash2 } from '../engine/noise.js';
-import { SEA_LEVEL } from '../engine/blocks.js';
+import { B, SEA_LEVEL } from '../engine/blocks.js';
 import { buildModel } from './creatures.js';
 
 export const ATTACK_TYPES = ['bite', 'slam', 'stomp', 'tailSwipe', 'charge', 'leap', 'projectile', 'breath', 'rain', 'roar', 'summon'];
@@ -25,6 +25,12 @@ function disc(radius, color) {
   const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 40), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
   return m;
+}
+// 這裡的水夠不夠深（深度 n 格以上）
+const WATER_Y = SEA_LEVEL + 0.9;
+function isDeep(w, x, z, n = 3) {
+  const bx = Math.floor(x), bz = Math.floor(z);
+  return w.getBlock(bx, SEA_LEVEL, bz) === B.WATER && w.getBlock(bx, SEA_LEVEL - n + 1, bz) === B.WATER;
 }
 const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
 
@@ -124,7 +130,7 @@ export class BigMonster extends Mob {
 
   // ---- 地面記號與特效 ----
   addMarker(x, z, radius, life, color = 0xff3030) {
-    const y = groundY(this.game.world, x, z, this.pos.y + 3) + 0.06;
+    const y = Math.max(groundY(this.game.world, x, z, this.pos.y + 3), isDeep(this.game.world, x, z) ? WATER_Y : 0) + 0.06;   // 在水上時畫在水面
     const m = ring(radius, color); m.position.set(x, y, z);
     const f = disc(radius, color); f.position.set(x, y - 0.01, z);
     this.game.scene.add(m); this.game.scene.add(f);
@@ -190,8 +196,49 @@ export class BigMonster extends Mob {
     this.flyH = this.airMode === 'air' && ['chase', 'wind', 'breath', 'roar', 'recover'].includes(this.state) ? H : 0;
   }
 
+  // ---------- 水裡的魔物（海龍、海獸）：平常在水裡游，看準時機衝上岸撲擊，擱淺幾秒後游回水裡 ----------
+  floatY() { return WATER_Y - this.height * 0.38 + Math.sin(this.t * 1.6) * 0.12; }
+  updateSwim(dt) {
+    const w = this.game.world, p = this.game.player.pos, g = this.game;
+    this.inWater = isDeep(w, this.pos.x, this.pos.z);
+    if (this.inWater) { this.waterAt = this.waterAt || new THREE.Vector3(); if (isDeep(w, this.pos.x, this.pos.z, 4)) this.waterAt.copy(this.pos); }
+    if (this.landT > 0) this.landT -= dt;
+    this.lungeCd = (this.lungeCd ?? 5) - dt;
+    if (this.state !== 'chase') return;
+    const d = Math.hypot(p.x - this.pos.x, p.z - this.pos.z), dry = !g.player.inWater;
+    if (this.inWater && dry && this.lungeCd <= 0 && d < 26 + this.radius && d > this.radius) {
+      this.lungeStarted = false; this.lungeHit = false;
+      this.setState('lunge', 3);
+      if (!this.hintLunge) { this.hintLunge = true; g.hud.toast(`${this.name}閃白光了！牠要衝上岸，快往旁邊閃開！`, 'warn'); }
+    } else if (!this.inWater && !(this.landT > 0)) this.setState('return', 9);
+  }
+  // 岸上的地面高度（不要爬到椰子樹上）
+  shoreY(x, z) {
+    const w = this.game.world;
+    return Math.min(groundY(w, x, z, this.pos.y + 6), w.gen.heightAt(Math.floor(x), Math.floor(z)) + 2.2);
+  }
+  moveSwim(dt, wx, wz) {
+    const w = this.game.world, k = Math.min(1, 5 * dt);
+    this.vel.x += (wx - this.vel.x) * k; this.vel.z += (wz - this.vel.z) * k;
+    const nx = this.pos.x + this.vel.x * dt, nz = this.pos.z + this.vel.z * dt;
+    const free = this.state === 'lunge' || this.state === 'return' || this.state === 'limp' || !isDeep(w, this.pos.x, this.pos.z);
+    // 平常只在夠深的水裡游，碰到岸邊就停下
+    if (!free && !isDeep(w, nx + Math.sign(this.vel.x) * this.radius * 0.5, nz + Math.sign(this.vel.z) * this.radius * 0.5)) { this.vel.x *= -0.2; this.vel.z *= -0.2; this.blocked = true; return this.settle(dt); }
+    const gy = this.shoreY(nx, nz);
+    if (isDeep(w, nx, nz) || gy - this.pos.y < 5.5) { this.pos.x = nx; this.pos.z = nz; this.blocked = false; } else { this.vel.x = this.vel.z = 0; this.blocked = true; }
+    this.settle(dt);
+  }
+  settle(dt) {
+    const w = this.game.world, deep = isDeep(w, this.pos.x, this.pos.z);
+    const want = (deep ? this.floatY() : this.shoreY(this.pos.x, this.pos.z)) + (this.hop || 0);
+    this.pos.y += (want - this.pos.y) * Math.min(1, 7 * dt);
+    this.vel.y = 0; this.onGround = !deep;
+    if (deep && Math.hypot(this.vel.x, this.vel.z) > 1 && Math.random() < dt * 14) this.game.particles.colorBurst(this.pos.x, WATER_Y + 0.1, this.pos.z, 0xbfe8ff, 2, 3, 0.7);   // 水花
+  }
+
   // 大隻的走路：可以跨上比較高的台階
   moveBig(dt, wx, wz) {
+    if (this.def.swim) return this.moveSwim(dt, wx, wz);
     const w = this.game.world;
     const k = Math.min(1, 6 * dt);
     this.vel.x += (wx - this.vel.x) * k; this.vel.z += (wz - this.vel.z) * k;
@@ -395,6 +442,7 @@ export class BigMonster extends Mob {
     let wx = 0, wz = 0, speed = 0;
     this.root.rotation.set(0, 0, this.state === 'limp' ? this.root.rotation.z : 0);
     this.root.position.y = 0;
+    if (d.swim) this.updateSwim(dt);
     if (d.flying) this.updateAir(dt); else this.flyH = 0;
     const reach = this.radius + 1.5;
     // 玩家不會被擠進魔物身體裡
@@ -421,7 +469,7 @@ export class BigMonster extends Mob {
       case 'chase': {
         if (g.player.hp <= 0 || dist > 55 + this.radius) { this.setState('idle'); this.roared = false; break; }
         const ang = this.facePlayer(2.0 * this.speedMul, dt);
-        if (dist > reach + 0.5) { const sp = (d.speed || 2.4) * this.speedMul; wx = fwd.x * sp; wz = fwd.z * sp; speed = sp; }
+        if (dist > reach + 0.5) { const sp = (d.speed || 2.4) * this.speedMul * (d.swim && !this.inWater ? 0.4 : 1); wx = fwd.x * sp; wz = fwd.z * sp; speed = sp; }
         if (this.attackCd <= 0 && ang < 0.6) { const a = this.pickAttack(Math.max(0, dist - this.radius)); if (a) this.beginAttack(a); }
         break;
       }
@@ -520,6 +568,54 @@ export class BigMonster extends Mob {
         }
         break;
       }
+      case 'lunge': {
+        // 衝上岸：先閃白光預告，再撲向玩家，落地後擱淺（近戰的好機會）
+        const el = 3 - this.stateT;
+        if (el < 0.9) {
+          this.facePlayer(3, dt);
+          this.glowAll(Math.floor(el * 12) % 2 ? 0xffffff : 0x000000);
+          this.root.rotation.x = -0.3 * el;
+          this.lungeAt = p.clone();
+          break;
+        }
+        if (!this.lungeStarted) {
+          this.lungeStarted = true; this.glowAll(0x000000); g.audio.roar();
+          g.particles.colorBurst(this.pos.x, WATER_Y + 0.3, this.pos.z, 0xbfe8ff, 40, 8, 1.4);
+          this.lungeD0 = Math.max(3, Math.hypot(this.lungeAt.x - this.pos.x, this.lungeAt.z - this.pos.z));
+        }
+        const tx = this.lungeAt.x - this.pos.x, tz = this.lungeAt.z - this.pos.z, hd = Math.hypot(tx, tz) || 0.01, sp = 15 * this.speedMul;
+        this.yaw = Math.atan2(tx, tz);
+        wx = tx / hd * sp; wz = tz / hd * sp; speed = sp;
+        this.hop = Math.sin(Math.max(0, Math.min(1, 1 - hd / this.lungeD0)) * Math.PI) * 3;
+        if (!this.lungeHit && dist < this.radius + 1 && Math.abs(p.y - this.pos.y) < this.height + 1) {
+          this.lungeHit = true;
+          const ch = this.attacks.find((a) => a.type === 'charge');
+          this.hurtPlayer((ch && ch.damage) || 6, 12);
+        }
+        if (hd < 1.4 || this.blocked || this.stateT <= 0) {
+          this.hop = 0; this.lungeCd = this.enraged ? 9 : 13;
+          this.vel.set(0, 0, 0);
+          this.shockwave(this.pos.x, this.pos.y, this.pos.z, this.radius + 1.5, this.elemColor);
+          g.shake = Math.max(g.shake, 0.35); g.audio.bigHit();
+          if (!isDeep(g.world, this.pos.x, this.pos.z)) {
+            this.landT = this.enraged ? 8 : 6;
+            if (!this.hintLand) { this.hintLand = true; g.hud.toast(`${this.name}擱淺了！趁牠還沒回到水裡，用近戰武器攻擊！`, 'big'); }
+          }
+          this.setState('recover', 2);
+        }
+        break;
+      }
+      case 'return': {
+        // 游回水裡
+        const to = this.waterAt || (this.nest ? this.nest : this.pos), rx = to.x - this.pos.x, rz = to.z - this.pos.z;
+        this.yaw = Math.atan2(rx, rz);
+        const sp = 6 * this.speedMul;
+        wx = Math.sin(this.yaw) * sp; wz = Math.cos(this.yaw) * sp; speed = sp;
+        this.root.rotation.z = Math.sin(this.walkT * 2) * 0.12;
+        if (isDeep(g.world, this.pos.x, this.pos.z, 4) || Math.hypot(rx, rz) < 1) this.setState('chase');
+        else if (this.stateT <= 0 && this.nest) { this.pos.set(this.nest.x, WATER_Y, this.nest.z); this.setState('chase'); }
+        break;
+      }
       case 'recover':
         this.eyes(0x000000);
         this.root.rotation.z = Math.sin(this.stateT * 10) * 0.05;
@@ -586,6 +682,7 @@ export class BigMonster extends Mob {
   }
 
   die(game) {
+    if (this.def.swim) this.pos.y = Math.max(this.pos.y, isDeep(game.world, this.pos.x, this.pos.z) ? WATER_Y - 0.4 : 0);   // 素材堆浮在水面上
     this.alive = false;
     for (const pr of this.projectiles) game.scene.remove(pr.mesh);
     for (const e of this.effects) { game.scene.remove(e.mesh); if (e.fill) game.scene.remove(e.fill); }

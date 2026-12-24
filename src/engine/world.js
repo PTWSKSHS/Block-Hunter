@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { B, BLOCKS, SOLID, LIGHT, CHUNK_W, CHUNK_H } from './blocks.js';
 import { buildAtlasTexture } from './textures.js';
 import { WorldGen } from './worldgen.js';
-import { TerrainMask } from './terrain.js';
+import { applyTerrain } from './terrain.js';
 
 const VERT = `
 attribute vec3 lt;
@@ -81,13 +81,14 @@ export class World {
     this.worker.onerror = (e) => console.error('Chunk Worker 錯誤', e.message || e);
     this.worker.postMessage({ type: 'init', seed, diffs: this.diffs });
     this.towns = [];
+    this.syncTerrain();   // 一開始就套用地形設定，後面排地點、找岸邊才會對
   }
   // 新地形要避開的地方（出生地、巢穴由 setSites 給；村鎮、遺跡、神殿自動加上）
   setSites(sites) { this.sites = sites || []; this.syncTerrain(); }
   syncTerrain() {
     if (!this.terrain) return;
     const keep = [...this.sites, ...(this.towns || []).map((t) => ({ x: t.x, z: t.z, r: t.r * 1.45 + 8 })), ...(this.ruins || []).map((r) => ({ x: r.x, z: r.z, r: (r.R || 7) * 1.45 + 8 }))];
-    this.gen.mask = new TerrainMask(this.terrain, keep);
+    applyTerrain(this.gen, this.terrain, keep);
     this.worker.postMessage({ type: 'terrain', terrain: this.terrain, keep });
   }
   // 村莊與城市：交給 Worker 蓋進地形（要在第一次載入地形前呼叫）
@@ -96,6 +97,11 @@ export class World {
     this.gen.ruins = this.ruins;
     this.worker.postMessage({ type: 'ruins', ruins: this.ruins });
     this.syncTerrain();
+  }
+
+  setCaves(caves) {
+    this.gen.caves = caves;
+    this.worker.postMessage({ type: 'caves', caves });
   }
 
   setTowns(towns) {

@@ -9,6 +9,7 @@ const PLANT_GROUND = {
 };
 import { stampTowns } from './towns.js';
 import { stampRuins } from './ruins.js';
+import { stampCaves } from './caves.js';
 
 
 
@@ -41,6 +42,9 @@ export class WorldGen {
     this.cave2 = new Noise(this.seed + 404);
     this.n4 = new Noise(this.seed + 505);
     this.n5 = new Noise(this.seed + 606);
+    this.n6 = new Noise(this.seed + 707);
+    this.n7 = new Noise(this.seed + 808);
+    this.big = null;   // 放大的世界（terrain.js 的 FrozenCells；null = 舊版大小）
     this.mask = null;  // 新地形可以出現在哪裡（TerrainMask；null = 只有原本三種地形）
     // 原本三種地形：規劃村鎮、遺跡、神殿、巢穴與出生點時用這個，位置才不會因為新地形而改變
     this.base = {
@@ -48,6 +52,7 @@ export class WorldGen {
       heightAt: (x, z) => clampH(this.baseHeight(x, z, this.temperature(x, z))),
     };
     this.towns = [];   // 村莊與城市（由主執行緒規劃後傳進來）
+    this.caves = [];   // 地底大洞窟（同上）
     this.ruins = [];   // 遺跡（同上）
   }
 
@@ -73,20 +78,75 @@ export class WorldGen {
     const at = Math.abs(t);
     if (at > 0.5) return null;
     const a = this.n4.fbm2(x / 330 + 5.3, z / 330 - 9.1, 2), b = this.n5.fbm2(x / 330 - 14.2, z / 330 + 3.7, 2);
+    return this.overlayAt(a, b, t, this.mask.weight(x, z), 0.03, 0.1);
+  }
+  overlayAt(a, b, t, m, e0, e1) {
+    const at = Math.abs(t);
     const biome = a > 0 ? (b > 0 ? BIOME.FOREST : BIOME.SWAMP) : (b > 0 ? BIOME.DESERT : BIOME.COAST);
     // 森林可以延伸到寒冷的一側、沙漠可以延伸到炎熱的一側，其他只在溫和的地方
     const lim = t < 0 ? (biome === BIOME.FOREST ? 0.5 : biome === BIOME.COAST ? 0.34 : 0.22) : (biome === BIOME.DESERT ? 0.5 : 0.22);
-    let w = smooth(0.03, 0.1, Math.min(Math.abs(a), Math.abs(b))) * (1 - smooth(lim - 0.07, lim, at));
-    if (w <= 0) return null;
-    w *= this.mask.weight(x, z);
-    if (w <= 0) return null;
-    return { w, biome };
+    const w = m * smooth(e0, e1, Math.min(Math.abs(a), Math.abs(b))) * (1 - smooth(lim - 0.07, lim, at));
+    return w > 0 ? { w, biome } : null;
   }
 
+  // 放大的世界：各種地形的範圍大約是舊版的兩倍多，另外有大海與大湖
   sample(x, z) {
+    if (!this.big) return this.sample2(x, z);
+    const w = this.big.weight(x, z);
+    if (w <= 0) return this.sample2(x, z);
+    const n = this.sample3(x, z);
+    if (w >= 1) return n;
+    const o = this.sample2(x, z);
+    return { h: Math.round(o.h + (n.h - o.h) * w), biome: w > 0.5 ? n.biome : o.biome };
+  }
+
+  sample3(x, z) {
+    const d = Math.sqrt(x * x + z * z);
+    const t = this.n3.fbm2(x / 950 + 31.7, z / 950 - 12.3, 3) * 0.85 * smooth(140, 520, d);
+    const h0 = this.baseHeight(x, z, t);
+    let h = h0, biome = this.baseBiome(t);
+    const far = smooth(190, 420, d);          // 出生地附近是單純的草原
+    // 四種新地形
+    const wild = far > 0 && Math.abs(t) <= 0.5 ? far * smooth(-0.16, -0.06, this.n7.noise2(x / 800 + 70, z / 800 - 44)) : 0;   // 其餘的地方留給大草原
+    const o = wild > 0 ? this.overlay3(x, z, t, wild) : null;
+    if (o) {
+      h = this.blendOverlay(o, x, z, h0);
+      if (o.w > (o.biome === BIOME.COAST ? 0.3 : 0.5)) biome = o.biome;
+    }
+    // 大海：越往外海越深，偶爾有小島
+    const c = this.n6.fbm2(x / 1500 + 3.1, z / 1500 + 8.4, 3) * smooth(420, 800, d);
+    const s = smooth(0.25, 0.42, c);
+    if (s > 0) {
+      const isle = smooth(0.66, 0.86, this.n5.noise2(x / 130 + 40, z / 130 - 11)) * smooth(0.5, 0.8, s);
+      const deep = 10.5 + this.n2.noise2(x / 60, z / 60) * 2.5;
+      const floor = deep + (28 - deep) * isle;
+      const shore = h < 24 ? h : h + (26.2 - h) * Math.min(1, s / 0.3);
+      const beach = Math.min(shore, 23.4);
+      h = s < 0.3 ? shore : s < 0.5 ? shore + (beach - shore) * (s - 0.3) / 0.2 : beach + (floor - beach) * (s - 0.5) / 0.5;
+      if (s > 0.25) biome = BIOME.COAST;
+    } else if (biome === BIOME.GRASS || biome === BIOME.FOREST) {
+      // 大湖：在草原與森林裡
+      const k = smooth(0.3, 0.5, this.n7.fbm2(x / 330 - 6.2, z / 330 + 2.9, 2)) * far * (1 - smooth(0.1, 0.2, Math.abs(t))) * (o && o.biome !== BIOME.FOREST ? 1 - smooth(0, 0.35, o.w) : 1);
+      if (k > 0) {
+        const deep = 10 + this.n2.noise2(x / 40, z / 40) * 2;
+        const shore = h < 24 ? h : h + (25.4 - h) * Math.min(1, k / 0.35);
+        h = k < 0.35 ? shore : shore + (deep - shore) * (k - 0.35) / 0.65;
+      }
+    }
+    return { h: clampH(h), biome };
+  }
+  overlay3(x, z, t, far) {
+    const a = this.n4.fbm2(x / 900 + 5.3, z / 900 - 9.1, 2), b = this.n5.fbm2(x / 900 - 14.2, z / 900 + 3.7, 2);
+    return this.overlayAt(a, b, t, far, 0.02, 0.07);
+  }
+
+  sample2(x, z) {
     const t = this.temperature(x, z), h0 = this.baseHeight(x, z, t);
     const o = this.overlay(x, z, t);
     if (!o) return { h: clampH(h0), biome: this.baseBiome(t) };
+    return { h: clampH(this.blendOverlay(o, x, z, h0)), biome: o.w > (o.biome === BIOME.COAST ? 0.3 : 0.5) ? o.biome : this.baseBiome(t) };
+  }
+  blendOverlay(o, x, z, h0) {
     const target = this.overlayHeight(o.biome, x, z, h0);
     let h = h0 + (target - h0) * o.w;
     if (o.biome === BIOME.COAST) {
@@ -94,7 +154,7 @@ export class WorldGen {
       const w = o.w, mix = (p, q, k) => p + (q - p) * k;
       h = w < 0.35 ? mix(h0, 26.2, w / 0.35) : w < 0.7 ? mix(26.2, 23.6, (w - 0.35) / 0.35) : mix(23.6, target, (w - 0.7) / 0.3);
     }
-    return { h: clampH(h), biome: o.w > (o.biome === BIOME.COAST ? 0.3 : 0.5) ? o.biome : this.baseBiome(t) };
+    return h;
   }
 
   overlayHeight(b, x, z, h0) {
@@ -223,7 +283,7 @@ export class WorldGen {
         const wx = x0 + x, wz = z0 + z;
         const r = hash2(this.seed + 7, wx, wz);
         if (r > 0.045) continue;
-        if (r > 0.012 && !this.mask) continue;
+        if (r > 0.012 && !this.mask && !this.big) continue;
         const { h, biome } = this.sample(wx, wz);
         if (biome === BIOME.LAVA) continue;
         if (biome >= BIOME.FOREST) { this.wild(data, x, h, z, wx, wz, r, biome); continue; }
@@ -234,6 +294,7 @@ export class WorldGen {
       }
     }
     this.plants(data, x0, z0, heights, biomes);
+    if (this.caves.length) stampCaves(this.caves, data, x0, z0, this.seed);
     if (this.towns.length) {
       stampTowns(this.towns, data, x0, z0, (x, z) => this.heightAt(x, z), (k) => { const d = PLANT_DEFS.find((p) => p.plant.id === k); return d ? d.id : 0; });
       // 村鎮範圍的地面高度改成廣場高度（小地圖、生怪用）

@@ -239,6 +239,7 @@ const painters = {
   coral_pink: (t) => t.noise(0xf0708e, 18).specks(0xffb0c0, 24).specks(0xc84a70, 18),
   coral_blue: (t) => t.noise(0x4a8ee8, 18).specks(0xa0d0ff, 24).specks(0x2f62b8, 18),
   shroom_cap: (t) => { t.noise(0xc83c34, 10); for (const [x, y] of [[2, 2], [10, 1], [6, 7], [12, 9], [2, 11], [9, 13]]) t.rect(x, y, x + 2, y + 1, 0xfff4e0, 6); },
+  glow_stone: (t) => { t.noise(0x8ff0e0, 12); for (const [x, y] of [[1, 2], [8, 0], [5, 6], [11, 8], [2, 11], [9, 13]]) t.rect(x, y, x + 3, y + 2, 0xf2fff6, 6); t.rect(0, 0, 15, 0, 0x4cc4b4); t.rect(0, 0, 0, 15, 0x4cc4b4); },
   shroom_stem: (t) => { t.noise(0xe8dcc4, 8); for (let x = 2; x < S; x += 5) t.rect(x, 0, x, 15, 0xcfc0a2, 8); },
   ruin_chest_top: (t) => { t.noise(0x4a6a6a, 8); t.rect(1, 1, 14, 14, 0x5a7a7a, 6); t.rect(6, 6, 9, 9, 0x6af0d0); },
 };

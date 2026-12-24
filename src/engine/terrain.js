@@ -36,7 +36,52 @@ export class TerrainMask {
   }
 }
 
-export const newTerrain = () => ({ v: 2, old: [] });
+// 第三版（放大的世界）：新的冒險全部用大地形；舊存檔走過、蓋過的格子（old3）保持原樣，離開那裡才慢慢接到大地形。
+// terrain：{ v: 3, old3: ['格x,格z'], old: 第二版的 old, keep2: 第二版時四周不能變的地方 }
+export const newTerrain = () => ({ v: 3, old3: [] });
+
+const FADE3 = 120;                      // 舊地形接到大地形要幾格
+const cid = (gx, gz) => (gx + 32768) * 65536 + (gz + 32768);
+export class FrozenCells {
+  constructor(list) {
+    this.set = new Set((list || []).map((k) => { const [a, b] = k.split(',').map(Number); return cid(a, b); }));
+    this.near = new Map();              // 每一格附近有哪些不能變的格子（算過就記住）
+  }
+  // 0 = 完全是舊地形、1 = 完全是大地形
+  weight(x, z) {
+    if (!this.set.size) return 1;
+    const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL), id = cid(cx, cz);
+    if (this.set.has(id)) return 0;
+    let L = this.near.get(id);
+    if (!L) {
+      L = [];
+      for (let gz = cz - 2; gz <= cz + 2; gz++) for (let gx = cx - 2; gx <= cx + 2; gx++) if (this.set.has(cid(gx, gz))) L.push(gx * CELL, gz * CELL);
+      if (this.near.size > 4000) this.near.clear();
+      this.near.set(id, L);
+    }
+    let d2 = FADE3 * FADE3;
+    for (let i = 0; i < L.length; i += 2) {
+      const dx = Math.max(L[i] - x, 0, x - L[i] - CELL), dz = Math.max(L[i + 1] - z, 0, z - L[i + 1] - CELL);
+      const v = dx * dx + dz * dz;
+      if (v < d2) d2 = v;
+    }
+    return smooth(4, FADE3, Math.sqrt(d2));
+  }
+}
+
+// 把地形設定交給世界產生器（主執行緒與 Worker 共用）
+export function applyTerrain(gen, terrain, keep) {
+  gen.big = null; gen.mask = null;
+  if (!terrain) return;
+  if (terrain.v >= 3) {
+    gen.big = new FrozenCells(terrain.old3);
+    if (gen.big.set.size) gen.mask = terrain.old ? new TerrainMask(terrain, terrain.keep2 || []) : null;
+  } else gen.mask = new TerrainMask(terrain, keep);
+}
+// 把一塊正方形範圍加進不能變的格子
+export function addCells(set, x, z, r) {
+  for (let gx = Math.floor((x - r) / CELL); gx <= Math.floor((x + r) / CELL); gx++) for (let gz = Math.floor((z - r) / CELL); gz <= Math.floor((z + r) / CELL); gz++) set.add(gx + ',' + gz);
+}
 
 // 舊存檔第一次開啟：把走過、蓋過的地方記下來，以後都不變
 export function terrainFromOldSave(d) {

@@ -9,6 +9,9 @@ import { askQuestion, showWrongBook } from '../quiz/quizUI.js';
 import { MobManager } from './mobs.js';
 import { MossBeast, Carcass, findNest } from './mossbeast.js';
 import { BigMonster, findBossNest, BIOME_NUM } from './bigmonster.js';
+import { nestsOf } from './worldPlan.js';
+import { SEA_LEVEL } from '../engine/blocks.js';
+import { setupWonders } from './wonders.js';
 import { BIOME_KEYS } from '../engine/worldgen.js';
 import { setupTerrains } from './terrains.js';
 import { Combat } from './combat.js';
@@ -151,15 +154,17 @@ export async function setupModules(game) {
     }
     return out;
   };
-  // 線上世界大家共用的規劃（村鎮、遺跡、神殿位置）；自己的冒險沒有
-  game.shared = () => (game.online && game.sharedPlan) || null;
+  // 這個世界所有地點的位置（自己的冒險存在存檔、線上世界大家共用）
+  game.shared = () => game.layout || null;
   game.onWorldCreated = () => {
     if (game.mobs) game.mobs.clear();
     game.mobs = new MobManager(game, monsters);
     game.combat = new Combat(game);
     if (!game.heldView) game.heldView = new HeldView(game);
-    game.nest = findNest(game.world.gen.base, game.seed);
-    game.nests = game.planNests(game.world.gen.base, game.seed);
+    const big = game.layout && game.layout.nests;
+    game.nests = big ? nestsOf(game, game.layout, game.world.gen, game.seed) : game.planNests(game.world.gen.base, game.seed);
+    game.nest = game.nests.find((n) => n.key === 'mossbeast') || findNest(game.world.gen.base, game.seed);
+    game.world.setCaves((game.layout && game.layout.caves) || []);
     const sp = game.findSpawn();
     game.world.setSites([{ x: sp.x, z: sp.z, r: 90 }, ...game.nests.map((n) => ({ x: n.x, z: n.z, r: 40 }))]);
     game.boss = null;
@@ -204,7 +209,7 @@ export async function setupModules(game) {
       const st = game.bossState[n.key];
       if (st && st.defeatedDay !== null && st.defeatedDay !== undefined && game.day - st.defeatedDay < n.respawnDays) continue;
       const d = Math.hypot(n.x - pp.x, n.z - pp.z);
-      if (d < 400 && (!best || d < best.d)) best = { n, d };
+      if (d < 900 && (!best || d < best.d)) best = { n, d };
     }
     if (!best) return '';
     const { n, d } = best;
@@ -304,6 +309,7 @@ export async function setupModules(game) {
   setupCoopBoss(game);
   setupVillageBuild(game);
   setupTemple(game);
+  setupWonders(game);
   setupFarming(game);
   setupFishing(game);
   setupTreasure(game);
@@ -339,7 +345,7 @@ function updateBoss(game, monsters, dt) {
       const ready = st.defeatedDay === null || game.day - st.defeatedDay >= n.respawnDays;
       if (!ready || (n.def.time === 'night' && !game.isNight())) continue;
       if (Math.hypot(p.x - n.x, p.z - n.z) > 70 + (n.def.scale || 1) * 4 || !game.world.isReady(n.x, n.z)) continue;
-      const y = game.world.surfaceY(Math.floor(n.x), Math.floor(n.z));
+      const y = n.water ? SEA_LEVEL : game.world.surfaceY(Math.floor(n.x), Math.floor(n.z));
       if (y <= 0) continue;
       const b = n.key === 'mossbeast' ? new MossBeast(game, n.def, n) : new BigMonster(game, n.def, n.key, n);
       game.boss = game.mobs.add(b);

@@ -62,7 +62,7 @@ export function setupPets(game) {
     return g;
   }
   function pileReady(n) { const t = P.taken[n.key]; return t === undefined || game.day >= t + (n.respawnDays || 2); }
-  function pilePos(n) { return { x: n.x + 4.5, z: n.z + 4.5 }; }
+  function pilePos(n) { return n.shore || { x: n.x + 4.5, z: n.z + 4.5 }; }   // 住水裡的，蛋堆在岸邊
 
   // ---------- 夥伴實體 ----------
   class PetEntity {
@@ -331,7 +331,9 @@ export function setupPets(game) {
       game.petLight = d.ability === 'light';
       if (d.ability === 'snow' || d.ability === 'heat') game.buff && (game.buff[d.ability === 'snow' ? 'cold' : 'heat'] = true);
       if ((rideT += dt) > 30) { rideT = 0; gainBond(d, 1); }
-      if (p.inWater) { setRiding(false); game.hud.toast('下水了，先從夥伴身上下來'); }
+      const sea = P.ent.def && P.ent.def.swim;      // 海龍、海獸：可以騎著在水面上游得很快
+      if (p.inWater && sea) { p.speedMul = 2.6; if (p.vel.y < 1.6) p.vel.y = 1.6; }
+      else if (p.inWater) { setRiding(false); game.hud.toast('下水了，先從夥伴身上下來'); }
     } else p.speedMul = held && held.egg ? 0.7 : 1;
   });
 
@@ -357,7 +359,7 @@ export function setupPets(game) {
     if (!P.ent) { game.hud.toast(P.list.length ? '先按 P 選一隻夥伴帶在身邊' : '還沒有夥伴。去魔物巢穴拿蛋，帶回青苔村孵化所孵化吧！'); return; }
     if (P.ent.faint) { game.hud.toast(`${P.ent.data.name}累倒了，讓牠休息一下`); return; }
     if (P.ent.pos.distanceTo(game.player.pos) > 6) { game.hud.toast('夥伴離太遠了，等牠跑過來'); return; }
-    if (game.player.inWater) { game.hud.toast('在水裡不能騎乘'); return; }
+    if (game.player.inWater && !(P.ent.def && P.ent.def.swim)) { game.hud.toast('在水裡不能騎乘'); return; }
     setRiding(true);
   }
 

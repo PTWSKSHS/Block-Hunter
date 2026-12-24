@@ -17,7 +17,18 @@ const TOWN_DEFS = [
       'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house'] },
   { id: 'riverbay', name: '河灣村', kind: 'village', biome: 0, near: [520, 900],
     lots: ['shop', 'inn', 'smith', 'farm', 'farm', 'farm', 'well', 'house', 'house', 'house', 'house', 'house'] },
+  // 放大的世界（第三版地形）才有的村鎮：四種新地形各一座
+  { id: 'maple', name: '楓林村', kind: 'village', biome: 4, big: true,
+    lots: ['shop', 'smith', 'inn', 'library', 'farm', 'farm', 'well', 'kitchen', 'house', 'house', 'house', 'house'] },
+  { id: 'oasis', name: '沙泉鎮', kind: 'city', biome: 5, big: true,
+    lots: ['shop', 'smith', 'inn', 'library', 'hall', 'kitchen', 'well', 'well', 'farm', 'farm', 'pen', 'well',
+      'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house', 'house'] },
+  { id: 'harbor', name: '海風港', kind: 'village', biome: 6, big: true,
+    lots: ['shop', 'smith', 'inn', 'kitchen', 'hall', 'house', 'well', 'house', 'house', 'house', 'house', 'house'] },
+  { id: 'lotus', name: '蓮葉村', kind: 'village', biome: 7, big: true,
+    lots: ['shop', 'inn', 'library', 'kitchen', 'farm', 'farm', 'well', 'hall', 'house', 'house', 'house', 'house'] },
 ];
+export const townDef = (id) => TOWN_DEFS.find((t) => t.id === id);
 
 // 由代號還原一座村鎮（線上世界只存代號與位置）
 export function townFromDef(id, x, z, y) {
@@ -33,12 +44,18 @@ const MAT = [
   { top: B.GRASS, fill: B.DIRT, wall: B.PLANKS, post: B.LOG, roof: B.BRICK, road: B.GRAVEL, plaza: B.COBBLE, citywall: B.COBBLE, crop: 'wildwheat' },
   { top: B.SNOW, fill: B.DIRT, wall: B.PLANKS, post: B.LOG, roof: B.SNOW_BLOCK, road: B.GRAVEL, plaza: B.COBBLE, citywall: B.COBBLE, crop: 'frostberry' },
   { top: B.ASH, fill: B.BASALT, wall: B.COBBLE, post: B.BASALT, roof: B.BRICK, road: B.GRAVEL, plaza: B.BRICK, citywall: B.BASALT, crop: 'chilibush' },
+  null,   // 3 號是地底洞窟，沒有村鎮
+  { top: B.GRASS, fill: B.DIRT, wall: B.LOG, post: B.LOG, roof: B.DEEP_LEAVES, road: B.GRAVEL, plaza: B.MOSSY, citywall: B.MOSSY, crop: 'wildwheat' },
+  { top: B.SAND, fill: B.SANDSTONE, wall: B.SANDSTONE, post: B.SANDSTONE, roof: B.BRICK, road: B.COBBLE, plaza: B.SANDSTONE, citywall: B.SANDSTONE, crop: 'chilibush' },
+  { top: B.SAND, fill: B.SAND, wall: B.PLANKS, post: B.LOG, roof: B.PALM_LEAVES, road: B.PLANKS, plaza: B.PLANKS, citywall: B.COBBLE, crop: 'wildwheat' },
+  { top: B.GRASS, fill: B.MUD, wall: B.PLANKS, post: B.LOG, roof: B.DEEP_LEAVES, road: B.PLANKS, plaza: B.PLANKS, citywall: B.MOSSY, crop: 'wildwheat' },
 ];
 
 // 規劃村鎮位置：在主執行緒呼叫（gen = WorldGen；diffs = 玩家改過的方塊；avoid = 要避開的點，例如巢穴）
 export function planTowns(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 8 }) {
   const out = [];
   for (const def of TOWN_DEFS) {
+    if (def.big) continue;
     const r = def.kind === 'city' ? 28 : 20;
     const [dmin, dmax] = def.near;
     let found = null;
@@ -61,7 +78,7 @@ export function planTowns(gen, seed, diffs = {}, avoid = [], spawn = { x: 8, z: 
 }
 
 // 地勢夠平、都在同一區、不在水裡，就回傳廣場高度
-function siteHeight(gen, cx, cz, r, biome, loose) {
+export function siteHeight(gen, cx, cz, r, biome, loose) {
   const hs = [];
   let wrong = 0;
   for (let dz = -r; dz <= r; dz += Math.ceil(r / 4)) {
@@ -79,7 +96,7 @@ function siteHeight(gen, cx, cz, r, biome, loose) {
   return y > CHUNK_H - 18 ? null : y;
 }
 
-function touchesDiffs(diffs, cx, cz, R) {
+export function touchesDiffs(diffs, cx, cz, R) {
   for (let x = Math.floor((cx - R) / CHUNK_W); x <= Math.floor((cx + R) / CHUNK_W); x++) {
     for (let z = Math.floor((cz - R) / CHUNK_W); z <= Math.floor((cz + R) / CHUNK_W); z++) {
       const d = diffs[x + ',' + z];
@@ -116,7 +133,7 @@ export function stampTowns(towns, data, x0, z0, heightAt, plantId) {
           if (y < target - 2) set(wx, y, wz, m.fill === B.DIRT ? B.STONE : m.fill);
           else if (y < target) set(wx, y, wz, m.fill);
           else if (y === target) set(wx, y, wz, m.top);
-          else set(wx, y, wz, B.AIR);
+          else set(wx, y, wz, y <= SEA_LEVEL && h < SEA_LEVEL && t.biome !== 2 ? B.WATER : B.AIR);   // 蓋在水邊時，外圍要留著水
         }
       }
     }

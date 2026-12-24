@@ -13,6 +13,7 @@ import { CHUNK_W } from '../engine/blocks.js';
 const CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
 import { DB_URL } from './cloud.js';
 import { PLAN_KEY, encodePlan, decodePlan, makePlan } from './sharedPlan.js';
+import { upgradePlan } from '../game/worldPlan.js';
 export const ONLINE_SEED = 20261219;
 const DAY_LENGTH = 600;                       // 和 main.js 一樣：一天 10 分鐘
 const EPOCH = Date.UTC(2026, 11, 19);         // 線上世界的第 1 天
@@ -61,7 +62,7 @@ function idxToXYZ(ck, i) {
 // 從自己的冒險帶角色進線上世界：保留名字、背包、等級技能、成就；拿掉只屬於原本世界的東西
 function characterFrom(d) {
   const c = JSON.parse(JSON.stringify(d || {}));
-  for (const k of ['diffs', 'spawn', 'deathBag', 'furnaces', 'chests', 'bedSpawn', 'shopPos', 'bossState', 'savedAt', 'towns', 'ruins', 'explored', 'terrain']) delete c[k];
+  for (const k of ['diffs', 'spawn', 'deathBag', 'furnaces', 'chests', 'bedSpawn', 'shopPos', 'bossState', 'savedAt', 'towns', 'ruins', 'explored', 'terrain', 'layout', 'layoutSig', 'wonders']) delete c[k];
   if (c.temple) delete c.temple.site;
   if (c.player) delete c.player.pos;
   if (c.growth) { c.growth.camps = []; c.growth.campInit = false; }
@@ -165,15 +166,17 @@ export function setupOnline(game) {
   // 讀大家共用的規劃；還沒有就由第一個進來的人存上去（存不上去就照舊，不影響遊玩）
   async function sharedPlan(raw, d, diffs) {
     const got = decodePlan(raw && raw[PLAN_KEY]);
-    if (got) return got;
-    if (raw && raw[PLAN_KEY]) return null;
+    if (got && got.v >= 2) return got;
+    if (raw && raw[PLAN_KEY] && !got) return null;
     try {
-      const up = {};
-      for (const [k, v] of Object.entries(encodePlan(makePlan(game, ONLINE_SEED, d, diffs)))) up[`${PLAN_KEY}/${k}`] = v;
+      // 還沒有放大過：保護大家蓋過東西的地方，其他地點重新排，存給所有人用
+      const up = {}, cur = got || makePlan(game, ONLINE_SEED, d, diffs);
+      const next = upgradePlan(game, ONLINE_SEED, cur, {}, diffs);
+      for (const [k, v] of Object.entries(encodePlan(next, got ? Object.keys(raw[PLAN_KEY]).length : 0))) up[`${PLAN_KEY}/${k}`] = v;
       await R.update(ref('world/d'), up);
       const s = await R.get(ref(`world/d/${PLAN_KEY}`));   // 以雲端的為準
       return decodePlan(s.val());
-    } catch (e) { console.warn('共用規劃存不上去', e); return null; }
+    } catch (e) { console.warn('共用規劃存不上去', e); return got; }
   }
 
   // 進入線上世界

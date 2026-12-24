@@ -17,6 +17,9 @@ export function setupTeleport(game) {
     // 有村莊與城市時：傳送點就是各個村鎮的廣場（城市對城市）
     if (game.towns && game.towns.length) {
       for (const t of game.towns) add(t.id, t.name, t.x, t.z);
+      // 世界奇景旁邊、大洞窟門口也有傳送點
+      for (const w of (game.layout && game.layout.wonders) || []) add(w.id, w.name, w.x, w.z + 13);
+      for (const c of (game.layout && game.layout.caves) || []) { const [dx, dz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][c.dir]; add(c.id, c.name, c.x - dx * 6 - dz * 5, c.z - dz * 6 + dx * 5); }
       for (const m of models.values()) game.scene.remove(m);
       models.clear();
       T.points = pts;

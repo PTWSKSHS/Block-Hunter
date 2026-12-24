@@ -2,40 +2,36 @@
 // 第一個進入的人把自己目前看到的位置存上去，之後大家都用這一份，看到的世界才會一樣。
 // 資料庫規則只允許 world/d/{區塊}/{編號} 存 0～255 的數字，所以把 JSON 轉成位元組存在 world/d/plan/b{i}。
 import { WorldGen } from '../engine/worldgen.js';
-import { planTowns, townFromDef } from '../engine/towns.js';
-import { planRuins, planTemple, TEMPLE_R } from '../engine/ruins.js';
+import { packLayout, unpackLayout } from '../engine/layout.js';
+import { planTowns } from '../engine/towns.js';
+import { planRuins, planTemple } from '../engine/ruins.js';
 import { terrainFromOldSave } from '../engine/terrain.js';
 
 export const PLAN_KEY = 'plan';
 
-export function encodePlan(p) {
-  const json = JSON.stringify({
-    v: 1, old: p.old,
-    t: p.towns.map((t) => [t.id, t.x, t.z, t.y]),
-    r: p.ruins.map((r) => [r.id, r.name, r.x, r.z, r.y, r.biome]),
-    p: p.temple ? [p.temple.x, p.temple.z, p.temple.y] : null,
-  });
+// 第二版（放大的世界）：{ v: 2, T: 地形設定, L: 所有地點 }。覆蓋第一版時長度不能變短（舊的位元組刪不掉），不夠就補空白
+export function encodePlan(p, minLen = 0) {
+  const json = JSON.stringify({ v: 2, T: p.terrain, L: packLayout(p.layout) });
+  const bytes = [...new TextEncoder().encode(json)];
+  while (bytes.length < minLen) bytes.push(32);
   const out = {};
-  new TextEncoder().encode(json).forEach((b, i) => { out['b' + i] = b; });
+  bytes.forEach((b, i) => { out['b' + i] = b; });
   return out;
 }
 
+// 回傳 { v: 2, terrain, towns, … }；第一版的是 { v: 1, old, towns, ruins, temple }
 export function decodePlan(raw) {
   if (!raw) return null;
   try {
     const n = Object.keys(raw).length, bytes = new Uint8Array(n);
     for (let i = 0; i < n; i++) bytes[i] = raw['b' + i];
     const j = JSON.parse(new TextDecoder().decode(bytes));
-    return {
-      old: j.old || [],
-      towns: j.t.map(([id, x, z, y]) => townFromDef(id, x, z, y)).filter(Boolean),
-      ruins: j.r.map(([id, name, x, z, y, biome]) => ({ id, name, x, z, y, biome })),
-      temple: j.p ? { id: 'temple', name: '晶核神殿', x: j.p[0], z: j.p[1], y: j.p[2], biome: 0, temple: true, R: TEMPLE_R } : null,
-    };
+    if (j.v >= 2) return { v: j.v, terrain: j.T, ...unpackLayout(j.L) };
+    return { v: 1, old: j.old || [], ...unpackLayout(j), nests: null };
   } catch (e) { console.warn('共用規劃讀不出來', e); return null; }
 }
 
-// 還沒有共用規劃時算一份：優先用這個人存檔裡的位置，沒有才用種子算
+// 舊版大小的規劃（升級到放大的世界之前要先知道原本的位置）：優先用這個人存檔裡的位置，沒有才用種子算
 export function makePlan(game, seed, d, diffs) {
   const base = new WorldGen(seed).base, sp = game.findSpawn(base), nests = game.planNests(base, seed);
   const near = (list, r) => list.map((n) => ({ x: n.x, z: n.z, r: typeof r === 'function' ? r(n) : r }));

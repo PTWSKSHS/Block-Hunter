@@ -138,6 +138,7 @@ export function setupMinimap(game) {
       let c;
       if (b === BIOME.LAVA) c = h < 25 ? [230, 90, 30] : [96, 88, 86];
       else if (b === BIOME.SWAMP) c = h < SEA_LEVEL ? [74, 104, 96] : [104, 122, 62];
+      else if (h <= 14 && b !== BIOME.SNOW) c = [24, 66, 150];      // 深海、深湖
       else if (b === BIOME.COAST && h < SEA_LEVEL) c = h > 20 ? [84, 178, 214] : [48, 136, 206];
       else if (h < SEA_LEVEL) c = b === BIOME.SNOW ? [170, 210, 240] : [52, 104, 196];
       else if (h <= SEA_LEVEL + 1 || (b === BIOME.COAST && h <= SEA_LEVEL + 5)) c = [216, 200, 138];
@@ -193,9 +194,10 @@ export function setupMinimap(game) {
     const toS = (x, wz) => [W / 2 + (x - p.x) * z, W / 2 + (wz - p.z) * z];
     const fs = big ? (z < 0.3 ? 13 : z < 0.8 ? 17 : 22) : 15;   // 縮得越小，圖示也越小
     const names = [];                          // 已經寫上的名字：會疊在一起的就不寫，放大後才出現
-    const mark = (x, wz, icon, label) => {
+    const mark = (x, wz, icon, label, reach = Infinity) => {
       let [sx, sy] = toS(x, wz);
       const out = sx < 8 || sy < 8 || sx > W - 8 || sy > W - 8;
+      if (out && Math.hypot(x - p.x, wz - p.z) > reach) return;    // 太遠的不要擠在邊上
       sx = Math.max(10, Math.min(W - 10, sx)); sy = Math.max(10, Math.min(W - 10, sy));
       ctx.globalAlpha = out ? 0.6 : 1;
       ctx.font = `${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -214,13 +216,19 @@ export function setupMinimap(game) {
     // 營火堆、商店
     const camps = (game.growth && game.growth.d && game.growth.d.camps) || [];
     for (const c of camps) mark(c.x + 0.5, c.z + 0.5, '🔥', big ? c.name : '');
-    if (game.teleport) for (const t of game.teleport.points) mark(t.x, t.z, game.teleport.active.has(t.id) ? '🌀' : '⚪', big ? t.name : '');
+    // 村鎮一開始就標出來；奇景與洞窟要自己走到附近、或到村鎮打聽才會出現
+    if (game.teleport) for (const t of game.teleport.points) {
+      const special = /^[wc]_/.test(t.id);
+      if (special && !game.wonders.known(t.id)) continue;
+      const icon = game.teleport.active.has(t.id) ? '🌀' : special ? (t.id[0] === 'w' ? '🗿' : '🕳️') : '⚪';
+      mark(t.x, t.z, icon, big ? t.name : '', big ? Infinity : 700);
+    }
     // 遺跡：探索過、而且在畫面內才顯示
-    // 瞭望高塔蓋好後：青苔村 600 格內的遺跡都會標出來
+    // 瞭望高塔蓋好後：青苔村 1000 格內的遺跡都會標出來
     const spT = (game.towns || []).find((t) => t.id === 'spawn');
     const tower = game.villageBuild && game.villageBuild.towerRuins() && spT;
     for (const r of game.ruins || []) {
-      const seen = explored.has(Math.floor(r.x / TILE) + ',' + Math.floor(r.z / TILE)) || (tower && Math.hypot(r.x - spT.x, r.z - spT.z) < 600);
+      const seen = explored.has(Math.floor(r.x / TILE) + ',' + Math.floor(r.z / TILE)) || (tower && Math.hypot(r.x - spT.x, r.z - spT.z) < 1000);
       if (!seen) continue;
       const [sx, sy] = toS(r.x, r.z);
       if (sx < 8 || sy < 8 || sx > W - 8 || sy > W - 8) continue;
@@ -236,11 +244,12 @@ export function setupMinimap(game) {
     if (game.shopPos) mark(game.shopPos.x + 0.5, game.shopPos.z + 0.5, '🏪', big ? '雜貨攤' : '');
     // 大型魔物巢穴與重生倒數
     const lines = [];
-    for (const n of nests()) {
+    const far = (n) => Math.hypot(n.x - game.player.pos.x, n.z - game.player.pos.z);
+    for (const n of [...nests()].sort((a, b) => far(a) - far(b))) {
       const left = respawnLeft(n.key, n.respawnDays || 2);
       const alive = game.boss && game.boss.key === n.key;
-      mark(n.x, n.z, left > 0 ? '💤' : '🐲', left > 0 ? `${n.name} ${fmt(left)}後重生` : n.name);
-      lines.push(left > 0 ? `💤 ${n.name}：${fmt(left)}後重生` : alive ? `🐲 ${n.name}：戰鬥中` : `🐲 ${n.name}：在巢穴裡`);
+      mark(n.x, n.z, left > 0 ? '💤' : '🐲', left > 0 ? `${n.name} ${fmt(left)}後重生` : n.name, big ? Infinity : 700);
+      lines.push(left > 0 ? `💤 ${n.name}：${fmt(left)}後重生` : alive ? `🐲 ${n.name}：戰鬥中` : `🐲 ${n.name}：${Math.round(far(n) / 10) * 10} 格外`);
     }
     // 重生點
     const sp = game.bedSpawn || game.spawn;
@@ -262,7 +271,7 @@ export function setupMinimap(game) {
       const s = `左右共 ${Math.round(W / z)} 格・可拖曳`;
       ctx.strokeText(s, 6, W - 5); ctx.fillText(s, 6, W - 5);
     }
-    bossEl.textContent = lines.join('\n');
+    bossEl.textContent = lines.slice(0, 5).join('\n');      // 只列最近的五隻
   }
 
   // 探索記錄：玩家周圍 4 個 chunk

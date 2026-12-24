@@ -30,7 +30,7 @@ export function setupTerrains(game) {
     if (foundSeed !== w) { foundSeed = w; for (const k in found) delete found[k]; }
     if (found[b] !== undefined) return found[b];
     const o = (game.towns || []).find((t) => t.id === 'spawn') || game.spawn;
-    for (let r = 60; r <= 1800; r += 30) {
+    for (let r = 60; r <= 3600; r += 40) {
       const n = Math.min(48, Math.ceil(r / 12));
       for (let i = 0; i < n; i++) {
         const a = i / n * Math.PI * 2, x = Math.round(o.x + Math.cos(a) * r), z = Math.round(o.z + Math.sin(a) * r);

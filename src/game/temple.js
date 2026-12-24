@@ -29,7 +29,7 @@ export function setupTemple(game) {
   }
   function apply(site) {
     TP.site = site;
-    game.world.setRuins([...(game.ruins || []), ...(site ? [site] : [])]);
+    game.world.setRuins([...(game.ruins || []), ...(site ? [site] : []), ...((game.layout && game.layout.wonders) || [])]);
     const large = (game.monsterDefs && game.monsterDefs.large) || {};
     def = large[KEY] || fallbackDef(large);
     nest = site ? { key: KEY, name: def.name, x: site.x + 0.5, z: site.z + 0.5, respawnDays: 1, def } : null;

@@ -4,7 +4,7 @@ import { World } from './engine/world.js';
 import { Particles } from './engine/particles.js';
 import { Effects } from './engine/effects.js';
 import { BIOME_NAMES } from './engine/worldgen.js';
-import { newTerrain, terrainFromOldSave } from './engine/terrain.js';
+import { freshPlan, planForSave, packLayout } from './game/worldPlan.js';
 import { SEA_LEVEL, B } from './engine/blocks.js';
 import { Player } from './game/player.js';
 import { Inventory } from './game/inventory.js';
@@ -123,9 +123,13 @@ class Game {
   }
 
   // 建立世界
-  createWorld(seed, diffs, terrain) {
+  createWorld(seed, diffs, plan) {
     this.seed = seed;
-    this.world = new World(this.scene, seed, diffs, this.online ? (this.sharedPlan ? { v: 2, old: this.sharedPlan.old } : null) : terrain);   // 線上世界用大家共用的規劃
+    // 線上世界用大家共用的規劃；自己的冒險用存檔裡的
+    const shared = this.online ? this.sharedPlan : null;
+    this.layout = this.online ? shared : plan.layout;
+    const terrain = this.online ? (shared ? shared.terrain || { v: 2, old: shared.old } : null) : plan.terrain;
+    this.world = new World(this.scene, seed, diffs, terrain);
     this.world.setViewDist(this.settings.viewDist);
     this.player = new Player(this.world);
     this.player.autoJump = this.settings.autoJump;
@@ -142,7 +146,7 @@ class Game {
     if (this.onWorldCreated) this.onWorldCreated();
   }
 
-  findSpawn(g = this.world.gen.base) {
+  findSpawn(g = this.world.gen.big ? this.world.gen : this.world.gen.base) {
     for (let r = 0; r < 200; r += 4) {
       for (let a = 0; a < 8; a++) {
         const x = Math.round(Math.cos(a * Math.PI / 4) * r) + 8, z = Math.round(Math.sin(a * Math.PI / 4) * r) + 8;
@@ -156,7 +160,7 @@ class Game {
   startNew(seed, options = {}) {
     const { diffs: startDiffs, ...opts } = options;
     this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...opts };
-    this.createWorld(seed, startDiffs || {}, newTerrain());
+    this.createWorld(seed, startDiffs || {}, this.online ? null : freshPlan(this, seed));
     this.spawn = this.findSpawn();
     this.player.pos.set(this.spawn.x, this.spawn.y + 0.5, this.spawn.z);
     this.needSurfaceFix = true;
@@ -170,7 +174,8 @@ class Game {
   startFromSave(d) {
     if (!d) return this.startNew(Math.floor(Math.random() * 999999));
     this.options = { name: '冒險者', deathMode: 'easy', crystalOrder: 'fixed', ...(d.options || {}) };
-    this.createWorld(d.seed, d.diffs || {}, d.terrain || terrainFromOldSave(d));
+    const plan = this.online ? null : planForSave(this, d);
+    this.createWorld(d.seed, d.diffs || {}, plan);
     const p = d.player || {};
     this.spawn = d.spawn || this.findSpawn();
     if (p.pos) this.player.pos.set(p.pos[0], p.pos[1], p.pos[2]); else this.player.pos.set(this.spawn.x, this.spawn.y, this.spawn.z);
@@ -180,6 +185,12 @@ class Game {
     this.inv.fromJSON(d.inv);
     for (const h of this.loadHandlers) h(d);
     this.begin();
+    // 地點搬動過（世界放大）：人可能卡在地形裡，先找回地面
+    const sig = this.layoutSig();
+    if ((plan && plan.moved) || (this.online && d.layoutSig !== sig)) {
+      this.needSurfaceFix = true;
+      setTimeout(() => this.hud.toast('🗺️ 世界變大了！村鎮和大型魔物搬到更遠的地方，還有大海、大湖和地底大洞窟。你走過、蓋過的地方都沒有變', 'big'), 4000);
+    }
     this.hud.toast(`${this.options.name}，第 ${this.day} 天，冒險繼續！`, 'good');
   }
 
@@ -193,13 +204,15 @@ class Game {
     addEventListener('beforeunload', () => this.autoSave());
   }
 
+  layoutSig() { return this.layout ? this.layout.towns.map((t) => t.x + ',' + t.z).join(';') : ''; }
+
   serialize() {
     const p = this.player;
     const d = {
       version: 1, seed: this.seed, time: this.time, day: this.day, spawn: this.spawn, options: this.options,
       player: { pos: [p.pos.x, p.pos.y, p.pos.z], yaw: p.yaw, pitch: p.pitch, hp: p.hp, food: p.food },
       inv: this.inv.toJSON(),
-      diffs: this.world.diffs, terrain: this.world.terrain,
+      diffs: this.world.diffs, terrain: this.world.terrain, layout: this.layout && this.layout.nests ? packLayout(this.layout) : null, layoutSig: this.layoutSig(),
     };
     for (const h of this.saveHandlers) h(d);
     return d;

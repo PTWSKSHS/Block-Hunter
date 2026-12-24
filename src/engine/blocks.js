@@ -23,7 +23,7 @@ for (const p of PLANT_LIST) TILE_NAMES.push('plant_' + p.id);
 TILE_NAMES.push('soil', 'soil_wet', 'crop_sprout');
 for (const c of CROPS) TILE_NAMES.push(`crop_${c.key}_1`, `crop_${c.key}_2`);
 // 新地形
-TILE_NAMES.push('deep_leaves', 'palm_leaves', 'cactus_side', 'cactus_top', 'sandstone', 'mud', 'coral_pink', 'coral_blue', 'shroom_cap', 'shroom_stem');
+TILE_NAMES.push('deep_leaves', 'palm_leaves', 'cactus_side', 'cactus_top', 'sandstone', 'mud', 'coral_pink', 'coral_blue', 'shroom_cap', 'shroom_stem', 'glow_stone');
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
 export const ATLAS_COLS = 16;
@@ -42,7 +42,7 @@ export const B = {
   // 耕地（乾、濕）；作物從 60 開始，每種 3 個階段（目前用到 74，最多到 99）
   SOIL: 58, SOIL_WET: 59, CROP0: 60,
   // 100～219 是野外植物；新地形的方塊從 220 開始（最多到 255）
-  DEEP_LEAVES: 220, PALM_LEAVES: 221, CACTUS: 222, SANDSTONE: 223, MUD: 224, CORAL_PINK: 225, CORAL_BLUE: 226, SHROOM_CAP: 227, SHROOM_STEM: 228,
+  DEEP_LEAVES: 220, PALM_LEAVES: 221, CACTUS: 222, SANDSTONE: 223, MUD: 224, CORAL_PINK: 225, CORAL_BLUE: 226, SHROOM_CAP: 227, SHROOM_STEM: 228, GLOW: 229,
 };
 
 function def(id, key, name, o) {
@@ -142,6 +142,7 @@ add(B.MUD, 'mud', '濕泥', { tex: 'mud', hardness: 0.5, tool: 'shovel' });
 add(B.CORAL_PINK, 'coral_pink', '粉珊瑚', { tex: 'coral_pink', hardness: 0.6, tool: 'pickaxe', light: 5 });
 add(B.CORAL_BLUE, 'coral_blue', '藍珊瑚', { tex: 'coral_blue', hardness: 0.6, tool: 'pickaxe', light: 5 });
 add(B.SHROOM_CAP, 'shroom_cap', '菇傘', { tex: 'shroom_cap', hardness: 0.3, tool: 'axe' });
+add(B.GLOW, 'glow_stone', '發光晶石', { tex: 'glow_stone', hardness: 1.2, tool: 'pickaxe', light: 15 });   // 大洞窟的洞頂，可以挖回家當燈
 add(B.SHROOM_STEM, 'shroom_stem', '菇柄', { tex: 'shroom_stem', hardness: 0.4, tool: 'axe' });
 
 // 種田：耕地與作物（不是背包物品，用鋤頭和種子做出來）
