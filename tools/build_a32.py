@@ -1319,6 +1319,20 @@ A32_ITEMS = [
      'element': 'dark', 'req': {'level': 7},
      'shield': {'block': 0.72, 'stamina': 17, 'look': {'blade': '#4f5e4d', 'handle': '#332d27', 'guard': '#66ffd9'}},
      'icon': {'shape': 'shield', 'color': '#4f5e4d'}, 'desc': '沼獸皮與淨化泥燒製的暗屬性圓盾。'},
+
+    # A35 主角海龍素材與裝備
+    {'id': 'abyss_scale', 'name': '蒼淵鱗', 'type': 'material', 'rarity': 4, 'stack': 99,
+     'icon': {'shape': 'scale', 'color': '#2be0d8'}, 'desc': '蒼淵海龍身上脫落的深海鱗片，閃耀青金光輝。'},
+    {'id': 'abyss_pearl', 'name': '深海珠', 'type': 'material', 'rarity': 4, 'stack': 99,
+     'icon': {'shape': 'gem', 'color': '#7affff'}, 'desc': '深海巨龍體內凝聚的水屬性寶珠，蘊含強大魔力。'},
+    {'id': 'abyss_greatsword', 'name': '蒼淵雙手劍', 'type': 'weapon', 'slot': 'hand', 'rarity': 4, 'stack': 1, 'element': 'water',
+     'req': {'level': 16, 'str': 8},
+     'weapon': {'kind': 'greatsword', 'damage': 22, 'speed': 0.80, 'range': 3.3, 'element': 'water',
+                'look': {'blade': '#2be0d8', 'handle': '#113355', 'guard': '#ffe37a', 'gem': '#7affff'}},
+     'icon': {'color': '#2be0d8'}, 'desc': '以蒼淵海龍鱗片鍛造的巨型雙手劍，氣勢磅礴。'},
+    {'id': 'abyss_ring', 'name': '深海龍戒', 'type': 'accessory', 'slot': 'ring', 'rarity': 4, 'stack': 1,
+     'req': {'level': 16}, 'bonus': {'attack': 0.12, 'hp': 8},
+     'icon': {'shape': 'ring', 'color': '#7affff'}, 'desc': '鑲嵌深海珠的戒指，提升攻擊與生命上限。'},
 ]
 
 A32_FORGE = [
@@ -1361,6 +1375,10 @@ A32_FORGE = [
     {'result': {'id': 'swamp_legs', 'count': 1}, 'needs': {'mire_hide': 2, 'swamp_mud': 2}},
     {'result': {'id': 'swamp_boots', 'count': 1}, 'needs': {'mire_hide': 2, 'marsh_feather': 2}},
     {'result': {'id': 'swamp_shield', 'count': 1}, 'needs': {'mire_hide': 2, 'swamp_mud': 2, 'swamp_gem': 1}},
+
+    # A35 主角海龍鍛造
+    {'result': {'id': 'abyss_greatsword', 'count': 1}, 'needs': {'abyss_scale': 3, 'abyss_pearl': 1, 'diamond': 1}},
+    {'result': {'id': 'abyss_ring', 'count': 1}, 'needs': {'abyss_pearl': 2, 'abyss_scale': 1}},
 ]
 
 A32_SELL = {
@@ -1377,6 +1395,7 @@ A32_SELL = {
     'swamp_mud': 2, 'marsh_feather': 2, 'mire_hide': 5, 'venom_sac': 6, 'swamp_gem': 12,
     'swamp_sword': 34, 'swamp_halberd': 44, 'swamp_sling': 26,
     'swamp_helm': 30, 'swamp_chest': 46, 'swamp_legs': 32, 'swamp_boots': 28, 'swamp_shield': 36,
+    'abyss_scale': 28, 'abyss_pearl': 32, 'abyss_greatsword': 68, 'abyss_ring': 58,
 }
 
 A32_COOKING = [

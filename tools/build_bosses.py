@@ -724,7 +724,7 @@ EXTRA_BOSSES = [
             {'type': 'summon', 'name': '喚醒木靈', 'creature': 'oak_imp', 'count': 2, 'windup': 1.0, 'cooldown': 16, 'maxDist': 20, 'recover': 1.2, 'enragedOnly': True},
         ],
         'carve': [['oak_heart', 0.6], ['moss_core', 0.4], ['dino_plate', 0.3]], 'carveTimes': 3,
-        'desc': '守護古老草原森林的木石巨人，震地重擊可跳起來閃避。',
+        'desc': '守護茂密森林的木石巨人，震地重擊可跳起來閃避。',
     },
     {
         'id': 'jadewyvern', 'name': '翠羽飛龍', 'size': 'giant', 'biome': 'grass', 'time': 'any',
@@ -742,7 +742,7 @@ EXTRA_BOSSES = [
             {'type': 'roar', 'name': '天空龍嘯', 'damage': 4, 'radius': 11, 'knock': 17, 'windup': 0.85, 'cooldown': 12, 'maxDist': 9, 'recover': 1.0, 'enragedOnly': True},
         ],
         'carve': [['wyvern_scale', 0.6], ['dino_plate', 0.5], ['dino_fang', 0.4]], 'carveTimes': 4,
-        'desc': '在草原高空翱翔的超大型飛龍，會俯衝與吐出翠綠風霧。',
+        'desc': '在茂密森林高空翱翔的超大型飛龍，會俯衝與吐出翠綠風霧。',
     },
     {
         'id': 'frostbear', 'name': '冰牙巨熊', 'size': 'large', 'biome': 'snow', 'time': 'any',
@@ -826,6 +826,7 @@ EXTRA_BOSSES = [
     },
     {
         'id': 'tidalserpent', 'name': '潮汐海龍', 'size': 'large', 'biome': 'grass', 'time': 'any',
+        'swim': True, 'water': 'sea',
         'scale': 2.1, 'hp': 860, 'speed': 3.5, 'aggroRange': 22, 'element': 'water', 'rageColor': '#33b5ff',
         'enrageAt': 0.5, 'fleeAt': 0.15, 'respawnDays': 2, 'nestDistance': [130, 320], 'flying': False,
         'model': build_tidalserpent(),
@@ -841,7 +842,7 @@ EXTRA_BOSSES = [
             {'type': 'rain', 'name': '暴雨水彈', 'element': 'water', 'damage': 6, 'count': 6, 'spread': 8, 'radius': 2.2, 'windup': 1.1, 'delay': 0.75, 'cooldown': 10, 'maxDist': 26, 'recover': 1.2, 'enragedOnly': True},
         ],
         'carve': [['tidal_fin', 0.6], ['tidal_pearl', 0.5], ['dew_drop', 0.5]], 'carveTimes': 3,
-        'desc': '棲息在草原湖泊與海邊的藍色水龍，能噴吐高壓水柱與喚來水彈雨。',
+        'desc': '棲息在廣闊大海的藍色水龍，能衝上岸撲擊並噴吐高壓水柱。',
     },
     {
         'id': 'crystalguardian', 'name': '晶核守衛', 'size': 'large', 'biome': 'grass', 'time': 'any', 'special': 'temple',
@@ -874,7 +875,10 @@ def main():
     for b in base:
         b['model'] = BUILDERS[b['id']]()
     seen = {b['id'] for b in base}
-    for b in EXTRA_BOSSES:
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_a35_bosses import A35_BOSSES
+    for b in EXTRA_BOSSES + A35_BOSSES:
         if b['id'] not in seen:
             seen.add(b['id'])
             base.append(b)

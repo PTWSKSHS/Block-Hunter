@@ -1,5 +1,24 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A35 第一批：主角海龍「蒼淵海龍」與順便更新）
+
+### 完成項目
+- **主角海龍「蒼淵海龍」（`abyssalseadragon`）**（`tools/build_a35_bosses.py`、`tools/build_bosses.py`、`data/bosses.json`）：
+  - `coast` 大海區域 `giant` 體型（`scale: 3.2`、`hp: 2600`、`swim: true`、`water: "sea"`、`flying: false`、`nestDistance: [1500, 3200]`、`element: "water"`）。
+  - 44 部位原創 3D 模型（深靛藍與青金配色、7 節蛇形長身、雙龍角、雙長鬚、高聳背鰭與胸鰭，無腳），3 個可破壞部位（龍角冠、背鰭甲、淵龍尾），6 種招式（海龍咬擊、怒濤衝岸 `charge`、淵尾橫掃、深淵水柱、滄溟暴雨、海皇咆哮）。
+  - 新增專屬素材與裝備（`tools/build_a32.py`、`data/creatures.json`）：蒼淵鱗、深海珠、蒼淵雙手劍（`greatsword`）、深海龍戒（`ring`）。
+- **順便更新**：
+  - `data/bosses.json`：潮汐海龍加上 `"swim": true, "water": "sea"` 並更新為大海說明（`biome` 維持 `grass`）；古樹守衛、翠羽飛龍更新為茂密森林說明。
+  - `data/villagers.json`：10 種職業各新增 2 句對話，提及大海、蒼淵海龍、地底大洞窟、世界奇景與楓林村、沙泉鎮、海風港、蓮葉村。
+  - `tools/check_data.py`：`check_bosses` 開放新地形並新增 `swim`／`water`／`charge`／禁用 `leap` 與 `slam` 檢查。
+
+### 測試結果
+- `python -I tools/build_creatures.py`：共 196 種生物、248 項新物品。
+- `python -I tools/build_bosses.py`：共 14 隻頭目。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A34 零件方向修正）
 
 ### 完成項目

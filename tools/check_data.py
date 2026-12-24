@@ -623,7 +623,7 @@ def check_bosses(known_items, known_monsters):
     bosses = data.get('bosses', [])
     assert bosses, 'bosses 不可為空'
 
-    valid_biomes = {'grass', 'snow', 'lava'}
+    valid_biomes = {'grass', 'snow', 'lava', 'forest', 'coast', 'desert', 'swamp'}
     valid_elements = {'fire', 'water', 'wood', 'earth', 'wind', 'thunder', 'ice', 'light', 'dark'}
     valid_attacks = {'bite', 'slam', 'stomp', 'tailSwipe', 'charge', 'leap', 'projectile', 'breath', 'rain', 'roar', 'summon'}
     valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
@@ -680,6 +680,13 @@ def check_bosses(known_items, known_monsters):
                 assert a['needPart'] in brk, f'{bid}.{a.get("name")} needPart 不存在'
             if a.get('type') == 'summon':
                 assert a.get('creature') in known_monsters, f'{bid} summon creature 不存在：{a.get("creature")}'
+
+        if b.get('swim'):
+            assert b.get('water') in ('sea', 'lake'), f'{bid} swim 頭目須指定 water (sea/lake)'
+            assert b.get('flying') is False, f'{bid} swim 頭目 flying 須為 false'
+            atk_types = {a.get('type') for a in atks}
+            assert 'charge' in atk_types, f'{bid} swim 頭目須有 charge 招式'
+            assert 'leap' not in atk_types and 'slam' not in atk_types, f'{bid} swim 頭目不可有 leap/slam'
 
         for item_id, _w in b.get('carve', []):
             assert item_id in known_items, f'{bid} carve 未知物品：{item_id}'

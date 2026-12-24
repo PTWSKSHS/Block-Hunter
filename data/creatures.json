@@ -73712,6 +73712,80 @@
         "color": "#4f5e4d"
       },
       "desc": "沼獸皮與淨化泥燒製的暗屬性圓盾。"
+    },
+    {
+      "id": "abyss_scale",
+      "name": "蒼淵鱗",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#2be0d8"
+      },
+      "desc": "蒼淵海龍身上脫落的深海鱗片，閃耀青金光輝。"
+    },
+    {
+      "id": "abyss_pearl",
+      "name": "深海珠",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "gem",
+        "color": "#7affff"
+      },
+      "desc": "深海巨龍體內凝聚的水屬性寶珠，蘊含強大魔力。"
+    },
+    {
+      "id": "abyss_greatsword",
+      "name": "蒼淵雙手劍",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 4,
+      "stack": 1,
+      "element": "water",
+      "req": {
+        "level": 16,
+        "str": 8
+      },
+      "weapon": {
+        "kind": "greatsword",
+        "damage": 22,
+        "speed": 0.8,
+        "range": 3.3,
+        "element": "water",
+        "look": {
+          "blade": "#2be0d8",
+          "handle": "#113355",
+          "guard": "#ffe37a",
+          "gem": "#7affff"
+        }
+      },
+      "icon": {
+        "color": "#2be0d8"
+      },
+      "desc": "以蒼淵海龍鱗片鍛造的巨型雙手劍，氣勢磅礴。"
+    },
+    {
+      "id": "abyss_ring",
+      "name": "深海龍戒",
+      "type": "accessory",
+      "slot": "ring",
+      "rarity": 4,
+      "stack": 1,
+      "req": {
+        "level": 16
+      },
+      "bonus": {
+        "attack": 0.12,
+        "hp": 8
+      },
+      "icon": {
+        "shape": "ring",
+        "color": "#7affff"
+      },
+      "desc": "鑲嵌深海珠的戒指，提升攻擊與生命上限。"
     }
   ],
   "recipes": {
@@ -75894,6 +75968,27 @@
           "swamp_mud": 2,
           "swamp_gem": 1
         }
+      },
+      {
+        "result": {
+          "id": "abyss_greatsword",
+          "count": 1
+        },
+        "needs": {
+          "abyss_scale": 3,
+          "abyss_pearl": 1,
+          "diamond": 1
+        }
+      },
+      {
+        "result": {
+          "id": "abyss_ring",
+          "count": 1
+        },
+        "needs": {
+          "abyss_pearl": 2,
+          "abyss_scale": 1
+        }
       }
     ]
   },
@@ -76142,7 +76237,11 @@
       "swamp_chest": 46,
       "swamp_legs": 32,
       "swamp_boots": 28,
-      "swamp_shield": 36
+      "swamp_shield": 36,
+      "abyss_scale": 28,
+      "abyss_pearl": 32,
+      "abyss_greatsword": 68,
+      "abyss_ring": 58
     }
   }
 }
