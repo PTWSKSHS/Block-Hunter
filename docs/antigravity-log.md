@@ -1,5 +1,24 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A34 零件方向修正）
+
+### 完成項目
+- **橫躺圓錐／圓柱長軸全面修正**（`tools/build_creatures.py`、`tools/build_a32.py`、`data/creatures.json`）：
+  - 對全部 196 隻生物檢查 `shape` 為 `cone`／`cylinder`、`abs(rot[0])` 介於 60～120 且 `size[2] > size[1] * 1.2` 的零件，將 `size[1]` 與 `size[2]` 對調（`pos`、`rot` 不變），共修正 101 隻生物、115 個零件（僅改動 `model`，其餘欄位完全不變）。
+- **微調接縫 `pos`**：
+  - 鳥類／蝙蝠／翼龍共 21 隻（含蘆葦雀、雪羽鴞、木紋鴞、掌穴鴞、蒼翼龍型 6 隻等）：`legL`、`legR` 往上加長接到身體底部，腳底維持在 y=0。
+  - 草冠龍、藤蔓蜥、寒風蜥、焦岩蜥、紫晶蜥、晶冠龍：`tailTip` 位置與方向改為 `[0, -0.28, 0]`、`rot: [180, 0, 0]`，接在尾巴末端。
+  - 沙跳鼠（`oasis_jerboa`）：`tail_tip` 移至 `[0, -0.07, -0.68]`，緊接於尾巴末端。
+- **檢查程式與預覽頁**（`tools/check_data.py`、`tools/creature-preview.html`）：
+  - `check_data.py` 新增橫躺圓錐／圓柱長軸寫錯即報錯的檢查。
+  - `creature-preview.html` 的 `tailWag` 轉軸改用轉完後的前後長度，與 `src/game/creatures.js` 一致。
+
+### 測試結果
+- `python -I tools/build_creatures.py`：共 196 種生物，僅改動 `model`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A33 新地形生物外型修正第三批：海岸 `coast` 與森林 `forest`）
 
 ### 完成項目

@@ -204,7 +204,7 @@ def _jerboa(c1, c2, c3):
             part('footL', [0.08, 0.05, 0.26], [-0.14, 0.03, 0.04], c2, shape='box', anim='legSwing', phase=0),
             part('footR', [0.08, 0.05, 0.26], [0.14, 0.03, 0.04], c2, shape='box', anim='legSwing', phase=0),
             part('tail', [0.04, 0.04, 0.56], [0, -0.02, -0.4], c3, shape='cylinder', top=0.6, rot=[80, 0, 0], anim='tailWag', parent='body'),
-            part('tail_tip', [0.09, 0.09, 0.12], [0, 0.04, -0.66], c2, shape='sphere', anim='tailWag', parent='body'),
+            part('tail_tip', [0.09, 0.09, 0.12], [0, -0.07, -0.68], c2, shape='sphere', anim='tailWag', parent='body'),
         ],
     }
 

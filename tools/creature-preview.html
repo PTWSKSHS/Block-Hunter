@@ -215,7 +215,11 @@
         const anim = p.anim || 'none';
         if (anim === 'legSwing') off = [0, -h / 2, 0];
         else if (anim === 'wingFlap') off = [Math.sign(px || 1) * w / 2, 0, 0];
-        else if (anim === 'tailWag') off = [0, 0, pz < 0 ? -d / 2 : d / 2];
+        else if (anim === 'tailWag') {
+          const rx = (Array.isArray(p.rot) ? p.rot[0] : 0) * DEG;
+          const len = Math.abs(Math.sin(rx)) * h + Math.abs(Math.cos(rx)) * d;
+          off = [0, 0, pz < 0 ? -len / 2 : len / 2];
+        }
         pivot.position.set(px - off[0], py - off[1], pz - off[2]);
 
         const holder = new THREE.Group();

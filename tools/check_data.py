@@ -330,6 +330,9 @@ def check_creatures(base_items, base_monsters):
             if 'rot' in p:
                 rot = p['rot']
                 assert isinstance(rot, list) and len(rot) == 3 and all(isinstance(v, (int, float)) for v in rot), f'{cid}.{p["id"]} rot 格式錯誤'
+                if shape in ('cone', 'cylinder') and 60 <= abs(rot[0]) <= 120:
+                    sz = p['size']
+                    assert sz[2] <= sz[1] * 1.2, f'{cid}.{p["id"]} 橫躺 {shape} 長度應寫在 size[1]：{sz}'
             par = p.get('parent')
             assert par is None or par in part_ids, f'{cid}.{p["id"]} parent={par} 不存在'
 

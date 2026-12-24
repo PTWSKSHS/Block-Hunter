@@ -1127,6 +1127,34 @@ def main():
 
     from build_a32 import merge_a32
     merge_a32(base_creatures, base_new_items, recipes, sell, cook_data)
+
+    # A34：修正橫躺圓錐／圓柱長軸（size[1] 與 size[2] 對調），並微調鳥腿與蜥蜴尾尖接縫
+    bird_leg_fix = {'reed_bird', 'seed_finch', 'snow_owl', 'rime_drake', 'chill_bird', 'blizzard_bat',
+                    'spark_bird', 'smoke_bat', 'ember_drake', 'echo_bat', 'volt_bird', 'snow_penguin', 'glacier_roc'}
+    owl_leg_fix = {'bark_owl', 'cactus_owl'}
+    wyvern_leg_fix = {'gale_wyvern', 'jade_hornet', 'glacier_drake', 'magma_wyvern', 'ash_moth', 'volt_wyvern'}
+    lizard_tip_fix = {'grass_drake', 'vine_gecko', 'sleet_lizard', 'scorch_gecko', 'amethyst_lizard', 'gem_drake'}
+    for c in base_creatures:
+        cid = c['id']
+        for p in c.get('model', {}).get('parts', []):
+            sh = p.get('shape', 'box')
+            rot = p.get('rot') or [0, 0, 0]
+            sz = p['size']
+            if sh in ('cone', 'cylinder') and 60 <= abs(rot[0]) <= 120 and sz[2] > sz[1] * 1.2:
+                sz[1], sz[2] = sz[2], sz[1]
+            if cid in bird_leg_fix and p['id'] in ('legL', 'legR'):
+                sz[1] = 0.33
+                p['pos'][1] = 0.165
+            elif cid in owl_leg_fix and p['id'] in ('legL', 'legR'):
+                sz[1] = 0.34
+                p['pos'][1] = 0.17
+            elif cid in wyvern_leg_fix and p['id'] in ('legL', 'legR'):
+                sz[1] = 0.63
+                p['pos'][1] = 0.315
+            elif cid in lizard_tip_fix and p['id'] == 'tailTip':
+                p['pos'] = [0, -0.28, 0]
+                p['rot'] = [180, 0, 0]
+
     data['creatures'] = base_creatures
     data['newItems'] = base_new_items
     data['recipes'] = recipes
