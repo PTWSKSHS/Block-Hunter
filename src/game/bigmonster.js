@@ -206,7 +206,7 @@ export class BigMonster extends Mob {
     this.lungeCd = (this.lungeCd ?? 5) - dt;
     if (this.state !== 'chase') return;
     const d = Math.hypot(p.x - this.pos.x, p.z - this.pos.z), dry = !g.player.inWater;
-    if (this.inWater && dry && this.lungeCd <= 0 && d < 26 + this.radius && d > this.radius) {
+    if (this.inWater && dry && this.lungeCd <= 0 && d < 26 + this.radius && d > Math.min(this.radius, 3)) {
       this.lungeStarted = false; this.lungeHit = false;
       this.setState('lunge', 3);
       if (!this.hintLunge) { this.hintLunge = true; g.hud.toast(`${this.name}閃白光了！牠要衝上岸，快往旁邊閃開！`, 'warn'); }

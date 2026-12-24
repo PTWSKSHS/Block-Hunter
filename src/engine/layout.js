@@ -101,6 +101,21 @@ function nestTest(gen, at) {
       return findShore(gen, x, z) ? {} : null;
     };
   }
+  if (at === 'swamp' || at === 'coast') {      // 沼澤與沙灘地勢低：可以有淺淺的水窪，但大部分要是陸地，也不能有深水
+    const b = BIOME_ID[at];
+    return (x, z) => {
+      const c = gen.sample(x, z);
+      if (c.biome !== b || c.h < SEA_LEVEL) return null;
+      let land = 0, same = 0;
+      for (const r of [5, 10]) for (let i = 0; i < 8; i++) {
+        const a = i / 8 * Math.PI * 2, s = gen.sample(Math.round(x + Math.cos(a) * r), Math.round(z + Math.sin(a) * r));
+        if (s.h < SEA_LEVEL - 3 || Math.abs(s.h - c.h) > 7) return null;
+        if (s.h >= SEA_LEVEL) land++;
+        if (s.biome === b) same++;
+      }
+      return land >= 11 && same >= 12 ? {} : null;
+    };
+  }
   const b = BIOME_ID[at] ?? 0;
   return (x, z) => { const f = flat(gen, x, z, 13, b, 12); return f && f.lo > SEA_LEVEL + 1 && (b !== 2 || f.lo > 25) ? {} : null; };
 }
