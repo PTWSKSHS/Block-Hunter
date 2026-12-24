@@ -74098,6 +74098,308 @@
         "color": "#f5dec2"
       },
       "desc": "厚實巨螺殼切割打造的水屬性方盾。"
+    },
+    {
+      "id": "stag_antler",
+      "name": "森王角",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#d9b86c"
+      },
+      "desc": "森王巨鹿如樹冠般分岔的發光巨角。"
+    },
+    {
+      "id": "stag_moss",
+      "name": "靈苔核",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "gem",
+        "color": "#b8ff7a"
+      },
+      "desc": "凝聚森林生機的翠綠苔蘚結晶。"
+    },
+    {
+      "id": "stag_halberd",
+      "name": "森王長柄戟",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 4,
+      "stack": 1,
+      "element": "wood",
+      "req": {
+        "level": 15,
+        "str": 8
+      },
+      "weapon": {
+        "kind": "halberd",
+        "damage": 19,
+        "speed": 0.7,
+        "range": 3.3,
+        "element": "wood",
+        "look": {
+          "blade": "#5eb848",
+          "handle": "#4a3525",
+          "guard": "#d9b86c",
+          "gem": "#b8ff7a"
+        }
+      },
+      "icon": {
+        "color": "#5eb848"
+      },
+      "desc": "以森王角與靈苔核鍛造的木屬性長柄戟。"
+    },
+    {
+      "id": "stag_crown",
+      "name": "森王護符",
+      "type": "accessory",
+      "slot": "neck",
+      "rarity": 4,
+      "stack": 1,
+      "req": {
+        "level": 15
+      },
+      "bonus": {
+        "hp": 10,
+        "attack": 0.08
+      },
+      "icon": {
+        "shape": "necklace",
+        "color": "#b8ff7a"
+      },
+      "desc": "蘊含森王生機的護符，提升生命與攻擊。"
+    },
+    {
+      "id": "emperor_claw",
+      "name": "皇蠍螯",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#d99a3a"
+      },
+      "desc": "沙皇巨蠍的厚重金色巨螯。"
+    },
+    {
+      "id": "emperor_stinger",
+      "name": "皇蠍針",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#ff6633"
+      },
+      "desc": "閃耀烈光的沙皇巨蠍尾針。"
+    },
+    {
+      "id": "emperor_dual",
+      "name": "皇蠍雙刃刀",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 4,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 16,
+        "dex": 8
+      },
+      "weapon": {
+        "kind": "dual",
+        "damage": 10,
+        "speed": 0.3,
+        "range": 2.5,
+        "element": "earth",
+        "look": {
+          "blade": "#ff6633",
+          "handle": "#422610",
+          "guard": "#d99a3a",
+          "gem": "#ffee44"
+        }
+      },
+      "icon": {
+        "color": "#ff6633"
+      },
+      "desc": "以皇蠍針與皇蠍螯鍛造的高速雙刃刀。"
+    },
+    {
+      "id": "emperor_ring",
+      "name": "沙皇戰戒",
+      "type": "accessory",
+      "slot": "ring",
+      "rarity": 4,
+      "stack": 1,
+      "req": {
+        "level": 16
+      },
+      "bonus": {
+        "attack": 0.14,
+        "defense": 0.06
+      },
+      "icon": {
+        "shape": "ring",
+        "color": "#ff6633"
+      },
+      "desc": "鑲嵌皇蠍針精華的戒指，攻守兼備。"
+    },
+    {
+      "id": "sphinx_stone",
+      "name": "砂岩塊",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "lump",
+        "color": "#d4b270"
+      },
+      "desc": "砂岩獅像身上剝落的古老雕刻石塊。"
+    },
+    {
+      "id": "sphinx_gem",
+      "name": "日輪晶",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "gem",
+        "color": "#ffe066"
+      },
+      "desc": "獅像額前日輪凝聚的金色太陽寶石。"
+    },
+    {
+      "id": "sphinx_sword",
+      "name": "日輪單手劍",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 14,
+        "str": 6
+      },
+      "weapon": {
+        "kind": "sword",
+        "damage": 13,
+        "speed": 0.4,
+        "range": 2.7,
+        "element": "earth",
+        "look": {
+          "blade": "#ffe066",
+          "handle": "#3a668a",
+          "guard": "#d4b270",
+          "gem": "#70f2ff"
+        }
+      },
+      "icon": {
+        "color": "#ffe066"
+      },
+      "desc": "以日輪晶與砂岩塊鍛造的金色單手劍。"
+    },
+    {
+      "id": "sphinx_shield",
+      "name": "獅像方盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.05,
+      "weight": 6,
+      "rarity": 3,
+      "stack": 1,
+      "element": "earth",
+      "req": {
+        "level": 14,
+        "vit": 6
+      },
+      "shield": {
+        "block": 0.76,
+        "stamina": 18,
+        "look": {
+          "blade": "#d4b270",
+          "handle": "#3a668a",
+          "guard": "#ffe066"
+        }
+      },
+      "icon": {
+        "shape": "shield",
+        "color": "#d4b270"
+      },
+      "desc": "砂岩塊雕成的厚實土屬性方盾。"
+    },
+    {
+      "id": "croc_fang",
+      "name": "巨鱷牙",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#f5f0dc"
+      },
+      "desc": "泥沼巨鱷無比鋒利的巨大鱷齒。"
+    },
+    {
+      "id": "croc_scale",
+      "name": "沼鱷甲",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#2b422d"
+      },
+      "desc": "防水且堅硬的深綠沼澤鱷甲。"
+    },
+    {
+      "id": "croc_katana",
+      "name": "沼鱷長刃刀",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "dark",
+      "req": {
+        "level": 14,
+        "dex": 6
+      },
+      "weapon": {
+        "kind": "katana",
+        "damage": 14,
+        "speed": 0.45,
+        "range": 2.9,
+        "element": "dark",
+        "look": {
+          "blade": "#4f7a44",
+          "handle": "#1b291c",
+          "guard": "#66ffd9",
+          "gem": "#ffee44"
+        }
+      },
+      "icon": {
+        "color": "#4f7a44"
+      },
+      "desc": "以巨鱷牙磨製的暗屬性長刃刀。"
+    },
+    {
+      "id": "croc_backpack",
+      "name": "沼鱷背包",
+      "type": "backpack",
+      "slot": "back",
+      "bag": 27,
+      "rarity": 3,
+      "stack": 1,
+      "req": {
+        "level": 14
+      },
+      "icon": {
+        "shape": "backpack",
+        "color": "#2b422d"
+      },
+      "desc": "用防水沼鱷甲縫製的 27 格探險大背包。"
     }
   ],
   "recipes": {
@@ -76384,6 +76686,89 @@
           "hermit_shell": 3,
           "hermit_claw": 1
         }
+      },
+      {
+        "result": {
+          "id": "stag_halberd",
+          "count": 1
+        },
+        "needs": {
+          "stag_antler": 3,
+          "stag_moss": 1,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "stag_crown",
+          "count": 1
+        },
+        "needs": {
+          "stag_moss": 2,
+          "stag_antler": 1
+        }
+      },
+      {
+        "result": {
+          "id": "emperor_dual",
+          "count": 1
+        },
+        "needs": {
+          "emperor_stinger": 2,
+          "emperor_claw": 2
+        }
+      },
+      {
+        "result": {
+          "id": "emperor_ring",
+          "count": 1
+        },
+        "needs": {
+          "emperor_stinger": 2,
+          "emperor_claw": 1
+        }
+      },
+      {
+        "result": {
+          "id": "sphinx_sword",
+          "count": 1
+        },
+        "needs": {
+          "sphinx_gem": 2,
+          "sphinx_stone": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "sphinx_shield",
+          "count": 1
+        },
+        "needs": {
+          "sphinx_stone": 3,
+          "sphinx_gem": 1
+        }
+      },
+      {
+        "result": {
+          "id": "croc_katana",
+          "count": 1
+        },
+        "needs": {
+          "croc_fang": 2,
+          "croc_scale": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "croc_backpack",
+          "count": 1
+        },
+        "needs": {
+          "croc_scale": 3,
+          "croc_fang": 1
+        }
       }
     ]
   },
@@ -76652,7 +77037,23 @@
       "hermit_shield": 44,
       "whale_shield": 60,
       "kraken_ring": 48,
-      "lake_rapier": 44
+      "lake_rapier": 44,
+      "stag_antler": 26,
+      "stag_moss": 28,
+      "stag_halberd": 62,
+      "stag_crown": 54,
+      "emperor_claw": 28,
+      "emperor_stinger": 30,
+      "emperor_dual": 60,
+      "emperor_ring": 58,
+      "sphinx_stone": 13,
+      "sphinx_gem": 15,
+      "sphinx_sword": 46,
+      "sphinx_shield": 46,
+      "croc_fang": 14,
+      "croc_scale": 13,
+      "croc_katana": 46,
+      "croc_backpack": 48
     }
   }
 }

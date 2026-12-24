@@ -1,5 +1,25 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A35 第三批：森林／沙漠／沼澤 4 隻大型魔物）
+
+### 完成項目
+- **新增 4 隻新地形大型魔物**（`tools/build_a35_bosses.py`、`tools/build_bosses.py`、`data/bosses.json`）：
+  1. **森王巨鹿（`foreststagking`）**：森林 `forest` `giant`（`element: "wood"`、`nestDistance: [1500, 3200]`），42 部位樹冠巨角鹿王模型，掉落森王角、靈苔核。
+  2. **沙皇巨蠍（`sandemperorscorp`）**：沙漠 `desert` `giant`（`element: "earth"`、`nestDistance: [1500, 3200]`），44 部位雙大螯＋5 節毒尾針巨蠍模型，掉落皇蠍螯、皇蠍針。
+  3. **砂岩獅像（`sandstonesphinx`）**：沙漠 `desert` `large`（`element: "earth"`、`nestDistance: [900, 2200]`），42 部位日輪冠砂岩獅像模型，掉落砂岩塊、日輪晶。
+  4. **泥沼巨鱷（`bogdreadcroc`）**：沼澤 `swamp` `large`（`element: "dark"`、`nestDistance: [900, 2200]`），42 部位雙排骨板長顎巨鱷模型，掉落巨鱷牙、沼鱷甲。
+- **新增專屬裝備與背包**（`tools/build_a32.py`、`data/creatures.json`）：森王長柄戟、森王護符、皇蠍雙刃刀、沙皇戰戒、日輪單手劍、獅像方盾、沼鱷長刃刀、沼鱷背包（27 格）。
+
+### 測試結果
+- `python -I tools/build_creatures.py`：共 196 種生物、280 項新物品。
+- `python -I tools/build_bosses.py`：共 22 隻頭目（含 A35 新增 9 隻）。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+### 需轉告 Claude Code 的事項
+- A35（規格十八）9 隻大型魔物（主角海龍 1 隻＋其餘 8 隻）、既有頭目更新、村民對話擴充與 `check_data.py` 檢查已全部完成並推送至 `main`。
+
+---
+
 ## 2026-12-24（A35 第二批：大海／大湖／海岸陸地 4 隻大型魔物）
 
 ### 完成項目
