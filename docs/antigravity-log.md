@@ -1,5 +1,22 @@
 # Antigravity 工作紀錄
 
+## 2026-12-24（A35 第二批：大海／大湖／海岸陸地 4 隻大型魔物）
+
+### 完成項目
+- **新增 4 隻水域與海岸大型魔物**（`tools/build_a35_bosses.py`、`tools/build_bosses.py`、`data/bosses.json`）：
+  1. **鐵甲巨鯨（`armoredleviathan`）**：大海 `coast` `giant`（`swim: true`、`water: "sea"`、`element: "ice"`、`nestDistance: [1500, 3200]`），42 部位冰鋼裝甲鯨魚模型，掉落冰鯨甲、鯨心核。
+  2. **深淵巨蛸（`krakentitan`）**：大海 `coast` `large`（`swim: true`、`water: "sea"`、`element: "thunder"`、`nestDistance: [900, 2200]`），43 部位八腕巨章魚模型，掉落雷蛸腕、深淵墨。
+  3. **碧湖水龍（`lakeplesiosaur`）**：大湖 `grass` `large`（`swim: true`、`water: "lake"`、`element: "water"`、`nestDistance: [900, 2200]`），42 部位長頸蛇頸水龍模型，掉落碧湖鰭、湖心晶。
+  4. **巨螯寄蟹（`titanhermit`）**：海岸陸地 `coast` `large`（`flying: false`、`element: "water"`、`nestDistance: [900, 2200]`），40 部位螺旋海螺殼巨蟹模型，掉落巨螺殼、巨蟹螯。
+- **新增專屬裝備與飾品**（`tools/build_a32.py`、`data/creatures.json`）：冰鯨重戰斧、冰鯨巨盾、雷蛸流星錘、雷蛸電戒、碧湖項鍊、碧湖突刺劍、巨螯鐵拳套、巨螺方盾（所有 R3/R4 素材皆至少可製作 2 種物品）。
+
+### 測試結果
+- `python -I tools/build_creatures.py`：共 196 種生物、264 項新物品。
+- `python -I tools/build_bosses.py`：共 18 隻頭目。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A35 第一批：主角海龍「蒼淵海龍」與順便更新）
 
 ### 完成項目

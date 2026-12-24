@@ -73786,6 +73786,318 @@
         "color": "#7affff"
       },
       "desc": "鑲嵌深海珠的戒指，提升攻擊與生命上限。"
+    },
+    {
+      "id": "whale_plate",
+      "name": "冰鯨甲",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#8ab8d6"
+      },
+      "desc": "鐵甲巨鯨身上的厚實冰鋼裝甲板。"
+    },
+    {
+      "id": "leviathan_core",
+      "name": "鯨心核",
+      "type": "material",
+      "rarity": 4,
+      "stack": 99,
+      "icon": {
+        "shape": "gem",
+        "color": "#66f2ff"
+      },
+      "desc": "深海巨鯨體內的冰寒核心結晶。"
+    },
+    {
+      "id": "whale_waraxe",
+      "name": "冰鯨重戰斧",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 4,
+      "stack": 1,
+      "element": "ice",
+      "req": {
+        "level": 16,
+        "str": 8
+      },
+      "weapon": {
+        "kind": "waraxe",
+        "damage": 19,
+        "speed": 0.65,
+        "range": 3.1,
+        "element": "ice",
+        "look": {
+          "blade": "#8ab8d6",
+          "handle": "#1c344d",
+          "guard": "#66f2ff",
+          "gem": "#99ffff"
+        }
+      },
+      "icon": {
+        "color": "#8ab8d6"
+      },
+      "desc": "以冰鯨甲鍛造的重型戰斧，揮砍附帶寒氣。"
+    },
+    {
+      "id": "whale_shield",
+      "name": "冰鯨巨盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.06,
+      "weight": 7,
+      "rarity": 4,
+      "stack": 1,
+      "element": "ice",
+      "req": {
+        "level": 16,
+        "vit": 8
+      },
+      "shield": {
+        "block": 0.8,
+        "stamina": 20,
+        "look": {
+          "blade": "#8ab8d6",
+          "handle": "#1c344d",
+          "guard": "#66f2ff"
+        }
+      },
+      "icon": {
+        "shape": "shield",
+        "color": "#8ab8d6"
+      },
+      "desc": "以冰鯨甲與鯨心核打造的冰屬性巨盾。"
+    },
+    {
+      "id": "kraken_tentacle",
+      "name": "雷蛸腕",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#5c468c"
+      },
+      "desc": "深淵巨蛸蘊含雷電的強韌觸手。"
+    },
+    {
+      "id": "kraken_ink",
+      "name": "深淵墨",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "lump",
+        "color": "#342854"
+      },
+      "desc": "帶有微弱電流的深海章魚濃墨。"
+    },
+    {
+      "id": "kraken_flail",
+      "name": "雷蛸流星錘",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 4,
+      "stack": 1,
+      "element": "thunder",
+      "req": {
+        "level": 14,
+        "str": 7
+      },
+      "weapon": {
+        "kind": "flail",
+        "damage": 16,
+        "speed": 0.7,
+        "range": 3.0,
+        "element": "thunder",
+        "look": {
+          "blade": "#5c468c",
+          "handle": "#342854",
+          "guard": "#f5d742",
+          "gem": "#70e8ff"
+        }
+      },
+      "icon": {
+        "color": "#5c468c"
+      },
+      "desc": "以雷蛸腕為鏈條鍛造的雷屬性流星錘。"
+    },
+    {
+      "id": "kraken_ring",
+      "name": "雷蛸電戒",
+      "type": "accessory",
+      "slot": "ring",
+      "rarity": 3,
+      "stack": 1,
+      "req": {
+        "level": 14
+      },
+      "bonus": {
+        "attack": 0.1,
+        "hp": 6
+      },
+      "icon": {
+        "shape": "ring",
+        "color": "#f5d742"
+      },
+      "desc": "蘊含雷蛸腕與深淵墨電能的戒指。"
+    },
+    {
+      "id": "lake_fin",
+      "name": "碧湖鰭",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#52e0c4"
+      },
+      "desc": "碧湖水龍柔韌輕盈的水鰭。"
+    },
+    {
+      "id": "lake_gem",
+      "name": "湖心晶",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "gem",
+        "color": "#b8fff0"
+      },
+      "desc": "碧湖水龍孕育的清澈水屬性寶石。"
+    },
+    {
+      "id": "lake_necklace",
+      "name": "碧湖項鍊",
+      "type": "accessory",
+      "slot": "neck",
+      "rarity": 3,
+      "stack": 1,
+      "req": {
+        "level": 13
+      },
+      "bonus": {
+        "hp": 8,
+        "defense": 0.08
+      },
+      "icon": {
+        "shape": "necklace",
+        "color": "#52e0c4"
+      },
+      "desc": "鑲嵌湖心晶的項鍊，大幅提升生命與防禦。"
+    },
+    {
+      "id": "lake_rapier",
+      "name": "碧湖突刺劍",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "water",
+      "req": {
+        "level": 13,
+        "dex": 7
+      },
+      "weapon": {
+        "kind": "rapier",
+        "damage": 11,
+        "speed": 0.34,
+        "range": 2.8,
+        "element": "water",
+        "look": {
+          "blade": "#52e0c4",
+          "handle": "#237878",
+          "guard": "#b8fff0",
+          "gem": "#ffff88"
+        }
+      },
+      "icon": {
+        "color": "#52e0c4"
+      },
+      "desc": "以湖心晶與碧湖鰭鍛造的輕靈突刺劍。"
+    },
+    {
+      "id": "hermit_shell",
+      "name": "巨螺殼",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "scale",
+        "color": "#f5dec2"
+      },
+      "desc": "巨螯寄蟹背負的堅硬螺旋海螺殼。"
+    },
+    {
+      "id": "hermit_claw",
+      "name": "巨蟹螯",
+      "type": "material",
+      "rarity": 3,
+      "stack": 99,
+      "icon": {
+        "shape": "horn",
+        "color": "#c74b32"
+      },
+      "desc": "足以夾碎岩石的厚重蟹螯。"
+    },
+    {
+      "id": "hermit_fist",
+      "name": "巨螯鐵拳套",
+      "type": "weapon",
+      "slot": "hand",
+      "rarity": 3,
+      "stack": 1,
+      "element": "water",
+      "req": {
+        "level": 13
+      },
+      "weapon": {
+        "kind": "fist",
+        "damage": 8,
+        "speed": 0.22,
+        "range": 2.2,
+        "element": "water",
+        "look": {
+          "blade": "#c74b32",
+          "handle": "#f2a463",
+          "guard": "#4a9ec7",
+          "gem": "#7affff"
+        }
+      },
+      "icon": {
+        "color": "#c74b32"
+      },
+      "desc": "以巨蟹螯改製的水屬性重拳套，出拳迅猛。"
+    },
+    {
+      "id": "hermit_shield",
+      "name": "巨螺方盾",
+      "type": "shield",
+      "slot": "offhand",
+      "armor": 0.05,
+      "weight": 6,
+      "rarity": 3,
+      "stack": 1,
+      "element": "water",
+      "req": {
+        "level": 13
+      },
+      "shield": {
+        "block": 0.74,
+        "stamina": 18,
+        "look": {
+          "blade": "#f5dec2",
+          "handle": "#c74b32",
+          "guard": "#4a9ec7"
+        }
+      },
+      "icon": {
+        "shape": "shield",
+        "color": "#f5dec2"
+      },
+      "desc": "厚實巨螺殼切割打造的水屬性方盾。"
     }
   ],
   "recipes": {
@@ -75989,6 +76301,89 @@
           "abyss_pearl": 2,
           "abyss_scale": 1
         }
+      },
+      {
+        "result": {
+          "id": "whale_waraxe",
+          "count": 1
+        },
+        "needs": {
+          "whale_plate": 3,
+          "leviathan_core": 1,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "whale_shield",
+          "count": 1
+        },
+        "needs": {
+          "whale_plate": 3,
+          "leviathan_core": 1
+        }
+      },
+      {
+        "result": {
+          "id": "kraken_flail",
+          "count": 1
+        },
+        "needs": {
+          "kraken_tentacle": 2,
+          "kraken_ink": 2,
+          "iron_ingot": 2
+        }
+      },
+      {
+        "result": {
+          "id": "kraken_ring",
+          "count": 1
+        },
+        "needs": {
+          "kraken_tentacle": 1,
+          "kraken_ink": 2
+        }
+      },
+      {
+        "result": {
+          "id": "lake_necklace",
+          "count": 1
+        },
+        "needs": {
+          "lake_gem": 2,
+          "lake_fin": 2
+        }
+      },
+      {
+        "result": {
+          "id": "lake_rapier",
+          "count": 1
+        },
+        "needs": {
+          "lake_gem": 1,
+          "lake_fin": 2,
+          "stick": 2
+        }
+      },
+      {
+        "result": {
+          "id": "hermit_fist",
+          "count": 1
+        },
+        "needs": {
+          "hermit_claw": 2,
+          "hermit_shell": 1
+        }
+      },
+      {
+        "result": {
+          "id": "hermit_shield",
+          "count": 1
+        },
+        "needs": {
+          "hermit_shell": 3,
+          "hermit_claw": 1
+        }
       }
     ]
   },
@@ -76241,7 +76636,23 @@
       "abyss_scale": 28,
       "abyss_pearl": 32,
       "abyss_greatsword": 68,
-      "abyss_ring": 58
+      "abyss_ring": 58,
+      "whale_plate": 26,
+      "leviathan_core": 30,
+      "whale_waraxe": 64,
+      "kraken_tentacle": 14,
+      "kraken_ink": 12,
+      "kraken_flail": 52,
+      "lake_fin": 13,
+      "lake_gem": 14,
+      "lake_necklace": 46,
+      "hermit_shell": 13,
+      "hermit_claw": 14,
+      "hermit_fist": 38,
+      "hermit_shield": 44,
+      "whale_shield": 60,
+      "kraken_ring": 48,
+      "lake_rapier": 44
     }
   }
 }
