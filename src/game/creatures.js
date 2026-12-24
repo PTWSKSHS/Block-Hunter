@@ -107,7 +107,11 @@ export function buildModel(mob, def, root = mob.group) {
     const anim = p.anim || 'none';
     if (anim === 'legSwing') off = [0, -h / 2, 0];
     else if (anim === 'wingFlap') off = [Math.sign(px || 1) * w / 2, 0, 0];
-    else if (anim === 'tailWag') off = [0, 0, pz < 0 ? -d / 2 : d / 2];
+    else if (anim === 'tailWag') {
+      // 圓柱、圓錐做的尾巴會轉 90 度躺平：用轉完之後的前後長度找靠身體那一端
+      const rx = (Array.isArray(p.rot) ? p.rot[0] : 0) * DEG, len = Math.abs(Math.sin(rx)) * h + Math.abs(Math.cos(rx)) * d;
+      off = [0, 0, pz < 0 ? -len / 2 : len / 2];
+    }
     pivot.position.set(px - off[0], py - off[1], pz - off[2]);
     // holder 在部位中心、不縮放：子部位掛在這裡，才不會跟著父部位的 scale 變形
     const holder = new THREE.Group();
