@@ -41,6 +41,8 @@ export const ACHIEVEMENTS = [
   { id: 'treasure5', name: '尋寶獵人', desc: '挖到 5 個寶藏' },
   { id: 'build1', name: '照圖施工', desc: '照著藍圖蓋好一座建築' },
   { id: 'buildall', name: '建築大師', desc: '六張藍圖都蓋好過' },
+  { id: 'fest1', name: '節日同樂', desc: '完成一個節日的全部任務' },
+  { id: 'fest3', name: '歡慶全年', desc: '完成三個節日的全部任務' },
   { id: 'wchest1', name: '失而復得', desc: '打開一個錯題寶箱並答對' },
   { id: 'wchest10', name: '越挫越勇', desc: '打開 10 個錯題寶箱並答對' },
   { id: 'friend1', name: '第一個朋友', desc: '和一位村民漸漸熟悉' },

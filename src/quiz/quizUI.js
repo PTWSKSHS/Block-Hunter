@@ -3,7 +3,7 @@ import { openPanel, esc } from '../ui/panel.js';
 import { SUBJECT_NAMES, answerText } from './quizEngine.js';
 
 // 回傳 Promise<{ correct }>
-export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint = false } = {}) {
+export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint = false, record = true } = {}) {
   return new Promise((resolve) => {
     const eng = game.quiz;
     const typeHint = { choice: '選出正確答案', truefalse: '判斷對或錯', fill: '填入答案', order: '排出正確順序', match: '把左右兩邊配對' }[q.type];
@@ -24,7 +24,7 @@ export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint
       answered = true;
       // 自動測試（window.__test.quiz）用特殊回答直接指定對錯
       const correct = resp === '__test_right__' ? true : resp === '__test_wrong__' ? false : eng.check(q, resp);
-      const info = eng.recordAnswer(q, correct, game.currentQuizEntry || 'other');
+      const info = record ? eng.recordAnswer(q, correct, game.currentQuizEntry || 'other') : { streak: 0 };   // 節日問答不算進學科紀錄
       try { markAnswer(body, q, resp, correct); } catch (e) { if (typeof resp !== 'string' || !resp.startsWith('__test_')) throw e; }
       if (correct) game.audio.correct(); else game.audio.wrong();
       const res = p.querySelector('#qResult');
@@ -34,7 +34,7 @@ export function askQuestion(game, q, { title = '答題挑戰', reward = '', hint
         ${info.removed ? '<div style="text-align:center;color:#8f8">這題已經從錯題本移除了！</div>' : ''}
         ${!correct ? `<div class="explain"><b>正確答案：</b>${esc(answerText(q))}</div>` : ''}
         <div class="explain"><b>解說：</b>${esc(q.explain || '')}</div>
-        ${!correct ? '<div class="muted" style="margin-top:6px">這題已經放進錯題本，之後會再出現讓你複習。</div>' : ''}
+        ${!correct && record ? '<div class="muted" style="margin-top:6px">這題已經放進錯題本，之後會再出現讓你複習。</div>' : ''}
         <div class="row" style="justify-content:center;margin-top:12px"><button class="btn green" id="qNext">繼續冒險</button></div>`;
       p.querySelector('#qNext').onclick = () => { p.close(); game.input.requestLock(); resolve({ correct, streak: info.streak, isReview: !!q.isReview }); };
       res.scrollIntoView && res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

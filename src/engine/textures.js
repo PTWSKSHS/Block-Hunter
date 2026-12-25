@@ -1,6 +1,6 @@
 // 程式繪製像素貼圖（16×16），組成圖集
 import * as THREE from 'three';
-import { TILE_NAMES, ATLAS_COLS } from './blocks.js';
+import { TILE_NAMES, ATLAS_COLS, DECO_COLOR } from './blocks.js';
 import { PLANTS } from '../../data/plants.js';
 import { mulberry32 } from './noise.js';
 import { CROPS } from './crops.js';
@@ -283,6 +283,8 @@ for (const c of CROPS) {
   painters[`crop_${c.key}_1`] = (t) => { t.clear(); drawRows(t, c.art.slice(Math.ceil(c.art.length * 0.4)), { ...c.pal, f: c.pal.l }); };
   painters[`crop_${c.key}_2`] = (t) => { t.clear(); drawRows(t, c.art, c.pal); };
 }
+
+for (const [c, h] of Object.entries(DECO_COLOR)) painters['deco_' + c] = (t) => t.noise(h, 5);
 
 let atlasCanvas = null;
 export function buildAtlasCanvas() {

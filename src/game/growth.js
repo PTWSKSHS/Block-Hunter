@@ -55,7 +55,7 @@ export class Growth {
   has(id) { return !!(this.d.skills[id] || (NODES[id] && NODES[id].free)); }
   stat(id) { return this.d.stats[id] || BASE_STAT; }
   over(id) { return this.stat(id) - BASE_STAT; }
-  charm(id) { return this.d.charms.includes(id); }
+  charm(id) { return this.d.charms.some((c) => c && (c === id || (ITEMS[c] && ITEMS[c].as && ITEMS[c].as.includes(id)))); }   // 節日護符的 as：同時有哪幾種護符的效果
   get need() { return xpNeed(this.d.level); }
   get canLevel() { return this.d.xp >= this.need; }
 

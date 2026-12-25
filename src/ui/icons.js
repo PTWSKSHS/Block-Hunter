@@ -121,7 +121,16 @@ export function iconCanvas(itemId) {
   if (!it) { ctx.fillStyle = '#f0f'; ctx.fillRect(0, 0, 16, 16); }
   else if (it.icon && it.icon.block !== undefined) {
     const b = BLOCKS[it.icon.block];
-    if (b.alpha || b.shape !== 'cube') {
+    if (b.boxes) {
+      // 節日擺飾：從正面看過去，由後往前一塊一塊畫
+      const css = (h, k) => `rgb(${[16, 8, 0].map((s) => Math.min(255, ((h >> s) & 255) * k) | 0).join(',')})`;
+      for (const [x0, y0, , x1, y1, z1, , col] of [...b.boxes].sort((p, q) => p[5] - q[5])) {
+        ctx.fillStyle = css(col, 0.72 + z1 * 0.3);
+        const X = Math.round(x0 * 16), Y = Math.round(16 - y1 * 16), W = Math.max(1, Math.round((x1 - x0) * 16)), H = Math.max(1, Math.round((y1 - y0) * 16));
+        ctx.fillRect(X, Y, W, H);
+        ctx.fillStyle = css(col, 0.95 + z1 * 0.3); ctx.fillRect(X, Y, W, 1);
+      }
+    } else if (b.alpha || b.shape !== 'cube') {
       // 透明方塊直接用平面貼圖
       const atlas = buildAtlasCanvas();
       ctx.drawImage(atlas, (b.tex.side % ATLAS_COLS) * 16, Math.floor(b.tex.side / ATLAS_COLS) * 16, 16, 16, 0, 0, 16, 16);

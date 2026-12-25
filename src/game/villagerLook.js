@@ -13,7 +13,7 @@ export function hashName(s) { let h = 2166136261; for (const c of String(s)) { h
 const material = new THREE.MeshLambertMaterial({ vertexColors: true });
 
 // 把很多個方塊合成一個網格
-class Part {
+export class Part {
   constructor(px = 0, py = 0, pz = 0) { this.o = [px, py, pz]; this.p = []; this.n = []; this.c = []; this.i = []; }
   box(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
     const g = new THREE.BoxGeometry(w, h, d);

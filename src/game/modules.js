@@ -33,6 +33,7 @@ import { setupMagic } from './magic.js';
 import { setupVillage } from './village.js';
 import { setupFriendship } from './friendship.js';
 import { setupWrongChest } from './wrongChest.js';
+import { setupFestival } from './festival.js';
 import { setupPets } from './pets.js';
 import { setupRuins } from './ruins.js';
 import { setupWeather } from './weather.js';
@@ -241,6 +242,7 @@ export async function setupModules(game) {
       if (it.set) sets[it.set] = (sets[it.set] || 0) + 1;
       for (const [bk, bv] of Object.entries(it.bonus || {})) eq[bk] = (eq[bk] || 0) + bv;
     }
+    for (const c of (game.growth && game.growth.d.charms) || []) for (const [bk, bv] of Object.entries((c && ITEMS[c] && ITEMS[c].bonus) || {})) eq[bk] = (eq[bk] || 0) + bv;   // 節日護符的加成
     // 套裝：同一套穿滿 3 件（頭、胸、褲、腿任選）就發動
     game.armorSet = Object.keys(sets).find((k) => sets[k] >= 3) || null;
     game.equipBonus = eq;
@@ -315,6 +317,7 @@ export async function setupModules(game) {
   setupTreasure(game);
   setupWrongChest(game);
   setupBlueprint(game);
+  await setupFestival(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {
     try { const m = await import(path); if (m[fn]) await m[fn](game); }

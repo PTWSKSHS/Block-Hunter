@@ -258,6 +258,8 @@ const FURN = {
     addBox(buf, lx, y, lz, 0, 13 * U, 0, 1, 1, 1, (F) => (F.a === 1 ? def.tex.top : def.tex.side), L, null);
     for (const [a, b] of [[1, 1], [13, 1], [1, 13], [13, 13]]) addBox(buf, lx, y, lz, a * U, 0, b * U, (a + 2) * U, 13 * U, (b + 2) * U, () => def.tex.side, L, null);
   },
+  // 節日擺飾：一組小方塊
+  boxes(buf, lx, y, lz, def, L) { for (const [a, b, c, d, e, f, t] of def.boxes) addBox(buf, lx, y, lz, a, b, c, d, e, f, () => t, L, null); },
   carpet(buf, lx, y, lz, def, L) { addBox(buf, lx, y, lz, 0, 0, 0, 1, U, 1, () => def.tex.side, L, null); },
   lantern(buf, lx, y, lz, def, L) {
     addBox(buf, lx, y, lz, 5 * U, 0, 5 * U, 11 * U, 8 * U, 11 * U, () => def.tex.side, L, null);

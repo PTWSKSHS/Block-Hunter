@@ -117,6 +117,7 @@ export function setupVillage(game) {
 
   function makeModel(n) {
     const g = buildVillager(n, n.t.biome), u = g.userData;
+    if (game.festival) game.festival.dress(g);   // 節日帽子
     // 名牌
     const c = document.createElement('canvas'); c.width = 256; c.height = 64;
     const x = c.getContext('2d');
@@ -204,7 +205,7 @@ export function setupVillage(game) {
       const lines = CHAT[n.role] || CHAT.村民;
       const dice = Math.random();
       const far = dice < 0.3 && game.wonders ? game.wonders.hint(n.pos) : dice < 0.55 && game.terrains ? game.terrains.hint() : '';
-      line = esc(far || F.line(n) || lines[Math.floor(Math.random() * lines.length)]);
+      line = esc((game.festival && game.festival.line()) || far || F.line(n) || lines[Math.floor(Math.random() * lines.length)]);
     }
     if (say) { line = esc(say); extra = ''; }
     const off = F.shopOff(n), offText = off ? `（${foldName(off)}）` : '';
@@ -222,6 +223,7 @@ export function setupVillage(game) {
     }
     if (n.type === 'foreign' && offText) btns[0][1] += offText;
     btns.push(...F.buttons(n));
+    if (game.festival) btns.push(...game.festival.buttons(n));
     const html = `<h2>${esc(n.name)} <span class="muted" style="font-size:15px">${esc(n.role)}</span></h2>${F.bar(n)}
       <p style="font-size:17px">${line}</p>${extra}
       <div class="vl-btns">${btns.map(([k, l]) => `<button class="btn ${k ? '' : 'gray'}" ${k ? `data-act="${k}"` : 'disabled'}>${l}</button>`).join('')}</div>
@@ -245,6 +247,7 @@ export function setupVillage(game) {
       else if (a === 'hatch') game.pets && game.pets.openHatch();
       else if (a === 'pets') game.pets && game.pets.openPanel();
       else if (a === 'quest') quest(n);
+      else if (a.startsWith('fest:')) game.festival.act_(a, n, (s) => talk(n, s));
     });
   }
 
