@@ -1,5 +1,6 @@
 // 冒險紀錄：圖鑑（魔物、物品）、成就
 import { elTag, ELEMENTS, BEATS } from './elements.js';
+import { reactionsHTML } from './react.js';
 import { studyPage, studyProgress, masteredCount } from './research.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
@@ -58,6 +59,8 @@ export const ACHIEVEMENTS = [
   { id: 'raidp', name: '滴水不漏', desc: '夜襲時廣場完全沒被碰到' },
   { id: 'variant1', name: '挑戰強者', desc: '打倒一隻強化個體' },
   { id: 'variant5', name: '強者全制霸', desc: '五種強化個體都打倒過' },
+  { id: 'react1', name: '小小科學家', desc: '發現第一種元素互動' },
+  { id: 'react9', name: '元素大師', desc: '發現全部的元素互動' },
   { id: 'study1', name: '第一份研究', desc: '把一種魔物的研究度練滿' },
   { id: 'study10', name: '魔物學者', desc: '把 10 種魔物的研究度練滿' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
@@ -191,7 +194,7 @@ export function openDex(game, first) {
     if (tab === 'monster') {
       studyPage(game, body, MONSTER_INFO);
     } else if (tab === 'element') {
-      body.innerHTML = elementChart(el);
+      body.innerHTML = elementChart(el) + reactionsHTML(game);
       body.querySelectorAll('[data-el]').forEach((n) => { n.onclick = () => { el = el === n.dataset.el ? null : n.dataset.el; render(); }; });
     } else if (tab === 'item') {
       const ids = Object.keys(ITEMS);

@@ -527,6 +527,7 @@ export class BigMonster extends Mob {
         this.tickT -= dt;
         if (this.tickT <= 0) {
           this.tickT = 0.3;
+          { const r = 2 + Math.random() * ((a.range || 9) - 2); this.envHit(a, { x: this.pos.x + fwd.x * (this.radius + r), y: this.pos.y + 0.5, z: this.pos.z + fwd.z * (this.radius + r) }); }
           const front = Math.abs(angDiff(Math.atan2(p.x - this.pos.x, p.z - this.pos.z), this.yaw)) < (a.angle || 30) * Math.PI / 180;
           if (front && dist < this.radius + (a.range || 9) && Math.abs(p.y - this.pos.y) < this.height + 2) this.hurtPlayer(a.damage || 2, 2);
         }
@@ -646,6 +647,7 @@ export class BigMonster extends Mob {
         for (const h of this.rainHits) {
           this.shockwave(h.x, h.y, h.z, h.radius, col);
           g.particles.colorBurst(h.x, h.y + 3, h.z, col, 14, 4, 1.4);
+          this.envHit(a, h);
           if (Math.hypot(p.x - h.x, p.z - h.z) < h.radius && Math.abs(p.y - h.y) < 3) this.hurtPlayer(a.damage || 4, 4);
         }
         g.audio.bigHit(); g.shake = Math.max(g.shake, 0.3);
@@ -661,6 +663,9 @@ export class BigMonster extends Mob {
     this.updateProjectiles(dt);
     this.updateEffects(dt);
   }
+
+  // 元素互動：招式打到地面或水面
+  envHit(a, at) { const g = this.game, el = norm(a.element) || mobElement(this); if (g.react && el) g.react.at(el, at, { boss: this }); }
 
   updateProjectiles(dt) {
     const g = this.game;
@@ -678,6 +683,7 @@ export class BigMonster extends Mob {
         if (Math.hypot(pp.x - mp.x, pp.z - mp.z) < r && Math.abs(pp.y - mp.y) < 2.4) this.hurtPlayer((pr.a && pr.a.damage) || 4, 4);
         g.particles.colorBurst(mp.x, mp.y, mp.z, pr.mesh.material.color.getHex(), 12, 5);
         g.audio.breakBlock(null);
+        if (pr.a) this.envHit(pr.a, mp);
         g.scene.remove(pr.mesh); pr.mesh.geometry.dispose();
         this.projectiles.splice(i, 1);
       }

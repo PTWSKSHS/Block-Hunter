@@ -20,6 +20,7 @@ import { openForge } from '../ui/forgeUI.js';
 import { mastered } from './research.js';
 import { setupRaid } from './raid.js';
 import { variantOf, setVariant, variantDefeated } from './variants.js';
+import { setupReact } from './react.js';
 import { setupTower } from './tower.js';
 import { setupCircuit } from './circuit.js';
 import { setupCart } from './cart.js';
@@ -329,6 +330,7 @@ export async function setupModules(game) {
   setupGlide(game);
   setupTower(game);
   setupRaid(game);
+  setupReact(game);
   setupCircuit(game);
   setupCart(game);
   await setupFestival(game);

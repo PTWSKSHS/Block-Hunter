@@ -13,7 +13,7 @@ export function catOf(id) {
   if (['armor', 'shield', 'accessory', 'backpack', 'charm'].includes(it.type)) return 'gear';
   if (it.food || it.type === 'food') return 'food';
   if (it.type === 'block') return 'block';
-  if (it.type === 'gadget') return 'tool';
+  if (it.type === 'gadget' || it.type === 'bottle') return 'tool';
   if (it.type === 'material') return 'material';
   return 'other';
 }

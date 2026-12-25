@@ -85,6 +85,7 @@ export function setupMagic(game) {
       let n = 0;
       for (const m of targets(p, 5.5)) { hurt(m, dmg, 0x8fe8ff); if (m.alive) freeze(m, t); n++; }
       for (let a = 0; a < 24; a++) { const r = 2 + (a % 3) * 1.6, ang = a / 24 * Math.PI * 2; game.particles.colorBurst(p.x + Math.cos(ang) * r, p.y + 0.4, p.z + Math.sin(ang) * r, 0xbff4ff, 3, 1.5, 0.6); }
+      game.react && game.react.at('ice', p, { r: 5.5, free: true });
       if (!n) game.hud.toast('附近沒有魔物被凍住……');
     },
     // 雷霆落擊：天上的雷打中附近最多 4 隻魔物
@@ -96,6 +97,7 @@ export function setupMagic(game) {
           if (!m.alive) return;
           game.effects && game.effects.pillar && game.effects.pillar(m.pos.clone(), 0xfff3a0, 12, 0.25, 0.25);
           const pt = hurt(m, dmg, 0xffe14a);
+          game.react && game.react.at('thunder', m.pos, { mob: m, power: dmg * 0.4, free: true });
           if (m.alive && Math.random() < 0.35) game.combat.stun(m, pt);
           game.shake = Math.max(game.shake, 0.1);
           game.audio.bigHit();
@@ -137,6 +139,7 @@ export function setupMagic(game) {
 
   // 火球爆炸（combat.updateShots 撞到東西時呼叫）
   M.explode = (pos, ex) => {
+    game.react && game.react.at('fire', pos, { r: 3, free: true });
     for (const m of targets(pos, ex.r)) hurt(m, ex.dmg, ex.color);
     game.particles.colorBurst(pos.x, pos.y, pos.z, ex.color, 40, 6, 1.2);
     game.particles.colorBurst(pos.x, pos.y, pos.z, 0xffe080, 20, 3, 0.8);

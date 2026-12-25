@@ -1366,6 +1366,46 @@
     "id": "wire",
     "count": 8
    }
+  },
+  {
+   "ingredients": [
+    "glass",
+    "fire_crystal"
+   ],
+   "result": {
+    "id": "fire_bottle",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "glass",
+    "ice_crystal"
+   ],
+   "result": {
+    "id": "ice_bottle",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "glass",
+    "thunder_crystal"
+   ],
+   "result": {
+    "id": "thunder_bottle",
+    "count": 3
+   }
+  },
+  {
+   "ingredients": [
+    "glass",
+    "snow_block"
+   ],
+   "result": {
+    "id": "water_bottle",
+    "count": 3
+   }
   }
  ],
  "smelting": [

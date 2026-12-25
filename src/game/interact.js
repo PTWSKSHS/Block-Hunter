@@ -204,6 +204,7 @@ export class Interact {
     const s = g.inv.held;
     const it = s && ITEMS[s.id];
     if (!it) return;
+    if (it.bottle) { g.react && g.react.use(); return; }
     if (it.potion) {
       // 魔力藥水
       if (g.player.mana >= g.player.maxMana) { g.hud.toast('魔力已經是滿的'); return; }

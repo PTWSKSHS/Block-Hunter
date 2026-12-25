@@ -4,6 +4,7 @@ import { elementOf, elementColor } from './magic.js';
 import { studyMul } from './research.js';
 import { itemElement, mobElement, matchup, ELEMENTS } from './elements.js';
 import { ITEMS } from './items.js';
+import { B } from '../engine/blocks.js';
 import { wearHeld, gearMult, fineMul } from './repair.js';
 import { NODES } from './growthData.js';
 import { weaponClass, weaponLook } from './weapons.js';
@@ -171,6 +172,7 @@ export class Combat {
     mob.damage(dmg, part, g);
     this.feedback(pt, dmg, cls, mob.isBoss || big);
     if (mu.kind) this.elemFeedback(mu, w, mob, pt);
+    if (g.react && w.weapon) { const el = itemElement(w.it); if (el) g.react.at(el, mob.pos, { mob, power: w.damage * 0.5 }); }   // 元素互動
     if (g.effects) g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : (w.color ? new THREE.Color(w.color).getHex() : 0xffffff), mob.isBoss || !!cls || big);
     if (C && C.stun && mob.alive && Math.random() < C.stun * mul * (gr && gr.has('ha_t2') ? 1.5 : 1)) this.stun(mob, pt);
     this.addUlt(dmg * (mob.isBoss ? 1.3 : 0.8) * (gr ? gr.ultGainMult() : 1));
@@ -247,6 +249,12 @@ export class Combat {
           }
         }
         const wb = !dead && g.world.raycast(s.pos, d, len);
+        // 元素互動：碰到水面、岩漿或方塊
+        const sel = s.explode ? 'fire' : itemElement(s.w.it);
+        if (g.react && sel && !s.touched && !dead) {
+          const lq = g.world.getBlock(Math.floor(s.pos.x), Math.floor(s.pos.y), Math.floor(s.pos.z));
+          if (wb || lq === B.WATER || lq === B.LAVA) { s.touched = true; g.react.at(sel, wb ? s.pos.clone().addScaledVector(d, Math.max(0, wb.dist - 0.1)) : s.pos, { r: s.explode ? 3 : 2.9, power: s.w.damage * 0.5, free: true }); }
+        }
         if (wb && (s.explode || s.element)) {
           // 火球撞牆爆炸、魔力彈撞牆消失
           s.pos.addScaledVector(d, Math.max(0, wb.dist - 0.1));
@@ -266,6 +274,7 @@ export class Combat {
     if (this.cd > 0) return;
     const w = this.weaponInfo();
     if (origin) { this.aimO = origin.clone(); this.aimD = dir.clone(); }
+    if (this.game.react && this.aimD) this.game.react.swing(w, this.aimD);
     if (w.cls && (w.cls.charge || w.cls.ranged)) { if (this.aimO) this.tryAttack(this.aimO, this.aimD, Infinity); return; }
     this.cd = w.speed;
     this.game.hud.swing();

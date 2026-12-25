@@ -52,6 +52,7 @@ export class World {
     this.diffs = diffs || {};
     this.gen = new WorldGen(seed);   // 主執行緒也留一份（查詢生態區、高度用）
     this.chunks = new Map();
+    this.temp = new Map();   // 暫時的方塊（結冰的水面、燒掉的草）：'x,y,z' → { orig, id }，不寫進存檔也不送到線上
     this.inflight = 0;
     this.maxInflight = 3;
     this.viewDist = 4;
@@ -219,12 +220,24 @@ export class World {
     const lx = x - cx * CHUNK_W, lz = z - cz * CHUNK_W;
     const i = (y * CHUNK_W + lz) * CHUNK_W + lx;
     const old = c.data[i];
+    if (this.temp.size) {
+      const t = this.temp.get(x + ',' + y + ',' + z);
+      // 敲掉暫時的冰：變回原本的水；其他改動就以新的方塊為準
+      if (t && !remote && id === B.AIR && t.orig !== B.AIR && BLOCKS[t.orig].liquid) return this.clearTemp(x, y, z);
+      if (t) { this.temp.delete(x + ',' + y + ',' + z); if (old === id) (this.diffs[k] || (this.diffs[k] = {}))[i] = id; }
+    }
     if (old === id) return true;
     c.data[i] = id;
     (this.diffs[k] || (this.diffs[k] = {}))[i] = id;
     this.worker.postMessage({ type: 'set', x, y, z, id });
     if (!remote && this.onLocalSet) this.onLocalSet(k, i, id);   // 線上世界：把自己的改動送出去
-    // 重新產生網格：本身優先，再看鄰居
+    this.remeshAround(c, lx, lz, old, id);
+    return true;
+  }
+
+  // 重新產生網格：本身優先，再看鄰居
+  remeshAround(c, lx, lz, old, id) {
+    const { cx, cz } = c;
     this.remesh(c);
     const lightChange = LIGHT[old] || LIGHT[id];
     const reach = lightChange ? 14 : 1;
@@ -237,7 +250,31 @@ export class World {
         if (n && n.data) this.remesh(n);
       }
     }
+  }
+
+  // 暫時換掉一格（只在這台裝置、不進存檔）；clearTemp 換回原本的
+  setTemp(x, y, z, id) {
+    const orig = this.getBlock(x, y, z), k = x + ',' + y + ',' + z;
+    if (orig < 0 || y < 0 || y >= CHUNK_H || orig === id) return false;
+    if (!this.temp.has(k)) this.temp.set(k, { orig, id }); else this.temp.get(k).id = id;
+    this.putRaw(x, y, z, id);
     return true;
+  }
+  clearTemp(x, y, z) {
+    const k = x + ',' + y + ',' + z, t = this.temp.get(k);
+    if (!t) return false;
+    this.temp.delete(k);
+    this.putRaw(x, y, z, t.orig);
+    return true;
+  }
+  putRaw(x, y, z, id) {
+    this.worker.postMessage({ type: 'set', x, y, z, id });
+    const cx = Math.floor(x / CHUNK_W), cz = Math.floor(z / CHUNK_W), c = this.chunks.get(ckey(cx, cz));
+    if (!c || !c.data) return;
+    const lx = x - cx * CHUNK_W, lz = z - cz * CHUNK_W, i = (y * CHUNK_W + lz) * CHUNK_W + lx, old = c.data[i];
+    if (old === id) return;
+    c.data[i] = id;
+    this.remeshAround(c, lx, lz, old, id);
   }
 
   // 線上世界：別人改的方塊。chunk 已載入就照常更新網格，沒載入就只記下差異

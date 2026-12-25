@@ -1700,6 +1700,50 @@
    "as": [
     "charm_light"
    ]
+  },
+  {
+   "id": "fire_bottle",
+   "name": "火焰瓶",
+   "type": "bottle",
+   "bottle": "fire",
+   "icon": {
+    "shape": "potion",
+    "color": "#ff6a20"
+   },
+   "desc": "拿在手上按「使用」丟出去"
+  },
+  {
+   "id": "ice_bottle",
+   "name": "冰霜瓶",
+   "type": "bottle",
+   "bottle": "ice",
+   "icon": {
+    "shape": "potion",
+    "color": "#bff4ff"
+   },
+   "desc": "拿在手上按「使用」丟出去"
+  },
+  {
+   "id": "thunder_bottle",
+   "name": "雷電瓶",
+   "type": "bottle",
+   "bottle": "thunder",
+   "icon": {
+    "shape": "potion",
+    "color": "#ffe14a"
+   },
+   "desc": "拿在手上按「使用」丟出去"
+  },
+  {
+   "id": "water_bottle",
+   "name": "清水瓶",
+   "type": "bottle",
+   "bottle": "water",
+   "icon": {
+    "shape": "potion",
+    "color": "#4aa0ff"
+   },
+   "desc": "拿在手上按「使用」丟出去"
   }
  ]
 }

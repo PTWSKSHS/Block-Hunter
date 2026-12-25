@@ -112,6 +112,8 @@ export function setupFarming(game) {
     splash(x, y, z);
   }
 
+  F.wet = water;   // 元素互動：清水瓶、水屬性攻擊可以澆田
+
   function till(hit, tool) {
     let { x, y, z } = hit;
     if (BLOCKS[hit.id].plant) y--;
