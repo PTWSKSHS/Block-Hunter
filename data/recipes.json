@@ -1512,6 +1512,56 @@
     "frost_wing": 4,
     "iron_ingot": 2
    }
+  },
+  {
+   "result": {
+    "id": "charm_rage",
+    "count": 1
+   },
+   "needs": {
+    "rage_crystal": 3,
+    "diamond": 1
+   }
+  },
+  {
+   "result": {
+    "id": "charm_tundra",
+    "count": 1
+   },
+   "needs": {
+    "tundra_crystal": 3,
+    "diamond": 1
+   }
+  },
+  {
+   "result": {
+    "id": "charm_magma",
+    "count": 1
+   },
+   "needs": {
+    "magma_crystal": 3,
+    "diamond": 1
+   }
+  },
+  {
+   "result": {
+    "id": "charm_storm",
+    "count": 1
+   },
+   "needs": {
+    "storm_crystal": 3,
+    "diamond": 1
+   }
+  },
+  {
+   "result": {
+    "id": "charm_shade",
+    "count": 1
+   },
+   "needs": {
+    "shade_crystal": 3,
+    "diamond": 1
+   }
   }
  ],
  "_套裝效果": {

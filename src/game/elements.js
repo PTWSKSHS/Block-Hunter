@@ -50,6 +50,7 @@ const MOB_ELEMENT = {
 };
 export function mobElement(mob) {
   if (!mob) return null;
+  if (mob.variantEl) return mob.variantEl;      // 強化個體的屬性跟平常不一樣
   return norm(MOB_ELEMENT[mob.key]) || norm(mob.def && mob.def.element) || null;
 }
 export function keyElement(key, def) { return norm(MOB_ELEMENT[key]) || norm(def && def.element); }

@@ -1,4 +1,5 @@
 // 魔物研究度：同一種魔物打倒越多次，圖鑑記得越清楚；研究滿了還有加成
+import { VARIANTS } from './variants.js';
 import { esc } from '../ui/panel.js';
 import { ITEMS } from './items.js';
 import { iconURL } from '../ui/icons.js';
@@ -89,7 +90,8 @@ export function studyPage(game, body, info) {
     return F.show === 'all' || (F.show === 'seen' ? seen : F.show === 'todo' ? seen && lv < STUDY_MAX : F.show === 'done' ? lv >= STUDY_MAX : !seen);
   });
   const met = all.filter(([k]) => S.seen[k] || S.kills[k]).length;
-  body.innerHTML = `<p>遇過 ${met} / ${all.length} 種，研究完成 ${masteredCount(game)} 種。打倒越多次，知道得越多。</p>
+  const vs = S.variants || {};
+  body.innerHTML = `<p>💠 強化個體：${Object.entries(VARIANTS).map(([k, v]) => `${v.name} ${vs[k] || 0}`).join('　')}<br><span class="muted">打倒過的大型魔物再次出現時，有機會變成強化個體：更壯、更快、會多兩招，屬性也會改變。</span></p><p>遇過 ${met} / ${all.length} 種，研究完成 ${masteredCount(game)} 種。打倒越多次，知道得越多。</p>
     <div class="st-filter">${sel('show', [['seen', '遇過的'], ['todo', '研究中'], ['done', '研究完成'], ['new', '還沒遇過'], ['all', '全部']])}
     ${sel('kind', [['all', '大型＋小型'], ['large', '大型魔物'], ['small', '小型魔物']])}
     ${sel('biome', [['all', '全部區域'], ...BIOME_NAMES.map((n, i) => [String(i), n])])}</div>`

@@ -44,6 +44,11 @@ export const CHARMS = {
   charm_mine: { name: '礦工護符', desc: '挖掘速度提升 25%' },
   charm_wise: { name: '學者護符', desc: '答對題目得到的經驗值 +50%' },
   charm_wind: { name: '疾風護符', desc: '體力回復速度提升 30%' },
+  charm_rage: { name: '狂暴護符', desc: '攻擊力 +12%' },
+  charm_tundra: { name: '冰原護符', desc: '防禦 +6%，在雪原冰峰體力回復也比較快' },
+  charm_magma: { name: '熔岩護符', desc: '攻擊力 +8%，岩漿的灼傷也比較輕' },
+  charm_storm: { name: '雷霆護符', desc: '攻擊力 +5%、生命上限 +2，體力回復速度提升 30%' },
+  charm_shade: { name: '暗影護符', desc: '生命上限 +4，夜晚看得比較清楚' },
 };
 export const CHARM_SLOTS = 2;
 

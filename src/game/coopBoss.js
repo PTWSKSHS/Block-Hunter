@@ -5,6 +5,8 @@
 //   b ：只有「隊長」才送：頭目狀態 { i, hp, x, y, z, yw, s: 狀態, e: 生氣, dead }
 // 同一隻頭目旁邊 uid 最小的人當隊長：只有隊長跑魔物 AI，隊員的頭目跟著隊長的畫面動；
 // 隊員打的傷害由隊長加總；頭目倒下時每個人都在自己身邊拿到素材堆（各自剝取＝分享素材）
+import { setVariant } from './variants.js';
+
 export function setupCoopBoss(game) {
   const net = new Map();          // uid → 最近一次的 online 資料
   let myDmg = { i: '', n: 0 };
@@ -88,7 +90,7 @@ export function setupCoopBoss(game) {
     const b = game.boss;
     const out = { bn: b && b.alive ? b.key : '', bd: myDmg };
     if (b && b.alive && !b.puppet) {
-      out.b = { i: b.coopId, ls: myLs, hp: Math.round(b.hp * 10) / 10, x: +b.pos.x.toFixed(2), y: +b.pos.y.toFixed(2), z: +b.pos.z.toFixed(2), yw: +b.yaw.toFixed(2), s: b.state, e: b.enraged ? 1 : 0, dead: 0 };
+      out.b = { i: b.coopId, ls: myLs, v: b.variant || '', hp: Math.round(b.hp * 10) / 10, x: +b.pos.x.toFixed(2), y: +b.pos.y.toFixed(2), z: +b.pos.z.toFixed(2), yw: +b.yaw.toFixed(2), s: b.state, e: b.enraged ? 1 : 0, dead: 0 };
     } else if (lastB && lastB.dead) out.b = lastB;
     else out.b = null;
     return out;
@@ -133,6 +135,7 @@ export function setupCoopBoss(game) {
       if (!b.puppet) { b.puppet = true; game.hud.toast(`和隊友一起打${b.name}！`, 'good'); }
       b.coopId = L.i;
       b.netT = L;
+      setVariant(b, L.v || null);      // 強化個體以隊長為準
       if (!L.dead) {
         b.hp = Math.min(b.maxHp, Math.max(1, L.hp));
         if (L.e && !b.enraged) b.onHurt && b.onHurt(0, 'body');

@@ -11,7 +11,7 @@ import { B, SEA_LEVEL } from '../engine/blocks.js';
 import { buildModel } from './creatures.js';
 
 export const ATTACK_TYPES = ['bite', 'slam', 'stomp', 'tailSwipe', 'charge', 'leap', 'projectile', 'breath', 'rain', 'roar', 'summon'];
-export const ELEMENT_COLOR = { none: 0xffd080, rock: 0x8a8a80, ice: 0x9fe8ff, fire: 0xff6020, thunder: 0xffe040, poison: 0x80d040, water: 0x4aa0ff, light: 0xfff6c0 };
+export const ELEMENT_COLOR = { none: 0xffd080, rock: 0x8a8a80, ice: 0x9fe8ff, fire: 0xff6020, thunder: 0xffe040, poison: 0x80d040, water: 0x4aa0ff, light: 0xfff6c0, dark: 0x8a5ad0 };
 export { BIOME_ID as BIOME_NUM } from '../engine/worldgen.js';
 import { BIOME_ID as BIOME_NUM } from '../engine/worldgen.js';
 const _v = new THREE.Vector3();
@@ -72,7 +72,7 @@ export class BigMonster extends Mob {
     this.height = (m.height || 3.2) * this.S;
     this.baseColors = this.hittables.map((h) => h.material.color.clone());
     this.attacks = (def.attacks || []).filter((a) => ATTACK_TYPES.includes(a.type));
-    this.elemColor = ELEMENT_COLOR[def.element] || ELEMENT_COLOR.none;
+    this.useElementColor();
     this.flyH = 0;
   }
 
@@ -81,6 +81,8 @@ export class BigMonster extends Mob {
     this.anims = buildModel(this, this.def, this.root);
     for (const h of this.hittables) if (h.userData.emissive && /^eye/i.test(h.userData.id || '')) this.eyeMats.push(h.material);
   }
+
+  useElementColor() { this.elemColor = ELEMENT_COLOR[this.def.element] || ELEMENT_COLOR.none; }
 
   get speedMul() { return this.enraged ? 1.35 : 1; }
   get windMul() { return this.enraged ? 0.75 : 1; }
@@ -651,6 +653,7 @@ export class BigMonster extends Mob {
       }
     }
     if (this.state !== 'wind' && this.state !== 'recover' && this.state !== 'sleep') this.eyes(this.enraged ? 0xff5000 : 0xffc800);
+    if (this.aura) this.aura.rotation.y += dt * 1.2;
     this.walkT += dt * speed * 1.6;
     this.moveBig(dt, wx, wz);
     this.animate(dt, speed);

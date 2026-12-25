@@ -56,6 +56,8 @@ export const ACHIEVEMENTS = [
   { id: 'raid1', name: '村莊守護者', desc: '守住一次魔物夜襲' },
   { id: 'raid5', name: '青苔村的盾牌', desc: '守住 5 次魔物夜襲' },
   { id: 'raidp', name: '滴水不漏', desc: '夜襲時廣場完全沒被碰到' },
+  { id: 'variant1', name: '挑戰強者', desc: '打倒一隻強化個體' },
+  { id: 'variant5', name: '強者全制霸', desc: '五種強化個體都打倒過' },
   { id: 'study1', name: '第一份研究', desc: '把一種魔物的研究度練滿' },
   { id: 'study10', name: '魔物學者', desc: '把 10 種魔物的研究度練滿' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },

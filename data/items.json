@@ -1582,6 +1582,124 @@
     "color": "#8d939e"
    },
    "desc": "拿在手上對著鐵軌道按「使用」就坐上去：前進加速、後退煞車，按跳躍下車"
+  },
+  {
+   "id": "rage_crystal",
+   "name": "狂暴結晶",
+   "type": "material",
+   "icon": {
+    "shape": "gem",
+    "color": "#ff4a4a"
+   }
+  },
+  {
+   "id": "charm_rage",
+   "name": "狂暴護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#ff4a4a"
+   },
+   "bonus": {
+    "attack": 0.12
+   }
+  },
+  {
+   "id": "tundra_crystal",
+   "name": "冰原結晶",
+   "type": "material",
+   "icon": {
+    "shape": "gem",
+    "color": "#9fe8ff"
+   }
+  },
+  {
+   "id": "charm_tundra",
+   "name": "冰原護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#9fe8ff"
+   },
+   "bonus": {
+    "defense": 0.06
+   },
+   "as": [
+    "charm_cold"
+   ]
+  },
+  {
+   "id": "magma_crystal",
+   "name": "熔岩結晶",
+   "type": "material",
+   "icon": {
+    "shape": "gem",
+    "color": "#ff8030"
+   }
+  },
+  {
+   "id": "charm_magma",
+   "name": "熔岩護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#ff8030"
+   },
+   "bonus": {
+    "attack": 0.08
+   },
+   "as": [
+    "charm_heat"
+   ]
+  },
+  {
+   "id": "storm_crystal",
+   "name": "雷霆結晶",
+   "type": "material",
+   "icon": {
+    "shape": "gem",
+    "color": "#ffe040"
+   }
+  },
+  {
+   "id": "charm_storm",
+   "name": "雷霆護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#ffe040"
+   },
+   "bonus": {
+    "attack": 0.05,
+    "hp": 2
+   },
+   "as": [
+    "charm_wind"
+   ]
+  },
+  {
+   "id": "shade_crystal",
+   "name": "暗影結晶",
+   "type": "material",
+   "icon": {
+    "shape": "gem",
+    "color": "#9a5ae0"
+   }
+  },
+  {
+   "id": "charm_shade",
+   "name": "暗影護符",
+   "type": "charm",
+   "icon": {
+    "shape": "charm",
+    "color": "#9a5ae0"
+   },
+   "bonus": {
+    "hp": 4
+   },
+   "as": [
+    "charm_light"
+   ]
   }
  ]
 }

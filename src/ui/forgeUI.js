@@ -7,6 +7,7 @@ import { RECIPES } from '../game/crafting.js';
 import { enhanceHTML, doEnhance } from './growthUI.js';
 import { hammerGame } from './hammerGame.js';
 import { fineMul, fineName } from '../game/repair.js';
+import { refineList, refineCost, canRefine, doRefine, crystalCount } from '../game/variants.js';
 import { WEAPON_CLASSES } from '../game/weapons.js';
 import { repairList, repairCost, canRepair, doRepair, isBroken, gearLeft } from '../game/repair.js';
 
@@ -31,9 +32,9 @@ const kindOf = (it) => (it && it.weapon && it.weapon.kind) || 'sword';
 
 export function openForge(game, first = 1) {
   const p = openPanel(`<h2>⚒ 鍛造台</h2><p class="muted">用魔物素材和礦石打造裝備。打造時會出一題，再玩敲打小遊戲：做好其中一樣是 <b style="color:#ffd84a">★精良</b>（能力 +10%），兩樣都做好是 <b style="color:#ff9ad8">★傳說</b>（能力 +20%），都沒做好也照樣打造。打造好的防具，到背包（E）把它放進裝備欄就能穿上。</p>
-    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理裝備</button></div>
+    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理裝備</button><button class="btn small gray" id="fgT4">💠 重煉裝備</button></div>
     <div id="fgFilter" style="max-width:640px;margin:6px 0"></div>
-    <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div id="fgFix" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
+    <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div id="fgFix" style="max-width:640px;display:none"></div><div id="fgRef" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="fgClose">關閉</button></div>`);
   const canMake = (r) => Object.entries(r.needs).every(([id, n]) => game.inv.count(id) >= n);
   // 武器再分種類（單手劍、重戰錘、獵人弓……）
@@ -129,7 +130,23 @@ export function openForge(game, first = 1) {
     box.querySelectorAll('[data-fixicon]').forEach((el) => { const [k, v] = el.dataset.fixicon.split(':'); renderSlot(el, k === 'armor' ? game.inv.armor[v] : game.inv.slots[+v]); });
     box.querySelectorAll('[data-fix]').forEach((b) => b.onclick = () => { doRepair(game, b.dataset.fix); renderFix(); });
   };
+  // 重煉：用強化個體的結晶提升品質
+  const renderRef = () => {
+    const box = p.querySelector('#fgRef'), list = refineList(game.inv), have = crystalCount(game.inv);
+    box.innerHTML = `<p class="muted">用<b>強化個體</b>身上的結晶，把裝備提升成 ★精良（能力 +10%），再提升成 ★傳說（+20%），一定會成功。五種結晶都可以用，會先用數量最多的。打倒過的大型魔物再次出現時，有機會變成強化個體。<br>目前有結晶 <b style="color:#ffd84a">${have}</b> 個</p>`
+      + (list.length ? list.map(([s, i]) => {
+        const c = refineCost(s), ok = canRefine(game.inv, s), g = game.inv.count('gold_coin'), col = (a, b) => (a >= b ? '#8f8' : '#f99');
+        return `<div class="row enh-row"><div class="slot" data-reficon="${i}"></div>
+          <div style="flex:1"><b>${esc(ITEMS[s.id].name)}${s.enh ? ` +${s.enh}` : ''}</b> <span style="color:#ffd84a">${fineName(s) || '普通'} → ${s.fine ? '傳說' : '精良'}</span>
+          <div style="font-size:14px"><span style="color:${col(have, c.n)}">結晶 ${have}/${c.n}</span>、<span style="color:${col(g, c.gold)}">金幣 ${g}/${c.gold}</span></div></div>
+          <button class="btn small ${ok ? 'green' : 'gray'}" data-ref="${i}" ${ok ? '' : 'disabled'}>重煉</button></div>`;
+      }).join('') : '<p class="muted">沒有可以重煉的裝備。</p>');
+    box.querySelectorAll('[data-reficon]').forEach((el) => { const [k, v] = el.dataset.reficon.split(':'); renderSlot(el, k === 'armor' ? game.inv.armor[v] : game.inv.slots[+v]); });
+    box.querySelectorAll('[data-ref]').forEach((b) => b.onclick = () => { doRefine(game, b.dataset.ref); renderRef(); });
+  };
   const tab = (t) => {
+    p.querySelector('#fgT4').className = `btn small ${t === 4 ? 'on' : 'gray'}`;
+    p.querySelector('#fgRef').style.display = t === 4 ? '' : 'none';
     p.querySelector('#fgT3').className = `btn small ${t === 3 ? 'on' : 'gray'}`;
     p.querySelector('#fgFix').style.display = t === 3 ? '' : 'none';
     p.querySelector('#fgTip').textContent = '';
@@ -138,11 +155,12 @@ export function openForge(game, first = 1) {
     p.querySelector('#fgList').style.display = t === 1 ? '' : 'none';
     p.querySelector('#fgFilter').style.display = t === 1 ? '' : 'none';
     p.querySelector('#fgEnh').style.display = t === 2 ? '' : 'none';
-    if (t === 2) renderEnh(); else if (t === 3) renderFix(); else render();
+    if (t === 2) renderEnh(); else if (t === 3) renderFix(); else if (t === 4) renderRef(); else render();
   };
   p.querySelector('#fgT1').onclick = () => tab(1);
   p.querySelector('#fgT2').onclick = () => tab(2);
   p.querySelector('#fgT3').onclick = () => tab(3);
+  p.querySelector('#fgT4').onclick = () => tab(4);
   renderFilter();
   tab(first);
   p.querySelector('#fgClose').onclick = () => p.close();

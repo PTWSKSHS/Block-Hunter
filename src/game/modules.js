@@ -19,6 +19,7 @@ import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
 import { mastered } from './research.js';
 import { setupRaid } from './raid.js';
+import { variantOf, setVariant, variantDefeated } from './variants.js';
 import { setupTower } from './tower.js';
 import { setupCircuit } from './circuit.js';
 import { setupCart } from './cart.js';
@@ -52,7 +53,7 @@ import { setupFishing } from './fishing.js';
 import { setupTreasure } from './treasure.js';
 import { setupBlueprint } from './blueprint.js';
 import { setupFarming } from './farming.js';
-import { buildMaterialElements } from './elements.js';
+import { buildMaterialElements, ELEMENTS } from './elements.js';
 
 export async function setupModules(game) {
   // 事件：給劇情任務、料理等模組訂閱（kill／collect／craft／answer／level／biome）
@@ -204,6 +205,7 @@ export async function setupModules(game) {
     game.carcasses.push(new Carcass(game, boss.def, boss.pos.clone()));
     game.hud.toast(`打倒了${boss.name}！靠近發光的素材堆按「使用」來剝取素材`, 'big');
     game.stats && game.stats.bossDefeated && game.stats.bossDefeated(boss.key);
+    if (boss.variant) variantDefeated(game, boss);
     if (game.growth) { game.growth.onBoss(); const c = game.carcasses[game.carcasses.length - 1]; c.left += game.growth.extraCarves() + (mastered(game, boss.key) ? 1 : 0); }
     game.boss = null;
     game.autoSave();
@@ -363,6 +365,7 @@ function updateBoss(game, monsters, dt) {
       const y = n.water ? SEA_LEVEL : game.world.surfaceY(Math.floor(n.x), Math.floor(n.z));
       if (y <= 0) continue;
       const b = n.key === 'mossbeast' ? new MossBeast(game, n.def, n) : new BigMonster(game, n.def, n.key, n);
+      setVariant(b, variantOf(game, n.key, n.def));
       game.boss = game.mobs.add(b);
       b.pos.set(n.x, y, n.z);
       game.bossHinted = false;
@@ -377,7 +380,7 @@ function updateBoss(game, monsters, dt) {
   }
   if (game.boss && !game.bossHinted && game.boss.pos.distanceTo(p) < 50) {
     game.bossHinted = true;
-    game.hud.toast(`地面在震動……附近有大型魔物「${game.boss.name}」！`, 'warn');
+    game.hud.toast(`地面在震動……附近有${game.boss.variant ? '強化個體' : '大型魔物'}「${game.boss.name}」！${game.boss.variantEl ? `屬性變成${ELEMENTS[game.boss.variantEl].icon}${ELEMENTS[game.boss.variantEl].name}` : ''}`, 'warn');
   }
   // 魔物血條
   const bar = document.getElementById('bossBar');
