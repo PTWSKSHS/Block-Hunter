@@ -375,6 +375,16 @@ body.touch #skillBar { bottom: auto; top: 330px; left: 8px; flex-direction: colu
 /* 藏寶圖 */
 .tm-wrap { display: flex; flex-wrap: wrap; gap: 14px; max-width: 780px; }
 .tm-wrap canvas { width: 440px; max-width: 100%; flex: 0 1 440px; align-self: flex-start; border: 4px solid #7a5a30; border-radius: 6px; }
+.tb-slab { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 760px; background: #4a463c; padding: 8px; border-radius: 6px; margin: 8px 0; }
+.tb-tile { background: linear-gradient(160deg, #a39c86, #837c69); color: #1e1a12; font-size: 18px; line-height: 1.55; padding: 12px 14px; border: 3px solid #5e594b; border-radius: 4px; }
+.tb-tile[data-i] { cursor: pointer; min-height: 56px; }
+.tb-tile.sel { border-color: #ffd84a; background: #c9bf9c; }
+.tb-tile.ok { border-color: #4fc36a; cursor: default; }
+.tb-slab.whole { display: block; background: linear-gradient(160deg, #a39c86, #837c69); padding: 14px 20px; }
+.tb-slab.whole p { color: #1e1a12; font-size: 19px; line-height: 1.7; margin: 0 0 8px; }
+.tb-words { color: #cfe8f8; line-height: 1.7; }
+.tb-msg { color: #ffe08a; min-height: 1.5em; }
+@media (max-width: 640px) { .tb-slab { grid-template-columns: 1fr; } .tb-tile { font-size: 16px; padding: 9px 11px; } }
 .tm-side { flex: 1 1 240px; font-size: 17px; }
 .tm-side p { margin: 0 0 10px; }
 .tm-clue { font-size: 21px; font-weight: bold; color: #ffe08a; line-height: 1.5; }

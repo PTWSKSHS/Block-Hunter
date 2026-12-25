@@ -31,12 +31,13 @@ export async function setupCards(game) {
   function active() {
     const inv = game.inv, h = inv.held, hc = h && ITEMS[h.id] && ITEMS[h.id].weapon ? cardsOf(h) : [];
     const list = [...hc]; for (const s of Object.values(inv.armor)) list.push(...cardsOf(s));
-    const key = list.map((c) => c.k + (c.p || '')).join();
+    const key = list.map((c) => c.k + (c.p || '')).join() + '|' + (C.bonus ? C.bonus.length : 0);
     if (key === cacheKey) return cache;
     const sum = {};
     for (const c of list) addFx(sum, cards[c.k].fx, c.p ? POLISH : 1);
     const on = new Set(list.map((c) => c.k)); sum.sets = [];
     for (const t of sets) if (t.cards.every((k) => on.has(k))) { sum.sets.push(t.id); addFx(sum, t.fx); }
+    for (const fx of C.bonus || []) addFx(sum, fx);          // 石板祝福（tablets.js）
     cacheKey = key; cache = sum;
     return sum;
   }

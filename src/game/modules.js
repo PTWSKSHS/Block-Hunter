@@ -55,6 +55,7 @@ import { setupVillageBuild } from './villageBuild.js';
 import { setupTemple } from './temple.js';
 import { setupFishing } from './fishing.js';
 import { setupTreasure } from './treasure.js';
+import { setupTablets } from './tablets.js';
 import { setupBlueprint } from './blueprint.js';
 import { setupFarming } from './farming.js';
 import { buildMaterialElements, ELEMENTS } from './elements.js';
@@ -337,6 +338,7 @@ export async function setupModules(game) {
   setupRecords(game);
   setupLooks(game);
   await setupCards(game);
+  await setupTablets(game);
   setupReact(game);
   setupCircuit(game);
   setupCart(game);

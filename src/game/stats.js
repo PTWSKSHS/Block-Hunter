@@ -66,6 +66,10 @@ export const ACHIEVEMENTS = [
   { id: 'cardb', name: '巨獸之卡', desc: '得到大型魔物的卡片' },
   { id: 'cards', name: '卡片搭配家', desc: '發動一種卡片組合效果' },
   { id: 'card20', name: '卡片收藏家', desc: '收集 20 種魔物卡片' },
+  { id: 'tablet1', name: '神祕碎片', desc: '找到第一片石板碎片' },
+  { id: 'tablet', name: '解讀古文', desc: '拼好並解開一塊石板' },
+  { id: 'tablets', name: '古史學者', desc: '解開八個地區的石板' },
+  { id: 'tabletf', name: '最後的石板', desc: '解開最後一塊石板' },
   { id: 'record1', name: '超越自己', desc: '打破自己的討伐或賽道紀錄' },
   { id: 'race1', name: '站上跑道', desc: '跑完一次競速賽道' },
   { id: 'raceg', name: '風之跑者', desc: '拿到一面賽道金牌' },
@@ -196,7 +200,7 @@ export function openDex(game, first) {
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="dxClose">關閉</button></div>`);
   const S = game.stats.d;
   const render = () => {
-    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', friend: '村民', study: '學習成績', card: '卡片', record: '紀錄', ach: '成就' };
+    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', friend: '村民', study: '學習成績', card: '卡片', tablet: '石板', record: '紀錄', ach: '成就' };
     p.querySelector('#dxTabs').innerHTML = Object.entries(tabs).map(([k, v]) => `<button class="btn small ${tab === k ? 'on' : 'gray'}" data-t="${k}">${v}</button>`).join('');
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
     const body = p.querySelector('#dxBody');
@@ -223,6 +227,8 @@ export function openDex(game, first) {
       body.innerHTML = game.friends.dexHTML();
     } else if (tab === 'card') {
       game.cards.dex(body);
+    } else if (tab === 'tablet') {
+      game.tablets.dex(body, () => p.close());
     } else if (tab === 'record') {
       body.innerHTML = game.records.html();
     } else if (tab === 'study') {

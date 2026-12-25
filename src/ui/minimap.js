@@ -245,6 +245,8 @@ export function setupMinimap(game) {
     const tm = game.treasure && game.treasure.mapMark();
     if (game.wrongChest) for (const c of game.wrongChest.marks()) mark(c.x + 0.5, c.z + 0.5, '📕', big ? c.name : '');
     if (game.festival) for (const c of game.festival.marks()) mark(c.x, c.z, c.icon, big ? c.name : '');
+    const tb = game.tablets && game.tablets.mapMark();
+    if (tb) mark(tb.x + 0.5, tb.z + 0.5, '🧩', big ? '石板碎片' : '');
     if (tm) mark(tm.x + 0.5, tm.z + 0.5, '📜', big ? '藏寶圖起點' : '');
     if (game.shopPos) mark(game.shopPos.x + 0.5, game.shopPos.z + 0.5, '🏪', big ? '雜貨攤' : '');
     // 大型魔物巢穴與重生倒數
