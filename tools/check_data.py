@@ -1137,6 +1137,66 @@ def check_cards():
     print(f'cards OK: total={len(cards)}, sets={len(sets)}, tradeoffs={tradeoff_count}')
 
 
+def check_tablets():
+    path = os.path.join(ROOT, 'data', 'tablets.json')
+    assert os.path.exists(path), '缺少 data/tablets.json'
+    data = json.load(open(path, encoding='utf-8'))
+    tablets = data.get('tablets', [])
+    assert len(tablets) == 8, f'tablets 數量應為 8，目前 {len(tablets)}'
+    expected_ids = {'grass', 'snow', 'lava', 'cave', 'forest', 'desert', 'coast', 'swamp'}
+    seen_ids = set()
+    seen_regions = set()
+
+    def _check_one(t, label):
+        title = t.get('title', '')
+        assert 4 <= len(title) <= 8, f'{label} title「{title}」長度({len(title)}) 須在 4~8'
+        lines = t.get('lines', [])
+        assert len(lines) == 6, f'{label} lines 數量({len(lines)}) 必須剛好 6 段'
+        for idx, ln in enumerate(lines, 1):
+            assert 20 <= len(ln) <= 45, f'{label} 第 {idx} 段字數({len(ln)}) 須在 20~45：{ln}'
+        full_txt = ''.join(lines)
+        words = t.get('words', [])
+        assert 2 <= len(words) <= 3, f'{label} words 數量({len(words)}) 須為 2~3 個'
+        for w in words:
+            assert isinstance(w, list) and len(w) == 2 and w[0] and w[1], f'{label} words 格式錯誤：{w}'
+            assert w[0] in full_txt, f'{label} 詞語「{w[0]}」未出現在文章內'
+        qs = t.get('questions', [])
+        assert len(qs) == 3, f'{label} questions 數量({len(qs)}) 必須剛好 3 題'
+        for qi, q in enumerate(qs, 1):
+            assert q.get('type') == 'choice', f'{label} Q{qi} type 須為 choice'
+            opts = q.get('options', [])
+            assert len(opts) == 4 and len(set(opts)) == 4, f'{label} Q{qi} 須有 4 個不重複選項'
+            ans = q.get('answer')
+            assert isinstance(ans, int) and 0 <= ans <= 3, f'{label} Q{qi} answer({ans}) 須為 0~3'
+            assert q.get('explain', '').strip(), f'{label} Q{qi} 缺少 explain'
+
+    for t in tablets:
+        tid = t.get('id', '')
+        reg = t.get('region')
+        assert tid in expected_ids and tid not in seen_ids, f'無效或重複的石板 id: {tid}'
+        assert isinstance(reg, int) and 0 <= reg <= 7 and reg not in seen_regions, f'石板 {tid} region({reg}) 錯誤或重複'
+        seen_ids.add(tid)
+        seen_regions.add(reg)
+        _check_one(t, f'tablet:{tid}')
+
+    final = data.get('final')
+    assert isinstance(final, dict), '缺少 final 最後一塊石板'
+    _check_one(final, 'tablet:final')
+
+    # 檢查 data/ 下所有文字檔案不可出現「着」「裏」
+    data_dir = os.path.join(ROOT, 'data')
+    for dp, _, fns in os.walk(data_dir):
+        for fn in fns:
+            if not fn.endswith(('.json', '.js')):
+                continue
+            fp = os.path.join(dp, fn)
+            txt = open(fp, encoding='utf-8').read()
+            for bad_ch in ('着', '裏'):
+                assert bad_ch not in txt, f'{os.path.relpath(fp, ROOT)} 含有禁用字「{bad_ch}」'
+
+    print(f'tablets OK: 8 regions + final, 0 non-TW chars in data/')
+
+
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     extra_items, extra_monsters = load_extra_story_ids()
@@ -1149,6 +1209,7 @@ if __name__ == '__main__':
     check_villagers()
     check_festivals(items | set(new_item_map.keys()) | cook_ings)
     check_cards()
+    check_tablets()
     check_questions()
     for iid, it in new_item_map.items():
         c_cnt = len(craft_targets.get(iid, set()))
