@@ -806,6 +806,100 @@ def check_villagers():
     print(f'villagers OK: {len(names)} names, {len(req_roles)} roles, {len(english)} english sentences')
 
 
+def check_festivals(known_items):
+    fpath = os.path.join(ROOT, 'data', 'festivals.json')
+    if not os.path.exists(fpath):
+        print('festivals.json 尚未建立，略過檢查')
+        return
+    data = json.load(open(fpath, encoding='utf-8'))
+    fests = data.get('festivals', {})
+    assert 'xmas' in fests and 'newyear' in fests, '缺少 xmas 或 newyear'
+
+    valid_charms = {
+        'charm_heal', 'charm_mine', 'charm_wise', 'charm_wind',
+        'charm_cold', 'charm_heat', 'charm_light', 'charm_guard', 'charm_thorn',
+    }
+    valid_elements = {'fire', 'water', 'wood', 'earth', 'wind', 'thunder', 'ice', 'light', 'dark'}
+    valid_anims = {'none', 'legSwing', 'wingFlap', 'bob', 'tailWag', 'headLook'}
+    valid_shapes_3d = {'box', 'sphere', 'cylinder', 'cone'}
+    flyer_required = {'easter', 'children', 'dragon', 'moon', 'halloween', 'thanks'}
+    weapon_kinds_seen = set()
+    fest_item_ids = set()
+
+    for fid, f in fests.items():
+        assert isinstance(f.get('story'), str) and f['story'].strip(), f'{fid} 缺少 story'
+        br = f.get('bring', {})
+        assert br.get('text') and len(br.get('items', [])) == 2, f'{fid} bring 須含 text 與 2 種材料'
+        for bid, bcnt in br['items']:
+            assert bid in known_items or (fid == 'xmas' and bid in ('planks', 'torch')), f'{fid} bring 材料未知：{bid}'
+            assert 4 <= bcnt <= 12, f'{fid} bring {bid} 數量({bcnt})須在 4~12'
+
+        lines = f.get('lines', [])
+        assert 4 <= len(lines) <= 6, f'{fid} lines({len(lines)}) 須為 4~6 句'
+        for ln in lines:
+            assert 1 <= len(ln) <= 30, f'{fid} 台詞字數({len(ln)})超過 30：{ln}'
+
+        qs = f.get('questions', [])
+        min_q = 6 if fid == 'newyear' else 7
+        assert len(qs) >= min_q, f'{fid} questions({len(qs)}) 少於 {min_q} 題'
+        for idx, q in enumerate(qs):
+            opts = q.get('options', [])
+            assert len(opts) == 4 and len(set(opts)) == 4, f'{fid} Q{idx+1} 選項須 4 個且不重複'
+            assert isinstance(q.get('answer'), int) and 0 <= q['answer'] < 4, f'{fid} Q{idx+1} answer 錯誤'
+            assert q.get('explain', '').strip(), f'{fid} Q{idx+1} 缺少 explain'
+
+        f_items = {it['id']: it for it in f.get('items', [])}
+        for iid, it in f_items.items():
+            assert iid not in known_items and iid not in fest_item_ids, f'{fid} 物品 id 重複或已存在：{iid}'
+            fest_item_ids.add(iid)
+
+        food_id = f.get('food')
+        assert food_id in f_items and f_items[food_id].get('food') == 5, f'{fid} food({food_id}) 未定義或 food!=5'
+        charm_id = f.get('charm')
+        assert charm_id in f_items, f'{fid} charm({charm_id}) 未定義'
+        ch = f_items[charm_id]
+        assert len(ch.get('name', '')) == 4, f'{fid} charm 名稱須四個字'
+        assert 1 <= len(ch.get('as', [])) <= 2 and all(a in valid_charms for a in ch.get('as', [])), f'{fid} charm.as 錯誤'
+        c_bonus = ch.get('bonus', {})
+        assert len(c_bonus) <= 1, f'{fid} charm.bonus 最多 1 項'
+        for bk, bv in c_bonus.items():
+            lim = {'hp': 4, 'attack': 0.05, 'defense': 0.04}.get(bk, 0)
+            assert 0 < bv <= lim, f'{fid} charm.bonus.{bk}({bv}) 超過 {lim}'
+
+        specs = f.get('specials', [])
+        assert len(specs) == 2 and all(s in f_items for s in specs), f'{fid} specials 須有 2 件且皆已定義'
+        w_it = f_items[specs[0]]
+        assert w_it.get('type') == 'weapon', f'{fid} specials[0] 須為武器'
+        wk = w_it.get('weapon', {}).get('kind')
+        assert wk not in weapon_kinds_seen, f'{fid} 武器類別 {wk} 與其他節日重複'
+        weapon_kinds_seen.add(wk)
+        if fid not in ('xmas', 'newyear'):
+            w_req = (w_it.get('weapon') or {}).get('req', {}).get('level', 0)
+            assert 5 <= w_req <= 10, f'{fid} 武器 req.level({w_req}) 須在 5~10'
+            assert (w_it.get('weapon') or {}).get('model'), f'{fid} 武器須有自訂 model'
+            assert (w_it.get('weapon') or {}).get('element') in valid_elements, f'{fid} 武器 element 錯誤'
+
+        a_it = f_items[specs[1]]
+        assert a_it.get('type') in ('armor', 'shield'), f'{fid} specials[1] 須為頭盔或盾牌'
+        assert 0 < a_it.get('armor', 0) <= 0.09, f'{fid} 第二件裝備防禦({a_it.get("armor")}) 超過 0.09'
+        a_bonus = a_it.get('bonus', {})
+        assert len(a_bonus) <= 1, f'{fid} 第二件裝備 bonus 最多 1 項'
+        for bk, bv in a_bonus.items():
+            lim = {'hp': 4, 'attack': 0.05, 'defense': 0.04}.get(bk, 0)
+            assert 0 < bv <= lim, f'{fid} 第二件裝備 bonus.{bk}({bv}) 超過 {lim}'
+
+        if fid in flyer_required:
+            assert f.get('team', '').strip(), f'{fid} 缺少 team 飛行隊名稱'
+            fparts = (f.get('flyer') or {}).get('parts', [])
+            assert 1 <= len(fparts) <= 60, f'{fid} flyer.parts({len(fparts)}) 須在 1~60'
+            for fp in fparts:
+                assert re.match(r'^#[0-9a-fA-F]{6}$', fp.get('color', '')), f'{fid}.flyer.{fp.get("id")} color 錯誤'
+                assert fp.get('anim', 'none') in valid_anims, f'{fid}.flyer.{fp.get("id")} anim 錯誤'
+                assert fp.get('shape', 'box') in valid_shapes_3d, f'{fid}.flyer.{fp.get("id")} shape 錯誤'
+
+    print(f'festivals OK: {len(fests)} festivals ({", ".join(fests.keys())})')
+
+
 def check_questions():
     qdir = os.path.join(ROOT, 'data', 'questions')
     old_6a_total = 0
@@ -888,6 +982,7 @@ if __name__ == '__main__':
     cook_ings = {x['id'] for x in json.load(open(os.path.join(ROOT, 'data', 'cooking.json'), encoding='utf-8')).get('newIngredients', [])}
     check_plants(items | set(new_item_map.keys()) | cook_ings)
     check_villagers()
+    check_festivals(items | set(new_item_map.keys()) | cook_ings)
     check_questions()
     for iid, it in new_item_map.items():
         c_cnt = len(craft_targets.get(iid, set()))

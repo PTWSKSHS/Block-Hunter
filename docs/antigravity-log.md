@@ -1,5 +1,18 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A37 第一批：春節 `spring` 與元宵節 `lantern`）
+
+### 完成項目
+- **春節（`spring`）**（`tools/build_festivals.py`、`data/festivals.json`）：故事、蒐集任務（木棒×10、煤炭×6）、5 句台詞、7 題春節與朔月知識問答、限定點心「春節年糕」、限定護符「春節護符」、限定裝備「爆竹流星錘」（`flail` 自訂模型）與「春節頭盔」。
+- **元宵節（`lantern`）**：故事、蒐集任務（木棒×8、煤炭×6）、5 句台詞、7 題元宵與熱空氣／滿月知識問答、限定點心「元宵湯圓」、限定護符「元宵護符」、限定裝備「花燈獵人弓」（`bow` 自訂模型）與「元宵頭盔」。
+- **檢查程式升級**（`tools/check_data.py`）：新增 `check_festivals()`，檢查節日必要欄位、材料、台詞長度、題數與選項、物品不重複、護符與武防上限、武器不重複類別，以及飛行隊模型格式。
+
+### 測試結果
+- `python -I tools/build_festivals.py`：`xmas, newyear, spring, lantern`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-25（A36 新頭目傷害調整與泥沼巨鱷尾巴修正）
 
 ### 完成項目
