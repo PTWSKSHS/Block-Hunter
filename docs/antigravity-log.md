@@ -1,5 +1,22 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A38：節日護符說明修正、木棍用字與月餅圓盾造型）
+
+### 完成項目
+- **節日護符說明修正**（`tools/build_festivals.py`、`data/festivals.json`）：依規格二十一對照表，將 9 個節日護符（`charm_spring`、`charm_lantern`、`charm_easter`、`charm_children`、`charm_dragon`、`charm_moon`、`charm_halloween`、`charm_thanks`、`charm_dongzhi`）的 `desc` 統一改為與 `as` 實際效果一致的標準敘述。
+- **任務用字修正**：將 6 處節日任務文字中的「木棒」統一改為遊戲物品名稱「木棍」（`stick`）。
+- **月餅圓盾自訂模型**（`moon_shield`）：新增 `shield.model`（19 個部位），包含八瓣波浪餅邊、正面金色壓紋圓環、傳統回字花紋、中央滿月金圓印與背面握把，並補上 `guard` 與 `gem` 配色。
+- **檢查程式**（`tools/check_data.py`）：`check_festivals()` 新增護符 `desc` 必須包含 `as` 對應標準效果文字、任務文字不可含「木棒」、以及 `moon_shield` 須有自訂 `shield.model` 的檢查。
+
+### 測試結果
+- `python -I tools/build_festivals.py`：11 個節日全部重新產生並寫入 `data/festivals.json`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+### 需轉告 Claude Code 的事項
+- A38（規格二十一）已完成並推送，請驗收背包內節日護符說明、任務「木棍」用字與月餅圓盾外型。
+
+---
+
 ## 2026-12-25（A37 第四批：感恩節 `thanks` 與冬至 `dongzhi`）
 
 ### 完成項目

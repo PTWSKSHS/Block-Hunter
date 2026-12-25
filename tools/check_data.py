@@ -861,6 +861,22 @@ def check_festivals(known_items):
         ch = f_items[charm_id]
         assert len(ch.get('name', '')) == 4, f'{fid} charm 名稱須四個字'
         assert 1 <= len(ch.get('as', [])) <= 2 and all(a in valid_charms for a in ch.get('as', [])), f'{fid} charm.as 錯誤'
+        charm_desc_map = {
+            'charm_heal': '答對題目時回復 3 點生命',
+            'charm_mine': '挖掘速度提升 25%',
+            'charm_wise': '答對題目得到的經驗值 +50%',
+            'charm_wind': '體力回復速度提升 30%',
+            'charm_cold': '在雪原體力回復加快 30%',
+            'charm_heat': '碰到岩漿受的傷害大減',
+            'charm_light': '夜晚看得比較清楚',
+            'charm_guard': '受到的傷害減少 8%',
+            'charm_thorn': '被魔物打到時反彈 2 點傷害',
+        }
+        ch_desc = ch.get('desc', '')
+        for ca in ch.get('as', []):
+            expected_txt = charm_desc_map[ca]
+            assert expected_txt in ch_desc, f'{fid} charm.desc 缺少「{expected_txt}」'
+        assert '木棒' not in (f.get('quest') or {}).get('text', ''), f'{fid} 任務文字應使用「木棍」而非「木棒」'
         c_bonus = ch.get('bonus', {})
         assert len(c_bonus) <= 1, f'{fid} charm.bonus 最多 1 項'
         for bk, bv in c_bonus.items():
@@ -882,6 +898,8 @@ def check_festivals(known_items):
 
         a_it = f_items[specs[1]]
         assert a_it.get('type') in ('armor', 'shield'), f'{fid} specials[1] 須為頭盔或盾牌'
+        if a_it.get('id') == 'moon_shield':
+            assert (a_it.get('shield') or {}).get('model'), f'{fid} moon_shield 須有自訂 shield.model'
         assert 0 < a_it.get('armor', 0) <= 0.09, f'{fid} 第二件裝備防禦({a_it.get("armor")}) 超過 0.09'
         a_bonus = a_it.get('bonus', {})
         assert len(a_bonus) <= 1, f'{fid} 第二件裝備 bonus 最多 1 項'

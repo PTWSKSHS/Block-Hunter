@@ -8,7 +8,7 @@ NEW_FESTIVALS = {
     'spring': {
         'story': '農曆新年就要到了，村莊要貼春聯、掛紅燈籠並準備團圓年菜，請幫忙蒐集生火材料吧！',
         'bring': {
-            'text': '生火煮年菜的木棒與煤炭',
+            'text': '生火煮年菜的木棍與煤炭',
             'items': [['stick', 10], ['coal', 6]],
         },
         'lines': [
@@ -75,7 +75,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_spring', 'name': '春節護符', 'type': 'charm',
                 'as': ['charm_wise', 'charm_heat'], 'bonus': {'hp': 4},
                 'icon': {'shape': 'charm', 'color': '#e03c3c'},
-                'desc': '答題經驗與獎勵增加；在熔岩與炎熱地帶較不易耗體力；生命上限 +4',
+                'desc': '答對題目得到的經驗值 +50%；碰到岩漿受的傷害大減；生命上限 +4',
             },
             {
                 'id': 'spring_flail', 'name': '爆竹流星錘', 'type': 'weapon',
@@ -177,7 +177,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_lantern', 'name': '元宵護符', 'type': 'charm',
                 'as': ['charm_light', 'charm_wise'], 'bonus': {'defense': 0.03},
                 'icon': {'shape': 'charm', 'color': '#ffb833'},
-                'desc': '夜晚看得比較清楚；答題經驗與獎勵增加；防禦力 +3%',
+                'desc': '夜晚看得比較清楚；答對題目得到的經驗值 +50%；防禦力 +3%',
             },
             {
                 'id': 'lantern_bow', 'name': '花燈獵人弓', 'type': 'weapon',
@@ -278,7 +278,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_easter', 'name': '彩蛋護符', 'type': 'charm',
                 'as': ['charm_wind', 'charm_heal'], 'bonus': {'hp': 3},
                 'icon': {'shape': 'charm', 'color': '#a8e063'},
-                'desc': '跑起來更快；在村莊或草原會慢慢回血；生命上限 +3',
+                'desc': '體力回復速度提升 30%；答對題目時回復 3 點生命；生命上限 +3',
             },
             {
                 'id': 'easter_sling', 'name': '彩蛋大彈弓', 'type': 'weapon',
@@ -332,7 +332,7 @@ NEW_FESTIVALS = {
     'children': {
         'story': '四月四日兒童節到了，大家正在摺紙鶴、做風車布置廣場，快幫忙準備材料一起慶祝吧！',
         'bring': {
-            'text': '製作彩色風車與紙船的木棒跟鐵塊',
+            'text': '製作彩色風車與紙船的木棍跟鐵塊',
             'items': [['stick', 10], ['iron_ingot', 4]],
         },
         'lines': [
@@ -399,7 +399,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_children', 'name': '童心護符', 'type': 'charm',
                 'as': ['charm_wind', 'charm_wise'], 'bonus': {'attack': 0.04},
                 'icon': {'shape': 'charm', 'color': '#70d6ff'},
-                'desc': '跑起來更快；答題經驗與獎勵增加；攻擊力 +4%',
+                'desc': '體力回復速度提升 30%；答對題目得到的經驗值 +50%；攻擊力 +4%',
             },
             {
                 'id': 'children_dual', 'name': '風車雙刃刀', 'type': 'weapon',
@@ -448,7 +448,7 @@ NEW_FESTIVALS = {
     'dragon': {
         'story': '端午節到了！村莊要組裝飛天龍舟並包香噴噴的粽子，請幫忙蒐集造舟與綁粽的材料！',
         'bring': {
-            'text': '修補龍舟船身與綁粽的木棒和鐵錠',
+            'text': '修補龍舟船身與綁粽的木棍和鐵錠',
             'items': [['stick', 12], ['iron_ingot', 4]],
         },
         'lines': [
@@ -515,7 +515,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_dragon', 'name': '端午護符', 'type': 'charm',
                 'as': ['charm_thorn', 'charm_guard'], 'bonus': {'defense': 0.04},
                 'icon': {'shape': 'charm', 'color': '#2e8b57'},
-                'desc': '艾草香包護體，反彈部分近戰傷害並減少受傷；防禦力 +4%',
+                'desc': '被魔物打到時反彈 2 點傷害；受到的傷害減少 8%；防禦力 +4%',
             },
             {
                 'id': 'dragon_halberd', 'name': '龍舟長柄戟', 'type': 'weapon',
@@ -634,7 +634,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_moon', 'name': '中秋護符', 'type': 'charm',
                 'as': ['charm_light', 'charm_mine'], 'bonus': {'hp': 4},
                 'icon': {'shape': 'charm', 'color': '#ffe066'},
-                'desc': '夜晚看得更清楚；挖礦速度更快；生命上限 +4',
+                'desc': '夜晚看得比較清楚；挖掘速度提升 25%；生命上限 +4',
             },
             {
                 'id': 'moon_waraxe', 'name': '玉兔重戰斧', 'type': 'weapon',
@@ -660,7 +660,31 @@ NEW_FESTIVALS = {
                 'armor': 0.06, 'weight': 4, 'durability': 360, 'bonus': {'hp': 3}, 'req': {'level': 6},
                 'shield': {
                     'block': 0.65, 'stamina': 16,
-                    'look': {'blade': '#e8a838', 'handle': '#8a4a24', 'guard': '#ffd447'},
+                    'look': {'blade': '#e8a838', 'handle': '#8a4a24', 'guard': '#c97a28', 'gem': '#ffd447'},
+                    'model': [
+                        # 月餅圓餅身與八瓣波浪餅邊
+                        ['cyl', 0.68, 0.08, 0.68, 0, 0, 0, 'a', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, 0.33, 0, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, -0.33, 0, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, 0, 0.33, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, 0, -0.33, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, 0.233, 0.233, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, -0.233, 0.233, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, 0.233, -0.233, 0, 'd', 1.5708, 0, 0],
+                        ['cyl', 0.16, 0.085, 0.16, -0.233, -0.233, 0, 'd', 1.5708, 0, 0],
+                        # 正面壓紋金環與傳統回字花紋
+                        ['cyl', 0.50, 0.025, 0.50, 0, 0, -0.042, 'g', 1.5708, 0, 0],
+                        ['cyl', 0.44, 0.03, 0.44, 0, 0, -0.046, 'a', 1.5708, 0, 0],
+                        ['box', 0.34, 0.045, 0.02, 0, 0, -0.056, 'g'],
+                        ['box', 0.045, 0.34, 0.02, 0, 0, -0.056, 'g'],
+                        ['box', 0.24, 0.035, 0.02, 0, 0.12, -0.056, 'g'],
+                        ['box', 0.24, 0.035, 0.02, 0, -0.12, -0.056, 'g'],
+                        ['box', 0.035, 0.24, 0.02, -0.12, 0, -0.056, 'g'],
+                        ['box', 0.035, 0.24, 0.02, 0.12, 0, -0.056, 'g'],
+                        # 中央滿月金圓印與背面握把
+                        ['cyl', 0.14, 0.03, 0.14, 0, 0, -0.062, 'g', 1.5708, 0, 0],
+                        ['box', 0.06, 0.3, 0.06, 0, 0, 0.08, 'h'],
+                    ],
                 },
                 'icon': {'shape': 'shield', 'color': '#e8a838'},
                 'desc': '中秋限定：金黃花紋月餅造型的圓盾，生命上限 +3',
@@ -691,7 +715,7 @@ NEW_FESTIVALS = {
     'halloween': {
         'story': '十月三十一日萬聖夜到了！村莊要點亮可愛的南瓜燈籠準備發糖果，請幫忙蒐集點燈材料！',
         'bring': {
-            'text': '點亮南瓜燈籠的煤炭和木棒',
+            'text': '點亮南瓜燈籠的煤炭和木棍',
             'items': [['coal', 8], ['stick', 8]],
         },
         'lines': [
@@ -758,7 +782,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_halloween', 'name': '萬聖護符', 'type': 'charm',
                 'as': ['charm_light', 'charm_thorn'], 'bonus': {'attack': 0.04},
                 'icon': {'shape': 'charm', 'color': '#ff7b24'},
-                'desc': '夜晚看得更清楚；反彈部分近戰傷害；攻擊力 +4%',
+                'desc': '夜晚看得比較清楚；被魔物打到時反彈 2 點傷害；攻擊力 +4%',
             },
             {
                 'id': 'halloween_hammer', 'name': '南瓜重戰錘', 'type': 'weapon',
@@ -812,7 +836,7 @@ NEW_FESTIVALS = {
     'thanks': {
         'story': '感恩節到了！村子要舉辦豐收感謝餐會並升起熱氣球飛行隊，請幫忙準備水果跟木柴吧！',
         'bring': {
-            'text': '豐收餐桌的水果與升火木棒',
+            'text': '豐收餐桌的水果與升火木棍',
             'items': [['apple', 6], ['stick', 8]],
         },
         'lines': [
@@ -879,7 +903,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_thanks', 'name': '感恩護符', 'type': 'charm',
                 'as': ['charm_heal', 'charm_guard'], 'bonus': {'hp': 4},
                 'icon': {'shape': 'charm', 'color': '#e89b38'},
-                'desc': '在村莊或草原會慢慢回血；減少受傷；生命上限 +4',
+                'desc': '答對題目時回復 3 點生命；受到的傷害減少 8%；生命上限 +4',
             },
             {
                 'id': 'thanks_rapier', 'name': '麥穗突刺劍', 'type': 'weapon',
@@ -933,7 +957,7 @@ NEW_FESTIVALS = {
     'dongzhi': {
         'story': '冬至這天夜最長、天氣最冷，村莊要煮熱呼呼的紅白湯圓大家一起暖胃過冬，請幫忙蒐集柴火！',
         'bring': {
-            'text': '熬煮冬至甜湯圓的煤炭與木棒',
+            'text': '熬煮冬至甜湯圓的煤炭與木棍',
             'items': [['coal', 8], ['stick', 8]],
         },
         'lines': [
@@ -1000,7 +1024,7 @@ NEW_FESTIVALS = {
                 'id': 'charm_dongzhi', 'name': '冬至護符', 'type': 'charm',
                 'as': ['charm_cold', 'charm_heal'], 'bonus': {'defense': 0.04},
                 'icon': {'shape': 'charm', 'color': '#7ec8ff'},
-                'desc': '在雪原體力回復加快 30%；在村莊或草原慢慢回血；防禦力 +4%',
+                'desc': '在雪原體力回復加快 30%；答對題目時回復 3 點生命；防禦力 +4%',
             },
             {
                 'id': 'dongzhi_spear', 'name': '梅花騎士槍', 'type': 'weapon',
