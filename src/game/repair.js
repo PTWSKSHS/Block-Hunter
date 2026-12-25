@@ -1,5 +1,7 @@
 // 武器耐久與修理：武器用壞不會消失，攻擊力剩一半，到鍛造台或鐵匠那裡修好就恢復（強化、精良都保留）
 import { ITEMS } from './items.js';
+import { RECIPES, recipeNeeds } from './crafting.js';
+import { itemElement } from './elements.js';
 
 export const BROKEN_MULT = 0.5;   // 壞掉的武器傷害倍率
 const LOW = 0.2;                  // 剩兩成時提醒
@@ -21,12 +23,30 @@ export function wearHeld(game, amount = 1) {
   else if (before > low && s.dur <= low) game.hud.toast(`🔧 ${it.name}快壞了，記得到鍛造台或找鐵匠修理`, 'warn');
 }
 
-// 修理費：損壞越多越貴，材料或金幣選一種付
+// 沒有配方的裝備（節日限定）：用同屬性的現有稀有素材修 [素材, 全壞時的數量]
+// 風屬性沒有「稀有」級的專屬素材，用風冠龍王的紅冠羽，數量加倍
+const RARE = {
+  fire: ['flame_scale', 2], water: ['shark_tooth', 2], wood: ['ancient_bark', 2], earth: ['dune_core', 2], wind: ['crest_plum', 4],
+  thunder: ['thunder_crystal', 2], ice: ['ice_core', 2], light: ['prism_gem', 2], dark: ['swamp_gem', 2],
+};
+
+// 打造這把武器的原本素材；工作台做得出來的用工作台配方，否則用鍛造配方，都沒有就回傳 null
+function madeOf(id) {
+  const c = [...RECIPES.shaped, ...RECIPES.shapeless].find((r) => r.result.id === id);
+  if (c) return recipeNeeds(c);
+  const f = RECIPES.forge.find((r) => r.result.id === id);
+  return f ? f.needs : null;
+}
+
+// 修理費：素材和金幣兩者都要付。全壞時是原本素材的一半，壞得越少越便宜，但至少要一個主要素材
 export function repairCost(s) {
   const it = ITEMS[s.id], lost = 1 - Math.max(0, s.dur) / it.durability;
-  const lv = Math.max((it.req && it.req.level) || 0, (it.weapon.req && it.weapon.req.level) || 0);
-  const [id, n, coin] = /^wood_/.test(s.id) ? ['planks', 4, 5] : /^stone_/.test(s.id) ? ['cobble', 4, 5] : lv >= 10 ? ['gold_ingot', 2, 25] : ['iron_ingot', 3, 15];
-  return { mat: [id, Math.max(1, Math.ceil(n * lost))], coin: ['gold_coin', Math.max(1, Math.ceil(coin * lost))] };
+  const made = madeOf(s.id), rare = RARE[itemElement(it)] || RARE.light;
+  const full = made ? Object.entries(made).map(([id, n]) => [id, Math.ceil(n / 2)]) : [rare];
+  let mats = full.map(([id, n]) => [id, Math.round(n * lost)]).filter(([, n]) => n > 0);
+  if (!mats.length) mats = [[full[0][0], 1]];
+  const coin = /^(wood|stone)_/.test(s.id) ? 5 : made ? 15 : 25;
+  return { festival: !made, needs: [...mats, ['gold_coin', Math.max(1, Math.ceil(coin * lost))]] };
 }
 
 // 背包裡需要修理的武器（最破的排前面）
@@ -35,12 +55,12 @@ export function repairList(inv) {
     .sort((a, b) => a[0].dur / ITEMS[a[0].id].durability - b[0].dur / ITEMS[b[0].id].durability);
 }
 
-export function doRepair(game, slot, how) {
+export const canRepair = (inv, s) => repairCost(s).needs.every(([id, n]) => inv.count(id) >= n);
+
+export function doRepair(game, slot) {
   const s = game.inv.slots[slot];
-  if (!wearable(s) || s.dur >= ITEMS[s.id].durability) return false;
-  const [id, n] = repairCost(s)[how];
-  if (game.inv.count(id) < n) return false;
-  game.inv.remove(id, n);
+  if (!wearable(s) || s.dur >= ITEMS[s.id].durability || !canRepair(game.inv, s)) return false;
+  for (const [id, n] of repairCost(s).needs) game.inv.remove(id, n);
   s.dur = ITEMS[s.id].durability;
   game.inv.changed();
   game.audio.craft();
