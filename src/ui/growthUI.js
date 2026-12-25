@@ -391,7 +391,7 @@ function itemInfoHTML(game, id, stack) {
   if (iel && it.weapon) lines.push(`屬性 ${elTag(iel)}：打${strongVs(iel).map(elTag).join('、')}屬性的魔物傷害 ×1.5，打${elTag(iel)}屬性只有一半`);
   else if (iel && it.type === 'armor') lines.push(`屬性 ${elTag(iel)}：被${elTag(iel)}屬性的招式打到少受 7.5% 傷害（整套四件 30%）`);
   if (CHARMS[id]) lines.push(CHARMS[id].desc + '（在角色畫面裝上）');
-  if (it.desc) lines.push(it.desc);
+  if (it.desc && !CHARMS[id]) lines.push(it.desc);   // 護符的說明上面已經寫了
   const reqT = game.growth.reqText(it), miss = game.growth.reqShort(it);
   const reqLine = reqT ? `<div style="color:${miss.length ? '#ff8a7a' : '#8fe08a'}">需求：${esc(reqT)}${miss.length ? `（還差：${esc(miss.join('、'))}${it.weapon ? '，傷害打七折' : '，還不能裝備'}）` : ' ✔'}</div>` : '';
   const uses = usesOf(id), src = sourcesOf(game, id);
