@@ -342,8 +342,9 @@ class Game {
     } else this.hud.setInfo(`第 ${this.day} 天 ${this.clockText()}${this.weatherText ? '　' + this.weatherText() : ''}`);
     if (this.extraInfo) this.hud.info.textContent += this.extraInfo();
 
-    this.renderer.render(this.scene, this.camera);
-    if (this.heldView) { this.heldView.update(dt); this.heldView.render(this.renderer, this.camera); }
+    const selfCam = this.looks && this.looks.camera();   // 「看看自己」
+    this.renderer.render(this.scene, selfCam || this.camera);
+    if (this.heldView && !selfCam) { this.heldView.update(dt); this.heldView.render(this.renderer, this.camera); }
   }
 
   clockText() {

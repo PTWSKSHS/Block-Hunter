@@ -13,6 +13,7 @@ import { CHUNK_W } from '../engine/blocks.js';
 const CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
 import { DB_URL } from './cloud.js';
 import { PLAN_KEY, encodePlan, decodePlan, makePlan } from './sharedPlan.js';
+import { dressAvatar, unpackLook, titleName, decoratePet } from '../game/lookParts.js';
 import { upgradePlan } from '../game/worldPlan.js';
 export const ONLINE_SEED = 20261219;
 const DAY_LENGTH = 600;                       // 和 main.js 一樣：一天 10 分鐘
@@ -74,28 +75,35 @@ function hashColor(s) {
   let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return new THREE.Color().setHSL((h % 360) / 360, 0.6, 0.5);
 }
-function nameSprite(text) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+function nameSprite(text, title = '') {
+  const c = document.createElement('canvas'); c.width = 256; c.height = title ? 104 : 64;
   const g = c.getContext('2d');
+  if (title) {   // 稱號寫在名字上面
+    g.font = 'bold 26px "Microsoft JhengHei", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = Math.min(250, g.measureText(`《${title}》`).width + 12);
+    g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect((256 - tw) / 2, 2, tw, 38);
+    g.fillStyle = '#ffd84a'; g.fillText(`《${title}》`, 128, 22, 250);
+    g.textAlign = 'start'; g.translate(0, 40);
+  }
   g.font = 'bold 34px "Microsoft JhengHei", sans-serif';
   const w = Math.min(250, g.measureText(text).width + 24);
   g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect((256 - w) / 2, 8, w, 48);
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 33);
   const tex = new THREE.CanvasTexture(c);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
-  s.scale.set(1.6, 0.4, 1); s.renderOrder = 10;
+  s.scale.set(1.6, c.height / 160, 1); s.center.set(0.5, 0.32 * 64 / c.height); s.renderOrder = 10;
   return s;
 }
-class Avatar {
+export class Avatar {
   constructor(scene, uid, name) {
     this.scene = scene;
-    const col = hashColor(uid);
+    const col = this.col = hashColor(uid);
     const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
     const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
     this.g = new THREE.Group();
-    const body = box(0.5, 0.7, 0.28, mat(col)); body.position.y = 1.05;
+    const body = this.body = box(0.5, 0.7, 0.28, mat(col)); body.position.y = 1.05;
     this.head = box(0.44, 0.44, 0.44, mat(0xf1c9a0)); this.head.position.y = 1.65;
-    const hair = box(0.46, 0.14, 0.46, mat(0x3a2a1a)); hair.position.y = 0.2; this.head.add(hair);
+    const hair = this.hair = box(0.46, 0.14, 0.46, mat(0x3a2a1a)); hair.position.y = 0.2; this.head.add(hair);
     const eyeM = mat(0x222222);
     for (const ex of [-0.1, 0.1]) { const e = box(0.07, 0.07, 0.02, eyeM); e.position.set(ex, 0.02, -0.225); this.head.add(e); }
     const limb = (x, y, c) => { const p = new THREE.Group(); p.position.set(x, y, 0); const m = box(0.2, 0.62, 0.22, mat(c)); m.position.y = -0.31; p.add(m); this.g.add(p); return p; };
@@ -106,7 +114,8 @@ class Avatar {
     scene.add(this.g);
     this.name = name; this.target = new THREE.Vector3(); this.yaw = 0; this.walk = 0; this.seen = 0; this.first = true;
   }
-  setName(n) { if (n === this.name) return; this.name = n; this.g.remove(this.label); this.label = nameSprite(n); this.label.position.y = 2.25; this.g.add(this.label); }
+  setTitle(t) { if (t === (this.title || '')) return; this.title = t; const n = this.name; this.name = null; this.setName(n); }
+  setName(n) { if (n === this.name) return; this.name = n; this.g.remove(this.label); this.label.material.map.dispose(); this.label.material.dispose(); this.label = nameSprite(n, this.title); this.label.position.y = this.labelY || 2.25; this.g.add(this.label); }
   update(dt) {
     const before = this.g.position.clone();
     if (this.first) { this.g.position.copy(this.target); this.first = false; }
@@ -117,6 +126,7 @@ class Avatar {
     this.walk += dt * Math.min(sp, 6) * 2.2;
     const sw = sp > 0.3 ? Math.sin(this.walk) * 0.7 : 0;
     this.armL.rotation.x = sw; this.armR.rotation.x = -sw; this.legL.rotation.x = -sw; this.legR.rotation.x = sw;
+    if (this.capeG) this.capeG.rotation.x += (-0.12 - Math.min(sp, 8) * 0.11 - this.capeG.rotation.x) * Math.min(1, dt * 6);   // 跑起來披風會飄
   }
   dispose() { this.scene.remove(this.g); this.g.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
 }
@@ -254,6 +264,10 @@ export function setupOnline(game) {
       if (p.pet) { p.pet.dispose(); p.pet = null; }
       if (pk && game.pets) p.pet = game.pets.makeRemote(pk, pn);
     }
+    // 稱號與外觀
+    const lk = typeof v.lk === 'string' ? v.lk : '';
+    if (p.lookRaw !== lk) { p.lookRaw = lk; p.look = unpackLook(lk); p.setTitle(titleName(p.look.t)); dressAvatar(p, p.look); }
+    if (p.pet && p.pet.body && p.pet.deco !== p.look.p) { p.pet.deco = p.look.p; decoratePet(p.pet.body, p.look.p); }
     p.riding = !!v.pr;
     p.raw = v;
     game.onNetPlayer && game.onNetPlayer(id, v);
@@ -282,9 +296,9 @@ export function setupOnline(game) {
   function sendPos(force) {
     const p = game.player; if (!p || !on.active) return;
     const now = performance.now();
-    const cur = { x: +p.pos.x.toFixed(2), y: +p.pos.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.yaw.toFixed(2), ...(game.pets ? game.pets.netState() : {}), ...(game.netExtra ? game.netExtra() : {}) };
+    const cur = { x: +p.pos.x.toFixed(2), y: +p.pos.y.toFixed(2), z: +p.pos.z.toFixed(2), r: +p.yaw.toFixed(2), ...(game.pets ? game.pets.netState() : {}), lk: game.looks ? game.looks.net() : '', ...(game.netExtra ? game.netExtra() : {}) };
     const l = on.lastSent;
-    const petChanged = l && (l.pk !== cur.pk || l.pn !== cur.pn || l.pr !== cur.pr);
+    const petChanged = l && (l.pk !== cur.pk || l.pn !== cur.pn || l.lk !== cur.lk || l.pr !== cur.pr);
     if (petChanged) force = true;
     // 合作打頭目：頭目資料有變時，每 0.25 秒送一次
     if (game.netDirty && now - on.lastSend > 250) { force = true; game.netDirty = false; }

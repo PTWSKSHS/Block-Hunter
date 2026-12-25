@@ -460,6 +460,7 @@ export function setupPets(game) {
     tag.position.y = 1.9 / s; tag.scale.multiplyScalar(1 / s); body.group.add(tag);
     let first = true;
     return {
+      body,
       // av：對方的人物位置，yaw：面向，riding：是否騎著
       update(dt, av, yaw, riding) {
         const g = body.group.position;

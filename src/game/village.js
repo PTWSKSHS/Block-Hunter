@@ -189,7 +189,7 @@ export function setupVillage(game) {
     const F = game.friends;
     F.greet(n);
     game.emit && game.emit('talk', { npc: n.story || n.role, town: n.t.id });
-    const name = game.options && game.options.name || '冒險者';
+    const tt = game.looks && game.looks.title(), name = (tt && Math.random() < 0.6 ? tt : '') + (game.options && game.options.name || '冒險者');   // 有時會用稱號叫你
     let line, extra = '';
     const btns = [];
     if (n.type === 'foreign') {

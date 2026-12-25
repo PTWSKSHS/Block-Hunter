@@ -21,6 +21,7 @@ import { mastered } from './research.js';
 import { setupRaid } from './raid.js';
 import { variantOf, setVariant, variantDefeated } from './variants.js';
 import { setupReact } from './react.js';
+import { setupLooks } from '../ui/looksUI.js';
 import { setupRecords } from './records.js';
 import { setupTower } from './tower.js';
 import { setupCircuit } from './circuit.js';
@@ -332,6 +333,7 @@ export async function setupModules(game) {
   setupTower(game);
   setupRaid(game);
   setupRecords(game);
+  setupLooks(game);
   setupReact(game);
   setupCircuit(game);
   setupCart(game);

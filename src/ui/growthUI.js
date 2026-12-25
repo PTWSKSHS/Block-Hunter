@@ -186,8 +186,8 @@ async function doLevelUp(game, after) {
 // ---------- 角色：素質、負重、護符 ----------
 function openCharacter(game, atCamp = false, after = null) {
   const gr = game.growth;
-  const p = openPanel(`<h2>角色：${esc((game.options && game.options.name) || '冒險者')}</h2><div id="chBody" style="min-width:min(560px,86vw)"></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn gray" id="chSkill">技能樹</button><button class="btn green" id="chClose">關閉</button></div>`, { onClose: () => after && after() });
+  const p = openPanel(`<h2>角色：${game.looks && game.looks.title() ? `<span style="color:#ffd84a">《${game.looks.title()}》</span>` : ''}${esc((game.options && game.options.name) || '冒險者')}</h2><div id="chBody" style="min-width:min(560px,86vw)"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn gray" id="chLook">🎽 稱號與外觀</button><button class="btn gray" id="chSkill">技能樹</button><button class="btn green" id="chClose">關閉</button></div>`, { onClose: () => after && after() });
   const body = p.querySelector('#chBody');
   const render = () => {
     const pl = game.player, ld = gr.load_();
@@ -232,6 +232,7 @@ function openCharacter(game, atCamp = false, after = null) {
     });
   };
   p.querySelector('#chClose').onclick = () => p.close();
+  p.querySelector('#chLook').onclick = () => { p.close(); game.looks.open(); };
   p.querySelector('#chSkill').onclick = () => { p.close(); openSkills(game, atCamp, after); };
   render();
 }
