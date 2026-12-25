@@ -813,7 +813,8 @@ def check_festivals(known_items):
         return
     data = json.load(open(fpath, encoding='utf-8'))
     fests = data.get('festivals', {})
-    assert 'xmas' in fests and 'newyear' in fests, '缺少 xmas 或 newyear'
+    req_fests = {'xmas', 'newyear', 'spring', 'lantern', 'easter', 'children', 'dragon', 'moon', 'halloween', 'thanks', 'dongzhi'}
+    assert req_fests.issubset(fests.keys()), f'缺少節日：{req_fests - set(fests.keys())}'
 
     valid_charms = {
         'charm_heal', 'charm_mine', 'charm_wise', 'charm_wind',

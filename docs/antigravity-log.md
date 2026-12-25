@@ -1,5 +1,21 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A37 第四批：感恩節 `thanks` 與冬至 `dongzhi`）
+
+### 完成項目
+- **感恩節（`thanks`）**（`tools/build_festivals.py`、`data/festivals.json`）：故事、蒐集任務（蘋果×6、木棒×8）、5 句台詞、7 題感恩節由來／阿美族豐年祭／熱氣球浮力問答、點心「感恩火雞」、護符「感恩護符」、裝備「麥穗突刺劍」（`rapier`）與「豐收頭盔」、飛行隊「豐收熱球」（15 部位）。
+- **冬至（`dongzhi`）**：故事、蒐集任務（煤炭×8、木棒×8）、5 句台詞、7 題冬至晝夜／二十四節氣／季節延遲／湯圓浮起原理問答、點心「冬至圓仔」、護符「冬至護符」、裝備「梅花騎士槍」（`spear`）與「冬至頭盔」。
+- **檢查程式**（`tools/check_data.py`）：`check_festivals()` 強制要求全部 11 個節日齊全（`xmas`, `newyear`, `spring`, `lantern`, `easter`, `children`, `dragon`, `moon`, `halloween`, `thanks`, `dongzhi`）。
+
+### 測試結果
+- `python -I tools/build_festivals.py`：11 個節日全部寫入完成。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+### 需轉告 Claude Code 的事項
+- A37（規格二十）其餘 9 個節日內容、11 個節日不重複武器類別與限定裝備、6 隻飛行隊模型及 `check_data.py` 檢查已全數完成並分批推送至 `main`。
+
+---
+
 ## 2026-12-25（A37 第三批：中秋節 `moon` 與萬聖節 `halloween`）
 
 ### 完成項目
