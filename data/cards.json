@@ -1,5 +1,1783 @@
 {
   "_說明": "魔物卡片的專屬內容（Antigravity 維護，格式見 HANDOFF_ANTIGRAVITY.md 規格二十二）。沒寫到的卡，遊戲會用 src/game/cardData.js 的規則產生。",
-  "cards": {},
-  "sets": []
+  "cards": {
+    "mossbeast": {
+      "desc": "背負古老苔岩的巨獸，堅硬石甲能承受猛烈重擊。"
+    },
+    "frostfang": {
+      "desc": "雪原冰峰的狼王，厚實毛皮能抵禦極寒風雪。"
+    },
+    "moltendragon": {
+      "desc": "胸口燃燒高溫熔核的飛龍，吐息帶著熾熱火焰。"
+    },
+    "thunderbeast": {
+      "desc": "雙角與背甲能蓄電的巨獸，擅長釋放強烈雷擊。"
+    },
+    "galerex": {
+      "desc": "草原鳥龍群的霸主，靠疾風般的雙腳快速奔襲。"
+    },
+    "oakwarden": {
+      "desc": "守護森林的古樹巨人，紮根大地能不斷修復身軀。"
+    },
+    "jadewyvern": {
+      "desc": "翱翔林海的翠羽飛龍，銳利雙爪專門鎖定弱點。"
+    },
+    "frostbear": {
+      "desc": "力大無窮的雪原白熊，厚重熊掌能擋下巨獸猛撲。"
+    },
+    "glacierdragon": {
+      "desc": "盤旋雪峰的冰龍，極凍龍息能瞬間凍結敵人。"
+    },
+    "magmaturtle": {
+      "desc": "背負火山岩甲的巨龜，高溫熔殼厚實卻十分沉重。"
+    },
+    "obsidiangolem": {
+      "desc": "黑曜石打造的守護魔像，能輕鬆扛住巨獸衝擊。"
+    },
+    "shadowwyvern": {
+      "desc": "夜空掠過的紫翼飛龍，每次俯衝都精準致命。"
+    },
+    "tidalserpent": {
+      "desc": "稱霸深海的藍色水龍，掀起巨浪時帶有潮汐之力。"
+    },
+    "crystalguardian": {
+      "desc": "嵌著五色晶核的古代石像，凝聚知識與光輝之力。"
+    },
+    "abyssalseadragon": {
+      "desc": "深海七節青金海龍，擅長與大型巨獸正面交鋒。"
+    },
+    "armoredleviathan": {
+      "desc": "披覆冰鋼鎧甲的深海巨鯨，體魄強壯得像座冰山。"
+    },
+    "krakentitan": {
+      "desc": "揮舞八條帶電觸手的巨蛸，能同時累積戰意與精準度。"
+    },
+    "lakeplesiosaur": {
+      "desc": "棲息大湖的長頸水龍，平靜水面下藏著強大治癒力。"
+    },
+    "titanhermit": {
+      "desc": "背負巨大海螺的沙灘巨蟹，右螯厚重且擅長格擋。"
+    },
+    "foreststagking": {
+      "desc": "頂著發光巨角的森林之王，林木氣息護佑著牠的雙腿。"
+    },
+    "sandemperorscorp": {
+      "desc": "黃沙大漠的巨型蠍王，雙螯與毒尾專剋小型群敵。"
+    },
+    "sandstonesphinx": {
+      "desc": "沙漠遺跡甦醒的獅像，日輪冠蘊含古代智慧結晶。"
+    },
+    "bogdreadcroc": {
+      "desc": "沼澤濕地的暗鱗鱷王，能化解黑暗泥沼中的侵蝕。"
+    },
+    "fluffbun": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "飛毛",
+      "desc": "靠靈活後腿在草叢跳躍，跑起來像一陣輕風。"
+    },
+    "mudblob": {
+      "place": "body",
+      "fx": {
+        "hp": 2
+      },
+      "prefix": "軟泥",
+      "desc": "全身由軟泥構成，受到擠壓也能保持充沛體力。"
+    },
+    "shadebat": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "夜翼",
+      "desc": "在暗處靠超音波偵測敵人，總能搶先累積戰意。"
+    },
+    "thornboar": {
+      "place": "weapon",
+      "fx": {
+        "vsize:small": 0.15
+      },
+      "prefix": "尖刺",
+      "desc": "背上的硬刺又尖又密，連小型野獸都不敢靠近。"
+    },
+    "clawcrab": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "鐵鉗",
+      "desc": "厚實的大鉗子就像盾牌，能擋住小怪的撲咬。"
+    },
+    "dewdeer": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "晨露",
+      "desc": "清晨在草地奔跑的小鹿，氣息悠長不易疲累。"
+    },
+    "crestbird": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "羽冠",
+      "desc": "成群在草原奔跑的鳥龍，雙腳跑得比風還快。"
+    },
+    "jarspirit": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "古陶",
+      "desc": "古代陶罐化成的精靈，身上刻著古老學習紋路。"
+    },
+    "moss_shroom": {
+      "place": "body",
+      "fx": {
+        "regen": 1
+      },
+      "prefix": "青傘",
+      "desc": "頭頂青翠傘蓋吸收露水，能慢慢修補受損體力。"
+    },
+    "petal_bud": {
+      "place": "weapon",
+      "fx": {
+        "vs:earth": 0.2
+      },
+      "prefix": "花苞",
+      "desc": "偽裝成花朵的植物妖精，根系能牢牢抓住泥土。"
+    },
+    "meadow_bee": {
+      "place": "weapon",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "蜂針",
+      "desc": "圓滾大蜜蜂尾針細小卻銳利，專挑要害叮刺。"
+    },
+    "reed_bird": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.02,
+        "breath": 0.07
+      },
+      "prefix": "蘆葦",
+      "desc": "靈巧穿梭在草叢間的小雀，起飛輕盈又省力。"
+    },
+    "bark_beetle": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "硬殼",
+      "desc": "外殼像老樹皮一樣堅實，能穩穩擋住正面撞擊。"
+    },
+    "leaf_fox": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "葉尾",
+      "desc": "大綠葉般的尾巴常夾帶草藥，幸運搜到更多素材。"
+    },
+    "hay_ram": {
+      "place": "body",
+      "fx": {
+        "hp": 2
+      },
+      "prefix": "軟毛",
+      "desc": "蓬鬆羊毛厚實又保暖，能承受更多外力衝擊。"
+    },
+    "dew_toad": {
+      "place": "head",
+      "fx": {
+        "heal": 1
+      },
+      "prefix": "露珠",
+      "desc": "身上凝結的清涼晨露，能舒緩傷口帶來活力。"
+    },
+    "thorn_hound": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "棘牙",
+      "desc": "成群巡邏的荊棘野犬，尖牙撕咬起來格外兇猛。"
+    },
+    "mud_turtle": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "泥甲",
+      "desc": "背上厚厚的乾泥殼，讓牠多了一層天然防護。"
+    },
+    "seed_finch": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "覓果",
+      "desc": "最會找尋樹果的小鳥，總能發現藏起來的好東西。"
+    },
+    "clover_hare": {
+      "place": "acc",
+      "fx": {
+        "crit": 0.03,
+        "drop": 0.04
+      },
+      "prefix": "幸運",
+      "desc": "愛吃幸運草的綠毛兔，常帶來意想不到的好運。"
+    },
+    "oak_imp": {
+      "place": "weapon",
+      "fx": {
+        "vs:water": 0.2
+      },
+      "prefix": "橡木",
+      "desc": "揮舞硬實樹枝的小精靈，植物根系最會吸收水分。"
+    },
+    "wind_moth": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "風紋",
+      "desc": "翅膀帶着風紋的小蛾，乘風滑翔完全不費力氣。"
+    },
+    "grass_drake": {
+      "place": "weapon",
+      "fx": {
+        "vsize:small": 0.15
+      },
+      "prefix": "草冠",
+      "desc": "好鬥的迷你草龍，專門欺負比自己更小的生物。"
+    },
+    "honey_bear": {
+      "place": "body",
+      "fx": {
+        "hp": 2
+      },
+      "prefix": "蜜糖",
+      "desc": "愛吃蜂蜜的圓胖小熊，體格壯碩充滿元氣。"
+    },
+    "sun_sprite": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "日光",
+      "desc": "在陽光下閃耀的小精靈，溫暖光芒讓人思緒清晰。"
+    },
+    "brier_crab": {
+      "place": "weapon",
+      "fx": {
+        "vs:fire": 0.2
+      },
+      "prefix": "刺藤",
+      "desc": "背殼纏著濕潤刺藤的螃蟹，揮鉗帶起水花能滅火。"
+    },
+    "vine_gecko": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "靈藤",
+      "desc": "細長靈活的綠色小蜥蜴，一溜煙就鑽進草叢。"
+    },
+    "meadow_guard": {
+      "place": "legs",
+      "fx": {
+        "res:earth": 0.2
+      },
+      "prefix": "草石",
+      "desc": "長滿青草的古代石兵，雙腿踩在泥地穩如泰山。"
+    },
+    "frostlynx": {
+      "place": "weapon",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "霜爪",
+      "desc": "敏捷的雪原山貓，冰藍雙眼總能瞄準獵物破綻。"
+    },
+    "snowpuff": {
+      "place": "body",
+      "fx": {
+        "cold": 1
+      },
+      "prefix": "雪絨",
+      "desc": "毛茸茸像雪球的小羊，厚毛在雪地裡完全不冷。"
+    },
+    "icehare": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "雪躍",
+      "desc": "閃耀冰晶光澤的小雪兔，在雪地上奔跳飛快。"
+    },
+    "frostwing": {
+      "place": "weapon",
+      "fx": {
+        "vs:wood": 0.2
+      },
+      "prefix": "寒鴉",
+      "desc": "從雪原高空俯衝的藍羽鳥，寒風能吹折林木。"
+    },
+    "glintwolf": {
+      "place": "weapon",
+      "fx": {
+        "vsize:medium": 0.15
+      },
+      "prefix": "銀狼",
+      "desc": "結伴巡邏的銀灰野狼，合作時連中型獸也敢挑戰。"
+    },
+    "ice_crab": {
+      "place": "offhand",
+      "fx": {
+        "rsize:medium": 0.15
+      },
+      "prefix": "冰甲",
+      "desc": "甲殼覆滿堅冰的雪蟹，舉鉗就能格擋強敵衝撞。"
+    },
+    "snow_owl": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "雪鴞",
+      "desc": "夜間無聲飛行的白貓頭鷹，敏銳雙眼看透萬物。"
+    },
+    "frost_boar": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "冰牙",
+      "desc": "嘴邊長著硬實冰牙，衝撞起來威力十足。"
+    },
+    "glacier_bug": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "滑冰",
+      "desc": "半透明像冰塊的甲蟲，在雪坡上一溜就滑走。"
+    },
+    "hail_slime": {
+      "place": "weapon",
+      "fx": {
+        "status:ice": 0.08
+      },
+      "prefix": "冰雹",
+      "desc": "像大冰塊彈跳的小怪，撞到對手容易帶來寒凍。"
+    },
+    "polar_cub": {
+      "place": "body",
+      "fx": {
+        "cold": 1
+      },
+      "prefix": "白熊",
+      "desc": "披著雪白厚毛的小熊，再冷的暴風雪也不怕。"
+    },
+    "frost_moth": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "霜花",
+      "desc": "翅膀像雪花結晶的小蛾，乘著冷風輕盈飄翔。"
+    },
+    "sleet_lizard": {
+      "place": "weapon",
+      "fx": {
+        "status:ice": 0.08
+      },
+      "prefix": "寒蜥",
+      "desc": "暴風雪中依然敏捷，咬一口就讓獵物冷得發抖。"
+    },
+    "ice_golem": {
+      "place": "legs",
+      "fx": {
+        "res:thunder": 0.2
+      },
+      "prefix": "凍石",
+      "desc": "凍石與冰晶組成的小兵，踩穩大地就不怕落雷。"
+    },
+    "snow_fox": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "雪尾",
+      "desc": "蓬鬆大尾巴的雪白狐狸，常在雪堆裡翻出寶貝。"
+    },
+    "tundra_ram": {
+      "place": "body",
+      "fx": {
+        "hp": 1,
+        "def": 0.02
+      },
+      "prefix": "凍角",
+      "desc": "頂著冰藍大角的雪羊，厚皮毛能減輕不少衝擊。"
+    },
+    "aurora_wisp": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "極光",
+      "desc": "夜晚飄浮的極光小精靈，七彩微光能鼓舞士氣。"
+    },
+    "rime_drake": {
+      "place": "weapon",
+      "fx": {
+        "vs:wood": 0.2
+      },
+      "prefix": "霜冠",
+      "desc": "成群在冰原俯衝的小飛龍，寒霜最讓草木凍傷。"
+    },
+    "snow_toad": {
+      "place": "head",
+      "fx": {
+        "heal": 1
+      },
+      "prefix": "雪泡",
+      "desc": "圓滾滾的小雪蛙，吐出的冰涼雪珠能鎮定傷口。"
+    },
+    "frost_sprite": {
+      "place": "legs",
+      "fx": {
+        "res:ice": 0.2
+      },
+      "prefix": "冰靈",
+      "desc": "聚集寒氣的小精靈，早已習慣冰霜帶來的刺骨冷意。"
+    },
+    "drift_crab": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "雪堆",
+      "desc": "躲在雪堆裡的小螃蟹，堅硬蟹殼正好用來防身。"
+    },
+    "chill_bird": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "寒雀",
+      "desc": "圓胖可愛的雪地小雀，即使在低溫也能持續飛行。"
+    },
+    "ice_urchin": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "冰針",
+      "desc": "身上長滿尖冰的圓球怪，外殼堅硬不易被擊穿。"
+    },
+    "glacier_elk": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "冰枝",
+      "desc": "鹿角像冰枝的雪鹿，能長途跋涉橫越整片雪原。"
+    },
+    "blizzard_bat": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "暴雪",
+      "desc": "在暴雪夜裡飛翔的小蝙蝠，總能迅速聚起鬥志。"
+    },
+    "emberhound": {
+      "place": "weapon",
+      "fx": {
+        "status:fire": 0.08
+      },
+      "prefix": "炭火",
+      "desc": "背脊發著紅熱火光的火犬，撲咬時常引燃目標。"
+    },
+    "ashshell": {
+      "place": "body",
+      "fx": {
+        "heat": 1
+      },
+      "prefix": "灰甲",
+      "desc": "背著火山岩甲的烏龜，踩在滾燙岩石上也泰然自若。"
+    },
+    "magmamoth": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "火羽",
+      "desc": "在熔岩熱氣中拍翅的小蛾，乘著上升氣流輕鬆飛翔。"
+    },
+    "cinderlizard": {
+      "place": "weapon",
+      "fx": {
+        "vs:ice": 0.2
+      },
+      "prefix": "紅鰭",
+      "desc": "背鰭紅熱的耐高溫蜥蜴，高溫最能讓冰塊融化。"
+    },
+    "slagsnail": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "炎殼",
+      "desc": "背著發光熔岩螺殼的蝸牛，遇到危險就縮進殼裡。"
+    },
+    "lava_slime": {
+      "place": "weapon",
+      "fx": {
+        "status:fire": 0.08
+      },
+      "prefix": "熔漿",
+      "desc": "滾燙橘紅色的跳躍泥團，撞上獵物就留下火星。"
+    },
+    "coal_crab": {
+      "place": "legs",
+      "fx": {
+        "res:fire": 0.2
+      },
+      "prefix": "焦炭",
+      "desc": "黑如木炭的火山螃蟹，早已鍛鍊出不怕高溫的雙腳。"
+    },
+    "spark_bird": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "火花",
+      "desc": "帶著火星尾巴的迷你小雀，受驚嚇就瞬間飛遠。"
+    },
+    "basalt_ram": {
+      "place": "body",
+      "fx": {
+        "heat": 1
+      },
+      "prefix": "玄岩",
+      "desc": "頭頂黑曜角的耐火羊，習慣火山周邊的炙熱空氣。"
+    },
+    "flame_imp": {
+      "place": "weapon",
+      "fx": {
+        "vs:wood": 0.2
+      },
+      "prefix": "火苗",
+      "desc": "頭頂燃著火苗的小精靈，一點火花就能點燃枯木。"
+    },
+    "ash_fox": {
+      "place": "acc",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "灰燼",
+      "desc": "毛尖帶著微光的火山狐，總能從煙霧中精準偷襲。"
+    },
+    "cinder_bug": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "火炭",
+      "desc": "背殼像燒紅木炭的甲蟲，堅硬外殼十分耐打。"
+    },
+    "pyro_toad": {
+      "place": "head",
+      "fx": {
+        "heal": 1
+      },
+      "prefix": "炎泡",
+      "desc": "鼓起亮橘喉囊的耐火蛙，溫熱氣息能促進恢復。"
+    },
+    "smoke_bat": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "煙翼",
+      "desc": "在火山煙霧中盤旋的小蝙蝠，濃煙反而讓牠更專注。"
+    },
+    "sulfur_beetle": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "硫磺",
+      "desc": "亮黃外殼的火山甲蟲，擅長在硫磺岩縫間挖掘礦物。"
+    },
+    "magma_boar": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "熔豬",
+      "desc": "渾身炙熱的火山野豬，暴躁衝撞讓人難以招架。"
+    },
+    "obsidian_golem": {
+      "place": "legs",
+      "fx": {
+        "res:thunder": 0.2
+      },
+      "prefix": "黑岩",
+      "desc": "火山岩組成的小衛兵，厚重岩腳能把電流導入地面。"
+    },
+    "blaze_moth": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "焰羽",
+      "desc": "比火羽蛾更鮮紅的小蛾，振翅一飛就消失在熱浪中。"
+    },
+    "lava_hare": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "火兔",
+      "desc": "在玄武岩間跳躍的小兔，即使高溫也能一直奔跑。"
+    },
+    "ember_drake": {
+      "place": "weapon",
+      "fx": {
+        "vs:ice": 0.2
+      },
+      "prefix": "炎冠",
+      "desc": "火山地帶成群的小飛龍，噴出的熱氣專融寒冰。"
+    },
+    "ash_ram": {
+      "place": "legs",
+      "fx": {
+        "res:fire": 0.2
+      },
+      "prefix": "炭角",
+      "desc": "火山邊緣的溫和野羊，耐火毛皮能大幅減輕灼傷。"
+    },
+    "scorch_gecko": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "焦岩",
+      "desc": "細小的火蜥蜴最愛鑽岩縫，對地底礦脈十分熟悉。"
+    },
+    "flare_wisp": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "烈焰",
+      "desc": "飄在岩漿池上方的火球精靈，明亮火光照亮思緒。"
+    },
+    "crag_turtle": {
+      "place": "offhand",
+      "fx": {
+        "rsize:medium": 0.15
+      },
+      "prefix": "岩龜",
+      "desc": "背甲鑲著礦石的小烏龜，硬殼連中型獸都咬不動。"
+    },
+    "spark_hound": {
+      "place": "weapon",
+      "fx": {
+        "status:thunder": 0.08
+      },
+      "prefix": "火星",
+      "desc": "身上冒著金色火星的獵犬，撲咬時會迸出麻痺電花。"
+    },
+    "sparkmite": {
+      "place": "weapon",
+      "fx": {
+        "status:thunder": 0.08
+      },
+      "prefix": "電光",
+      "desc": "尾巴會發光的洞窟甲蟲，接觸時會釋放微弱電流。"
+    },
+    "rockmole": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "岩鼴",
+      "desc": "頭頂戴著石甲的小鼴鼠，雙爪天天挖穿硬石頭。"
+    },
+    "prismgecko": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "晶鱗",
+      "desc": "背上長滿發光晶體的小蜥蜴，微光能讓人更專心思考。"
+    },
+    "stoneling": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "石兵",
+      "desc": "古代遺跡留下的石頭小衛兵，沉穩站姿能擋住突襲。"
+    },
+    "gloomfrog": {
+      "place": "legs",
+      "fx": {
+        "res:dark": 0.2
+      },
+      "prefix": "霧蛙",
+      "desc": "臉頰鼓鼓的洞窟小青蛙，早已習慣漆黑潮濕的環境。"
+    },
+    "cave_slime": {
+      "place": "legs",
+      "fx": {
+        "res:dark": 0.2
+      },
+      "prefix": "礦泥",
+      "desc": "地底水窪發光的泥怪，在暗影中幾乎不受侵蝕。"
+    },
+    "ore_crab": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "礦蟹",
+      "desc": "背殼嵌著金礦碎片的螃蟹，大鉗子最會敲開岩石。"
+    },
+    "echo_bat": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "迴聲",
+      "desc": "靠聲音辨位的小紫蝙蝠，總能精準捕捉戰場動態。"
+    },
+    "crystal_bug": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "晶背",
+      "desc": "背上長著天藍結晶的小甲蟲，常吸引稀有礦石碎片。"
+    },
+    "thunder_mite": {
+      "place": "weapon",
+      "fx": {
+        "vs:water": 0.2
+      },
+      "prefix": "雷蟲",
+      "desc": "觸角閃著電火花的甲蟲，電流遇到水會導得更快。"
+    },
+    "glow_moth": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "螢光",
+      "desc": "在地底發藍綠螢光的小蛾，輕拍翅膀就能飄浮許久。"
+    },
+    "iron_rat": {
+      "place": "weapon",
+      "fx": {
+        "vsize:small": 0.15
+      },
+      "prefix": "鐵齒",
+      "desc": "門牙像鐵塊一樣堅硬的小鼠，專咬同體型的對手。"
+    },
+    "amethyst_lizard": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "紫蜥",
+      "desc": "背脊嵌著紫晶的小蜥蜴，受驚嚇時跑得飛快。"
+    },
+    "cobble_imp": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "碎石",
+      "desc": "由碎石聚成的小地精，硬石身體沒那麼容易打壞。"
+    },
+    "deep_toad": {
+      "place": "head",
+      "fx": {
+        "heal": 1
+      },
+      "prefix": "深蛙",
+      "desc": "眼睛大大的洞窟大蛙，安靜深呼吸就能慢慢調養體力。"
+    },
+    "quartz_hare": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "石英",
+      "desc": "耳朵像透明白水晶的小兔，清澈晶石能幫助記憶。"
+    },
+    "slate_boar": {
+      "place": "body",
+      "fx": {
+        "hp": 2
+      },
+      "prefix": "石皮",
+      "desc": "皮膚像硬岩石的洞窟野豬，體格硬朗耐力驚人。"
+    },
+    "spark_wisp": {
+      "place": "weapon",
+      "fx": {
+        "status:thunder": 0.08
+      },
+      "prefix": "電靈",
+      "desc": "飄在洞窟半空的電光精靈，靠近容易讓人全身麻痺。"
+    },
+    "moss_mole": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "苔鼴",
+      "desc": "背上長著苔蘚的小鼴鼠，在地底挖隧道速度一流。"
+    },
+    "prism_crab": {
+      "place": "offhand",
+      "fx": {
+        "rsize:medium": 0.15
+      },
+      "prefix": "晶蟹",
+      "desc": "甲殼長出晶柱的洞窟螃蟹，舉起晶甲能扛住重擊。"
+    },
+    "shadow_fox": {
+      "place": "acc",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "暗狐",
+      "desc": "尾巴尖端發微紫光的地底小狐，總在暗處找準破綻。"
+    },
+    "basalt_imp": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "玄兵",
+      "desc": "深層礦脈旁巡邏的小石兵，石質護甲十分可靠。"
+    },
+    "fungus_blob": {
+      "place": "body",
+      "fx": {
+        "regen": 1
+      },
+      "prefix": "螢菇",
+      "desc": "像小燈籠發亮的蘑菇怪，孢子能幫身體慢慢恢復。"
+    },
+    "volt_bird": {
+      "place": "weapon",
+      "fx": {
+        "status:thunder": 0.08
+      },
+      "prefix": "電鴉",
+      "desc": "翅膀帶靜電的洞窟暗鴉，俯衝時容易讓對手麻痺。"
+    },
+    "gem_drake": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "晶冠",
+      "desc": "頭頂閃耀礦石結晶的小龍，總能嗅到稀有的掉落物。"
+    },
+    "leaf_rex": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "葉龍",
+      "desc": "雙足行走的霸氣小暴龍，利爪與咬合力道都很強。"
+    },
+    "horn_dino": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "草角",
+      "desc": "背甲厚實的小草食恐龍，低頭用角就能擋下撞擊。"
+    },
+    "moss_raptor": {
+      "place": "weapon",
+      "fx": {
+        "vsize:small": 0.15
+      },
+      "prefix": "苔迅",
+      "desc": "成群出沒的草原迅猛龍，包抄小型獵物從不失手。"
+    },
+    "snow_penguin": {
+      "place": "body",
+      "fx": {
+        "cold": 1
+      },
+      "prefix": "企鵝",
+      "desc": "圓滾滾的雪原小企鵝，厚實脂肪層一點也不怕冷。"
+    },
+    "glacier_rex": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "冰暴",
+      "desc": "背脊閃耀冰藍鰭的雪原恐龍，撕咬威力相當驚人。"
+    },
+    "frost_raptor": {
+      "place": "weapon",
+      "fx": {
+        "vsize:medium": 0.15
+      },
+      "prefix": "霜迅",
+      "desc": "成群狩獵的冰原迅猛龍，合擊連中型獸也要退讓。"
+    },
+    "magma_godz": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "熔背",
+      "desc": "宛如迷你怪獸的熔岩蜥龍，背鰭熾熱攻擊猛烈。"
+    },
+    "pyro_raptor": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "炎迅",
+      "desc": "火山地帶奔馳的火紅恐龍，包抄速度極快。"
+    },
+    "cinder_rex": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "燼角",
+      "desc": "身披黑曜岩甲的熔岩恐龍，沉穩防禦十分紮實。"
+    },
+    "crystal_rex": {
+      "place": "weapon",
+      "fx": {
+        "vs:light": 0.2
+      },
+      "prefix": "紫暴",
+      "desc": "背上長滿紫晶鰭的地底恐龍，暗影氣息專門壓制光芒。"
+    },
+    "echo_raptor": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "影迅",
+      "desc": "地底成群奔跑的藍紫恐龍，在黑暗中體力格外充沛。"
+    },
+    "ore_ankylo": {
+      "place": "offhand",
+      "fx": {
+        "rsize:large": 0.15
+      },
+      "prefix": "礦甲",
+      "desc": "背甲鑲滿金礦的洞窟甲龍，厚甲連巨獸重擊都能扛。"
+    },
+    "thorn_lynx": {
+      "place": "acc",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "棘豹",
+      "desc": "長滿翠綠背刺的草原獵手，出手又快又準。"
+    },
+    "breeze_fang": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "風牙",
+      "desc": "帶著發光風葉尾的群居獸，奔跑時氣息順暢無比。"
+    },
+    "gilded_horn": {
+      "place": "body",
+      "fx": {
+        "hp": 2
+      },
+      "prefix": "金角",
+      "desc": "身披厚毛與金角的巨角獸，強壯體魄讓生命更穩固。"
+    },
+    "frost_stalker": {
+      "place": "legs",
+      "fx": {
+        "res:ice": 0.2
+      },
+      "prefix": "霜紋",
+      "desc": "帶著冰藍發光紋路的雪原異獸，完全不畏懼冰寒傷害。"
+    },
+    "rime_pelt": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "冰斑",
+      "desc": "銀白身軀鑲著冰晶微光，雪地閃避身手極快。"
+    },
+    "glacier_roc": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "雪鵬",
+      "desc": "頭頂冰藍羽冠的大鵬鳥，高空俯衝氣勢十足。"
+    },
+    "ember_claw": {
+      "place": "weapon",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "焰爪",
+      "desc": "帶著熾熱橘金紋路的火山異獸，利爪專門抓擊弱點。"
+    },
+    "cinder_howl": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "燼嚎",
+      "desc": "擁有火紅發光鬃毛的群居獸，長途奔襲不會累。"
+    },
+    "magma_bruiser": {
+      "place": "body",
+      "fx": {
+        "hp": 2,
+        "def": -0.01
+      },
+      "prefix": "熔腕",
+      "desc": "黑曜身軀搭熾熱橘爪，體格強壯但防禦姿勢較少。"
+    },
+    "crystal_brute": {
+      "place": "offhand",
+      "fx": {
+        "rsize:large": 0.15
+      },
+      "prefix": "藍晶",
+      "desc": "背上長出藍晶礦柱的巨獸，堅固晶甲擅長抵擋巨物。"
+    },
+    "umbra_howl": {
+      "place": "legs",
+      "fx": {
+        "res:dark": 0.2
+      },
+      "prefix": "幽牙",
+      "desc": "雙眼發青光的地底群居獸，在黑暗中不易受暗影傷害。"
+    },
+    "amethyst_prowler": {
+      "place": "acc",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "暗晶",
+      "desc": "漆黑身軀帶著紫晶微光，暗夜偷襲一擊必中。"
+    },
+    "gale_wyvern": {
+      "place": "weapon",
+      "fx": {
+        "el:wind": 0.1
+      },
+      "prefix": "蒼翼",
+      "desc": "草原上展開寬大雙翼的飛龍，揮擊帶出強勁風刃。"
+    },
+    "moss_tusker": {
+      "place": "body",
+      "fx": {
+        "hp": 3,
+        "def": -0.02
+      },
+      "prefix": "巨牙",
+      "desc": "長著巨型彎牙的中型野豬，血氣方剛但疏於防備。"
+    },
+    "emerald_raptor": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.05
+      },
+      "prefix": "翠冠",
+      "desc": "頭頂鮮豔羽冠的迅猛龍，在草地上突進飛快。"
+    },
+    "oak_guardian": {
+      "place": "body",
+      "fx": {
+        "def": 0.04
+      },
+      "prefix": "古木",
+      "desc": "守護林地的木石巨兵，厚實樹幹與石塊極為堅固。"
+    },
+    "amber_crab": {
+      "place": "body",
+      "fx": {
+        "def": 0.04
+      },
+      "prefix": "琥珀",
+      "desc": "背殼像金色琥珀一樣厚實，普通攻擊難以傷及。"
+    },
+    "thorn_wyrm": {
+      "place": "weapon",
+      "fx": {
+        "el:wood": 0.1
+      },
+      "prefix": "荊龍",
+      "desc": "夜晚出沒的帶刺巨蜥龍，每次揮尾都蘊含草木之力。"
+    },
+    "meadow_stag": {
+      "place": "head",
+      "fx": {
+        "heal": 2
+      },
+      "prefix": "翠角",
+      "desc": "高大的草原公鹿，角上的生機能在思考後迅速恢復。"
+    },
+    "jade_hornet": {
+      "place": "weapon",
+      "fx": {
+        "vsize:medium": 0.2
+      },
+      "prefix": "翡翠",
+      "desc": "草原上空盤旋的巨蜂，俯衝刺擊專剋中型野獸。"
+    },
+    "frost_stag": {
+      "place": "legs",
+      "fx": {
+        "res:ice": 0.25
+      },
+      "prefix": "雪鹿",
+      "desc": "頭頂閃耀冰晶巨角的雪鹿，雙腿在寒風中泰然自若。"
+    },
+    "ice_goliath": {
+      "place": "offhand",
+      "fx": {
+        "rsize:large": 0.18
+      },
+      "prefix": "重冰",
+      "desc": "身披厚實冰甲的重裝獸，能正面頂住巨獸重拳。"
+    },
+    "glacier_drake": {
+      "place": "weapon",
+      "fx": {
+        "el:ice": 0.1
+      },
+      "prefix": "冰翼",
+      "desc": "在雪峰滑翔的中型冰龍，俯衝時帶著刺骨寒冰之力。"
+    },
+    "tundra_boar": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.05,
+        "crit": -0.02
+      },
+      "prefix": "雪牙",
+      "desc": "披著厚白毛的大野豬，蠻力驚人但動作比較粗魯。"
+    },
+    "crystal_rex_m": {
+      "place": "weapon",
+      "fx": {
+        "status:ice": 0.1
+      },
+      "prefix": "霜晶",
+      "desc": "背脊長滿冰柱的雪原暴龍，猛咬容易凍住對手。"
+    },
+    "snow_crab": {
+      "place": "legs",
+      "fx": {
+        "res:water": 0.25
+      },
+      "prefix": "凍蟹",
+      "desc": "甲殼結滿寒冰的巨大雪蟹，在冰水中移動穩如磐石。"
+    },
+    "rime_wyrm": {
+      "place": "weapon",
+      "fx": {
+        "vs:wood": 0.25
+      },
+      "prefix": "霜尾",
+      "desc": "尾尖帶著凍傷寒氣的冰蜥蜴，寒霜最讓植物枯萎。"
+    },
+    "aurora_stag": {
+      "place": "head",
+      "fx": {
+        "xp": 0.1
+      },
+      "prefix": "極光",
+      "desc": "角上流轉極光色彩的夢幻巨鹿，光輝能啟發靈感。"
+    },
+    "magma_wyvern": {
+      "place": "weapon",
+      "fx": {
+        "el:wind": 0.1
+      },
+      "prefix": "炎翼",
+      "desc": "翼膜流轉火光的火山飛龍，振翅捲起灼熱狂風。"
+    },
+    "basalt_rammer": {
+      "place": "offhand",
+      "fx": {
+        "rsize:medium": 0.18
+      },
+      "prefix": "熔牛",
+      "desc": "頭頂黑曜石巨角的蠻牛，低頭一頂就能擋開中獸。"
+    },
+    "cinder_rex_m": {
+      "place": "weapon",
+      "fx": {
+        "el:fire": 0.1
+      },
+      "prefix": "火棘",
+      "desc": "背鰭熾熱發亮的雙足火龍，每一擊都帶有烈焰。"
+    },
+    "lava_golem": {
+      "place": "body",
+      "fx": {
+        "heat": 1
+      },
+      "prefix": "熔核",
+      "desc": "胸口閃著滾燙熔核的石巨人，早就習慣極端高溫。"
+    },
+    "slag_crab": {
+      "place": "legs",
+      "fx": {
+        "res:fire": 0.25
+      },
+      "prefix": "火蟹",
+      "desc": "背負火山岩甲的巨型火蟹，踩在熱岩上絲毫不怕燙。"
+    },
+    "blaze_wyrm": {
+      "place": "weapon",
+      "fx": {
+        "status:fire": 0.1
+      },
+      "prefix": "焰尾",
+      "desc": "噴吐火星的火山大蜥蜴，攻擊容易讓敵人著火。"
+    },
+    "ash_moth": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.15
+      },
+      "prefix": "灰蛾",
+      "desc": "在火山口盤旋的巨蛾，利用熱氣流省力飛行。"
+    },
+    "pyro_hound": {
+      "place": "weapon",
+      "fx": {
+        "crit": 0.07
+      },
+      "prefix": "爆炎",
+      "desc": "體型碩大的火山獵犬，撲咬時總能咬中致命要害。"
+    },
+    "thunder_mantis": {
+      "place": "weapon",
+      "fx": {
+        "el:thunder": 0.1
+      },
+      "prefix": "雷鐮",
+      "desc": "舉著發光電光雙鐮的巨蟲，斬擊帶有強烈電流。"
+    },
+    "ruin_warden": {
+      "place": "body",
+      "fx": {
+        "hp": 3
+      },
+      "prefix": "巨石",
+      "desc": "胸口鑲著發光晶核的遺跡守衛，石軀生命力極厚。"
+    },
+    "prism_rex": {
+      "place": "weapon",
+      "fx": {
+        "vs:dark": 0.25
+      },
+      "prefix": "晶龍",
+      "desc": "背上晶體在黑暗中發光的暴龍，光芒最能驅散暗影。"
+    },
+    "volt_wyvern": {
+      "place": "weapon",
+      "fx": {
+        "status:thunder": 0.1
+      },
+      "prefix": "雷翼",
+      "desc": "在巨大地穴飛翔的帶電飛龍，揮擊常伴隨電擊麻痺。"
+    },
+    "amethyst_crab": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.15
+      },
+      "prefix": "紫蟹",
+      "desc": "背甲長滿紫水晶柱的巨蟹，對地底礦脈瞭若指掌。"
+    },
+    "gloom_drake": {
+      "place": "weapon",
+      "fx": {
+        "vs:light": 0.25
+      },
+      "prefix": "暗蜥",
+      "desc": "擅長在岩壁伏擊的暗色巨蜥，暗影專門壓制光系。"
+    },
+    "deep_boar": {
+      "place": "offhand",
+      "fx": {
+        "rsize:medium": 0.18
+      },
+      "prefix": "岩牙",
+      "desc": "皮膚如花崗岩般堅硬的野豬，能穩穩扛住強敵猛攻。"
+    },
+    "crystal_slime": {
+      "place": "head",
+      "fx": {
+        "ult": 0.12
+      },
+      "prefix": "晶核",
+      "desc": "體內包著發光礦石的巨大果凍怪，能匯聚大量戰意。"
+    },
+    "moss_fawn": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "苔鹿",
+      "desc": "溫馴的森林小鹿，在林間樹根間跳躍格外輕快。"
+    },
+    "acorn_boar": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "橡豬",
+      "desc": "愛吃橡果的林間小豬，用鼻子拱土找東西最在行。"
+    },
+    "bark_owl": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "木鴞",
+      "desc": "披著樹皮花紋的夜行貓頭鷹，在黑夜靜靜觀察學問。"
+    },
+    "spore_squirrel": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "孢鼠",
+      "desc": "尾巴蓬鬆如菌傘的小松鼠，常順手撿回林中素材。"
+    },
+    "leaf_mantis": {
+      "place": "weapon",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "葉刃",
+      "desc": "擬態成翠綠樹葉的伏擊獵手，雙刃出手精準俐落。"
+    },
+    "sap_beetle": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "樹汁",
+      "desc": "背甲閃耀琥珀光澤的甲蟲，硬甲能擋住小怪攻擊。"
+    },
+    "forest_moth": {
+      "place": "head",
+      "fx": {
+        "ult": 0.1
+      },
+      "prefix": "林蛾",
+      "desc": "夜間在巨樹間飛舞的發光大蛾，微光粉塵提振士氣。"
+    },
+    "timber_wolf": {
+      "place": "weapon",
+      "fx": {
+        "vsize:medium": 0.15
+      },
+      "prefix": "巨木",
+      "desc": "成群穿梭在樹影中的森林狼，最擅長圍捕中型獵物。"
+    },
+    "ancient_stag": {
+      "place": "body",
+      "fx": {
+        "regen": 1
+      },
+      "prefix": "古鹿",
+      "desc": "頭頂長出枝椏與苔蘚的守護獸，生機盎然不斷癒合。"
+    },
+    "thorn_prowler": {
+      "place": "weapon",
+      "fx": {
+        "el:wood": 0.1
+      },
+      "prefix": "棘豹",
+      "desc": "披滿帶刺藤蔓的森林掠食者，撲擊帶著草木尖刺。"
+    },
+    "coral_fish": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "珊瑚",
+      "desc": "穿梭在淺海珊瑚間的繽紛小魚，轉彎閃避極為靈活。"
+    },
+    "azure_turtle": {
+      "place": "offhand",
+      "fx": {
+        "rsize:small": 0.15
+      },
+      "prefix": "蔚藍",
+      "desc": "背甲映著海浪光澤的淺海海龜，堅實龜殼最能防身。"
+    },
+    "moon_jelly": {
+      "place": "head",
+      "fx": {
+        "heal": 1
+      },
+      "prefix": "月母",
+      "desc": "夜晚在海岸發光漂浮的水母，柔和藍光舒緩傷痛。"
+    },
+    "reef_octo": {
+      "place": "acc",
+      "fx": {
+        "drop": 0.06
+      },
+      "prefix": "礁蛸",
+      "desc": "聰明的礁岩章魚，八隻觸手總能多撈到幾份戰利品。"
+    },
+    "tide_ray": {
+      "place": "weapon",
+      "fx": {
+        "vs:fire": 0.2
+      },
+      "prefix": "浪鰩",
+      "desc": "貼著沙底滑行的鰩魚，掀起的海水能澆熄火焰。"
+    },
+    "surge_shark": {
+      "place": "weapon",
+      "fx": {
+        "attack": 0.04
+      },
+      "prefix": "浪鯊",
+      "desc": "淺海巡游的小型掠食鯊，衝刺咬擊力道相當猛烈。"
+    },
+    "coast_goat": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "海羊",
+      "desc": "在海風沙岸奔跑的山羊，在岩石海岸攀爬體力極好。"
+    },
+    "dune_lizard": {
+      "place": "legs",
+      "fx": {
+        "res:fire": 0.2
+      },
+      "prefix": "沙蜥",
+      "desc": "習慣在海岸烈日下曬太陽，早已不怕高溫與灼熱。"
+    },
+    "shell_hound": {
+      "place": "body",
+      "fx": {
+        "def": 0.03
+      },
+      "prefix": "貝狼",
+      "desc": "背披貝殼護甲的海岸野狼，多了硬殼更不容易受傷。"
+    },
+    "tidal_wyrm_m": {
+      "place": "weapon",
+      "fx": {
+        "el:water": 0.1
+      },
+      "prefix": "海獸",
+      "desc": "棲息在海濱礁岩的巨獸，全身藍鱗帶著奔騰水勢。"
+    },
+    "sand_camel": {
+      "place": "feet",
+      "fx": {
+        "stamina": 0.12
+      },
+      "prefix": "沙駝",
+      "desc": "駝峰能儲存養分的沙漠小駱駝，長途跋涉都不累。"
+    },
+    "oasis_jerboa": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.04
+      },
+      "prefix": "跳鼠",
+      "desc": "在沙丘間跳躍覓食的長耳跳鼠，彈跳速度驚人。"
+    },
+    "dune_fox": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "大耳",
+      "desc": "雙耳寬大能散熱的沙漠狐，冷靜頭腦幫助記憶知識。"
+    },
+    "sun_scarab": {
+      "place": "acc",
+      "fx": {
+        "dig": 0.12
+      },
+      "prefix": "金蟲",
+      "desc": "外殼閃耀金光的沙漠甲蟲，最會挖掘沙土下的寶藏。"
+    },
+    "sand_scorp": {
+      "place": "weapon",
+      "fx": {
+        "vs:thunder": 0.2
+      },
+      "prefix": "沙蠍",
+      "desc": "夜晚出沒沙丘的沙漠蠍子，大地沙礫能把電導走。"
+    },
+    "cactus_owl": {
+      "place": "legs",
+      "fx": {
+        "res:wind": 0.2
+      },
+      "prefix": "穴鴞",
+      "desc": "躲在仙人掌洞穴裡的小貓頭鷹，沙塵暴也吹不動牠。"
+    },
+    "horned_viper": {
+      "place": "weapon",
+      "fx": {
+        "crit": 0.05
+      },
+      "prefix": "角蛇",
+      "desc": "頭頂長有小角的沙地毒蛇，反擊時咬得又快又準。"
+    },
+    "jackal_pack": {
+      "place": "weapon",
+      "fx": {
+        "vsize:small": 0.15
+      },
+      "prefix": "沙狼",
+      "desc": "成群在黃沙大漠巡游的沙狼，專門圍捕小型獵物。"
+    },
+    "dune_drake": {
+      "place": "body",
+      "fx": {
+        "def": 0.04
+      },
+      "prefix": "沙丘",
+      "desc": "覆蓋金黃砂岩甲殼的中型沙龍，沙甲防禦滴水不漏。"
+    },
+    "sand_basilisk": {
+      "place": "weapon",
+      "fx": {
+        "el:earth": 0.1
+      },
+      "prefix": "沙暴",
+      "desc": "在沙漠風暴中狩獵的兇猛巨蜥，撲擊帶著飛沙巨力。"
+    },
+    "mud_carp": {
+      "place": "legs",
+      "fx": {
+        "res:water": 0.2
+      },
+      "prefix": "泥鯉",
+      "desc": "棲息在淺沼水窪的耐汙泥鯉，在水底毫不受影響。"
+    },
+    "bog_newt": {
+      "place": "body",
+      "fx": {
+        "regen": 1
+      },
+      "prefix": "水蠑",
+      "desc": "背鰭發微光的兩生小蠑螈，再生能力能慢慢修復傷口。"
+    },
+    "marsh_duck": {
+      "place": "feet",
+      "fx": {
+        "breath": 0.12
+      },
+      "prefix": "沼鴨",
+      "desc": "在濕地岸邊覓食的水鴨，無論游泳或飛行都很省力。"
+    },
+    "mire_buffalo": {
+      "place": "body",
+      "fx": {
+        "hp": 2
+      },
+      "prefix": "泥牛",
+      "desc": "喜歡泡在泥沼降溫的水牛，厚實身軀體力特別充沛。"
+    },
+    "bog_heron": {
+      "place": "feet",
+      "fx": {
+        "speed": 0.02,
+        "stamina": 0.07
+      },
+      "prefix": "蘆鷺",
+      "desc": "每年飛來濕地過冬的候鳥，長途遷徙又快又持久。"
+    },
+    "mist_firefly": {
+      "place": "head",
+      "fx": {
+        "xp": 0.08
+      },
+      "prefix": "沼蛾",
+      "desc": "夜晚照亮沼澤霧氣的飛蛾，微光為思考指引方向。"
+    },
+    "mire_leech": {
+      "place": "weapon",
+      "fx": {
+        "vs:light": 0.2
+      },
+      "prefix": "泥蛭",
+      "desc": "潛伏在濕泥裡的暗屬性蟲類，暗影氣息專剋光芒。"
+    },
+    "bog_hound": {
+      "place": "legs",
+      "fx": {
+        "res:dark": 0.2
+      },
+      "prefix": "濕狼",
+      "desc": "適應泥濘地形的野狼，在昏暗沼澤也不怕暗影侵蝕。"
+    },
+    "swamp_croc": {
+      "place": "weapon",
+      "fx": {
+        "el:dark": 0.1
+      },
+      "prefix": "沼鱷",
+      "desc": "披著厚重鱗甲的沼澤掠食者，撕咬帶著幽暗之力。"
+    },
+    "fen_hydra_m": {
+      "place": "offhand",
+      "fx": {
+        "rsize:large": 0.18
+      },
+      "prefix": "泥霧",
+      "desc": "散發幽藍薄霧的濕地巨獸，厚重身軀能擋住巨獸衝擊。"
+    }
+  },
+  "sets": [
+    {
+      "id": "grass_friends",
+      "name": "草原夥伴",
+      "cards": [
+        "thornboar",
+        "dewdeer",
+        "honey_bear"
+      ],
+      "fx": {
+        "hp": 2,
+        "breath": 0.08
+      }
+    },
+    {
+      "id": "dino_pack",
+      "name": "迅猛龍隊",
+      "cards": [
+        "moss_raptor",
+        "frost_raptor",
+        "pyro_raptor"
+      ],
+      "fx": {
+        "attack": 0.03,
+        "speed": 0.03
+      }
+    },
+    {
+      "id": "cave_glow",
+      "name": "微光洞窟",
+      "cards": [
+        "sparkmite",
+        "prismgecko",
+        "glow_moth"
+      ],
+      "fx": {
+        "xp": 0.06,
+        "dig": 0.08
+      }
+    },
+    {
+      "id": "forest_spirit",
+      "name": "森林精靈",
+      "cards": [
+        "moss_fawn",
+        "bark_owl",
+        "sap_beetle",
+        "ancient_stag"
+      ],
+      "fx": {
+        "heal": 1,
+        "regen": 1
+      }
+    },
+    {
+      "id": "tide_shell",
+      "name": "潮間貝甲",
+      "cards": [
+        "coral_fish",
+        "azure_turtle",
+        "reef_octo",
+        "tidal_wyrm_m"
+      ],
+      "fx": {
+        "res:fire": 0.15,
+        "def": 0.02
+      }
+    },
+    {
+      "id": "dune_night",
+      "name": "沙丘夜行",
+      "cards": [
+        "oasis_jerboa",
+        "dune_fox",
+        "sand_scorp",
+        "sun_scarab"
+      ],
+      "fx": {
+        "crit": 0.04,
+        "drop": 0.05
+      }
+    },
+    {
+      "id": "swamp_mist",
+      "name": "沼澤迷霧",
+      "cards": [
+        "bog_newt",
+        "mist_firefly",
+        "swamp_croc"
+      ],
+      "fx": {
+        "ult": 0.08,
+        "vsize:medium": 0.1
+      }
+    },
+    {
+      "id": "crab_guard",
+      "name": "鐵鉗蟹衛",
+      "cards": [
+        "clawcrab",
+        "amber_crab",
+        "snow_crab",
+        "amethyst_crab"
+      ],
+      "fx": {
+        "def": 0.03,
+        "rsize:small": 0.08
+      }
+    }
+  ]
 }

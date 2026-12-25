@@ -991,6 +991,152 @@ def check_questions():
         print(f'questions OK: 6a={old_6a_total}, 6b_units={len(by_unit_6b)}, 6b_choice={new_6b_choice}, longest_ratio={ratio:.1%}')
 
 
+def check_cards():
+    from collections import Counter
+    path = os.path.join(ROOT, 'data', 'cards.json')
+    assert os.path.exists(path), '缺少 data/cards.json'
+    data = json.load(open(path, encoding='utf-8'))
+    cards = data.get('cards', {})
+    sets = data.get('sets', [])
+
+    m_data = json.load(open(os.path.join(ROOT, 'data', 'monsters.json'), encoding='utf-8'))
+    c_data = json.load(open(os.path.join(ROOT, 'data', 'creatures.json'), encoding='utf-8'))
+    b_data = json.load(open(os.path.join(ROOT, 'data', 'bosses.json'), encoding='utf-8'))
+
+    large_ids = set(m_data.get('large', {}).keys()) | {b['id'] for b in b_data.get('bosses', [])}
+    sm_info = {}
+    for k, d in m_data.get('small', {}).items():
+        sm_info[k] = {'size': 'small', 'el': d.get('element', '')}
+    for d in c_data.get('creatures', []):
+        sm_info[d['id']] = {'size': d.get('size', 'small'), 'el': d.get('element', '')}
+
+    expected_ids = large_ids | set(sm_info.keys())
+    assert len(expected_ids) == 222, f'魔物總數應為 222，目前 {len(expected_ids)}'
+    assert set(cards.keys()) == expected_ids, (
+        f'cards.json 鍵值不符：缺少 {expected_ids - set(cards.keys())}，多出 {set(cards.keys()) - expected_ids}'
+    )
+
+    valid_els = {'fire', 'water', 'wood', 'earth', 'wind', 'thunder', 'ice', 'light', 'dark'}
+    beats = {
+        'water': {'fire'},
+        'fire': {'wood', 'ice'},
+        'wood': {'earth', 'water'},
+        'earth': {'water', 'thunder', 'wind'},
+        'thunder': {'water'},
+        'wind': {'wood', 'fire'},
+        'ice': {'wood'},
+        'light': {'dark'},
+        'dark': {'light'},
+    }
+    place_fx = {
+        'weapon': {'vs', 'vsize', 'el', 'status', 'attack', 'crit'},
+        'head': {'xp', 'ult', 'heal'},
+        'body': {'hp', 'def', 'regen', 'res', 'cold', 'heat'},
+        'legs': {'res'},
+        'feet': {'speed', 'stamina', 'breath'},
+        'offhand': {'rsize'},
+        'acc': {'attack', 'crit', 'dig', 'drop'},
+    }
+    fx_limits = {
+        'vs': (0.20, 0.25), 'vsize': (0.15, 0.20), 'el': (0.0, 0.10),
+        'status': (0.08, 0.10), 'attack': (0.04, 0.05), 'crit': (0.05, 0.07),
+        'xp': (0.08, 0.10), 'ult': (0.10, 0.12), 'heal': (1, 2),
+        'hp': (2, 3), 'def': (0.03, 0.04), 'regen': (1, 1),
+        'res': (0.20, 0.25), 'rsize': (0.15, 0.18), 'speed': (0.04, 0.05),
+        'stamina': (0.12, 0.15), 'breath': (0.12, 0.15), 'dig': (0.12, 0.15),
+        'drop': (0.06, 0.08), 'cold': (1, 1), 'heat': (1, 1),
+    }
+
+    for k in large_ids:
+        c = cards[k]
+        assert set(c.keys()) == {'desc'}, f'大型魔物 {k} 只可寫 desc，目前欄位 {set(c.keys())}'
+        desc = c.get('desc', '')
+        assert 1 <= len(desc) <= 24, f'{k} desc 長度({len(desc)}) 須在 1~24'
+        assert not re.search(r'[0-9%+＋％]', desc), f'{k} desc 不可寫數值：{desc}'
+
+    place_counts = Counter()
+    prefix_counts = Counter()
+    tradeoff_count = 0
+
+    for k, info in sm_info.items():
+        c = cards[k]
+        assert {'place', 'fx', 'prefix', 'desc'} <= set(c.keys()), f'{k} 缺少必要欄位'
+        place = c['place']
+        assert place in place_fx, f'{k} 無效部位 {place}'
+        place_counts[place] += 1
+
+        prefix = c['prefix']
+        assert len(prefix) == 2, f'{k} prefix「{prefix}」必須為 2 個字'
+        prefix_counts[prefix] += 1
+
+        desc = c['desc']
+        assert 1 <= len(desc) <= 24, f'{k} desc 長度({len(desc)}) 須在 1~24：{desc}'
+        assert not re.search(r'[0-9%+＋％]', desc), f'{k} desc 不可寫數值：{desc}'
+
+        fx = c['fx']
+        assert 1 <= len(fx) <= 2, f'{k} fx 須有 1~2 個效果'
+        sz_idx = 1 if info['size'] == 'medium' else 0
+        has_neg = any(v < 0 for v in fx.values())
+        if has_neg:
+            tradeoff_count += 1
+
+        for code, val in fx.items():
+            parts = code.split(':')
+            fk = parts[0]
+            assert fk in place_fx[place], f'{k} 效果 {code} 不可放在 {place}'
+            if fk in ('vs', 'el', 'res'):
+                assert len(parts) == 2 and parts[1] in valid_els, f'{k} 效果 {code} 屬性錯誤'
+                if fk == 'vs' and info['el'] in beats:
+                    assert parts[1] in beats[info['el']], f'{k}({info["el"]}) 無法剋制 {parts[1]}'
+                if fk == 'el':
+                    assert info['size'] == 'medium', f'{k} 非中型魔物不可使用 {code}'
+            elif fk == 'status':
+                assert len(parts) == 2 and parts[1] in ('fire', 'ice', 'thunder'), f'{k} 異常狀態 {code} 錯誤'
+            elif fk in ('vsize', 'rsize'):
+                assert len(parts) == 2 and parts[1] in ('small', 'medium', 'large'), f'{k} 體型 {code} 錯誤'
+            else:
+                assert len(parts) == 1, f'{k} 效果代號格式錯誤 {code}'
+
+            lim = fx_limits[fk][sz_idx]
+            assert lim > 0, f'{k}({info["size"]}) 不可使用 {code}'
+            assert abs(val) <= lim + 1e-9, f'{k} 效果 {code}={val} 超過上限 {lim}'
+            if fk in ('heal', 'hp', 'regen', 'cold', 'heat'):
+                assert isinstance(val, int), f'{k} 效果 {code} 須為整數'
+
+    for pl in place_fx:
+        assert place_counts[pl] >= 15, f'部位 {pl} 張數({place_counts[pl]}) 少於 15'
+    assert place_counts['weapon'] <= 60, f'weapon 張數({place_counts["weapon"]}) 超過 60'
+    for pf, cnt in prefix_counts.items():
+        assert cnt <= 3, f'稱號「{pf}」重複 {cnt} 次，超過 3 次上限'
+    assert tradeoff_count <= 20, f'優缺點卡張數({tradeoff_count}) 超過 20'
+
+    existing_set_ids = {'ice', 'fire', 'sea', 'desert', 'wood'}
+    seen_set_ids = set()
+    assert len(sets) >= 8, f'cards.json sets 數量({len(sets)}) 少於 8 組'
+    slot_cap = {'weapon': 2, 'acc': 2, 'head': 1, 'body': 1, 'legs': 1, 'feet': 1, 'offhand': 1}
+    for s in sets:
+        sid = s.get('id', '')
+        assert sid and sid not in existing_set_ids and sid not in seen_set_ids, f'無效或重複的組合 id: {sid}'
+        seen_set_ids.add(sid)
+        assert s.get('name', '').strip(), f'組合 {sid} 缺少名稱'
+        scards = s.get('cards', [])
+        assert 2 <= len(scards) <= 4 and len(set(scards)) == len(scards), f'組合 {sid} 卡片須為 2~4 張不重複'
+        used = Counter()
+        for cid in scards:
+            assert cid in cards and 'place' in cards[cid], f'組合 {sid} 的卡片 {cid} 須為有部位的魔物卡'
+            pl = cards[cid]['place']
+            used[pl] += 1
+            assert used[pl] <= slot_cap[pl], f'組合 {sid} 部位 {pl} 超過可同時插的上限({slot_cap[pl]})'
+        sfx = s.get('fx', {})
+        assert len(sfx) >= 1, f'組合 {sid} 缺少效果'
+        for code, val in sfx.items():
+            fk = code.split(':')[0]
+            assert fk in fx_limits, f'組合 {sid} 未知效果 {code}'
+            assert 0 < val <= fx_limits[fk][1] + 1e-9, f'組合 {sid} 效果 {code}={val} 超過中型單卡上限'
+
+    print(f'cards OK: total={len(cards)}, sets={len(sets)}, tradeoffs={tradeoff_count}')
+
+
 if __name__ == '__main__':
     items, monsters = load_known_ids()
     extra_items, extra_monsters = load_extra_story_ids()
@@ -1002,6 +1148,7 @@ if __name__ == '__main__':
     check_plants(items | set(new_item_map.keys()) | cook_ings)
     check_villagers()
     check_festivals(items | set(new_item_map.keys()) | cook_ings)
+    check_cards()
     check_questions()
     for iid, it in new_item_map.items():
         c_cnt = len(craft_targets.get(iid, set()))

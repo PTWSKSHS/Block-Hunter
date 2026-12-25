@@ -1,5 +1,24 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A39：222 張魔物卡片專屬內容與 8 組組合效果）
+
+### 完成項目
+- **魔物卡片產生與資料**（`tools/build_cards.py`、`data/cards.json`）：
+  - 完成全部 222 張魔物卡片的專屬內容：23 隻大型魔物只寫原創說明（`desc`，24 字以內、不含數值），199 隻中小型魔物補齊專屬部位（`place`）、效果（`fx`）、2 字稱號（`prefix`）與 24 字內說明（`desc`）。
+  - 部位分佈：`weapon` 60 張、`feet` 31 張、`body` 30 張、`head` 24 張、`acc` 20 張、`offhand` 17 張、`legs` 17 張（每部位皆 ≥ 15 張，武器 ≤ 60 張）；稱號最多重複 2 次（≤ 3 次）；含 3 張優缺點卡。
+  - 新增 8 組組合效果（`grass_friends`「草原夥伴」、`dino_pack`「迅猛龍隊」、`cave_glow`「微光洞窟」、`forest_spirit`「森林精靈」、`tide_shell`「潮間貝甲」、`dune_night`「沙丘夜行」、`swamp_mist`「沼澤迷霧」、`crab_guard`「鐵鉗蟹衛」），每組 3～4 張且部位皆可同時插上。
+- **資料檢查程式**（`tools/check_data.py`）：新增 `check_cards()`，檢查 222 個代號齊全、大型魔物只寫 `desc`、欄位與字數限制、稱號重複上限、部位張數與效果對應、數值上限、`vs:` 屬性相剋合理性，以及組合不重複與部位可同時插槽。
+
+### 測試結果
+- `python -I tools/build_cards.py`：產生 222 張卡片與 8 組組合寫入 `data/cards.json`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`（`cards OK: total=222, sets=8, tradeoffs=3`）。
+- Node 載入 `src/game/cardData.js` `buildCards()` 實測：222 張卡片、13 組組合全部正常解析，0 筆警告（無「卡片效果看不懂」或「卡片組合看不懂」）。
+
+### 需轉告 Claude Code 的事項
+- A39（規格二十二）已完成並推送至 `main`，請驗收圖鑑「卡片」頁與遊戲內插卡／組合效果顯示。
+
+---
+
 ## 2026-12-25（A38：節日護符說明修正、木棍用字與月餅圓盾造型）
 
 ### 完成項目
