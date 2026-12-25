@@ -8,6 +8,7 @@ function homeOf(defs, biome) {
   if (!defs.homes) defs.homes = new Set(Object.values(defs.small).filter((d) => !d.swim).flatMap((d) => d.biomes || []));
   return defs.homes.has(biome) ? biome : 0;
 }
+import { mastered } from './research.js';
 import { ITEMS } from './items.js';
 
 const _box = new THREE.Box3();
@@ -102,7 +103,7 @@ export class Mob {
     game.particles.colorBurst(this.pos.x, this.pos.y + this.height / 2, this.pos.z, c, 16 + (this.isBoss ? 40 : 0), this.isBoss ? 8 : 5, this.isBoss ? 2 : 1);
     game.audio.breakBlock(null);
     // 掉落物直接進背包
-    const luck = game.growth ? game.growth.extraDropChance() : 0;
+    const luck = (game.growth ? game.growth.extraDropChance() : 0) + (mastered(game, this.key) ? 0.2 : 0);   // 研究完成：更容易多掉
     for (const [id, min, max, chance] of this.def.drops || []) {
       if (Math.random() > chance) continue;
       let n = min + Math.floor(Math.random() * (max - min + 1));

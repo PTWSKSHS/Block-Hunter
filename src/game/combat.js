@@ -1,6 +1,7 @@
 // 戰鬥：近戰攻擊、打擊回饋（停頓、震動、傷害數字）、大絕量表與大絕招答題
 import * as THREE from 'three';
 import { elementOf, elementColor } from './magic.js';
+import { studyMul } from './research.js';
 import { itemElement, mobElement, matchup, ELEMENTS } from './elements.js';
 import { ITEMS } from './items.js';
 import { wearHeld, gearMult } from './repair.js';
@@ -165,7 +166,7 @@ export class Combat {
     if (mob.isBoss && mob.state === 'recover') dmg *= 1.2;
     // 屬性相剋：弱點 ×1.5、同屬性 ×0.5
     const mu = matchup(w.weapon ? itemElement(w.it) : null, mobElement(mob));
-    dmg *= mu.mult;
+    dmg *= mu.mult * studyMul(g, mob);   // 研究完成 +10%
     dmg = Math.round(dmg);
     mob.damage(dmg, part, g);
     this.feedback(pt, dmg, cls, mob.isBoss || big);

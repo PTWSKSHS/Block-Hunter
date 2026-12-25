@@ -17,6 +17,7 @@ import { setupTerrains } from './terrains.js';
 import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
+import { mastered } from './research.js';
 import { setupGlide } from './glide.js';
 import { gearMult } from './repair.js';
 import { Stats, openDex } from './stats.js';
@@ -199,7 +200,7 @@ export async function setupModules(game) {
     game.carcasses.push(new Carcass(game, boss.def, boss.pos.clone()));
     game.hud.toast(`打倒了${boss.name}！靠近發光的素材堆按「使用」來剝取素材`, 'big');
     game.stats && game.stats.bossDefeated && game.stats.bossDefeated(boss.key);
-    if (game.growth) { game.growth.onBoss(); const c = game.carcasses[game.carcasses.length - 1]; c.left += game.growth.extraCarves(); }
+    if (game.growth) { game.growth.onBoss(); const c = game.carcasses[game.carcasses.length - 1]; c.left += game.growth.extraCarves() + (mastered(game, boss.key) ? 1 : 0); }
     game.boss = null;
     game.autoSave();
   };

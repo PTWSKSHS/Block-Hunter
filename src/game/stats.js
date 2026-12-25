@@ -1,5 +1,6 @@
 // 冒險紀錄：圖鑑（魔物、物品）、成就
-import { keyElement, weakTo, elTag, ELEMENTS, BEATS } from './elements.js';
+import { elTag, ELEMENTS, BEATS } from './elements.js';
+import { studyPage, studyProgress, masteredCount } from './research.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { iconURL } from '../ui/icons.js';
 import { ITEMS } from './items.js';
@@ -48,6 +49,8 @@ export const ACHIEVEMENTS = [
   { id: 'friend1', name: '第一個朋友', desc: '和一位村民漸漸熟悉' },
   { id: 'friend5', name: '人緣超級好', desc: '和 5 位村民成為要好朋友' },
   { id: 'friendmax', name: '一輩子的朋友', desc: '和一位村民成為最佳摯友' },
+  { id: 'study1', name: '第一份研究', desc: '把一種魔物的研究度練滿' },
+  { id: 'study10', name: '魔物學者', desc: '把 10 種魔物的研究度練滿' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
 ];
 
@@ -114,13 +117,24 @@ export class Stats {
     this.game.emit && this.game.emit('kill', { key: mob.key, name: mob.name, boss: !!mob.isBoss });
     this.d.kills[mob.key] = (this.d.kills[mob.key] || 0) + 1;
     if (!mob.isBoss) this.unlock('first_kill');
+    this.studied(mob.key, mob.name);
   }
   partBroken(key, part) {
     (this.d.fightParts[key] ||= {})[part] = 1;
     const f = this.d.fightParts[key];
     if (f.backRock && f.claws) this.unlock('parts');
   }
-  bossDefeated(key) { this.d.kills[key] = (this.d.kills[key] || 0) + 1; this.d.fightParts[key] = {}; this.unlock('boss'); }
+  // 研究度升級提示與成就
+  studied(key, name) {
+    const d = this.game.monsterDefs || { small: {}, large: {} };
+    const def = d.small[key] || d.large[key];
+    if (!def) return;
+    studyProgress(this.game, key, def.name || name);
+    const n = masteredCount(this.game);
+    if (n >= 1) this.unlock('study1');
+    if (n >= 10) this.unlock('study10');
+  }
+  bossDefeated(key) { this.d.kills[key] = (this.d.kills[key] || 0) + 1; this.d.fightParts[key] = {}; this.unlock('boss'); this.studied(key); }
   leveled(lv) { if (lv >= 5) this.unlock('lv5'); }
   learned() { this.unlock('skill'); }
   ultCast(combo) { if (combo >= 3) this.unlock('combo3'); }
@@ -166,13 +180,7 @@ export function openDex(game, first) {
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
     const body = p.querySelector('#dxBody');
     if (tab === 'monster') {
-      const defs = game.monsterDefs;
-      const all = [...Object.entries(defs.small), ...Object.entries(defs.large)];
-      body.innerHTML = all.map(([k, d]) => {
-        const seen = S.seen[k] || S.kills[k];
-        return `<div class="book-item"><b style="font-size:19px">${seen ? esc(d.name) : '？？？'}</b> <span class="muted">${defs.large[k] ? '大型魔物' : d.temper ? ({ hostile: '兇猛', retaliate: '被打會反擊', flee: '被打會逃跑', pack: '群毆' }[d.temper]) : '小型魔物'}．打倒 ${S.kills[k] || 0} 次</span>
-          <div class="e">${seen ? esc(MONSTER_INFO[k] || d.desc || '') : '還沒有遇到過。'}</div>${seen && keyElement(k, d) ? `<div style="font-size:15px;margin-top:2px">屬性 ${elTag(keyElement(k, d))}．<span style="color:#ffd84a">弱點 ${weakTo(keyElement(k, d)).map(elTag).join('、') || '沒有'}</span></div>` : ''}</div>`;
-      }).join('');
+      studyPage(game, body, MONSTER_INFO);
     } else if (tab === 'element') {
       body.innerHTML = elementChart(el);
       body.querySelectorAll('[data-el]').forEach((n) => { n.onclick = () => { el = el === n.dataset.el ? null : n.dataset.el; render(); }; });
