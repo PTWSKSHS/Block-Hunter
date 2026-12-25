@@ -1,10 +1,10 @@
 // 魔物卡片的資料與規則：每種魔物一張卡，插進裝備的卡槽才有效果
-// 設計原則：掉落率很低、但每張卡的效果很有感；每種部位負責不同的事；同一種效果相加、不同種類相乘
+// 設計原則：掉落率很低、但每張卡的效果很有感；魔物越強，卡片越稀有也越強；每種部位負責不同的事；同一種效果相加、不同種類相乘
 // data/cards.json（Antigravity 維護）可以改每張卡的稱號、說明、部位和效果，也可以加組合效果；沒寫到的卡用這裡的規則產生
 import { ELEMENTS, keyElement, strongVs, elTag } from './elements.js';
 
-// 掉落率：一般魔物 1%、中型 1.5%、大型 3%（強化個體加倍）。沒有保底，拿到就是真的幸運
-export const DROP = { small: 0.01, medium: 0.015, large: 0.03 };
+// 掉落率（家長 2026-12-25 定案）：越強的魔物越難掉，但卡片越強。小型 1%、中型 0.5%、大型 0.3%，沒有保底
+export const DROP = { small: 0.01, medium: 0.005, large: 0.003 };
 export const POLISH = 1.25;                      // 插卡時答對題目：效果多四分之一
 export const UNPLUG = { small: 30, medium: 60, large: 150 };   // 拆卡的金幣
 export const SIZE_NAME = { small: '小型', medium: '中型', large: '大型' };
@@ -61,13 +61,13 @@ const POOL = {
 };
 // 大型魔物的卡：依牠的特色專門設計，有的很強但有缺點
 const BOSS = {
-  mossbeast: ['body', { hp: 5, def: 0.04 }], frostfang: ['body', { cold: 1, 'res:ice': 0.35 }], moltendragon: ['weapon', { 'el:fire': 0.15 }],
-  thunderbeast: ['weapon', { 'status:thunder': 0.12, crit: 0.04 }], galerex: ['feet', { speed: 0.08 }], oakwarden: ['body', { regen: 2 }], jadewyvern: ['acc', { crit: 0.08 }],
-  frostbear: ['offhand', { 'rsize:large': 0.22 }], glacierdragon: ['weapon', { 'el:ice': 0.15 }], magmaturtle: ['body', { def: 0.09, heat: 1, speed: -0.05 }],
-  obsidiangolem: ['offhand', { 'rsize:large': 0.3, 'rsize:small': -0.2 }], shadowwyvern: ['weapon', { crit: 0.12 }], tidalserpent: ['weapon', { 'el:water': 0.15 }],
-  crystalguardian: ['head', { ult: 0.25, heal: 2 }], abyssalseadragon: ['weapon', { 'vsize:large': 0.25 }], armoredleviathan: ['body', { hp: 10 }], krakentitan: ['acc', { ult: 0.15, crit: 0.04 }],
-  lakeplesiosaur: ['head', { heal: 4 }], titanhermit: ['offhand', { 'rsize:small': 0.28 }], foreststagking: ['legs', { 'res:wood': 0.3, hp: 3 }], sandemperorscorp: ['weapon', { 'vsize:small': 0.3 }],
-  sandstonesphinx: ['head', { xp: 0.22 }], bogdreadcroc: ['legs', { 'res:dark': 0.4 }],
+  mossbeast: ['body', { hp: 8, def: 0.06 }], frostfang: ['body', { cold: 1, 'res:ice': 0.5 }], moltendragon: ['weapon', { 'el:fire': 0.25 }],
+  thunderbeast: ['weapon', { 'status:thunder': 0.18, crit: 0.08 }], galerex: ['feet', { speed: 0.12, breath: 0.15 }], oakwarden: ['body', { regen: 3, hp: 4 }], jadewyvern: ['acc', { crit: 0.15 }],
+  frostbear: ['offhand', { 'rsize:large': 0.35 }], glacierdragon: ['weapon', { 'el:ice': 0.2, 'status:ice': 0.12 }], magmaturtle: ['body', { def: 0.14, heat: 1, speed: -0.05 }],
+  obsidiangolem: ['offhand', { 'rsize:large': 0.45, 'rsize:small': -0.2 }], shadowwyvern: ['weapon', { crit: 0.2 }], tidalserpent: ['weapon', { 'el:water': 0.25 }],
+  crystalguardian: ['head', { ult: 0.4, heal: 3 }], abyssalseadragon: ['weapon', { 'vsize:large': 0.4 }], armoredleviathan: ['body', { hp: 14 }], krakentitan: ['acc', { ult: 0.2, crit: 0.08 }],
+  lakeplesiosaur: ['head', { heal: 5 }], titanhermit: ['offhand', { 'rsize:small': 0.4, 'rsize:medium': 0.2 }], foreststagking: ['legs', { 'res:wood': 0.4, hp: 6 }], sandemperorscorp: ['weapon', { 'vsize:small': 0.4, 'vsize:medium': 0.2 }],
+  sandstonesphinx: ['head', { xp: 0.4 }], bogdreadcroc: ['legs', { 'res:dark': 0.5, def: 0.03 }],
 };
 // 組合效果：這幾張不同的卡同時插在手上的武器和身上的裝備就發動
 export const SETS = [

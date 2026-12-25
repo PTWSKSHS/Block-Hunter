@@ -83,7 +83,7 @@ export async function setupCards(game) {
       game.hud.toast(`📚 ${BIOME_NAMES[c.region]}收集了 ${n} 種卡片！得到金幣 ×${gold}、智慧晶石 ×${gem}`, 'big');
     });
   };
-  C.roll = (mob) => { const c = cards[mob.key]; if (c && !mob.owned && Math.random() < DROP[c.size] * (mob.variant ? 2 : 1)) C.give(mob.key); };
+  C.roll = (mob) => { const c = cards[mob.key]; if (c && !mob.owned && Math.random() < DROP[c.size]) C.give(mob.key); };
   const killed = game.stats.killed.bind(game.stats);
   game.stats.killed = (m) => { killed(m); if (!m.isBoss) C.roll(m); };
   const down = game.onBossDefeated;
@@ -164,7 +164,7 @@ export async function setupCards(game) {
         <div class="mc-grid">${Array.from({ length: n }, (_, i) => { const c = list[i]; if (!c) return '<div class="mc empty"><div class="mc-pic">＋</div><b>空的卡槽</b></div>';
           return face(c.k, { p: c.p, btn: `${c.p ? '<em>✨ 已加強</em>' : `<button class="btn small" data-pol="${i}">答題加強</button>`}${opt.forge ? `<button class="btn small gray" data-out="${i}">拆下（${UNPLUG[cards[c.k].size]} 金幣）</button>` : ''}` }); }).join('')}</div>
         ${on.length ? `<p style="color:#8fe08a">✦ 組合效果：${on.map((t) => `<b>${esc(t.name)}</b>（${Object.entries(t.fx).map(([k, v]) => fxText(k, v)).join('、')}）`).join('　')}</p>` : ''}
-        <h3>可以插進${PLACES[place]}的卡片</h3>${can.length ? `<div class="mc-grid">${can.map((k) => face(k, { n: C.d.own[k], btn: list.length < n ? `<button class="btn small green" data-in="${k}">插入</button>` : '' })).join('')}</div>` : `<p class="muted">還沒有適合${PLACES[place]}的卡片。打倒魔物有很低的機率掉出來，大型魔物機率比較高。</p>`}`;
+        <h3>可以插進${PLACES[place]}的卡片</h3>${can.length ? `<div class="mc-grid">${can.map((k) => face(k, { n: C.d.own[k], btn: list.length < n ? `<button class="btn small green" data-in="${k}">插入</button>` : '' })).join('')}</div>` : `<p class="muted">還沒有適合${PLACES[place]}的卡片。打倒魔物有很低的機率掉出來；越強的魔物越難掉，卡片也越強。</p>`}`;
       body.querySelectorAll('[data-g]').forEach((e) => { renderSlot(e, refOf(e.dataset.g)); e.onclick = () => { sel = e.dataset.g; render(); }; });
       const lock = () => body.querySelectorAll('button').forEach((b) => { b.disabled = true; });
       body.querySelectorAll('[data-in]').forEach((b) => { b.onclick = async () => {
@@ -190,13 +190,13 @@ export async function setupCards(game) {
   };
 
   // ---------- 卡冊（圖鑑的一頁） ----------
-  const F = { r: 'all', p: 'all', own: false };
+  const F = { r: 'all', p: 'all', own: false }, pct = (k) => +(DROP[k] * 100).toFixed(2) + '%';
   C.dex = (body) => {
     const all = Object.values(cards), seen = all.filter((c) => C.d.seen[c.key]).length;
     const list = all.filter((c) => (F.r === 'all' || c.region === +F.r) && (F.p === 'all' || c.place === F.p) && (!F.own || C.d.seen[c.key]));
     const opt = (v, t, s) => `<option value="${v}"${String(s) === String(v) ? ' selected' : ''}>${t}</option>`;
     body.innerHTML = `<p>已收集 <b>${seen}</b>／${all.length} 種卡片 <button class="btn small green" id="mcGo">🃏 去插卡</button></p>
-      <p class="muted">每種魔物都有一張卡，掉落機率很低：小型 ${DROP.small * 100}%、中型 ${DROP.medium * 100}%、大型 ${DROP.large * 100}%，強化個體加倍。一個地區收集 3 種、10 種、全部，都有獎勵。</p>
+      <p class="muted">每種魔物都有一張卡，掉落機率很低：小型 ${pct('small')}、中型 ${pct('medium')}、大型 ${pct('large')}。<b>越強的魔物越難掉，但卡片也越強。</b>一個地區收集 3 種、10 種、全部，都有獎勵。</p>
       <div class="st-filter"><select data-f="r">${opt('all', '全部地區', F.r)}${BIOME_NAMES.map((n, i) => { const a = all.filter((c) => c.region === i); return a.length ? opt(i, `${n} ${a.filter((c) => C.d.seen[c.key]).length}／${a.length}`, F.r) : ''; }).join('')}</select>
       <select data-f="p">${opt('all', '全部部位', F.p)}${Object.entries(PLACES).map(([k, n]) => opt(k, n, F.p)).join('')}</select><label><input type="checkbox" id="mcOwn"${F.own ? ' checked' : ''} style="width:20px;height:20px"> 只看收集到的</label></div>
       <h3>✦ 組合效果</h3><p class="muted">把同一組的卡片同時插在手上的武器和身上的裝備，就會多一個效果。</p>${sets.map((t) => `<div class="book-item"><b>${esc(t.name)}</b>：${t.cards.map((k) => (C.d.seen[k] ? `<span style="color:#8fe08a">✔ ${esc(cards[k].name)}</span>` : `<span class="muted">${game.stats.d.seen[k] || game.stats.d.kills[k] ? esc(cards[k].name) : '？？？'}</span>`)).join('＋')}<div class="e">${Object.entries(t.fx).map(([k, v]) => fxText(k, v)).join('、')}</div></div>`).join('')}
