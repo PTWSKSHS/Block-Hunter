@@ -9,7 +9,7 @@ import { RECIPES } from '../game/crafting.js';
 import { Growth } from '../game/growth.js';
 import { STATS, TREES, NODES, CHARMS, CHARM_SLOTS, ENH_MAX, enhanceCost, xpNeed } from '../game/growthData.js';
 import { rarityOf, findNearBlock } from '../game/shop.js';
-import { isBroken } from '../game/repair.js';
+import { isBroken, gearLeft, gearMult } from '../game/repair.js';
 
 const BIOME_NAME = ['草原', '雪原', '熔岩', '洞窟', '森林', '沙漠', '海岸', '沼澤'];
 
@@ -384,8 +384,8 @@ function itemInfoHTML(game, id, stack) {
     const wd = game.growth.weaponDamage(stack, it);
     lines.push(`攻擊 ${Math.round(wd.damage * 10) / 10}${stack && stack.enh ? `（已強化 +${stack.enh}）` : ''}`);
   }
-  if (it.weapon && stack && stack.dur !== undefined) lines.push(isBroken(stack) ? '🔧 用壞了，攻擊力只剩一半：到鍛造台或找鐵匠修理' : `耐久 ${stack.dur} / ${it.durability}`);
-  if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * (stack && stack.fine ? 1.1 : 1) * 10) / 10}%、重量 ${it.weight || 0}`);
+  if (it.durability && !it.tool && stack && (it.weapon || it.armor || it.shield)) lines.push(isBroken(stack) ? `🔧 用壞了，${it.weapon ? '攻擊力' : it.shield ? '格擋效果' : '防禦'}只剩一半：到鍛造台或找鐵匠修理` : `耐久 ${gearLeft(stack)} / ${it.durability}`);
+  if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * (stack && stack.fine ? 1.1 : 1) * gearMult(stack) * 10) / 10}%、重量 ${it.weight || 0}`);
   if (stack && stack.fine) lines.push('精工打造的精良品：能力 +10%');
   const iel = itemElement(it);
   if (iel && it.weapon) lines.push(`屬性 ${elTag(iel)}：打${strongVs(iel).map(elTag).join('、')}屬性的魔物傷害 ×1.5，打${elTag(iel)}屬性只有一半`);

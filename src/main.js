@@ -23,6 +23,7 @@ import { setupSync } from './net/sync.js';
 import { Sky } from './engine/sky.js';
 import { setupModules } from './game/modules.js';
 import { updateOnStart, watchUpdate } from './game/update.js';
+import { wearOnHit } from './game/repair.js';
 
 const DAY_LENGTH = 600; // 一天 10 分鐘（白天約 7 分鐘）
 
@@ -135,6 +136,7 @@ class Game {
     this.player.autoJump = this.settings.autoJump;
     this.player.onDamage = (amt, src) => {
       this.hud.flashDamage(); this.audio.hurt();
+      wearOnHit(this, src, this.player.guarding && !!this.inv.armor.offhand);
       this.shake = Math.max(this.shake, 0.15);
     };
     this.player.onDeath = (src) => this.onDeath(src);

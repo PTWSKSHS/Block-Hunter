@@ -210,7 +210,7 @@ export function setupVillage(game) {
     if (say) { line = esc(say); extra = ''; }
     const off = F.shopOff(n), offText = off ? `（${foldName(off)}）` : '';
     if (n.type === 'shop') btns.push(['shop', '🛒 買賣東西' + offText]);
-    if (n.type === 'smith') btns.push(['forge', '⚒ 鍛造裝備'], ['repair', '🔧 修理武器']);
+    if (n.type === 'smith') btns.push(['forge', '⚒ 鍛造裝備'], ['repair', '🔧 修理裝備']);
     if (n.type === 'kitchen' && game.openCooking) btns.push(['cook', '🍳 料理']);
     if (n.type === 'hall' && n.t.id === 'spawn') btns.push(['build', '🏗 村莊建設']);
     if (n.type === 'farm' && n.t.id === 'spawn' && game.villageBuild && game.villageBuild.done.garden) btns.push(['harvest', '🥕 拿今天的收成']);

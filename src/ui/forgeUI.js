@@ -6,7 +6,7 @@ import { ITEMS } from '../game/items.js';
 import { RECIPES } from '../game/crafting.js';
 import { enhanceHTML, doEnhance } from './growthUI.js';
 import { WEAPON_CLASSES } from '../game/weapons.js';
-import { repairList, repairCost, canRepair, doRepair, isBroken } from '../game/repair.js';
+import { repairList, repairCost, canRepair, doRepair, isBroken, gearLeft } from '../game/repair.js';
 
 const SET_TEXT = { iron: '鐵製套裝：全套再增加 5% 防禦', moss: '苔岩套裝：全套每 5 秒回復 1 生命，且不會被衝撞撞飛' };
 
@@ -29,7 +29,7 @@ const kindOf = (it) => (it && it.weapon && it.weapon.kind) || 'sword';
 
 export function openForge(game, first = 1) {
   const p = openPanel(`<h2>⚒ 鍛造台</h2><p class="muted">用魔物素材和礦石打造裝備。打造時會出一題：答對就是 <b style="color:#ffd84a">★精良</b> 品（能力 +10%），答錯也照樣打造。打造好的防具，到背包（E）把它放進裝備欄就能穿上。</p>
-    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理武器</button></div>
+    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理裝備</button></div>
     <div id="fgFilter" style="max-width:640px;margin:6px 0"></div>
     <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div id="fgFix" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="fgClose">關閉</button></div>`);
@@ -111,16 +111,16 @@ export function openForge(game, first = 1) {
   // 修理：原本的素材和金幣兩者都要
   const renderFix = () => {
     const box = p.querySelector('#fgFix'), list = repairList(game.inv);
-    box.innerHTML = '<p class="muted">武器用壞了不會消失，但攻擊力只剩一半。修理要用<b>打造它的素材</b>加上<b>金幣</b>；節日限定的武器用<b>同屬性的魔物素材</b>。壞得越少越便宜，強化等級和精良都會保留。</p>'
+    box.innerHTML = '<p class="muted">裝備用壞了不會消失，但能力只剩一半：武器攻擊會磨損，防具被打會磨損，盾牌擋下攻擊會磨損。修理要用<b>打造它的素材</b>加上<b>金幣</b>；節日限定的裝備用<b>同屬性的魔物素材</b>。壞得越少越便宜，強化等級和精良都會保留。</p>'
       + (list.length ? list.map(([s, i]) => {
-        const it = ITEMS[s.id], c = repairCost(s), ok = canRepair(game.inv, s), el = itemElement(it);
+        const it = ITEMS[s.id], c = repairCost(s), ok = canRepair(game.inv, s), el = it.repairEl || itemElement(it);
         const needs = c.needs.map(([id, n]) => `<span style="color:${game.inv.count(id) >= n ? '#8f8' : '#f99'}">${esc(ITEMS[id].name)} ${game.inv.count(id)}/${n}</span>`).join('、');
         return `<div class="row enh-row"><div class="slot" data-fixicon="${i}"></div>
-          <div style="flex:1"><b>${esc(it.name)}${s.enh ? ` +${s.enh}` : ''}</b> ${el ? `<span style="color:#ffd84a">${elTag(el)}</span>` : ''} <span style="font-size:15px;color:${isBroken(s) ? '#f99' : '#cfd6e0'}">${isBroken(s) ? '用壞了' : `耐久 ${s.dur} / ${it.durability}`}</span>${c.festival ? ' <span class="muted">節日限定</span>' : ''}<div style="font-size:15px">${needs}</div></div>
+          <div style="flex:1"><b>${esc(it.name)}${s.enh ? ` +${s.enh}` : ''}</b> ${el ? `<span style="color:#ffd84a">${elTag(el)}</span>` : ''} <span style="font-size:15px;color:${isBroken(s) ? '#f99' : '#cfd6e0'}">${isBroken(s) ? '用壞了' : `耐久 ${gearLeft(s)} / ${it.durability}`}</span>${i.startsWith('armor') ? ' <span class="muted">穿戴中</span>' : ''}${c.festival ? ' <span class="muted">節日限定</span>' : ''}<div style="font-size:15px">${needs}</div></div>
           <button class="btn small ${ok ? 'green' : 'gray'}" data-fix="${i}" ${ok ? '' : 'disabled'}>修理</button></div>`;
-      }).join('') : '<p class="muted">背包裡的武器都很完好，不用修理。</p>');
-    box.querySelectorAll('[data-fixicon]').forEach((el) => renderSlot(el, game.inv.slots[+el.dataset.fixicon]));
-    box.querySelectorAll('[data-fix]').forEach((b) => b.onclick = () => { doRepair(game, +b.dataset.fix); renderFix(); });
+      }).join('') : '<p class="muted">身上和背包裡的裝備都很完好，不用修理。</p>');
+    box.querySelectorAll('[data-fixicon]').forEach((el) => { const [k, v] = el.dataset.fixicon.split(':'); renderSlot(el, k === 'armor' ? game.inv.armor[v] : game.inv.slots[+v]); });
+    box.querySelectorAll('[data-fix]').forEach((b) => b.onclick = () => { doRepair(game, b.dataset.fix); renderFix(); });
   };
   const tab = (t) => {
     p.querySelector('#fgT3').className = `btn small ${t === 3 ? 'on' : 'gray'}`;

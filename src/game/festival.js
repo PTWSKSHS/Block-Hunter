@@ -12,6 +12,7 @@ import { serverNow } from '../net/online.js';
 import { FESTIVALS, activeAt, calendar, festOf } from './festivalData.js';
 import { santaTeam, bigTree } from './festivalModels.js';
 import { buildModel } from './creatures.js';
+import { itemElement } from './elements.js';
 
 const NEED_QUIZ = 3, NEED_GREET = 5;
 const NIGHT0 = 0.735, NIGHT1 = 0.935;       // 線上表演的時段（一天的比例）
@@ -24,6 +25,9 @@ export async function setupFestival(game) {
   try { content = (await (await fetch('data/festivals.json')).json()).festivals || {}; } catch (e) { console.warn('讀不到節日內容', e); }
   for (const c of Object.values(content)) {
     registerItems(c.items || []);
+    // 節日防具沒有屬性：修理時跟同一個節日的武器用一樣的屬性
+    const el = (c.items || []).map((it) => it.weapon && itemElement(ITEMS[it.id])).find(Boolean);
+    for (const it of c.items || []) if (el && (it.type === 'armor' || it.type === 'shield')) ITEMS[it.id].repairEl = el;
     for (const it of c.items || []) if (it.type === 'charm') CHARMS[it.id] = { name: it.name, desc: it.desc || '' };
   }
   const C = (f) => content[f.id] || {};

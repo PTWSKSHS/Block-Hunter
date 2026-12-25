@@ -4,6 +4,12 @@ import { BLOCKS, B } from '../engine/blocks.js';
 export const ITEMS = {};
 const NOT_ITEMS = new Set([B.AIR, B.WATER, B.LAVA, B.BEDROCK, B.RUIN, B.RUIN_GLYPH, B.RUIN_GATE, B.RUIN_CHEST]);
 
+// 裝備一格只放一個；防具和盾牌資料沒寫耐久時，用同一個預設值（被打 300 次才會壞）
+function withDefaults(it) {
+  const gear = it.type === 'armor' || it.type === 'shield';
+  return { stack: gear || it.type === 'tool' || it.type === 'weapon' ? 1 : 64, ...(gear ? { durability: 300 } : {}), ...it };
+}
+
 export async function loadItems() {
   for (const b of BLOCKS) {
     if (!b || NOT_ITEMS.has(b.id) || b.noItem) continue;
@@ -24,13 +30,13 @@ export async function loadItems() {
   const res = await fetch('data/items.json');
   const json = await res.json();
   for (const it of json.items) {
-    ITEMS[it.id] = { stack: it.type === 'tool' || it.type === 'weapon' || it.type === 'armor' ? 1 : 64, ...it };
+    ITEMS[it.id] = withDefaults(it);
   }
   return ITEMS;
 }
 
 export function registerItems(list) {
-  for (const it of list) ITEMS[it.id] = { stack: it.type === 'tool' || it.type === 'weapon' || it.type === 'armor' ? 1 : 64, ...it };
+  for (const it of list) ITEMS[it.id] = withDefaults(it);
 }
 
 export function itemName(id) { return ITEMS[id] ? ITEMS[id].name : id; }

@@ -17,6 +17,7 @@ import { setupTerrains } from './terrains.js';
 import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
+import { gearMult } from './repair.js';
 import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
 import { setupShop } from './shop.js';
@@ -238,7 +239,7 @@ export async function setupModules(game) {
     for (const k of Object.keys(a)) {
       const s = a[k], it = s && ITEMS[s.id];
       if (!it) continue;
-      sum += (it.armor || 0) * (s.fine ? 1.1 : 1);   // 精良品防禦 +10%
+      sum += (it.armor || 0) * (s.fine ? 1.1 : 1) * gearMult(s);   // 精良品防禦 +10%；用壞了剩一半
       if (it.set) sets[it.set] = (sets[it.set] || 0) + 1;
       for (const [bk, bv] of Object.entries(it.bonus || {})) eq[bk] = (eq[bk] || 0) + bv;
     }

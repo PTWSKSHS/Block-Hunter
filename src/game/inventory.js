@@ -45,7 +45,7 @@ export class Inventory {
     // 先疊到現有同物品（快捷欄優先）
     for (let i = 0; i < this.slots.length && count > 0; i++) {
       const s = this.slots[i];
-      if (s && s.id === id && s.count < max && !s.dur) {
+      if (s && s.id === id && s.count < max && s.dur === undefined) {
         const n = Math.min(count, max - s.count);
         s.count += n; count -= n;
       }

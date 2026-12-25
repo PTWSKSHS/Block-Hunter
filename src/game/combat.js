@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { elementOf, elementColor } from './magic.js';
 import { itemElement, mobElement, matchup, ELEMENTS } from './elements.js';
 import { ITEMS } from './items.js';
-import { wearHeld } from './repair.js';
+import { wearHeld, gearMult } from './repair.js';
 import { NODES } from './growthData.js';
 import { weaponClass, weaponLook } from './weapons.js';
 
@@ -321,7 +321,7 @@ export class Combat {
     const held = g.inv.heldItem;
     const handFree = !held || held.weapon || held.tool;
     g.player.guarding = !!(sh && sh.shield && st.guard && handFree && g.player.stamina > 0 && !this.chargeT0);
-    if (sh && sh.shield) { g.player.guardBlock = Math.min(0.92, (sh.shield.block ?? 0.6) * (g.inv.armor.offhand.fine ? 1.1 : 1)); g.player.guardCost = sh.shield.stamina ?? 15; }
+    if (sh && sh.shield) { g.player.guardBlock = Math.min(0.92, (sh.shield.block ?? 0.6) * (g.inv.armor.offhand.fine ? 1.1 : 1) * gearMult(g.inv.armor.offhand)); g.player.guardCost = sh.shield.stamina ?? 15; }
     if (g.heldView) g.heldView.guard = g.player.guarding;
     // 蓄力：放開按鍵時出手；換武器就取消
     const heldId = g.inv.heldItem && g.inv.heldItem.id;
