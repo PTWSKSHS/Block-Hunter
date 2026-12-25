@@ -222,7 +222,7 @@ export async function setupModules(game) {
     return `\n🧭 ${n.name}巢穴：${dirs[Math.round(ang / (Math.PI / 4)) % 8]} ${Math.round(d)} 格`;
   };
 
-  game.onUseSpecial = (special) => { if (special === 'forge') openForge(game); };
+  game.onUseSpecial = (special) => { if (special === 'forge') openForge(game); if (special === 'repair') openForge(game, 3); };
   game.player && (game.player.onGuard = null);
   game.onGuardHit = () => {
     const p = game.player.pos;

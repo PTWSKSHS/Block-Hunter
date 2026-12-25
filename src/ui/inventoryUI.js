@@ -5,6 +5,7 @@ import { ITEMS } from '../game/items.js';
 import { renderCats, matchCat } from './itemFilter.js';
 import { EQUIP_SLOTS, BASE_SLOTS } from '../game/inventory.js';
 import { RECIPES, matchRecipe, recipeNeeds, recipeSize, canCraftFromInv, smeltResult } from '../game/crafting.js';
+import { isBroken } from '../game/repair.js';
 
 const SMELT_TIME = 2.5;
 // 篩選：記住上次選的（配方書與背包分開）
@@ -390,6 +391,7 @@ export class InventoryUI {
 function range(a, b) { const r = []; for (let i = a; i < b; i++) r.push(i); return r; }
 
 export function renderSlot(el, s) {
+  el.classList.toggle('broke', isBroken(s));
   if (!s) { el.innerHTML = ''; return; }
   const it = ITEMS[s.id];
   let dur = '';

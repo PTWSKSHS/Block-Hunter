@@ -9,6 +9,7 @@ import { RECIPES } from '../game/crafting.js';
 import { Growth } from '../game/growth.js';
 import { STATS, TREES, NODES, CHARMS, CHARM_SLOTS, ENH_MAX, enhanceCost, xpNeed } from '../game/growthData.js';
 import { rarityOf, findNearBlock } from '../game/shop.js';
+import { isBroken } from '../game/repair.js';
 
 const BIOME_NAME = ['草原', '雪原', '熔岩', '洞窟', '森林', '沙漠', '海岸', '沼澤'];
 
@@ -199,7 +200,7 @@ function openCharacter(game, atCamp = false, after = null) {
       const nm = (k) => (k === 'level' ? '等級' : (STATS.find((s) => s.id === k) || { name: k }).name);
       const sc = Object.entries(held.weapon.scale || {}).map(([k, v]) => `${nm(k)} ${v}`).join('、');
       const rq = Object.entries(held.weapon.req || {}).map(([k, v]) => `${nm(k)} ${v}`).join('、');
-      weaponLine = `${esc(held.name)}${st && st.enh ? ` +${st.enh}` : ''}：攻擊 ${Math.round(wd.damage * 10) / 10}${sc ? `．加成 ${sc}` : ''}${rq ? `．需求 ${rq}` : ''}${wd.short ? ` <span style="color:#f99">（${wd.short}，傷害打七折）</span>` : ''}`;
+      weaponLine = `${esc(held.name)}${st && st.enh ? ` +${st.enh}` : ''}${isBroken(st) ? '<span style="color:#f99">（用壞了，要修理）</span>' : ''}：攻擊 ${Math.round(wd.damage * 10) / 10}${sc ? `．加成 ${sc}` : ''}${rq ? `．需求 ${rq}` : ''}${wd.short ? ` <span style="color:#f99">（${wd.short}，傷害打七折）</span>` : ''}`;
     }
     const canAdd = atCamp && gr.d.statPoints > 0;
     body.innerHTML = `${xpBarHTML(gr)}
@@ -383,6 +384,7 @@ function itemInfoHTML(game, id, stack) {
     const wd = game.growth.weaponDamage(stack, it);
     lines.push(`攻擊 ${Math.round(wd.damage * 10) / 10}${stack && stack.enh ? `（已強化 +${stack.enh}）` : ''}`);
   }
+  if (it.weapon && stack && stack.dur !== undefined) lines.push(isBroken(stack) ? '🔧 用壞了，攻擊力只剩一半：到鍛造台或找鐵匠修理' : `耐久 ${stack.dur} / ${it.durability}`);
   if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * (stack && stack.fine ? 1.1 : 1) * 10) / 10}%、重量 ${it.weight || 0}`);
   if (stack && stack.fine) lines.push('精工打造的精良品：能力 +10%');
   const iel = itemElement(it);

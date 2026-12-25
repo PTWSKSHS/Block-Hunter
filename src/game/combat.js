@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { elementOf, elementColor } from './magic.js';
 import { itemElement, mobElement, matchup, ELEMENTS } from './elements.js';
 import { ITEMS } from './items.js';
+import { wearHeld } from './repair.js';
 import { NODES } from './growthData.js';
 import { weaponClass, weaponLook } from './weapons.js';
 
@@ -146,7 +147,7 @@ export class Combat {
       };
       if (i && fx) fx.after(0.1 * i, go); else go();
     }
-    if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
+    if (w.weapon) wearHeld(g);
     return true;
   }
 
@@ -215,7 +216,7 @@ export class Combat {
     (this.shots = this.shots || []).push({ pos, vel, mesh, life: 3, w, mul, bonus, C, hitSet: new Set(), full: r >= 1, element });
     g.audio.swing && g.audio.swing();
     g.heldView && g.heldView.swing();
-    if (w.weapon) { const it = g.inv.heldItem; if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！', 'warn'); }
+    if (w.weapon) wearHeld(g);
   }
 
   updateShots(dt) {

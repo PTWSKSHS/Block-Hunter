@@ -123,6 +123,9 @@ input[type=checkbox] { width: 22px; height: 22px; }
 .slot.sel { border-color: #fff; }
 .slot:hover { background: #333846; }
 .slot .dur { display: block; }
+/* 用壞的武器：變灰並標上扳手 */
+.broke img { filter: grayscale(1) brightness(0.7); }
+.broke::after { content: '🔧'; position: absolute; right: 2px; top: 0; font-size: 15px; pointer-events: none; }
 .craft-area { display: flex; align-items: center; gap: 12px; }
 .arrow { font-size: 30px; }
 #cursorItem { position: fixed; width: 44px; height: 44px; pointer-events: none; z-index: 40; image-rendering: pixelated; }

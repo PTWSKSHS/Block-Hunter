@@ -2,6 +2,7 @@
 import { ITEMS } from './items.js';
 import { weaponClass } from './weapons.js';
 import { STATS, BASE_STAT, xpNeed, XP, GRADE, ENH_BONUS, CHARMS, CHARM_SLOTS, NODES } from './growthData.js';
+import { isBroken, BROKEN_MULT } from './repair.js';
 
 export function newGrowth() {
   return {
@@ -158,6 +159,7 @@ export class Growth {
     // 強化
     if (stack && stack.enh) dmg *= 1 + ENH_BONUS * stack.enh;
     if (stack && stack.fine) dmg *= 1.1;   // 精工打造的精良品
+    if (isBroken(stack)) dmg *= BROKEN_MULT;   // 用壞了，還沒修理
     const fam = weaponClass(it).family;
     if ((fam === 'sword' && this.has('sw_a1')) || (fam === 'hammer' && this.has('ha_a1')) || (fam === 'bow' && this.has('bo_a1'))) dmg *= 1.1;
     return { damage: dmg, short };

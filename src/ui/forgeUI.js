@@ -6,6 +6,7 @@ import { ITEMS } from '../game/items.js';
 import { RECIPES } from '../game/crafting.js';
 import { enhanceHTML, doEnhance } from './growthUI.js';
 import { WEAPON_CLASSES } from '../game/weapons.js';
+import { repairList, repairCost, doRepair, isBroken } from '../game/repair.js';
 
 const SET_TEXT = { iron: '鐵製套裝：全套再增加 5% 防禦', moss: '苔岩套裝：全套每 5 秒回復 1 生命，且不會被衝撞撞飛' };
 
@@ -26,11 +27,11 @@ function partOf(it) {
 const filt = { part: 'all', kind: 'all', ready: false };
 const kindOf = (it) => (it && it.weapon && it.weapon.kind) || 'sword';
 
-export function openForge(game) {
+export function openForge(game, first = 1) {
   const p = openPanel(`<h2>⚒ 鍛造台</h2><p class="muted">用魔物素材和礦石打造裝備。打造時會出一題：答對就是 <b style="color:#ffd84a">★精良</b> 品（能力 +10%），答錯也照樣打造。打造好的防具，到背包（E）把它放進裝備欄就能穿上。</p>
-    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button></div>
+    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理武器</button></div>
     <div id="fgFilter" style="max-width:640px;margin:6px 0"></div>
-    <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
+    <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div id="fgFix" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="fgClose">關閉</button></div>`);
   const canMake = (r) => Object.entries(r.needs).every(([id, n]) => game.inv.count(id) >= n);
   // 武器再分種類（單手劍、重戰錘、獵人弓……）
@@ -107,17 +108,35 @@ export function openForge(game) {
     box.querySelectorAll('[data-icon]').forEach((el) => renderSlot(el, { id: el.dataset.icon, count: 1 }));
     box.querySelectorAll('[data-enh]').forEach((b) => b.onclick = () => { doEnhance(game, +b.dataset.enh); renderEnh(); });
   };
+  // 修理：材料或金幣選一種付
+  const renderFix = () => {
+    const box = p.querySelector('#fgFix'), list = repairList(game.inv);
+    const btn = (i, how, [id, n]) => { const ok = game.inv.count(id) >= n; return `<button class="btn small ${ok ? 'green' : 'gray'}" data-fix="${i}" data-how="${how}" ${ok ? '' : 'disabled'}>${esc(ITEMS[id].name)} ${n}</button>`; };
+    box.innerHTML = '<p class="muted">武器用壞了不會消失，但攻擊力只剩一半。修好就完全恢復，強化等級和精良都會保留。材料或金幣選一種付就好，壞得越少越便宜。</p>'
+      + (list.length ? list.map(([s, i]) => {
+        const it = ITEMS[s.id], c = repairCost(s);
+        return `<div class="row enh-row"><div class="slot" data-fixicon="${i}"></div>
+          <div style="flex:1"><b>${esc(it.name)}${s.enh ? ` +${s.enh}` : ''}</b><div style="font-size:15px;color:${isBroken(s) ? '#f99' : '#cfd6e0'}">${isBroken(s) ? '用壞了' : `耐久 ${s.dur} / ${it.durability}`}</div><div class="muted">身上有${esc(ITEMS[c.mat[0]].name)} ${game.inv.count(c.mat[0])}、金幣 ${game.inv.count('gold_coin')}</div></div>
+          ${btn(i, 'mat', c.mat)}${btn(i, 'coin', c.coin)}</div>`;
+      }).join('') : '<p class="muted">背包裡的武器都很完好，不用修理。</p>');
+    box.querySelectorAll('[data-fixicon]').forEach((el) => renderSlot(el, game.inv.slots[+el.dataset.fixicon]));
+    box.querySelectorAll('[data-fix]').forEach((b) => b.onclick = () => { doRepair(game, +b.dataset.fix, b.dataset.how); renderFix(); });
+  };
   const tab = (t) => {
+    p.querySelector('#fgT3').className = `btn small ${t === 3 ? 'on' : 'gray'}`;
+    p.querySelector('#fgFix').style.display = t === 3 ? '' : 'none';
+    p.querySelector('#fgTip').textContent = '';
     p.querySelector('#fgT1').className = `btn small ${t === 1 ? 'on' : 'gray'}`;
     p.querySelector('#fgT2').className = `btn small ${t === 2 ? 'on' : 'gray'}`;
     p.querySelector('#fgList').style.display = t === 1 ? '' : 'none';
     p.querySelector('#fgFilter').style.display = t === 1 ? '' : 'none';
     p.querySelector('#fgEnh').style.display = t === 2 ? '' : 'none';
-    if (t === 2) renderEnh(); else render();
+    if (t === 2) renderEnh(); else if (t === 3) renderFix(); else render();
   };
   p.querySelector('#fgT1').onclick = () => tab(1);
   p.querySelector('#fgT2').onclick = () => tab(2);
+  p.querySelector('#fgT3').onclick = () => tab(3);
   renderFilter();
-  render();
+  tab(first);
   p.querySelector('#fgClose').onclick = () => p.close();
 }

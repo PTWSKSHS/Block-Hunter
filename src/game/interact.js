@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { BLOCKS, B, TILE, ATLAS_COLS } from '../engine/blocks.js';
 import { ITEMS } from './items.js';
+import { wearHeld } from './repair.js';
 
 const REACH = 5;
 
@@ -132,7 +133,7 @@ export class Interact {
     g.particles && g.particles.burst(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5, def);
     // 用工具挖掘會消耗耐久度
     const it = g.inv.heldItem;
-    if (it && (it.tool || it.weapon)) { if (g.inv.wearHeld(1)) g.hud.toast(it.name + ' 壞掉了！'); }
+    if (it && (it.tool || it.weapon)) wearHeld(g);
     g.stats && g.stats.blockBroken(def);
     g.onBlockBroken && g.onBlockBroken(hit, def);
     // 底下的方塊被挖掉，上面的植物也一起掉下來

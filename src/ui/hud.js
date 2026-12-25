@@ -1,6 +1,7 @@
 // HUD：準心、快捷欄、生命／體力／飽食、提示訊息、手持物品
 import { ITEMS } from '../game/items.js';
 import { iconURL } from './icons.js';
+import { isBroken } from '../game/repair.js';
 
 export class HUD {
   constructor(game) {
@@ -45,6 +46,7 @@ export class HUD {
     [...this.hotbar.children].forEach((s, i) => {
       const st = inv.slots[i];
       s.classList.toggle('sel', i === inv.selected);
+      s.classList.toggle('broke', isBroken(st));
       const img = s.querySelector('img'), cnt = s.querySelector('.cnt'), dur = s.querySelector('.dur');
       if (st) {
         img.src = iconURL(st.id); img.style.visibility = 'visible';
