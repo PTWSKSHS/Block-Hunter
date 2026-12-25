@@ -98,6 +98,7 @@ export function setupVillageBuild(game) {
         ${has(p.id) ? '' : `<div style="font-size:13px;margin-top:4px">${cost}　答對 ${p.ask} 題</div><button class="btn small green" style="margin-top:4px" data-b="${p.id}">開始建設</button>`}</div>`;
     }).join('');
     const panel = openPanel(`<h2>🏗 青苔村建設（${n}／${PROJECTS.length}）</h2><p class="muted">帶素材給村長，村民一起幫忙蓋（要答對幾題）。蓋好的設施會出現在村子裡。</p>
+      ${game.raid ? `<p>🛡 ${esc(game.raid.status())}<br><span class="muted" style="font-size:13px">魔物會從四條路走向廣場。尖刺板會刺傷牠們，柵欄和活動門能拖住牠們，火把和燈的光會讓牠們走得比較慢。</span></p>` : ''}
       <div class="col" style="gap:8px;max-height:58vh;overflow:auto">${rows}</div>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn gray" id="vbClose">關閉</button></div>`, {});
     panel.querySelector('#vbClose').onclick = () => panel.close();

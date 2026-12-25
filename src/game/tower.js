@@ -22,6 +22,13 @@ export function weekNo(t = Date.now()) {
   return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000 + 3) / 7);
 }
 
+// 會在地上打架的小型、中型魔物，由弱到強（夜襲也用）
+let pool = null;
+export function groundPool(game) {
+  if (!pool) pool = Object.entries(game.monsterDefs.small).filter(([, d]) => d.creature && !d.swim && !d.flying && d.temper !== 'flee' && d.damage).sort((a, b) => a[1].hp * a[1].damage - b[1].hp * b[1].damage);
+  return pool;
+}
+
 export function setupTower(game) {
   const T = game.tower = { site: null, run: null, d: { week: 0, best: 0, all: 0, got: {} } };
   const rnd = (f, k) => hash2(weekNo() * 131 + f * 17, k, 77);
@@ -101,9 +108,8 @@ export function setupTower(game) {
   }
 
   // 依樓層挑魔物：越高層越強；飛行與水裡的不適合室內
-  let pool = null;
   function pick(f, k) {
-    if (!pool) pool = Object.entries(game.monsterDefs.small).filter(([, d]) => d.creature && !d.swim && !d.flying && d.temper !== 'flee' && d.damage).sort((a, b) => a[1].hp * a[1].damage - b[1].hp * b[1].damage);
+    const pool = groundPool(game);
     const mid = Math.min(0.92, 0.06 + f / 34) * pool.length, i = Math.round(mid + (rnd(f, k) - 0.5) * pool.length * 0.2);
     return pool[Math.max(0, Math.min(pool.length - 1, i))];
   }

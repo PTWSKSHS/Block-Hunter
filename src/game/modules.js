@@ -18,6 +18,7 @@ import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
 import { mastered } from './research.js';
+import { setupRaid } from './raid.js';
 import { setupTower } from './tower.js';
 import { setupCircuit } from './circuit.js';
 import { setupCart } from './cart.js';
@@ -325,6 +326,7 @@ export async function setupModules(game) {
   setupBlueprint(game);
   setupGlide(game);
   setupTower(game);
+  setupRaid(game);
   setupCircuit(game);
   setupCart(game);
   await setupFestival(game);
