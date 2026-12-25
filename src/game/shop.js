@@ -184,7 +184,8 @@ function openShop(game, off = 0, who = '') {
       const s = inv.slots[g.slot];
       if (!s || s.id !== g.id) return render();
       const coins = unitValue(s);
-      if (!(await confirmBox(`確定要把「${it.name}」賣掉嗎？可以換到 ${coins} 金幣，賣掉就拿不回來了。`, '賣掉'))) return;
+      if (!(await confirmBox(`確定要把「${it.name}」賣掉嗎？可以換到 ${coins} 金幣，賣掉就拿不回來了。${s.cards ? '（插著的卡片會先收回卡冊）' : ''}`, '賣掉'))) return;
+      if (game.cards) game.cards.strip(s);
       inv.slots[g.slot] = null;
       inv.add('gold_coin', coins);
       finish(it.name, 1, coins);

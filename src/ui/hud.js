@@ -65,7 +65,7 @@ export class HUD {
     this.handImg.style.display = 'none';
     if (inv.selected !== this.lastSel) {
       this.lastSel = inv.selected;
-      this.heldName.textContent = held ? ITEMS[held.id].name : '';
+      this.heldName.textContent = held ? (held.cards && this.game && this.game.cards ? this.game.cards.gearName(held) : ITEMS[held.id].name) : '';
       this.heldName.style.opacity = 1;
       this.heldNameTimer = 1.5;
     }

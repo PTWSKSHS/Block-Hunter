@@ -21,6 +21,7 @@ import { mastered } from './research.js';
 import { setupRaid } from './raid.js';
 import { variantOf, setVariant, variantDefeated } from './variants.js';
 import { setupReact } from './react.js';
+import { setupCards } from './cards.js';
 import { setupLooks } from '../ui/looksUI.js';
 import { setupRecords } from './records.js';
 import { setupTower } from './tower.js';
@@ -69,7 +70,7 @@ export async function setupModules(game) {
 
   await loadRecipes();
   game.stats = new Stats(game);
-  game.openDex = () => openDex(game);
+  game.openDex = (tab) => openDex(game, typeof tab === 'string' ? tab : undefined);
   game.inv.onAdd = (id) => game.stats.gotItem(id);
   game.saveHandlers.push((d) => { d.stats = game.stats.d; });
   game.loadHandlers.push((d) => game.stats.load(d.stats));
@@ -255,6 +256,7 @@ export async function setupModules(game) {
       for (const [bk, bv] of Object.entries(it.bonus || {})) eq[bk] = (eq[bk] || 0) + bv;
     }
     for (const c of (game.growth && game.growth.d.charms) || []) for (const [bk, bv] of Object.entries((c && ITEMS[c] && ITEMS[c].bonus) || {})) eq[bk] = (eq[bk] || 0) + bv;   // 節日護符的加成
+    if (game.cards) game.cards.apply(eq);   // 魔物卡片
     // 套裝：同一套穿滿 3 件（頭、胸、褲、腿任選）就發動
     game.armorSet = Object.keys(sets).find((k) => sets[k] >= 3) || null;
     game.equipBonus = eq;
@@ -301,9 +303,9 @@ export async function setupModules(game) {
     }
     if (!p.staminaRegenBase || !game.world) return;
     const B = game.buff || {};
-    const cold = ((game.growth && game.growth.charm('charm_cold')) || B.cold) && game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z)) === 1;
-    p.staminaRegen = p.staminaRegenBase * (cold ? 1.3 : 1) * (1 + (B.stamina || 0));
-    p.lavaDamage = (game.growth && game.growth.charm('charm_heat')) || B.heat ? 1 : 3;
+    const cold = ((game.growth && game.growth.charm('charm_cold')) || B.cold || (game.cards && game.cards.sum('cold'))) && game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z)) === 1;
+    p.staminaRegen = p.staminaRegenBase * (cold ? 1.3 : 1) * (1 + (B.stamina || 0) + (game.cards ? game.cards.sum('breath') : 0));
+    p.lavaDamage = (game.growth && game.growth.charm('charm_heat')) || B.heat || (game.cards && game.cards.sum('heat')) ? 1 : 3;
   });
   setupGrowth(game);
   setupBgm(game);
@@ -334,6 +336,7 @@ export async function setupModules(game) {
   setupRaid(game);
   setupRecords(game);
   setupLooks(game);
+  await setupCards(game);
   setupReact(game);
   setupCircuit(game);
   setupCart(game);

@@ -193,7 +193,7 @@ export class Creature extends Mob {
         this.tint(0); for (const m of this.hittables) m.material.emissive.setHex(m.userData.emissive || 0);
         this.attackCd = atk.cooldown || 1.5;
         if (alivePlayer && dist < (atk.range || 1.5) + this.radius + 0.6 && Math.abs(dy + (def.flying ? 1 : 0)) < 2) {
-          if (g.player.damage(def.damage, this.name)) {
+          if (g.player.damage(def.damage * (g.cards ? g.cards.hurtMul(this) : 1), this.name)) {
             _v.set(dx, 0, dz).normalize();
             g.player.vel.x += _v.x * 6; g.player.vel.z += _v.z * 6; g.player.vel.y = 3.5;
             if (g.onPlayerHitBy) g.onPlayerHitBy(this);

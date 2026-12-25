@@ -1,0 +1,5 @@
+{
+  "_說明": "魔物卡片的專屬內容（Antigravity 維護，格式見 HANDOFF_ANTIGRAVITY.md 規格二十二）。沒寫到的卡，遊戲會用 src/game/cardData.js 的規則產生。",
+  "cards": {},
+  "sets": []
+}

@@ -64,7 +64,7 @@ export class InventoryUI {
         <div class="slot" data-ref="fout" style="width:64px;height:64px"></div></div>
         <p class="muted" style="text-align:center">可熔煉：鐵礦石→鐵錠、金礦石→金錠、生肉→熟肉、沙子→玻璃、圓石→石頭、原木→煤炭</p>`;
     }
-    const html = `<h2>${title}${mode === 'bag' ? ' <button class="btn small gray" id="invChar">角色（C）</button> <button class="btn small gray" id="invSkill">技能（K）</button>' : ''}</h2>${top}
+    const html = `<h2>${title}${mode === 'bag' ? ' <button class="btn small gray" id="invChar">角色（C）</button> <button class="btn small gray" id="invSkill">技能（K）</button> <button class="btn small gray" id="invCard">🃏 插卡</button>' : ''}</h2>${top}
       <h3>背包</h3><div class="cat-row" id="bagCats"></div><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(27).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + 9}"></div>`).join('')}</div>
       ${this.game.inv.slots.length > BASE_SLOTS ? `<h3>背包擴充格 <span class="muted">（${this.game.inv.armor.back ? esc(ITEMS[this.game.inv.armor.back.id].name) : '請把東西拿出來'}）</span></h3><div class="grid" style="grid-template-columns:repeat(9,54px)">${new Array(this.game.inv.slots.length - BASE_SLOTS).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i + BASE_SLOTS}"></div>`).join('')}</div>` : ''}
       <div class="grid" style="grid-template-columns:repeat(9,54px);margin-top:8px">${new Array(9).fill(0).map((_, i) => `<div class="slot" data-ref="inv:${i}"></div>`).join('')}</div>
@@ -74,6 +74,7 @@ export class InventoryUI {
     this.panel.querySelector('#invClose').onclick = () => this.panel.close();
     const ic = this.panel.querySelector('#invChar'), is = this.panel.querySelector('#invSkill');
     if (ic) ic.onclick = () => { this.panel.close(); this.game.openCharacter(); };
+    const icd = this.panel.querySelector('#invCard'); if (icd) icd.onclick = () => { this.panel.close(); this.game.cards.open(); };
     if (is) is.onclick = () => { this.panel.close(); this.game.openSkills(); };
     bagFilt.cat = 'all';   // 背包每次打開都先看全部，才不會以為東西不見了
     const br = this.panel.querySelector('#bookReady');
@@ -399,7 +400,7 @@ export function renderSlot(el, s) {
     const f = s.dur / it.durability;
     dur = `<div class="dur"><i style="width:${f * 100}%;background:${f > 0.5 ? '#5f5' : f > 0.2 ? '#fd4' : '#f44'}"></i></div>`;
   }
-  el.innerHTML = `<img src="${iconURL(s.id)}" alt="${esc(it ? it.name : s.id)}"><span class="cnt">${s.count > 1 ? s.count : ''}</span>${dur}${s.fine ? `<b class="fine-star${s.fine === 2 ? ' top' : ''}">★</b>` : ''}`;
+  el.innerHTML = `<img src="${iconURL(s.id)}" alt="${esc(it ? it.name : s.id)}"><span class="cnt">${s.count > 1 ? s.count : ''}</span>${dur}${s.fine ? `<b class="fine-star${s.fine === 2 ? ' top' : ''}">★</b>` : ''}${s.cards && s.cards.length ? `<b class="card-dot">${'◆'.repeat(s.cards.length)}</b>` : ''}`;
 }
 
 // 熔煉爐在背景持續運作

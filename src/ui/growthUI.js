@@ -200,7 +200,7 @@ function openCharacter(game, atCamp = false, after = null) {
       const nm = (k) => (k === 'level' ? '等級' : (STATS.find((s) => s.id === k) || { name: k }).name);
       const sc = Object.entries(held.weapon.scale || {}).map(([k, v]) => `${nm(k)} ${v}`).join('、');
       const rq = Object.entries(held.weapon.req || {}).map(([k, v]) => `${nm(k)} ${v}`).join('、');
-      weaponLine = `${esc(held.name)}${st && st.enh ? ` +${st.enh}` : ''}${isBroken(st) ? '<span style="color:#f99">（用壞了，要修理）</span>' : ''}：攻擊 ${Math.round(wd.damage * 10) / 10}${sc ? `．加成 ${sc}` : ''}${rq ? `．需求 ${rq}` : ''}${wd.short ? ` <span style="color:#f99">（${wd.short}，傷害打七折）</span>` : ''}`;
+      weaponLine = `${esc(game.cards ? game.cards.gearName(st) : held.name)}${st && st.enh ? ` +${st.enh}` : ''}${isBroken(st) ? '<span style="color:#f99">（用壞了，要修理）</span>' : ''}：攻擊 ${Math.round(wd.damage * 10) / 10}${sc ? `．加成 ${sc}` : ''}${rq ? `．需求 ${rq}` : ''}${wd.short ? ` <span style="color:#f99">（${wd.short}，傷害打七折）</span>` : ''}`;
     }
     const canAdd = atCamp && gr.d.statPoints > 0;
     body.innerHTML = `${xpBarHTML(gr)}
@@ -399,6 +399,7 @@ function itemInfoHTML(game, id, stack) {
   const sell = game.shopData && game.shopData.sell[id];
   return `${stack && stack.fine ? `<b style="color:${stack.fine === 2 ? '#ff9ad8' : '#ffd84a'}">${stack.fine === 2 ? '★★' : '★'}${fineName(stack)} </b>` : ''}<b>${esc(it.name)}</b> <span class="muted">[${typeName}]</span> ${sell ? `<span style="color:${r.color}">${r.name}</span>` : ''}
     ${lines.length ? `<div>${lines.map(esc).join('．')}</div>` : ''}${reqLine}
+    ${stack && game.cards ? game.cards.info(stack) : ''}
     ${uses.length ? `<div>用途：${uses.map((u) => `${u.icon} ${esc(u.text)}`).join('　')}</div>` : ''}
     ${src.length ? `<div class="muted">取得：${src.map(esc).join('、')}</div>` : ''}
     ${sell ? `<div class="muted">💰 雜貨攤收購：${sell >= 1 ? `${sell} 金幣` : `${Math.round(1 / sell)} 個換 1 金幣`}</div>` : ''}`;

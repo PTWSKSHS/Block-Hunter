@@ -7,7 +7,7 @@ const NOT_ITEMS = new Set([B.AIR, B.WATER, B.LAVA, B.BEDROCK, B.RUIN, B.RUIN_GLY
 // 裝備一格只放一個；防具和盾牌資料沒寫耐久時，用同一個預設值（被打 300 次才會壞）
 function withDefaults(it) {
   const gear = it.type === 'armor' || it.type === 'shield';
-  return { stack: gear || it.type === 'tool' || it.type === 'weapon' || it.type === 'gadget' ? 1 : 64, ...(gear ? { durability: 300 } : {}), ...it };
+  return { stack: gear || it.type === 'accessory' || it.type === 'tool' || it.type === 'weapon' || it.type === 'gadget' ? 1 : 64, ...(gear ? { durability: 300 } : {}), ...it };
 }
 
 export async function loadItems() {

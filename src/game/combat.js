@@ -161,16 +161,17 @@ export class Combat {
     let dmg = w.damage * mul * bonus.mult * (1 + ((g.buff && g.buff.attack) || 0) + ((g.equipBonus && g.equipBonus.attack) || 0));   // 料理加成
     let cls = '';
     if (part === 'head') { dmg *= gr ? gr.weakMult(w.family) : 1.5; cls = 'weak'; }
-    if (bonus.crit || Math.random() < 0.1 + ((C && C.crit) || 0)) { dmg *= 1.5; cls = 'crit'; }
+    if (bonus.crit || Math.random() < 0.1 + ((C && C.crit) || 0) + (g.cards ? g.cards.sum('crit') : 0)) { dmg *= 1.5; cls = 'crit'; }
     if (w.short && !this.shortWarned) { this.shortWarned = true; g.hud.toast(`素質不夠（${w.short}），傷害打七折`, 'warn'); }
     if (mob.isBoss && mob.state === 'sleep') dmg *= 2;
     if (mob.isBoss && mob.state === 'recover') dmg *= 1.2;
     // 屬性相剋：弱點 ×1.5、同屬性 ×0.5
     const mu = matchup(w.weapon ? itemElement(w.it) : null, mobElement(mob));
-    dmg *= mu.mult * studyMul(g, mob);   // 研究完成 +10%
+    dmg *= mu.mult * studyMul(g, mob) * (g.cards && w.weapon ? g.cards.hitMul(mob) : 1);   // 研究完成 +10%
     dmg = Math.round(dmg);
     mob.damage(dmg, part, g);
     this.feedback(pt, dmg, cls, mob.isBoss || big);
+    if (g.cards && w.weapon) g.cards.onHit(mob, pt);
     if (mu.kind) this.elemFeedback(mu, w, mob, pt);
     if (g.react && w.weapon) { const el = itemElement(w.it); if (el) g.react.at(el, mob.pos, { mob, power: w.damage * 0.5 }); }   // 元素互動
     if (g.effects) g.effects.hitSpark(pt, cls === 'crit' ? 0xffd040 : cls === 'weak' ? 0xff7060 : (w.color ? new THREE.Color(w.color).getHex() : 0xffffff), mob.isBoss || !!cls || big);

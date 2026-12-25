@@ -32,7 +32,7 @@ const kindOf = (it) => (it && it.weapon && it.weapon.kind) || 'sword';
 
 export function openForge(game, first = 1) {
   const p = openPanel(`<h2>⚒ 鍛造台</h2><p class="muted">用魔物素材和礦石打造裝備。打造時會出一題，再玩敲打小遊戲：做好其中一樣是 <b style="color:#ffd84a">★精良</b>（能力 +10%），兩樣都做好是 <b style="color:#ff9ad8">★傳說</b>（能力 +20%），都沒做好也照樣打造。打造好的防具，到背包（E）把它放進裝備欄就能穿上。</p>
-    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理裝備</button><button class="btn small gray" id="fgT4">💠 重煉裝備</button></div>
+    <div class="tabs"><button class="btn small on" id="fgT1">打造</button><button class="btn small gray" id="fgT2">武器強化</button><button class="btn small gray" id="fgT3">🔧 修理裝備</button><button class="btn small gray" id="fgCard">🃏 插卡與拆卡</button><button class="btn small gray" id="fgT4">💠 重煉裝備</button></div>
     <div id="fgFilter" style="max-width:640px;margin:6px 0"></div>
     <div id="fgList" style="max-width:640px"></div><div id="fgEnh" style="max-width:640px;display:none"></div><div id="fgFix" style="max-width:640px;display:none"></div><div id="fgRef" style="max-width:640px;display:none"></div><div class="tip" id="fgTip"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="fgClose">關閉</button></div>`);
@@ -160,6 +160,7 @@ export function openForge(game, first = 1) {
   p.querySelector('#fgT1').onclick = () => tab(1);
   p.querySelector('#fgT2').onclick = () => tab(2);
   p.querySelector('#fgT3').onclick = () => tab(3);
+  p.querySelector('#fgCard').onclick = () => { p.close(); game.cards.open({ forge: true }); };
   p.querySelector('#fgT4').onclick = () => tab(4);
   renderFilter();
   tab(first);

@@ -181,7 +181,7 @@ export class Growth {
   }
   weakMult(fam) { return (fam === 'bow' ? this.has('bo_t1') : this.has('sw_t1')) ? 1.8 : 1.5; }
   chargeMul(fam) { return (fam === 'hammer' && this.has('ha_a2')) || (fam === 'bow' && this.has('bo_a2')) ? 0.75 : 1; }
-  ultGainMult() { return (1 + 0.05 * this.over('int')) * (this.has('wi_2') ? 1.25 : 1); }
+  ultGainMult() { return (1 + 0.05 * this.over('int')) * (this.has('wi_2') ? 1.25 : 1) * (1 + (this.game.cards ? this.game.cards.sum('ult') : 0)); }
   comboCap() { return this.has('wi_3') ? 4 : 3; }
 
   // 答題後：經驗值與護符效果
@@ -190,9 +190,11 @@ export class Growth {
     if (!correct) { this.addXp(XP.wrong, '答題'); return; }
     let xp = XP.correct * (1 + 0.05 * this.over('int'));
     if (this.charm('charm_wise')) xp *= 1.5;
+    if (g.cards) xp *= 1 + g.cards.sum('xp');
     if (g.buff && g.buff.xp) xp *= 1 + g.buff.xp;   // 料理加成
     if (isReview && this.has('wi_4')) xp *= 2;
     this.addXp(xp, isReview ? '複習錯題' : '答對');
+    if (g.cards && g.cards.sum('heal') && g.player.hp > 0) g.player.hp = Math.min(g.player.maxHp, g.player.hp + g.cards.sum('heal'));
     if (this.charm('charm_heal') && g.player.hp > 0) g.player.hp = Math.min(g.player.maxHp, g.player.hp + 3);
   }
 
@@ -212,7 +214,7 @@ export class Growth {
   useHint() { if (this.hintsLeft() > 0) { this.d.hintUsed++; return true; } return false; }
 
   // 幸運：小型魔物多掉一份素材的機率、剝取次數加成
-  extraDropChance() { return Math.min(0.6, 0.03 * this.over('luk')); }
+  extraDropChance() { return Math.min(0.6, 0.03 * this.over('luk') + (this.game.cards ? this.game.cards.sum('drop') : 0)); }
   extraCarves() { return this.stat('luk') >= 15 ? 2 : this.stat('luk') >= 10 ? 1 : 0; }
 
   // ---------- 技能 ----------

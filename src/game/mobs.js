@@ -266,7 +266,7 @@ export class SmallMob extends Mob {
     const g = this.game;
     if (!this.def.hostile || this.attackCd > 0) return;
     if (dist < this.radius + 0.6 && dy > -1.6 && dy < 1.2) {
-      if (g.player.damage(this.def.damage, this.name)) {
+      if (g.player.damage(this.def.damage * (g.cards ? g.cards.hurtMul(this) : 1), this.name)) {
         _v.set(g.player.pos.x - this.pos.x, 0, g.player.pos.z - this.pos.z).normalize();
         g.player.vel.x += _v.x * 7; g.player.vel.z += _v.z * 7; g.player.vel.y = 4;
       }
