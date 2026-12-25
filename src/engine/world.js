@@ -250,7 +250,15 @@ export class World {
     this.worker.postMessage({ type: 'set', x, y, z, id });
   }
 
+  // 一次改很多方塊時，同一個 chunk 的網格只重做一次
+  batch(fn) {
+    if (this.batching) return fn();
+    this.batching = new Set();
+    try { fn(); } finally { const s = this.batching; this.batching = null; for (const c of s) this.remesh(c); }
+  }
+
   remesh(c) {
+    if (this.batching) { this.batching.add(c); return; }
     c.meshVer = ++this.ver;
     this.worker.postMessage({ type: 'mesh', cx: c.cx, cz: c.cz, ver: c.meshVer, priority: true });
   }

@@ -399,7 +399,7 @@ export function renderSlot(el, s) {
     const f = s.dur / it.durability;
     dur = `<div class="dur"><i style="width:${f * 100}%;background:${f > 0.5 ? '#5f5' : f > 0.2 ? '#fd4' : '#f44'}"></i></div>`;
   }
-  el.innerHTML = `<img src="${iconURL(s.id)}" alt="${esc(it ? it.name : s.id)}"><span class="cnt">${s.count > 1 ? s.count : ''}</span>${dur}${s.fine ? '<b class="fine-star">★</b>' : ''}`;
+  el.innerHTML = `<img src="${iconURL(s.id)}" alt="${esc(it ? it.name : s.id)}"><span class="cnt">${s.count > 1 ? s.count : ''}</span>${dur}${s.fine ? `<b class="fine-star${s.fine === 2 ? ' top' : ''}">★</b>` : ''}`;
 }
 
 // 熔煉爐在背景持續運作

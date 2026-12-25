@@ -46,6 +46,8 @@ const SHAPES = {
   seeds: ['', '', '', '.....ca.........', '.....ab...ca....', '..........ab....', '...ca...........', '...ab...ca......', '........ab......', '.....ca.....ca..', '.....ab.....ab..'],
   can: ['', '......dddd......', '.....d....d.....', '.c..aaaaaaa.d...', '.ca.acaaaab..d..', '..caaaaaaab..d..', '...caaaaaab.d...', '....aaaaaabd....', '....aaaaaab.....', '....bbbbbbb.....'],
   scrap: ['', '', '....aaaa........', '...accaaa.......', '...acaabaaa.....', '...aabaaaaaa....', '....abaabaaa....', '....aaabbaa.....', '...aaaaaba......', '....aaabaa......', '.....aaaa.......', '......aa........'],
+  rail: ['..aa......aa....', 'hhaahhhhhhaahh..', '..ab......ab....', '..aa......aa....', 'hhaahhhhhhaahh..', '..ab......ab....', '..aa......aa....', 'hhaahhhhhhaahh..', '..ab......ab....', '..aa......aa....', 'hhaahhhhhhaahh..', '..ab......ab....', '..aa......aa....', 'hhaahhhhhhaahh..', '..ab......ab....'],
+  cart: ['', '', '', '.c............c.', '.aa..........ab.', '.aaaaaaaaaaaaab.', '.acccccccccccab.', '..aaaaaaaaaaab..', '..abbbbbbbbbbb..', '...bbbbbbbbbb...', '...dgd....dgd...', '...ddd....ddd...'],
   glider: ['', '', '......cccc......', '....ccaaaacc....', '..ccaaabbaaacc..', '.caaaabbbbaaaac.', 'caaab..hh..baaac', 'ab....h..h....ba', '......h..h......', '.......hh.......'],
   scroll: ['', '', '..bbbbbbbbbbbb..', '..cccccccccccc..', '...aaaaaaaaba...', '...abaaaaaaaa...', '...aabaaababa...', '...aaabbaaba....', '...aaaaaababa...', '...aaaaaaaaaa...', '..cccccccccccc..', '..bbbbbbbbbbbb..'],
   plan: ['', '', '.bbbbbbbbbbbbb..', '.baaaaaaaaaaab..', '.baaaaacaaaaab..', '.baaaacccaaaab..', '.baaacacacaaab..', '.baacccccccaab..', '.baacaaaaacaab..', '.baacacccacaab..', '.baacacacacaab..', '.baacccccccaab..', '.baaaaaaaaaaab..', '.bbbbbbbbbbbbb..'],
@@ -122,7 +124,12 @@ export function iconCanvas(itemId) {
   if (!it) { ctx.fillStyle = '#f0f'; ctx.fillRect(0, 0, 16, 16); }
   else if (it.icon && it.icon.block !== undefined) {
     const b = BLOCKS[it.icon.block];
-    if (b.boxes) {
+    const flat = b.boxes && b.boxes.every((q) => q[4] <= 0.15);
+    if (b.shape === 'rail') drawShape(ctx, 'rail', '#a8afbb');
+    else if (flat) {
+      // 很扁的機關（壓力板、導線、尖刺板）：從正上方看
+      for (const [x0, , z0, x1, , z1, , col] of b.boxes) { ctx.fillStyle = '#' + col.toString(16).padStart(6, '0'); ctx.fillRect(Math.round(x0 * 16), Math.round(z0 * 16), Math.max(1, Math.round((x1 - x0) * 16)), Math.max(1, Math.round((z1 - z0) * 16))); }
+    } else if (b.boxes) {
       // 節日擺飾：從正面看過去，由後往前一塊一塊畫
       const css = (h, k) => `rgb(${[16, 8, 0].map((s) => Math.min(255, ((h >> s) & 255) * k) | 0).join(',')})`;
       for (const [x0, y0, , x1, y1, z1, , col] of [...b.boxes].sort((p, q) => p[5] - q[5])) {

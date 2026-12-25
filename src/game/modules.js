@@ -18,8 +18,10 @@ import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
 import { mastered } from './research.js';
+import { setupCircuit } from './circuit.js';
+import { setupCart } from './cart.js';
 import { setupGlide } from './glide.js';
-import { gearMult } from './repair.js';
+import { gearMult, fineMul } from './repair.js';
 import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
 import { setupShop } from './shop.js';
@@ -241,7 +243,7 @@ export async function setupModules(game) {
     for (const k of Object.keys(a)) {
       const s = a[k], it = s && ITEMS[s.id];
       if (!it) continue;
-      sum += (it.armor || 0) * (s.fine ? 1.1 : 1) * gearMult(s);   // 精良品防禦 +10%；用壞了剩一半
+      sum += (it.armor || 0) * fineMul(s) * gearMult(s);   // 精良品防禦 +10%；用壞了剩一半
       if (it.set) sets[it.set] = (sets[it.set] || 0) + 1;
       for (const [bk, bv] of Object.entries(it.bonus || {})) eq[bk] = (eq[bk] || 0) + bv;
     }
@@ -321,6 +323,8 @@ export async function setupModules(game) {
   setupWrongChest(game);
   setupBlueprint(game);
   setupGlide(game);
+  setupCircuit(game);
+  setupCart(game);
   await setupFestival(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {

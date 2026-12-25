@@ -1007,6 +1007,107 @@
     "id": "glider",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "S",
+    "C",
+    "C"
+   ],
+   "key": {
+    "S": "stick",
+    "C": "cobble"
+   },
+   "result": {
+    "id": "lever",
+    "count": 1
+   }
+  },
+  {
+   "pattern": [
+    "CC"
+   ],
+   "key": {
+    "C": "cobble"
+   },
+   "result": {
+    "id": "plate",
+    "count": 2
+   }
+  },
+  {
+   "pattern": [
+    "ISI",
+    "ISI"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "gate",
+    "count": 3
+   }
+  },
+  {
+   "pattern": [
+    " W ",
+    "GTG",
+    " W "
+   ],
+   "key": {
+    "W": "wire",
+    "G": "glass",
+    "T": "torch"
+   },
+   "result": {
+    "id": "lamp",
+    "count": 2
+   }
+  },
+  {
+   "pattern": [
+    "S S",
+    "CIC"
+   ],
+   "key": {
+    "S": "stick",
+    "I": "iron_ingot",
+    "C": "cobble"
+   },
+   "result": {
+    "id": "spike",
+    "count": 3
+   }
+  },
+  {
+   "pattern": [
+    "I I",
+    "ISI",
+    "I I"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "S": "stick"
+   },
+   "result": {
+    "id": "rail",
+    "count": 16
+   }
+  },
+  {
+   "pattern": [
+    "I I",
+    "ICI"
+   ],
+   "key": {
+    "I": "iron_ingot",
+    "C": "chest"
+   },
+   "result": {
+    "id": "minecart",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -1254,6 +1355,16 @@
    "result": {
     "id": "blueprint",
     "count": 1
+   }
+  },
+  {
+   "ingredients": [
+    "iron_ingot",
+    "coal"
+   ],
+   "result": {
+    "id": "wire",
+    "count": 8
    }
   }
  ],

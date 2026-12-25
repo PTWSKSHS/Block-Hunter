@@ -9,7 +9,7 @@ import { RECIPES } from '../game/crafting.js';
 import { Growth } from '../game/growth.js';
 import { STATS, TREES, NODES, CHARMS, CHARM_SLOTS, ENH_MAX, enhanceCost, xpNeed } from '../game/growthData.js';
 import { rarityOf, findNearBlock } from '../game/shop.js';
-import { isBroken, gearLeft, gearMult } from '../game/repair.js';
+import { isBroken, gearLeft, gearMult, fineMul, fineName } from '../game/repair.js';
 
 const BIOME_NAME = ['草原', '雪原', '熔岩', '洞窟', '森林', '沙漠', '海岸', '沼澤'];
 
@@ -385,8 +385,8 @@ function itemInfoHTML(game, id, stack) {
     lines.push(`攻擊 ${Math.round(wd.damage * 10) / 10}${stack && stack.enh ? `（已強化 +${stack.enh}）` : ''}`);
   }
   if (it.durability && !it.tool && stack && (it.weapon || it.armor || it.shield)) lines.push(isBroken(stack) ? `🔧 用壞了，${it.weapon ? '攻擊力' : it.shield ? '格擋效果' : '防禦'}只剩一半：到鍛造台或找鐵匠修理` : `耐久 ${gearLeft(stack)} / ${it.durability}`);
-  if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * (stack && stack.fine ? 1.1 : 1) * gearMult(stack) * 10) / 10}%、重量 ${it.weight || 0}`);
-  if (stack && stack.fine) lines.push('精工打造的精良品：能力 +10%');
+  if (it.armor) lines.push(`防禦 ${Math.round(it.armor * 100 * fineMul(stack) * gearMult(stack) * 10) / 10}%、重量 ${it.weight || 0}`);
+  if (stack && stack.fine) lines.push(stack.fine === 2 ? '大師打造的傳說品：能力 +20%' : '精工打造的精良品：能力 +10%');
   const iel = itemElement(it);
   if (iel && it.weapon) lines.push(`屬性 ${elTag(iel)}：打${strongVs(iel).map(elTag).join('、')}屬性的魔物傷害 ×1.5，打${elTag(iel)}屬性只有一半`);
   else if (iel && it.type === 'armor') lines.push(`屬性 ${elTag(iel)}：被${elTag(iel)}屬性的招式打到少受 7.5% 傷害（整套四件 30%）`);
@@ -396,7 +396,7 @@ function itemInfoHTML(game, id, stack) {
   const reqLine = reqT ? `<div style="color:${miss.length ? '#ff8a7a' : '#8fe08a'}">需求：${esc(reqT)}${miss.length ? `（還差：${esc(miss.join('、'))}${it.weapon ? '，傷害打七折' : '，還不能裝備'}）` : ' ✔'}</div>` : '';
   const uses = usesOf(id), src = sourcesOf(game, id);
   const sell = game.shopData && game.shopData.sell[id];
-  return `${stack && stack.fine ? '<b style="color:#ffd84a">★精良 </b>' : ''}<b>${esc(it.name)}</b> <span class="muted">[${typeName}]</span> ${sell ? `<span style="color:${r.color}">${r.name}</span>` : ''}
+  return `${stack && stack.fine ? `<b style="color:${stack.fine === 2 ? '#ff9ad8' : '#ffd84a'}">${stack.fine === 2 ? '★★' : '★'}${fineName(stack)} </b>` : ''}<b>${esc(it.name)}</b> <span class="muted">[${typeName}]</span> ${sell ? `<span style="color:${r.color}">${r.name}</span>` : ''}
     ${lines.length ? `<div>${lines.map(esc).join('．')}</div>` : ''}${reqLine}
     ${uses.length ? `<div>用途：${uses.map((u) => `${u.icon} ${esc(u.text)}`).join('　')}</div>` : ''}
     ${src.length ? `<div class="muted">取得：${src.map(esc).join('、')}</div>` : ''}

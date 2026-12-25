@@ -11,6 +11,9 @@ const isGear = (it) => !!(it && it.durability && (it.weapon || it.type === 'armo
 const left = (s) => (s.dur === undefined ? ITEMS[s.id].durability : s.dur);
 const wearable = (s) => !!s && isGear(ITEMS[s.id]);
 export const isBroken = (s) => wearable(s) && left(s) <= 0;
+// 打造品質：1（或 true）精良 +10%、2 傳說 +20%
+export const fineMul = (s) => (!s || !s.fine ? 1 : s.fine === 2 ? 1.2 : 1.1);
+export const fineName = (s) => (s && s.fine ? (s.fine === 2 ? '傳說' : '精良') : '');
 export const gearMult = (s) => (isBroken(s) ? BROKEN_MULT : 1);
 
 // 磨損一件裝備並提示；回傳這次有沒有剛好用壞

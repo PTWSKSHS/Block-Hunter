@@ -25,7 +25,7 @@ for (const c of CROPS) TILE_NAMES.push(`crop_${c.key}_1`, `crop_${c.key}_2`);
 // 新地形
 TILE_NAMES.push('deep_leaves', 'palm_leaves', 'cactus_side', 'cactus_top', 'sandstone', 'mud', 'coral_pink', 'coral_blue', 'shroom_cap', 'shroom_stem', 'glow_stone');
 // 節日擺飾用的單色圖塊：代號 → 顏色（擺飾由小方塊拼成，圖示也用這些顏色畫）
-export const DECO_COLOR = { r: 0xd8343a, g: 0x2f8a3c, y: 0xffcf40, w: 0xf6f2ea, o: 0xf08a24, p: 0xf58ab4, n: 0x7a4a28, k: 0x2a2630, b: 0x4a9ae8, v: 0x9a62d8 };
+export const DECO_COLOR = { r: 0xd8343a, g: 0x2f8a3c, y: 0xffcf40, w: 0xf6f2ea, o: 0xf08a24, p: 0xf58ab4, n: 0x7a4a28, k: 0x2a2630, b: 0x4a9ae8, v: 0x9a62d8, s: 0x8d939e, d: 0x5a2226, l: 0xfff3b0, c: 0xc87a3a, m: 0x565c68, e: 0xff5a3c };
 for (const c of Object.keys(DECO_COLOR)) TILE_NAMES.push('deco_' + c);
 export const TILE = {};
 TILE_NAMES.forEach((n, i) => { TILE[n] = i; });
@@ -48,6 +48,8 @@ export const B = {
   DEEP_LEAVES: 220, PALM_LEAVES: 221, CACTUS: 222, SANDSTONE: 223, MUD: 224, CORAL_PINK: 225, CORAL_BLUE: 226, SHROOM_CAP: 227, SHROOM_STEM: 228, GLOW: 229,
   // 節日擺飾 230～241
   DECO0: 230,
+  // 機關裝置 242～254（沒通電、通電各一個編號）
+  LEVER: 242, LEVER_ON: 243, PLATE: 244, PLATE_ON: 245, WIRE: 246, WIRE_ON: 247, GATE: 248, GATE_OPEN: 249, LAMP: 250, LAMP_ON: 251, SPIKE: 252, SPIKE_ON: 253, RAIL: 254,
 };
 
 function def(id, key, name, o) {
@@ -189,6 +191,26 @@ DECOS.forEach(([key, name, light, boxes], i) => {
   add(B.DECO0 + i, key, name, { tex: 'deco_' + boxes[1][6], opaque: false, solid: false, hardness: 0.2, light, shape: 'boxes' });
   BLOCKS[B.DECO0 + i].boxes = boxes.map((b) => [...b.slice(0, 6).map((v) => v / 16), TILE['deco_' + b[6]], DECO_COLOR[b[6]]]);
 });
+
+// ---------- 機關裝置：開關、壓力板 → 導線 → 活動門、電燈、尖刺 ----------
+// circuit：{ kind, on, other }，other 是切換後的方塊編號
+function mech(off, on, key, name, o, boxOff, boxOn) {
+  for (const [id, isOn, boxes] of [[off, false, boxOff], [on, true, boxOn]]) {
+    add(id, isOn ? key + '_on' : key, name, { tex: 'deco_' + boxes[0][6], opaque: false, hardness: 0.4, tool: 'pickaxe', shape: 'boxes', ...o, solid: isOn ? !!o.solidOn : !!o.solid, wall: isOn ? !!o.solidOn : !!o.solid, light: isOn ? o.lightOn || 0 : 0, drop: key, noItem: isOn });
+    BLOCKS[id].boxes = boxes.map((b) => [...b.slice(0, 6).map((v) => v / 16), TILE['deco_' + b[6]], DECO_COLOR[b[6]]]);
+    BLOCKS[id].circuit = { kind: key, on: isOn, other: isOn ? off : on };
+  }
+}
+mech(B.LEVER, B.LEVER_ON, 'lever', '拉桿', {}, [[4, 0, 4, 12, 3, 12, 's'], [7, 3, 4, 9, 6, 6, 'n'], [7, 5, 2, 9, 9, 4, 'n'], [6.5, 9, 0.5, 9.5, 11, 3, 'd']], [[4, 0, 4, 12, 3, 12, 's'], [7, 3, 10, 9, 6, 12, 'n'], [7, 5, 12, 9, 9, 14, 'n'], [6.5, 9, 13, 9.5, 11, 15.5, 'e']]);
+mech(B.PLATE, B.PLATE_ON, 'plate', '壓力板', {}, [[1, 0, 1, 15, 1.5, 15, 's'], [2, 1.5, 2, 14, 2, 14, 'm']], [[1, 0, 1, 15, 0.6, 15, 's'], [2, 0.6, 2, 14, 0.8, 14, 'e']]);
+const wireBox = (c) => [[6.5, 0, 0, 9.5, 1, 16, c], [0, 0, 6.5, 16, 1, 9.5, c], [6, 0, 6, 10, 1.4, 10, c]];
+mech(B.WIRE, B.WIRE_ON, 'wire', '銅導線', { hardness: 0.1 }, wireBox('c'), wireBox('y'));
+const bars = (c) => [[0, 0, 6, 16, 2, 10, c], [0, 14, 6, 16, 16, 10, c], ...[0.5, 4.5, 8.5, 12.5].map((x) => [x, 2, 6.5, x + 3, 14, 9.5, 's']), [0, 7, 6.2, 16, 9, 9.8, c]];
+mech(B.GATE, B.GATE_OPEN, 'gate', '活動門', { solid: true, hardness: 1.5 }, bars('m'), [[0, 14.5, 6, 16, 16, 10, 'm'], [0, 0, 6, 1, 16, 10, 'm'], [15, 0, 6, 16, 16, 10, 'm']]);
+mech(B.LAMP, B.LAMP_ON, 'lamp', '小電燈', { solid: true, solidOn: true, lightOn: 15 }, [[1, 1, 1, 15, 15, 15, 'm'], [0, 0, 0, 16, 2, 16, 's'], [0, 14, 0, 16, 16, 16, 's'], [0, 2, 0, 2, 14, 2, 's'], [14, 2, 0, 16, 14, 2, 's'], [0, 2, 14, 2, 14, 16, 's'], [14, 2, 14, 16, 14, 16, 's']], [[1, 1, 1, 15, 15, 15, 'l'], [0, 0, 0, 16, 2, 16, 's'], [0, 14, 0, 16, 16, 16, 's'], [0, 2, 0, 2, 14, 2, 's'], [14, 2, 0, 16, 14, 2, 's'], [0, 2, 14, 2, 14, 16, 's'], [14, 2, 14, 16, 14, 16, 's']]);
+const spikes = (h) => [[0, 0, 0, 16, 1, 16, 'm'], ...[2, 7, 12].flatMap((x) => [2, 7, 12].flatMap((z) => (h > 3 ? [[x, 1, z, x + 2, h * 0.6, z + 2, 's'], [x + 0.6, h * 0.6, z + 0.6, x + 1.4, h, z + 1.4, 'w']] : [[x, 1, z, x + 2, h, z + 2, 's']])))];
+mech(B.SPIKE, B.SPIKE_ON, 'spike', '尖刺板', {}, spikes(1.6), spikes(11));
+add(B.RAIL, 'rail', '鐵軌道', { tex: { top: 'deco_n', side: 'deco_s' }, opaque: false, solid: false, hardness: 0.4, tool: 'pickaxe', shape: 'rail' });
 
 export const BLOCK_BY_KEY = {};
 for (const b of BLOCKS) if (b) BLOCK_BY_KEY[b.key] = b;

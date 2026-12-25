@@ -158,6 +158,8 @@ export class Player {
     // 還沒載入的區域先不要動
     if (!w.isReady(this.pos.x, this.pos.z)) return;
 
+    if (this.cartStep) { this.cartStep(dt, input); return; }   // 坐在礦車上
+
     const feet = this.blockAtBody(0.1), body = this.blockAtBody(0.9), head = this.blockAtBody(EYE);
     this.inWater = feet === B.WATER || body === B.WATER;
     this.inLava = feet === B.LAVA || body === B.LAVA;

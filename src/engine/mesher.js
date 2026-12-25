@@ -260,6 +260,27 @@ const FURN = {
   },
   // 節日擺飾：一組小方塊
   boxes(buf, lx, y, lz, def, L) { for (const [a, b, c, d, e, f, t] of def.boxes) addBox(buf, lx, y, lz, a, b, c, d, e, f, () => t, L, null); },
+  // 軌道：看旁邊（含高一格、低一格）有沒有軌道決定方向；接到高一格的就變斜坡
+  rail(buf, lx, y, lz, def, L, blocks, x, yy, z) {
+    const at = (nx, ny, nz) => ny >= 0 && ny < H && blocks[pidx(nx, ny, nz)] === B.RAIL;
+    const link = (dx, dz) => (at(x + dx, yy + 1, z + dz) ? 2 : at(x + dx, yy, z + dz) || at(x + dx, yy - 1, z + dz) ? 1 : 0);
+    const E = link(1, 0), Wt = link(-1, 0), S = link(0, 1), N = link(0, -1);
+    const wood = () => def.tex.top, iron = () => def.tex.side;
+    const alongX = E || Wt, alongZ = N || S || !alongX;
+    // a：沿著走的方向的位置 0～16；h：高度
+    const strip = (ax, up) => {
+      const step = up ? 8 : 1;
+      for (let i = 0; i < step; i++) {
+        const a0 = 16 * i / step, a1 = 16 * (i + 1) / step, h = !up ? 0 : up > 0 ? a0 : 16 - a1;
+        const box = (s0, s1, y0, y1, t) => (ax ? addBox(buf, lx, y, lz, a0 * U, (h + y0) * U, s0 * U, a1 * U, (h + y1) * U, s1 * U, t, L, null) : addBox(buf, lx, y, lz, s0 * U, (h + y0) * U, a0 * U, s1 * U, (h + y1) * U, a1 * U, t, L, null));
+        box(3, 4.5, 1, up ? 3 : 2.2, iron); box(11.5, 13, 1, up ? 3 : 2.2, iron);
+        if (up && i % 2 === 0) box(1.5, 14.5, 0, 1, wood);
+      }
+      if (!up) for (const a of [1, 5, 9, 13]) { if (ax) addBox(buf, lx, y, lz, a * U, 0, 1.5 * U, (a + 2) * U, U, 14.5 * U, wood, L, null); else addBox(buf, lx, y, lz, 1.5 * U, 0, a * U, 14.5 * U, U, (a + 2) * U, wood, L, null); }
+    };
+    if (alongX) strip(true, E === 2 ? 1 : Wt === 2 ? -1 : 0);
+    if (alongZ) strip(false, S === 2 ? 1 : N === 2 ? -1 : 0);
+  },
   carpet(buf, lx, y, lz, def, L) { addBox(buf, lx, y, lz, 0, 0, 0, 1, U, 1, () => def.tex.side, L, null); },
   lantern(buf, lx, y, lz, def, L) {
     addBox(buf, lx, y, lz, 5 * U, 0, 5 * U, 11 * U, 8 * U, 11 * U, () => def.tex.side, L, null);

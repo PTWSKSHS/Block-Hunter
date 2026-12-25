@@ -129,6 +129,7 @@ export class Interact {
     // 門有上下兩半：拆一半，另一半也一起拆掉
     if (def.door) { const oy = hit.y + (def.door.top ? -1 : 1), o = g.world.getBlock(hit.x, oy, hit.z); if (o > 0 && BLOCKS[o].door) g.world.setBlock(hit.x, oy, hit.z, B.AIR); }
     this.resetBreak();
+    if (g.circuit) g.circuit.changed(hit.x, hit.y, hit.z, def);
     g.audio && g.audio.breakBlock(def);
     g.particles && g.particles.burst(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5, def);
     // 用工具挖掘會消耗耐久度
@@ -192,6 +193,8 @@ export class Interact {
     // 先處理家具
     if (hit) {
       const def = BLOCKS[hit.id];
+      if (def.circuit && def.circuit.kind === 'lever') { g.circuit.lever(hit.x, hit.y, hit.z); return; }
+      if (hit.id === B.RAIL && g.cart && g.cart.use(hit)) return;
       if (def.door) { this.toggleDoor(hit.x, hit.y, hit.z, def); return; }
       if (def.special && def.special !== 'puzzle') { g.onUseBlock && g.onUseBlock(def.special, hit); return; }
     }
@@ -221,6 +224,7 @@ export class Interact {
     if (bdef.plant && (!g.world.isSolid(x, y - 1, z) || BLOCKS[cur].liquid)) { g.hud.toast(`${bdef.name}要種在地面上`); return; }
     if (bdef.solid && g.player.overlapsBlock(x, y, z)) return;
     if (g.mobs && bdef.solid && g.mobs.blockOverlapsMob(x, y, z)) return;
+    if ((bdef.circuit && !bdef.solid || it.block === B.RAIL) && !g.world.isSolid(x, y - 1, z)) { g.hud.toast(`${bdef.name}要放在地面上`); return; }
     // 火把要放在實心方塊上
     if (it.block === B.TORCH && !g.world.isSolid(x, y - 1, z)) { g.hud.toast('火把要放在方塊上面'); return; }
     // 門：要兩格高，依面向決定方向
@@ -238,6 +242,7 @@ export class Interact {
     if (g.world.setBlock(x, y, z, it.block)) {
       g.inv.consumeHeld(1);
       g.stats && g.stats.placed();
+      if (g.circuit) g.circuit.changed(x, y, z, bdef);
       if (it.block === B.CAMP && g.onCampPlaced) g.onCampPlaced(x, y, z);
       g.hud.swing();
       g.audio && g.audio.place();

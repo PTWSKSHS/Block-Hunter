@@ -49,6 +49,7 @@ export const ACHIEVEMENTS = [
   { id: 'friend1', name: '第一個朋友', desc: '和一位村民漸漸熟悉' },
   { id: 'friend5', name: '人緣超級好', desc: '和 5 位村民成為要好朋友' },
   { id: 'friendmax', name: '一輩子的朋友', desc: '和一位村民成為最佳摯友' },
+  { id: 'legend', name: '傳說鐵匠', desc: '在鍛造台打出一件傳說品' },
   { id: 'study1', name: '第一份研究', desc: '把一種魔物的研究度練滿' },
   { id: 'study10', name: '魔物學者', desc: '把 10 種魔物的研究度練滿' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
