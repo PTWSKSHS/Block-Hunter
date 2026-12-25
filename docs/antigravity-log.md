@@ -1,5 +1,17 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A37 第三批：中秋節 `moon` 與萬聖節 `halloween`）
+
+### 完成項目
+- **中秋節（`moon`）**（`tools/build_festivals.py`、`data/festivals.json`）：故事、蒐集任務（木棒×10、煤炭×5）、5 句台詞、7 題中秋／同步自轉／月光反射／健康飲食問答、點心「中秋月餅」、護符「中秋護符」、裝備「玉兔重戰斧」（`waraxe`）與「月餅圓盾」（`shield`）、飛行隊「月兔飛車」（16 部位）。
+- **萬聖節（`halloween`）**：故事、蒐集任務（煤炭×8、木棒×8）、5 句台詞、7 題萬聖夜／β-胡蘿蔔素／秋天葉色／防蛀牙／蝙蝠回聲定位問答、點心「南瓜派餅」、護符「萬聖護符」、裝備「南瓜重戰錘」（`hammer`）與「南瓜頭盔」、飛行隊「南瓜飛馬」（17 部位）。
+
+### 測試結果
+- `python -I tools/build_festivals.py`：`xmas, newyear, spring, lantern, easter, children, dragon, moon, halloween`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-25（A37 第二批：復活節 `easter`、兒童節 `children`、端午節 `dragon`）
 
 ### 完成項目
