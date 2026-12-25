@@ -680,6 +680,9 @@ def check_bosses(known_items, known_monsters):
                 assert a['needPart'] in brk, f'{bid}.{a.get("name")} needPart 不存在'
             if a.get('type') == 'summon':
                 assert a.get('creature') in known_monsters, f'{bid} summon creature 不存在：{a.get("creature")}'
+            if not b.get('special'):
+                dlim = (4 if sz == 'giant' else 3) if a.get('type') == 'breath' else (12 if sz == 'giant' else 9)
+                assert a.get('damage', 0) <= dlim, f'{bid}.{a.get("name")} damage({a.get("damage")}) 超過 {sz} 上限 {dlim}'
 
         if b.get('swim'):
             assert b.get('water') in ('sea', 'lake'), f'{bid} swim 頭目須指定 water (sea/lake)'

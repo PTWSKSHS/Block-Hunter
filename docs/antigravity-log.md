@@ -1,5 +1,19 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A36 新頭目傷害調整與泥沼巨鱷尾巴修正）
+
+### 完成項目
+- **調降 A35 9 隻新頭目招式傷害**（`tools/build_a35_bosses.py`、`data/bosses.json`）：
+  - 依原本強弱順序等比例調低至上限內：`giant` 單招 ≤ 12、`breath` ≤ 4；`large` 單招 ≤ 9、`breath` ≤ 3（其餘既有頭目均未超過上限，未更動）。
+- **泥沼巨鱷（`bogdreadcroc`）尾巴接縫修正**：將 `tail3` 改為 `size: [0.28, 0.68, 0.22]`、`pos: [0, -0.02, -0.64]`，緊接於 `tail2` 末端無縫隙。
+- **檢查程式升級**（`tools/check_data.py`）：`check_bosses` 新增全體非 `special` 頭目的單招與 `breath` 傷害上限檢查。
+
+### 測試結果
+- `python -I tools/build_bosses.py`：共 22 隻頭目。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-24（A35 第三批：森林／沙漠／沼澤 4 隻大型魔物）
 
 ### 完成項目
