@@ -23,9 +23,9 @@ export function wearHeld(game, amount = 1) {
   else if (before > low && s.dur <= low) game.hud.toast(`🔧 ${it.name}快壞了，記得到鍛造台或找鐵匠修理`, 'warn');
 }
 
-// 沒有配方的裝備（節日限定）：用同屬性的現有稀有素材修 [素材, 全壞時的數量]
-// 風屬性沒有「稀有」級的專屬素材，用風冠龍王的紅冠羽，數量加倍
-const RARE = {
+// 沒有配方的裝備（節日限定）：用同屬性的現有素材修（屬性相符最重要，不一定要稀有） [素材, 全壞時的數量]
+// 風屬性的紅冠羽比較容易拿到，數量加倍
+const BY_ELEMENT = {
   fire: ['flame_scale', 2], water: ['shark_tooth', 2], wood: ['ancient_bark', 2], earth: ['dune_core', 2], wind: ['crest_plum', 4],
   thunder: ['thunder_crystal', 2], ice: ['ice_core', 2], light: ['prism_gem', 2], dark: ['swamp_gem', 2],
 };
@@ -41,7 +41,7 @@ function madeOf(id) {
 // 修理費：素材和金幣兩者都要付。全壞時是原本素材的一半，壞得越少越便宜，但至少要一個主要素材
 export function repairCost(s) {
   const it = ITEMS[s.id], lost = 1 - Math.max(0, s.dur) / it.durability;
-  const made = madeOf(s.id), rare = RARE[itemElement(it)] || RARE.light;
+  const made = madeOf(s.id), rare = BY_ELEMENT[itemElement(it)] || BY_ELEMENT.light;
   const full = made ? Object.entries(made).map(([id, n]) => [id, Math.ceil(n / 2)]) : [rare];
   let mats = full.map(([id, n]) => [id, Math.round(n * lost)]).filter(([, n]) => n > 0);
   if (!mats.length) mats = [[full[0][0], 1]];

@@ -111,7 +111,7 @@ export function openForge(game, first = 1) {
   // 修理：原本的素材和金幣兩者都要
   const renderFix = () => {
     const box = p.querySelector('#fgFix'), list = repairList(game.inv);
-    box.innerHTML = '<p class="muted">武器用壞了不會消失，但攻擊力只剩一半。修理要用<b>打造它的素材</b>加上<b>金幣</b>；節日限定的武器用<b>同屬性的稀有素材</b>。壞得越少越便宜，強化等級和精良都會保留。</p>'
+    box.innerHTML = '<p class="muted">武器用壞了不會消失，但攻擊力只剩一半。修理要用<b>打造它的素材</b>加上<b>金幣</b>；節日限定的武器用<b>同屬性的魔物素材</b>。壞得越少越便宜，強化等級和精良都會保留。</p>'
       + (list.length ? list.map(([s, i]) => {
         const it = ITEMS[s.id], c = repairCost(s), ok = canRepair(game.inv, s), el = itemElement(it);
         const needs = c.needs.map(([id, n]) => `<span style="color:${game.inv.count(id) >= n ? '#8f8' : '#f99'}">${esc(ITEMS[id].name)} ${game.inv.count(id)}/${n}</span>`).join('、');
