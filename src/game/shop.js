@@ -98,19 +98,51 @@ export async function setupShop(game) {
   game.newGameHandlers.push(() => { game.shopPos = null; game.inv.add('gold_coin', 10); });
 
   game.openShop = (off, who) => openShop(game, off, who);
+  // 獵戶的攤子：只賣當地小型魔物掉的戰利品（城市的獵戶還有洞窟的），不收購
+  game.openHunter = (off, who, town) => openShop(game, off, who, {
+    title: `獵戶的戰利品攤`, goods: lootGoods(game, town.biome, town.kind === 'city'),
+    hint: `這裡賣的是${town.name}附近小型魔物身上的戰利品${town.kind === 'city' ? '，還有從洞窟帶回來的' : ''}。不同地形的村莊，賣的東西不一樣；自己打魔物拿最省錢！`,
+  });
+}
+
+// 礦石和晶石不算戰利品，要自己去挖
+const NOT_LOOT = new Set(['cobble', 'coal', 'iron_ore', 'gold_ore', 'diamond', 'ice_crystal', 'fire_crystal', 'thunder_crystal', 'wisdom_gem']);
+const LOOT_RATE = 3;   // 賣價是收購價的幾倍（打八折後仍比收購價高，不能買進賣出賺錢）
+
+const LOOT_PRICE = { magma_drop: 16, vine_rope: 8 };   // 這兩樣加工後比較值錢，要賣貴一點才不會被拿來賺價差
+
+// 某種地形的小型魔物會掉的東西：[{ id, count, price, desc }]，便宜的排前面
+export function lootGoods(game, biome, cave) {
+  const from = new Map();
+  for (const d of Object.values(game.mobs.defs.small)) {
+    if (d.creature && d.size !== 'small') continue;   // 中型生物的素材要自己打
+    if (!(d.biomes || []).includes(biome) && !(cave && d.cave)) continue;
+    for (const [id] of d.drops || []) {
+      if (NOT_LOOT.has(id) || !ITEMS[id] || !SHOP.sell[id]) continue;
+      if (!from.has(id)) from.set(id, []);
+      from.get(id).push(d.name);
+    }
+  }
+  return [...from].map(([id, who]) => ({
+    id, count: 1, price: LOOT_PRICE[id] || Math.max(3, Math.ceil(SHOP.sell[id] * LOOT_RATE)),
+    desc: `${who.slice(0, 3).join('、')}${who.length > 3 ? `等 ${who.length} 種魔物` : ''}會掉`,
+  })).sort((a, b) => a.price - b.price);
 }
 
 // off：村民好感折扣（便宜百分之幾），who：是哪位商人；買越多份越省，總價不足 1 金幣的部分進位
-function openShop(game, off = 0, who = '') {
+// only：專賣店（{ title, goods, hint }），只賣不收
+function openShop(game, off = 0, who = '', only = null) {
+  const stock = (only ? only.goods : SHOP.buy).filter((b) => ITEMS[b.id]);
   const cost = (price, q) => Math.max(1, Math.ceil(price * q * (100 - off) / 100 - 1e-9));
   let tab = 'buy';
   const filt = { buy: { cat: 'all' }, sell: { cat: 'all' } };
   const inv = game.inv;
-  const p = openPanel(`<h2>雜貨攤</h2>
+  const p = openPanel(`<h2>${only ? only.title : '雜貨攤'}</h2>
     <div class="row" style="justify-content:space-between;align-items:center">
-      <div class="row"><button class="btn small" id="shBuy">買東西</button><button class="btn small gray" id="shSell">賣東西</button></div>
+      <div class="row" ${only ? 'style="display:none"' : ''}><button class="btn small" id="shBuy">買東西</button><button class="btn small gray" id="shSell">賣東西</button></div>
       <div class="shop-coin"><img src="${iconURL('gold_coin')}"> <b id="shCoin"></b> 金幣</div>
     </div>
+    ${only ? `<p class="muted">${esc(only.hint)}</p>` : ''}
     ${off ? `<p class="fr-hint">💖 ${esc(who)}給你${foldName(off)}：原價 × ${100 - off}%，不滿 1 金幣的部分算 1 金幣，一次買 5 份更划算！</p>` : ''}
     <div class="cat-row" id="shCats" style="margin-top:8px"></div>
     <div id="shBody" class="shop-list"></div>
@@ -131,10 +163,10 @@ function openShop(game, off = 0, who = '') {
     $('#shSell').className = `btn small${tab === 'sell' ? '' : ' gray'}`;
     const coins = inv.count('gold_coin');
     if (tab === 'buy') {
-      const goods = SHOP.buy.filter((b) => ITEMS[b.id]);
+      const goods = stock;
       renderCats($('#shCats'), goods.map((b) => b.id), filt.buy, render);
       $('#shBody').innerHTML = goods.map((b, i) => !matchCat(filt.buy.cat, b.id) ? '' : row(b.id,
-        `${esc(ITEMS[b.id].name)}${b.count > 1 ? ` ×${b.count}` : ''}`, esc(itemDesc(b.id)),
+        `${esc(ITEMS[b.id].name)}${b.count > 1 ? ` ×${b.count}` : ''}`, esc(b.desc ? `${b.desc}・身上有 ${inv.count(b.id)} 個` : itemDesc(b.id)),
         `<span class="shop-price">${cost(b.price, 1) < b.price ? `<s class="muted">${b.price}</s> ` : ''}${cost(b.price, 1)} 金幣</span>
          <button class="btn small green" data-buy="${i}" data-q="1" ${coins < cost(b.price, 1) ? 'disabled' : ''}>買</button>
          <button class="btn small" data-buy="${i}" data-q="5" ${coins < cost(b.price, 5) ? 'disabled' : ''}>買 5 份${off ? `（${cost(b.price, 5)}）` : ''}</button>`)).join('');
@@ -207,7 +239,7 @@ function openShop(game, off = 0, who = '') {
 
   p.querySelector('#shBody').addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]');
-    if (b && !b.disabled) buy(SHOP.buy.filter((x) => ITEMS[x.id])[b.dataset.buy], Number(b.dataset.q));
+    if (b && !b.disabled) buy(stock[b.dataset.buy], Number(b.dataset.q));
   });
   $('#shBuy').onclick = () => { tab = 'buy'; render(); };
   $('#shSell').onclick = () => { tab = 'sell'; render(); };

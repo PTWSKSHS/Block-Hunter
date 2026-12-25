@@ -33,6 +33,7 @@ const TASTE = {
   學者: { like: ['crystal', 'flower'], love: ['ice_crystal', 'plant_bellflower', 'cook_scholar_tea'], want: [['glass', 6], ['torch', 8], ['slime_ball', 3], ['wild_herb', 4]], back: [['mana_potion', 2], ['wisdom_gem', 1]], keep: 'charm_wise' },
   飼育員: { like: ['crop', 'fur', 'farm'], love: ['animal_feed', 'apple', 'fresh_milk'], want: [['animal_feed', 6], ['wheat_ear', 5], ['apple', 5], ['bun_fur', 3]], back: [['animal_feed', 6], ['leash', 1]], keep: 'charm_heal' },
   商人: { like: ['crystal', 'fur'], love: ['gold_ingot', 'gold_fish', 'bun_fur'], want: [['bun_fur', 3], ['slime_ball', 3], ['iron_ingot', 3], ['log', 12]], back: [['gold_coin', 10], ['map_piece', 1]], keep: 'charm_wind' },
+  獵戶: { like: ['meal', 'fur'], love: ['cooked_meat', 'cook_herb_tea', 'cook_apple_pie'], want: [['stick', 16], ['cooked_meat', 3], ['torch', 8], ['log', 12]], back: [['raw_meat', 4], ['gold_coin', 8]], keep: 'charm_wind' },
   旅館老闆: { like: ['meal', 'crop'], love: ['cook_honey_milk', 'bread', 'plant_yellowbud'], want: [['bun_fur', 3], ['planks', 20], ['apple', 5], ['torch', 8]], back: [['bread', 4], ['mana_potion', 2]], keep: 'charm_heal' },
   農夫: { like: ['farm', 'meal'], love: ['compost', 'cook_herb_bread', 'cook_salt_fish'], want: [['raw_meat', 4], ['log', 12], ['stick', 16], ['silver_fish', 2]], back: [['wheat_seed', 6], ['compost', 3]], keep: 'charm_wind' },
   牧場主人: { like: ['farm', 'crop'], love: ['animal_feed', 'wheat_ear', 'cook_milk_porridge'], want: [['animal_feed', 6], ['log', 12], ['wheat_ear', 5], ['wild_herb', 4]], back: [['fresh_milk', 2], ['animal_feed', 6]], keep: 'charm_heal' },
@@ -120,7 +121,7 @@ export function setupFriendship(game) {
   };
   F.bar = (n) => bar(rec(n));
   F.quest = (n, correct) => add(n, correct ? GAIN.quest : GAIN.questWrong);
-  F.shopOff = (n) => (['shop', 'foreign'].includes(n.type) ? DISCOUNT[F.level(n)] : 0);
+  F.shopOff = (n) => (['shop', 'foreign', 'hunter'].includes(n.type) ? DISCOUNT[F.level(n)] : 0);
   F.freeInn = (n) => F.level(n) >= 2;
   F.buttons = (n) => {
     const f = rec(n), out = [];

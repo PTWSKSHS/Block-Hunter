@@ -35,7 +35,10 @@ const CHAT = {
   飼育員: ['魔物蛋要細心照顧。'],
   商人: ['走過路過不要錯過！'],
   旅館老闆: ['累了嗎？在這裡休息一下吧。'],
+  獵戶: ['這些都是我親手帶回來的戰利品，看看有沒有你缺的！', '絨角兔很膽小，白天在草原上慢慢走才找得到。', '每個地方的魔物不一樣，別的村莊的獵戶賣的東西也不一樣喔。', '魔物出招前會先有動作，看準了再閃開！', '洞窟裡的戰利品，城市裡的獵戶才有賣。'],
 };
+// 每個村鎮的獵戶叫什麼名字
+const HUNTERS = { spawn: '阿弓', windmill: '老鷹', snowpine: '雪刀', redrock: '石虎', riverbay: '阿川', maple: '楓伯', oasis: '沙狼', harbor: '海叔', lotus: '阿澤' };
 // 城市裡的外國商人（說簡單英語，附中文翻譯）
 const ENGLISH = [
   ['Hello! Nice to meet you.', '你好！很高興認識你。'],
@@ -100,12 +103,13 @@ export function setupVillage(game) {
     }
     if (t.id === 'spawn') list.push({ t, type: 'plaza', role: '謎樣人物', name: (storyNpcs.traveler && storyNpcs.traveler.name) || '神秘旅人', story: 'traveler', home: [t.x - 2.5, t.z - 2.5] });
     if (t.kind === 'city') list.push({ t, type: 'foreign', role: '外國商人', name: 'Tom', home: [t.x + 2.5, t.z - 2.5] });
+    list.push({ t, type: 'hunter', role: '獵戶', name: HUNTERS[t.id] || '阿弓', home: [t.x + 2.5, t.z + 2.5] });   // 廣場上的獵戶：賣小型魔物的戰利品
     const nth = {};
     for (const n of list) {
       // 好感度用的代號：不含名字，名單以後增加也不會認錯人
       nth[n.type] = (nth[n.type] || 0) + 1;
       n.fid = `${t.id}:${n.type}:${nth[n.type]}`;
-      n.job = n.type === 'plaza' ? '旅人' : n.type === 'foreign' ? '商人' : (ROLE[n.type] || ROLE.house).role;
+      n.job = n.type === 'plaza' ? '旅人' : n.type === 'foreign' ? '商人' : n.type === 'hunter' ? '獵戶' : (ROLE[n.type] || ROLE.house).role;
       n.model = makeModel(n);
       n.pos = new THREE.Vector3(n.home[0], t.y + 1, n.home[1]);
       n.target = null; n.wait = Math.random() * 3; n.walkT = 0;
@@ -210,6 +214,7 @@ export function setupVillage(game) {
     if (say) { line = esc(say); extra = ''; }
     const off = F.shopOff(n), offText = off ? `（${foldName(off)}）` : '';
     if (n.type === 'shop') btns.push(['shop', '🛒 買賣東西' + offText]);
+    if (n.type === 'hunter') btns.push(['loot', '🏹 買戰利品' + offText]);
     if (n.type === 'smith') btns.push(['forge', '⚒ 鍛造裝備'], ['repair', '🔧 修理裝備']);
     if (n.type === 'kitchen' && game.openCooking) btns.push(['cook', '🍳 料理']);
     if (n.type === 'hall' && n.t.id === 'spawn') btns.push(['build', '🏗 村莊建設']);
@@ -233,6 +238,7 @@ export function setupVillage(game) {
       const a = b.dataset.act;
       panel.close();
       if (a === 'shop') game.openShop && game.openShop(off, n.name);
+      else if (a === 'loot') game.openHunter(off, n.name, n.t);
       else if (a === 'story') game.openStory && game.openStory();
       else if (a === 'repair') game.onUseSpecial && game.onUseSpecial('repair');
       else if (a === 'forge') game.onUseSpecial && game.onUseSpecial('forge');
