@@ -22,7 +22,9 @@ export async function setupTablets(game) {
   try { const r = await fetch('data/tablets.json'); if (r.ok) raw = await r.json(); } catch (e) { console.warn('讀不到石板內容', e); }
   const good = (t) => t && t.id && t.title && Array.isArray(t.lines) && t.lines.length === N && Array.isArray(t.questions) && t.questions.length > 0;
   const list = (raw.tablets || []).filter((t) => { const ok = good(t) && BIOME_NAMES[t.region]; if (!ok) console.warn('石板內容不完整', t && t.id); return ok; });
-  const final = good(raw.final) && list.length === BIOME_NAMES.length ? { ...raw.final, id: 'final', final: true } : null;
+  const last = raw.final && { ...raw.final, id: 'final', final: true };      // 資料裡不用寫 id
+  if (last && !good(last)) console.warn('石板內容不完整', 'final');
+  const final = good(last) && list.length === BIOME_NAMES.length ? last : null;
   const T = game.tablets = { d: fresh(), list, final };
   const find = (id) => (id === 'final' ? final : list.find((t) => t.id === id));
   const count = (id) => (T.d.got[id] || []).length;
