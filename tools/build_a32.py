@@ -923,7 +923,7 @@ A32_CREATURES = [
         'spawnWeight': 4, 'group': [1, 1], 'attack': {'range': 1.8, 'cooldown': 1.1, 'windup': 0.45},
         'model': _swim_shark('#4c6b8a', '#9bb8d4', '#30465c'),
         'drops': [{'id': 'shark_tooth', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'sea_fillet', 'min': 1, 'max': 2, 'chance': 0.6}],
-        'desc': '淺海巡游的小型掠食鯊，背鰭劃破海浪並主動追擊。',
+        'desc': '淺海巡遊的小型掠食鯊，背鰭劃破海浪並主動追擊。',
     },
     {
         'id': 'coast_goat', 'name': '海崖羊', 'size': 'small', 'biomes': ['coast'], 'element': 'water',
@@ -1023,7 +1023,7 @@ A32_CREATURES = [
         'spawnWeight': 5, 'group': [2, 3], 'attack': {'range': 1.5, 'cooldown': 1.1, 'windup': 0.4},
         'model': _quadruped('#b88b4f', '#6b4d27', '#8a6434', eye='#ffe066', tail='long'),
         'drops': [{'id': 'raw_meat', 'min': 1, 'max': 2, 'chance': 0.8}, {'id': 'sand_pelt', 'min': 1, 'max': 2, 'chance': 0.7}],
-        'desc': '成群在黃沙大漠巡游的沙狼，擅長包圍獵物。',
+        'desc': '成群在黃沙大漠巡遊的沙狼，擅長包圍獵物。',
     },
     {
         'id': 'dune_drake', 'name': '沙丘龍', 'size': 'medium', 'biomes': ['desert'], 'element': 'earth',
