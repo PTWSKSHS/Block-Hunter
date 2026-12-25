@@ -164,7 +164,9 @@ export async function setupFestival(game) {
     if (f.id === 'xmas') { const s = santaTeam(); g.add(s.group); tick = s.update; }
     else if (C(f).flyer && C(f).flyer.parts) { anims = buildModel({ hittables: [] }, { model: C(f).flyer }, g) || []; tick = (t) => { for (const a of anims) { const s = Math.sin(t * 5 + a.phase); if (a.anim === 'wingFlap') a.pivot.rotation.z = s * 0.5 * a.side; else if (a.anim === 'tailWag') a.pivot.rotation.y = s * 0.3; else a.pivot.rotation.x = s * 0.4; } }; }
     else g.add(decoMesh(f.center, 5));
-    g.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; if (o.material.emissive && !C(f).flyer) o.material.emissive.copy(o.material.color).multiplyScalar(0.35); } });
+    if (C(f).flyer) g.scale.setScalar(1.5);   // 資料裡的飛行隊約 6 格長，放大才看得清楚
+    // 夜晚也看得清楚：讓顏色自己微微發光（複製材質，不影響別人共用的）
+    g.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; if (o.material.emissive) { o.material = o.material.clone(); o.material.emissive.copy(o.material.color).multiplyScalar(0.4); } } });
     game.scene.add(g);
     return (team = { f, g, tick, t: 0, last: new THREE.Vector3(), dir: new THREE.Vector3(0, 0, 1), fresh: true });
   }
