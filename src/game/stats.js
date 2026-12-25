@@ -61,6 +61,10 @@ export const ACHIEVEMENTS = [
   { id: 'variant5', name: '強者全制霸', desc: '五種強化個體都打倒過' },
   { id: 'react1', name: '小小科學家', desc: '發現第一種元素互動' },
   { id: 'react9', name: '元素大師', desc: '發現全部的元素互動' },
+  { id: 'record1', name: '超越自己', desc: '打破自己的討伐或賽道紀錄' },
+  { id: 'race1', name: '站上跑道', desc: '跑完一次競速賽道' },
+  { id: 'raceg', name: '風之跑者', desc: '拿到一面賽道金牌' },
+  { id: 'race5', name: '環遊跑者', desc: '跑完 5 座村鎮的賽道' },
   { id: 'study1', name: '第一份研究', desc: '把一種魔物的研究度練滿' },
   { id: 'study10', name: '魔物學者', desc: '把 10 種魔物的研究度練滿' },
   { id: 'final', name: '晶核大陸的英雄', desc: '打倒晶核守衛，讓晶核恢復光芒' },
@@ -187,7 +191,7 @@ export function openDex(game, first) {
     <div class="row" style="justify-content:flex-end"><button class="btn green" id="dxClose">關閉</button></div>`);
   const S = game.stats.d;
   const render = () => {
-    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', friend: '村民', study: '學習成績', ach: '成就' };
+    const tabs = { monster: '魔物', element: '屬性', item: '物品', fish: '魚類', friend: '村民', study: '學習成績', record: '紀錄', ach: '成就' };
     p.querySelector('#dxTabs').innerHTML = Object.entries(tabs).map(([k, v]) => `<button class="btn small ${tab === k ? 'on' : 'gray'}" data-t="${k}">${v}</button>`).join('');
     p.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
     const body = p.querySelector('#dxBody');
@@ -212,6 +216,8 @@ export function openDex(game, first) {
       }).join('');
     } else if (tab === 'friend') {
       body.innerHTML = game.friends.dexHTML();
+    } else if (tab === 'record') {
+      body.innerHTML = game.records.html();
     } else if (tab === 'study') {
       const st = game.quiz.stats();
       const rec = game.quiz.record;

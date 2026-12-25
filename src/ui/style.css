@@ -65,7 +65,9 @@ button { font-family: inherit; }
 @keyframes pulse { 50% { box-shadow: 0 0 22px #fff; } }
 
 /* 魔物血條 */
-#towerHud, #raidHud { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); min-width: 240px; text-align: center; background: #10131ccc; border: 2px solid #b07ae0; border-radius: 10px; padding: 6px 16px; font-size: 18px; text-shadow: 1px 1px 0 #000; display: none; }
+#fightClock { font-size: 16px; text-shadow: 1px 1px 0 #000; margin-top: 3px; }
+#raceHud b { color: #ffd84a; font-size: 26px; }
+#towerHud, #raidHud, #raceHud { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); min-width: 240px; text-align: center; background: #10131ccc; border: 2px solid #b07ae0; border-radius: 10px; padding: 6px 16px; font-size: 18px; text-shadow: 1px 1px 0 #000; display: none; }
 #towerHud b, #raidHud b { color: #ffd84a; font-size: 21px; } #towerHud .hpb, #raidHud .hpb { height: 10px; background: #0009; border-radius: 4px; overflow: hidden; margin-top: 4px; } #raidHud .hpb i { display: block; height: 100%; background: linear-gradient(#6ae08a, #2a8a4a); } #raidHud { border-color: #5ad07a; }
 #towerHud .hpb i { display: block; height: 100%; background: linear-gradient(#d08aff, #7a3ac0); }
 #bossBar { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(520px, 70vw); text-align: center; display: none; }
