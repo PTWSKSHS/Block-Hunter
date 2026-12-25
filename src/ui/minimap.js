@@ -236,6 +236,8 @@ export function setupMinimap(game) {
     }
     const tpl = game.temple && game.temple.mapMark && game.temple.mapMark();
     if (tpl) mark(tpl.x + 0.5, tpl.z + 0.5, '💎', big ? tpl.name : '');
+    const tw = game.tower && game.tower.site;
+    if (tw) mark(tw.x + 0.5, tw.z + 0.5, '🗼', big ? tw.name : '');
     const bp = game.blueprint && game.blueprint.mapMark();
     if (bp) mark(bp.x + 0.5, bp.z + 0.5, '📐', big ? bp.name : '');
     const tm = game.treasure && game.treasure.mapMark();

@@ -339,6 +339,7 @@ export class MobManager {
 
   trySpawn() {
     const g = this.game, w = g.world, p = g.player.pos;
+    if (g.tower && g.tower.inside(p)) return;   // 試煉之塔裡只有試煉的魔物
     const small = this.list.filter((m) => !m.isBoss && !m.owned);
     const night = g.isNight();
     const hostileCount = small.filter((m) => m.def.hostile).length;

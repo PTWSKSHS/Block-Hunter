@@ -194,6 +194,19 @@ export function makeLayout(gen, seed, { diffs = {}, spawn = { x: 8, z: 8 }, larg
   return { towns, ruins, temple, nests, wonders, caves };
 }
 
+// 試煉之塔：青苔村外不遠的平地。只看種子和已經排好的地點，每台裝置算出來都一樣
+export function placeTower(gen, seed, layout, home, spawn, diffs = null) {
+  const o = [{ x: spawn.x, z: spawn.z, r: -32 }, ...(layout.towns || []).map((t) => ({ x: t.x, z: t.z, r: (t.r || 20) - 25 })), ...(layout.ruins || []).map((r) => ({ x: r.x, z: r.z, r: -30 })), ...(layout.nests || []).map((n) => ({ x: n.x, z: n.z, r: 10 })),
+    ...(layout.temple ? [{ x: layout.temple.x, z: layout.temple.z, r: 0 }] : []), ...(layout.wonders || []).map((w) => ({ x: w.x, z: w.z, r: 0 })), ...(layout.caves || []).map((c) => ({ x: c.x, z: c.z, r: 0 }))];
+  const p = spread(seed, 'tower', home, [58, 125], o, (x, z) => {
+    const f = flat(gen, x, z, 11, 0, 10);
+    if (!f || f.lo <= SEA_LEVEL || f.h > CHUNK_H - 28 || (diffs && touchesDiffs(diffs, x, z, 15))) return null;
+    return { y: f.h };
+  }, 12, 5);
+  return p ? towerFrom(p) : null;
+}
+export const towerFrom = ({ x, z, y }) => ({ id: 'tower', name: '試煉之塔', x, z, y, biome: 0, wonder: true, R: 9 });
+
 // ---------- 存檔用的精簡格式 ----------
 export const packLayout = (p) => ({
   t: p.towns.map((t) => [t.id, t.x, t.z, t.y]),

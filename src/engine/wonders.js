@@ -25,6 +25,30 @@ export function buildWonder(r) {
   const T = 9;
   const disc = (y, rad, id) => { for (let x = -rad; x <= rad; x++) for (let z = -rad; z <= rad; z++) if (x * x + z * z <= rad * rad + 1) put(x, y, z, id); };
   switch (r.id) {
+    case 'tower': {
+      // 試煉之塔：一樓是 15×15 的試煉大廳（z = 8 的門永遠開著），上面是越來越細的塔身與塔頂
+      const wall = (x, y, z) => (rnd(x + y * 5, z * 3 + y, 9) < 0.18 ? B.MOSSY : B.RUIN);
+      for (let x = -9; x <= 9; x++) for (let z = -9; z <= 9; z++) { put(x, 0, z, B.RUIN); put(x, -1, z, B.RUIN); }
+      for (let y = 1; y <= 8; y++) for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) {
+        const e = Math.max(Math.abs(x), Math.abs(z));
+        if (y === 8) { put(x, y, z, x % 4 === 0 && z % 4 === 0 && e < 8 ? B.GLOW : B.RUIN); continue; }
+        if (e < 8) { put(x, y, z, B.AIR); continue; }
+        if (z === 8 && Math.abs(x) <= 1 && y <= 3) { put(x, y, z, B.AIR); continue; }
+        put(x, y, z, (y === 2 || y === 5) && (x + z) % 2 === 0 ? B.RUIN_GLYPH : B.RUIN);
+      }
+      for (let y = 9; y <= 21; y++) {
+        const k = y < 13 ? 6 : y < 18 ? 5 : 4;
+        for (let x = -k; x <= k; x++) for (let z = -k; z <= k; z++) {
+          const e = Math.max(Math.abs(x), Math.abs(z));
+          if (e === k || y === 21 || y === 9) put(x, y, z, y % 4 === 0 && (x === 0 || z === 0) ? B.RUIN_GLYPH : wall(x, y, z));
+        }
+      }
+      for (const [x, z] of [[-4, -4], [4, -4], [-4, 4], [4, 4], [0, 4], [0, -4], [4, 0], [-4, 0]]) put(x, 22, z, B.RUIN);
+      for (let y = 22; y <= 24; y++) put(0, y, 0, y === 24 ? B.GLOW : B.RUIN_GLYPH);
+      for (const s of [-1, 1]) for (let y = 1; y <= 5; y++) put(s * 3, y, 9, y === 5 ? B.RUIN_GLYPH : B.RUIN);   // 門柱
+      put(0, 1, -7, B.RUIN); put(0, 2, -7, B.RUIN_GATE);                                                    // 挑戰石
+      break;
+    }
     case 'w_ring': {
       // 十二根大石柱圍成一圈，兩兩用橫樑相連，中間一座石台
       disc(0, 8, B.GRAVEL);

@@ -135,7 +135,7 @@ add(B.LANTERN, 'lantern', '小燈籠', { tex: 'lantern', opaque: false, hardness
 add(B.FLOWER_POT, 'flower_pot', '小花盆', { tex: 'pot', opaque: false, hardness: 0.1, shape: 'pot', solid: false });
 
 add(B.RUIN, 'ruin', '遺石', { tex: 'ruin_stone', hardness: -1, drop: null });
-add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 6 });
+add(B.RUIN_GLYPH, 'ruin_glyph', '刻石', { tex: 'ruin_glyph', hardness: -1, drop: null, light: 11 });
 // 遺跡機關門（連答 3 題打開）與遺跡寶箱（答對一題打開）：都打不壞
 add(B.RUIN_GATE, 'ruin_gate', '機關門', { tex: 'ruin_gate', hardness: -1, drop: null, light: 7, special: 'ruin_gate' });
 add(B.RUIN_CHEST, 'ruin_chest', '遺跡寶箱', { tex: { top: 'ruin_chest_top', side: 'ruin_chest_side' }, hardness: -1, drop: null, light: 9, special: 'ruin_chest' });

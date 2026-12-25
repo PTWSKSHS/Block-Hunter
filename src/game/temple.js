@@ -29,11 +29,12 @@ export function setupTemple(game) {
   }
   function apply(site) {
     TP.site = site;
-    game.world.setRuins([...(game.ruins || []), ...(site ? [site] : []), ...((game.layout && game.layout.wonders) || [])]);
+    game.world.setRuins([...(game.ruins || []), ...(site ? [site] : []), ...((game.layout && game.layout.wonders) || []), ...(game.tower && game.tower.site ? [game.tower.site] : [])]);
     const large = (game.monsterDefs && game.monsterDefs.large) || {};
     def = large[KEY] || fallbackDef(large);
     nest = site ? { key: KEY, name: def.name, x: site.x + 0.5, z: site.z + 0.5, respawnDays: 1, def } : null;
   }
+  TP.refresh = () => apply(TP.site);      // 地點清單有變（例如試煉之塔）時重新送給地形
   const prevCreated = game.onWorldCreated;
   game.onWorldCreated = () => { prevCreated && prevCreated(); const s = game.shared(); apply(s ? s.temple : plan()); };
   game.saveHandlers.push((d) => { d.temple = { site: TP.site, done: TP.done }; });

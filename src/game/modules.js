@@ -18,6 +18,7 @@ import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
 import { mastered } from './research.js';
+import { setupTower } from './tower.js';
 import { setupCircuit } from './circuit.js';
 import { setupCart } from './cart.js';
 import { setupGlide } from './glide.js';
@@ -288,7 +289,7 @@ export async function setupModules(game) {
     if (game.world && game.running) {
       // 在地底 8 格以下算「幽暗洞窟」（每 0.5 秒檢查一次）
       caveT -= dt;
-      if (caveT <= 0) { caveT = 0.5; const sy = game.world.surfaceY(Math.floor(p.pos.x), Math.floor(p.pos.z)); underground = sy > 0 && p.pos.y < sy - 8; }
+      if (caveT <= 0) { caveT = 0.5; const sy = game.world.surfaceY(Math.floor(p.pos.x), Math.floor(p.pos.z)); underground = sy > 0 && p.pos.y < sy - 8 && !(game.tower && game.tower.inside(p.pos)); }
       const b = underground ? 3 : game.world.gen.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z));
       if (b !== lastBiome) { lastBiome = b; game.emit('biome', { biome: BIOME_KEYS[b] }); }
     }
@@ -323,6 +324,7 @@ export async function setupModules(game) {
   setupWrongChest(game);
   setupBlueprint(game);
   setupGlide(game);
+  setupTower(game);
   setupCircuit(game);
   setupCart(game);
   await setupFestival(game);
