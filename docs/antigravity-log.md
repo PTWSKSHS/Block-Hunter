@@ -1,5 +1,18 @@
 # Antigravity 工作紀錄
 
+## 2026-12-25（A37 第二批：復活節 `easter`、兒童節 `children`、端午節 `dragon`）
+
+### 完成項目
+- **復活節（`easter`）**（`tools/build_festivals.py`、`data/festivals.json`）：故事、蒐集任務（蘋果×5、木棒×8）、5 句台詞、7 題復活節／春分／天然染料知識問答、點心「彩蛋甜餅」、護符「彩蛋護符」、裝備「彩蛋大彈弓」（`sling`）與「兔耳頭盔」、飛行隊「彩蛋兔車」（17 部位）。
+- **兒童節（`children`）**：故事、蒐集任務（木棒×10、鐵錠×4）、5 句台詞、7 題兒童權利公約／風能／兒少法知識問答、點心「彩虹棒糖」、護符「童心護符」、裝備「風車雙刃刀」（`dual`）與「紙船頭盔」、飛行隊「紙鶴飛船」（12 部位）。
+- **端午節（`dragon`）**：故事、蒐集任務（木棒×12、鐵錠×4）、5 句台詞、7 題端午由來／立蛋重心／划船反作用力知識問答、點心「端午粽子」、護符「端午護符」、裝備「龍舟長柄戟」（`halberd`）與「龍首頭盔」、飛行隊「飛天龍舟」（15 部位）。
+
+### 測試結果
+- `python -I tools/build_festivals.py`：`xmas, newyear, spring, lantern, easter, children, dragon`。
+- `python -I tools/check_data.py`：`ALL DATA CHECKS PASSED`。
+
+---
+
 ## 2026-12-25（A37 第一批：春節 `spring` 與元宵節 `lantern`）
 
 ### 完成項目
