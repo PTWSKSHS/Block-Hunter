@@ -376,7 +376,7 @@ function sourcesOf(game, id) {
 function itemInfoHTML(game, id, stack) {
   const it = ITEMS[id];
   if (!it) return '';
-  const typeName = { material: '素材', food: '食物', tool: '工具', weapon: '武器', armor: '防具', charm: '護符', block: '方塊' }[it.type] || '';
+  const typeName = { material: '素材', food: '食物', tool: '工具', weapon: '武器', armor: '防具', charm: '護符', block: '方塊', gadget: '道具' }[it.type] || '';
   const r = rarityOf(id);
   const lines = [];
   if (it.tool) lines.push(`挖掘力 ${it.tool.tier}、攻擊 ${it.tool.damage}`);

@@ -4,6 +4,7 @@ import { B, BLOCKS } from '../engine/blocks.js';
 
 const HALF_W = 0.3, HEIGHT = 1.8, EYE = 1.62;
 const GRAVITY = 28, JUMP_V = 8.7;
+const SMOOTH = new Set([B.BEDROCK, B.RUIN, B.RUIN_GLYPH, B.RUIN_GATE, B.RUIN_CHEST]);   // 爬不上去的方塊
 
 export class Player {
   constructor(world) {
@@ -107,6 +108,49 @@ export class Player {
     return true;
   }
 
+  // ---------- 攀爬與滑翔 ----------
+  // 前方這個高度有沒有可以抓的方塊；遺跡和神殿的牆太光滑，抓不住
+  wallAt(wx, wz, dy) {
+    const x = Math.floor(this.pos.x + wx * (HALF_W + 0.25)), y = Math.floor(this.pos.y + dy), z = Math.floor(this.pos.z + wz * (HALF_W + 0.25));
+    if (!this.world.isSolid(x, y, z)) return 0;
+    const id = this.world.getBlock(x, y, z);
+    return id > 0 && SMOOTH.has(id) ? 0 : 1;
+  }
+  // 面對兩格以上的岩壁，按住「前進＋跳躍」往上爬；放開跳躍就慢慢滑下來
+  climbStep(dt, input, len, wx, wz) {
+    const was = this.climbing; this.climbing = false;
+    if (this.onGround || this.noClimb || this.rollTime > 0 || len < 0.3 || this.stamina <= 0.5) return false;
+    // 只看主要的那個方向，貼著牆角也抓得住
+    const ax = Math.abs(wx) > Math.abs(wz) ? Math.sign(wx) : 0, az = ax ? 0 : Math.sign(wz);
+    const low = this.wallAt(ax, az, 0.1), high = this.wallAt(ax, az, 1.2);
+    if (!(high || (was && low)) || this.vel.y > 5.5) return false;
+    if (!input.jump && !was) return false;
+    this.climbing = true; this.gliding = false;
+    this.stamina -= (input.jump ? 15 : 6) * dt; this.staminaWait = 0.8;
+    this.vel.y = input.jump ? (high ? 2.7 : 4.6) : -1.4;
+    if (this.onClimb) this.onClimb(dt);
+    return true;
+  }
+  // 滑翔翼：gear 由背包裡的滑翔翼決定，在空中按一下跳躍張開／收起
+  gliderStep(dt, input) {
+    const G = this.gliderGear, press = input.jump && !this.jumpHeld;
+    if (!G || this.glide) { this.gliding = false; return; }
+    if (press && !this.onGround && this.jumpFree > 0.12) {
+      if (this.gliding) this.gliding = false;
+      else if (this.stamina > 5 && !this.collides(this.pos.x, this.pos.y - 1.6, this.pos.z)) { this.gliding = true; if (this.onGlide) this.onGlide(); }
+    }
+    if (!this.gliding) return;
+    if (this.stamina <= 0) { this.gliding = false; if (this.onGlideTired) this.onGlideTired(); return; }
+    this.stamina -= G.cost * dt; this.staminaWait = 0.8;
+    // 低頭俯衝比較快、掉得也快；抬頭慢慢飄
+    const dive = Math.max(0, -this.pitch - 0.25), fall = G.fall * (1 + dive * 2.4), sp = G.speed * (1 + dive * 0.5);
+    if (this.vel.y < -fall) this.vel.y = Math.min(-fall, this.vel.y + 65 * dt);
+    const back = input.mz < -0.3 ? 0.35 : 1, k = Math.min(1, dt * 2.6);
+    this.vel.x += (-Math.sin(this.yaw) * sp * back - this.vel.x) * k;
+    this.vel.z += (-Math.cos(this.yaw) * sp * back - this.vel.z) * k;
+    this.fallStart = null;
+  }
+
   // input: { mx, mz, jump, sprint, roll }
   update(dt, input) {
     if (this.invuln > 0) this.invuln -= dt;
@@ -154,8 +198,10 @@ export class Player {
     // 加速度（地面靈敏、空中較慢）
     const acc = this.onGround || this.rollTime > 0 ? 18 : 6;
     const k = Math.min(1, acc * dt);
-    this.vel.x += (tx - this.vel.x) * k;
-    this.vel.z += (tz - this.vel.z) * k;
+    if (!this.gliding) {
+      this.vel.x += (tx - this.vel.x) * k;
+      this.vel.z += (tz - this.vel.z) * k;
+    }
 
     if (this.flying) {
       this.vel.y = (input.jump ? 8 : 0) - (input.descend ? 8 : 0);
@@ -164,12 +210,15 @@ export class Player {
       if (input.jump) this.vel.y = Math.min(this.vel.y + 30 * dt, 3.5);
       this.vel.y = Math.max(this.vel.y, -3);
       this.fallStart = null;
+    } else if (this.climbStep(dt, input, len, wx, wz)) {
+      this.fallStart = null;
     } else {
       this.vel.y -= GRAVITY * dt;
       if (this.vel.y < -40) this.vel.y = -40;
       if (input.jump && this.onGround) { this.vel.y = JUMP_V; this.onGround = false; }
       // 騎乘會飛的夥伴：在空中按住跳躍可以滑翔
       if (this.glide && input.jump && !this.onGround && this.vel.y < -2) { this.vel.y = -2; this.fallStart = null; }
+      this.gliderStep(dt, input);
     }
 
     // 自動跳躍（平板）
@@ -180,6 +229,8 @@ export class Player {
       }
     }
 
+    this.jumpHeld = !!input.jump;
+    this.jumpFree = this.onGround ? 0 : (this.jumpFree || 0) + dt;   // 離地多久
     const wasOnGround = this.onGround;
     const vy = this.vel.y * dt;
     const hitY = this.moveAxis(1, vy);
@@ -201,7 +252,7 @@ export class Player {
       if (h > 4) this.damage(Math.floor(h - 3), 'fall');
       this.fallStart = null;
     }
-    if (this.onGround || this.inWater) this.fallStart = null;
+    if (this.onGround || this.inWater || this.inLava) { this.fallStart = null; this.gliding = false; }
 
     // 岩漿灼傷
     if (this.inLava) this.damage(this.lavaDamage || 3, 'lava');

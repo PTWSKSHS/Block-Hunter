@@ -1537,6 +1537,40 @@
     "color": "#2a5aa8"
    },
    "desc": "拿在手上按「使用」選一張圖樣，照著半透明的影子把房子蓋起來"
+  },
+  {
+   "id": "glider",
+   "name": "布翼滑翔翼",
+   "type": "gadget",
+   "stack": 1,
+   "glide": {
+    "fall": 2.2,
+    "speed": 8,
+    "cost": 7,
+    "color": "#e8c26a"
+   },
+   "icon": {
+    "shape": "glider",
+    "color": "#e8c26a"
+   },
+   "desc": "放在背包就能用：從高處跳下，在空中再按一次「跳躍」張開，再按一次收起來。飛行會消耗體力"
+  },
+  {
+   "id": "frost_glider",
+   "name": "霜翼滑翔翼",
+   "type": "gadget",
+   "stack": 1,
+   "glide": {
+    "fall": 1.5,
+    "speed": 10.5,
+    "cost": 4.5,
+    "color": "#9fd8f0"
+   },
+   "icon": {
+    "shape": "glider",
+    "color": "#9fd8f0"
+   },
+   "desc": "用霜翼羽做的滑翔翼，飛得更遠、更快、更省體力。用法和布翼滑翔翼一樣"
   }
  ]
 }

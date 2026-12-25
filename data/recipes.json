@@ -992,6 +992,21 @@
     "id": "fishing_rod",
     "count": 1
    }
+  },
+  {
+   "pattern": [
+    "FFF",
+    "SSS",
+    " S "
+   ],
+   "key": {
+    "F": "bun_fur",
+    "S": "stick"
+   },
+   "result": {
+    "id": "glider",
+    "count": 1
+   }
   }
  ],
  "shapeless": [
@@ -1374,6 +1389,17 @@
    "needs": {
     "bat_wing": 3,
     "iron_ingot": 1
+   }
+  },
+  {
+   "result": {
+    "id": "frost_glider",
+    "count": 1
+   },
+   "needs": {
+    "glider": 1,
+    "frost_wing": 4,
+    "iron_ingot": 2
    }
   }
  ],

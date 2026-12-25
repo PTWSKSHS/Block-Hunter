@@ -17,6 +17,7 @@ import { setupTerrains } from './terrains.js';
 import { Combat } from './combat.js';
 import { HeldView } from './weapons.js';
 import { openForge } from '../ui/forgeUI.js';
+import { setupGlide } from './glide.js';
 import { gearMult } from './repair.js';
 import { Stats, openDex } from './stats.js';
 import { setupDeathBag } from './deathbag.js';
@@ -318,6 +319,7 @@ export async function setupModules(game) {
   setupTreasure(game);
   setupWrongChest(game);
   setupBlueprint(game);
+  setupGlide(game);
   await setupFestival(game);
   // Antigravity 負責的模組（規格九）：檔案存在才載入，壞掉也不影響遊戲
   for (const [path, fn] of [['./cooking.js', 'setupCooking'], ['./story.js', 'setupStory']]) {

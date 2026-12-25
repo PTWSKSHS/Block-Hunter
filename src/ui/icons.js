@@ -46,6 +46,7 @@ const SHAPES = {
   seeds: ['', '', '', '.....ca.........', '.....ab...ca....', '..........ab....', '...ca...........', '...ab...ca......', '........ab......', '.....ca.....ca..', '.....ab.....ab..'],
   can: ['', '......dddd......', '.....d....d.....', '.c..aaaaaaa.d...', '.ca.acaaaab..d..', '..caaaaaaab..d..', '...caaaaaab.d...', '....aaaaaabd....', '....aaaaaab.....', '....bbbbbbb.....'],
   scrap: ['', '', '....aaaa........', '...accaaa.......', '...acaabaaa.....', '...aabaaaaaa....', '....abaabaaa....', '....aaabbaa.....', '...aaaaaba......', '....aaabaa......', '.....aaaa.......', '......aa........'],
+  glider: ['', '', '......cccc......', '....ccaaaacc....', '..ccaaabbaaacc..', '.caaaabbbbaaaac.', 'caaab..hh..baaac', 'ab....h..h....ba', '......h..h......', '.......hh.......'],
   scroll: ['', '', '..bbbbbbbbbbbb..', '..cccccccccccc..', '...aaaaaaaaba...', '...abaaaaaaaa...', '...aabaaababa...', '...aaabbaaba....', '...aaaaaababa...', '...aaaaaaaaaa...', '..cccccccccccc..', '..bbbbbbbbbbbb..'],
   plan: ['', '', '.bbbbbbbbbbbbb..', '.baaaaaaaaaaab..', '.baaaaacaaaaab..', '.baaaacccaaaab..', '.baaacacacaaab..', '.baacccccccaab..', '.baacaaaaacaab..', '.baacacccacaab..', '.baacacacacaab..', '.baacccccccaab..', '.baaaaaaaaaaab..', '.bbbbbbbbbbbbb..'],
   rod: ['............hd..', '...........h.d..', '..........h..d..', '.........h...d..', '........h....d..', '.......h.....d..', '......h......a..', '.....h......a...', '....hd...a.a....', '...hdd....a.....', '..h.............', '.h..............'],
