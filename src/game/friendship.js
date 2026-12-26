@@ -62,12 +62,15 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function setupFriendship(game) {
   const F = game.friends = { d: {}, owed: [] };
   game.saveHandlers.push((d) => { d.friends = F.d; d.friendOwed = F.owed; });
-  game.loadHandlers.push((d) => { F.d = d.friends || {}; F.owed = d.friendOwed || []; });
+  game.loadHandlers.push((d) => { F.d = d.friends || {}; F.owed = d.friendOwed || [];
+    // 獵戶原本每個村鎮各一位，現在是同一位福克斯：留下好感最高的那份
+    for (const k of Object.keys(F.d)) if (k.endsWith(':hunter:1') && k !== 'all:hunter:1') { const o = F.d[k], a = F.d['all:hunter:1']; if (!a || o.p > a.p) F.d['all:hunter:1'] = o; delete F.d[k]; }
+  });
   game.newGameHandlers.push(() => { F.d = {}; F.owed = []; });
 
   const rec = (n) => {
     const f = F.d[n.fid] ||= { p: 0, lv: 0 };
-    f.name = n.name; f.role = n.role; f.town = n.t.name; f.job = n.job;
+    f.name = n.name; f.role = n.role; f.town = n.type === 'hunter' ? '每個村鎮' : n.t.name; f.job = n.job;
     if (n.story) f.story = n.story;
     return f;
   };

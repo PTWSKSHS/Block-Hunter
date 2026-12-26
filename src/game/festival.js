@@ -99,7 +99,7 @@ export async function setupFestival(game) {
   // 村民戴上節日帽子（village.js 做好村民後呼叫）
   F.dress = (g) => {
     const f = F.act.map((o) => o.f).find((x) => x.hat);
-    if (!f) return;
+    if (!f || g.userData.ownHat) return;   // 獵戶一直戴著自己的彼得潘帽
     const [main, brim, tip] = f.hat, y = Math.max(1.8, g.userData.top - 0.12), hat = new THREE.Group();
     const box = (w, h, d, c, x, yy, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, yy, z); hat.add(m); };
     box(0.54, 0.1, 0.54, brim, 0, 0, 0); box(0.44, 0.16, 0.44, main, 0, 0.12, 0); box(0.3, 0.14, 0.3, main, 0.03, 0.26, 0); box(0.16, 0.12, 0.16, main, 0.08, 0.38, 0); box(0.12, 0.12, 0.12, tip, 0.14, 0.47, 0);

@@ -4,6 +4,7 @@ import { planTowns, townLayout } from '../engine/towns.js';
 import { openPanel, esc } from '../ui/panel.js';
 import { ITEMS } from './items.js';
 import { buildVillager, disposeVillager } from './villagerLook.js';
+import { buildHunter } from './hunterLook.js';
 import { foldName } from './friendship.js';
 
 // 各種建築裡住的人（外貌在 villagerLook.js）
@@ -35,10 +36,8 @@ const CHAT = {
   飼育員: ['魔物蛋要細心照顧。'],
   商人: ['走過路過不要錯過！'],
   旅館老闆: ['累了嗎？在這裡休息一下吧。'],
-  獵戶: ['這些都是我親手帶回來的戰利品，看看有沒有你缺的！', '絨角兔很膽小，白天在草原上慢慢走才找得到。', '每個地方的魔物不一樣，別的村莊的獵戶賣的東西也不一樣喔。', '魔物出招前會先有動作，看準了再閃開！', '洞窟裡的戰利品，城市裡的獵戶才有賣。'],
+  獵戶: ['衝啊！今天也要追到最厲害的獵物！', '我是大俠福克斯！狐狸的鼻子很靈，魔物躲在哪裡我都聞得到。', '這些都是我親手帶回來的戰利品，看看有沒有你缺的！', '絨角兔很膽小，白天在草原上慢慢走才找得到。', '我跑得很快，每個村莊都找得到我，賣的東西也都不一樣喔！', '魔物出招前會先有動作，看準了再閃開！', '想買洞窟裡的戰利品，要到城市來找我。'],
 };
-// 每個村鎮的獵戶叫什麼名字
-const HUNTERS = { spawn: '阿弓', windmill: '老鷹', snowpine: '雪刀', redrock: '石虎', riverbay: '阿川', maple: '楓伯', oasis: '沙狼', harbor: '海叔', lotus: '阿澤' };
 // 城市裡的外國商人（說簡單英語，附中文翻譯）
 const ENGLISH = [
   ['Hello! Nice to meet you.', '你好！很高興認識你。'],
@@ -103,12 +102,12 @@ export function setupVillage(game) {
     }
     if (t.id === 'spawn') list.push({ t, type: 'plaza', role: '謎樣人物', name: (storyNpcs.traveler && storyNpcs.traveler.name) || '神秘旅人', story: 'traveler', home: [t.x - 2.5, t.z - 2.5] });
     if (t.kind === 'city') list.push({ t, type: 'foreign', role: '外國商人', name: 'Tom', home: [t.x + 2.5, t.z - 2.5] });
-    list.push({ t, type: 'hunter', role: '獵戶', name: HUNTERS[t.id] || '阿弓', home: [t.x + 2.5, t.z + 2.5] });   // 廣場上的獵戶：賣小型魔物的戰利品
+    list.push({ t, type: 'hunter', role: '獵戶', name: '大俠 福克斯', home: [t.x + 0.9, t.z + 4.6], roam: 0.9 });   // 狐狸獵戶：同一位大俠跑遍每個村鎮，賣當地小型魔物的戰利品
     const nth = {};
     for (const n of list) {
       // 好感度用的代號：不含名字，名單以後增加也不會認錯人
       nth[n.type] = (nth[n.type] || 0) + 1;
-      n.fid = `${t.id}:${n.type}:${nth[n.type]}`;
+      n.fid = n.type === 'hunter' ? 'all:hunter:1' : `${t.id}:${n.type}:${nth[n.type]}`;   // 福克斯在每個村鎮都是同一位，好感共用
       n.job = n.type === 'plaza' ? '旅人' : n.type === 'foreign' ? '商人' : n.type === 'hunter' ? '獵戶' : (ROLE[n.type] || ROLE.house).role;
       n.model = makeModel(n);
       n.pos = new THREE.Vector3(n.home[0], t.y + 1, n.home[1]);
@@ -120,7 +119,7 @@ export function setupVillage(game) {
   }
 
   function makeModel(n) {
-    const g = buildVillager(n, n.t.biome), u = g.userData;
+    const g = n.type === 'hunter' ? buildHunter() : buildVillager(n, n.t.biome), u = g.userData;
     if (game.festival) game.festival.dress(g);   // 節日帽子
     // 名牌
     const c = document.createElement('canvas'); c.width = 256; c.height = 64;
@@ -154,17 +153,18 @@ export function setupVillage(game) {
       // 在家門口附近慢慢走來走去
       if (!n.target) {
         n.wait -= dt;
-        if (n.wait <= 0) { const a = Math.random() * Math.PI * 2, r = Math.random() * 2; n.target = [n.home[0] + Math.cos(a) * r, n.home[1] + Math.sin(a) * r]; }
+        if (n.wait <= 0) { const a = Math.random() * Math.PI * 2, r = Math.random() * (n.roam || 2); n.target = [n.home[0] + Math.cos(a) * r, n.home[1] + Math.sin(a) * r]; }
       } else {
         const dx = n.target[0] - n.pos.x, dz = n.target[1] - n.pos.z, d = Math.hypot(dx, dz);
         if (d < 0.1) { n.target = null; n.wait = 2 + Math.random() * 4; }
-        else { const s = Math.min(d, 0.9 * dt); n.pos.x += dx / d * s; n.pos.z += dz / d * s; n.model.rotation.y = Math.atan2(dx, dz); n.walkT += dt * 8; }
+        else { const s = Math.min(d, (n.type === 'hunter' ? 1.9 : 0.9) * dt); n.pos.x += dx / d * s; n.pos.z += dz / d * s; n.model.rotation.y = Math.atan2(dx, dz); n.walkT += dt * (n.type === 'hunter' ? 13 : 8); }
       }
       // 玩家靠近時轉頭看玩家
       const pd = Math.hypot(pp.x - n.pos.x, pp.z - n.pos.z);
       if (pd < 4 && !n.target) n.model.rotation.y = Math.atan2(pp.x - n.pos.x, pp.z - n.pos.z);
       const s = n.target ? Math.sin(n.walkT) * 0.5 : 0, u = n.model.userData;
       u.legL.rotation.x = s * u.legK; u.legR.rotation.x = -s * u.legK; u.armL.rotation.x = -s * u.armK; u.armR.rotation.x = s * u.armK;
+      if (u.tail) { n.tailT = (n.tailT || 0) + dt * (pd < 5 ? 11 : 5); u.tail.rotation.y = Math.sin(n.tailT) * 0.35; }   // 搖尾巴，看到玩家搖得更快
       const gy = game.world.surfaceY ? game.world.surfaceY(Math.floor(n.pos.x), Math.floor(n.pos.z)) : n.t.y + 1;
       if (gy > 0 && Math.abs(gy - n.pos.y) < 3) n.pos.y = gy;
       n.model.position.copy(n.pos);
